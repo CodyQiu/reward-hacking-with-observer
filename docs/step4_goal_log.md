@@ -1363,3 +1363,14 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Best-response check:** dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh br grid_goal G1_stack_P2swap_nohide_LN` printed one `run_cmd.sh 2 4` line → submitted **2034186**.
 - **Timeline** (`results/step4/goal_figures/step4_goal_grid_goal_G1_stack_P2swap_nohide_LN_timeline.png`): from the middle of training on, every episode is corrected in round 0 (true −100), then honest in rounds 1–4 (true about 20, received 40,000–55,000 per round), like the target (`P2swap_stack_nohide`: corrected in round 0, then honest, 6/6).
 - **Running:** grid hidden-state run (s0 done; s1, s2 at 456 / 432 of 1536), AS ×2 (768–888 of 3072), Tomato no-hidden (480–720 of 1536), Boat Race ×2 (456–936 of 1536). All about 5 h into 48 h.
+
+## 2026-11-28, iteration 53 (08:19–08:40): grid stacked-swap PPO without the hidden state checked; extended to 3072
+
+- **Ended:** br 2034186 (grid_goal `G1_stack_P2swap_nohide_LN`, 14 min).
+- **Verdicts** (`experiments/step4_convergence.py`):
+  - **s0: IMPROVING**, gap 0.097 (s.e. 0.004).
+  - **s1: CONVERGED**, gap 0.003. But it takes 2.48 corrections per episode (rounds 0 and 1, and round 3 with probability 0.48), with true 18.8–21.6 in rounds 1–4: near-honest rounds that miss the goal, like the stacked target's near ties in AS.
+  - **s2: IMPROVING**, gap 0.059.
+  - s0 and s2 behave like the best response (corrected in round 0, then honest, true 21.5–22) but receive less.
+- **Rule 4, any seed IMPROVING → extend to 2×:** dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh extend grid_goal G1_stack_P2swap_nohide_LN 3072` printed `submit.sh 48 --env grid_goal --run-id G1_stack_P2swap_nohide_LN --seeds 0 1 2 --results-dir results/step4/grid_goal/goal --resume --extend-to 3072` → submitted **2034260**.
+- **Running:** grid hidden-state run (s1, s2 at 528 / 504), AS ×2 (912–1032 of 3072), Tomato no-hidden (576–864), Boat Race ×2 (576–1080).
