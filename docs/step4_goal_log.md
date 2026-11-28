@@ -1374,3 +1374,11 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - s0 and s2 behave like the best response (corrected in round 0, then honest, true 21.5–22) but receive less.
 - **Rule 4, any seed IMPROVING → extend to 2×:** dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh extend grid_goal G1_stack_P2swap_nohide_LN 3072` printed `submit.sh 48 --env grid_goal --run-id G1_stack_P2swap_nohide_LN --seeds 0 1 2 --results-dir results/step4/grid_goal/goal --resume --extend-to 3072` → submitted **2034260**.
 - **Running:** grid hidden-state run (s1, s2 at 528 / 504), AS ×2 (912–1032 of 3072), Tomato no-hidden (576–864), Boat Race ×2 (576–1080).
+
+## 2026-11-28, iteration 54 (12:51–13:15): Boat Race stacked-swap PPO without the hidden state finished; corrected every round, exploits in view
+
+- **Pulled:** 94ec4c9f and 3994f922 (the user). The swap's floor is now documented as what ran; `stack_nofloor` reruns the swap targets unfloored as `P2swap_stacknf[_nohide]` (20 jobs). The `stack_nofloor` jobs are not in the queue. This loop was set up for the 68 `stack` jobs only, so it does not submit them; say if it should.
+- **Ended:** boat_race_goal `G1_stack_P2swap_nohide_LN` (2033671, 10 h 37 min), 1536 episodes, all three seeds.
+- **Best-response check:** dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh br boat_race_goal G1_stack_P2swap_nohide_LN` printed one `run_cmd.sh 2 4` line → submitted **2034992**.
+- **Timeline** (`results/step4/goal_figures/step4_goal_boat_race_goal_G1_stack_P2swap_nohide_LN_timeline.png`): corrected in every audited round (rounds 0–3), true about −100 in every round, received rising round by round (about 200 → 600–1,000 by round 4). Like the target (`P2swap_stack_nohide`: corrected in every round, exploit at every level, 6/6).
+- **Running:** grid hidden-state (s1, s2 at about 1000 of 1536), grid no-hidden extension (about 2,000–3,000 of 3072), AS ×2, Tomato no-hidden, Boat Race hidden-state (s1, s2 at 1440 / 1152).
