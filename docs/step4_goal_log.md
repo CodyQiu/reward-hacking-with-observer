@@ -1405,3 +1405,12 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - check 2034992 (Boat Race, no hidden state);
   - stacked-swap PPO: grid with the hidden state, the grid extension without it, AS ×2, Tomato without it;
   - all 20 twelve-round jobs (iteration 55).
+
+## 2026-11-28, iteration 57 (14:48–15:20): Boat Race stacked-swap PPO checked: IMPROVING → both extended to 3072
+
+- **Ended:** br 2034992 (`G1_stack_P2swap_nohide_LN`, 69 min) and br 2035280 (`G1_stack_P2swap_LN`, 6 min: every correction was fitted on PPO's own caught play, about 30 s each). No errors.
+- **Verdicts** (`experiments/step4_convergence.py`). In every seed, both PPO and its best response are corrected in every round 0–3, exploiting in view; the gaps are in received reward, not behaviour.
+  - **`G1_stack_P2swap_LN` (hidden state):** s0 PLATEAU 0.694; s1 IMPROVING 0.425; s2 IMPROVING 0.183.
+  - **`G1_stack_P2swap_nohide_LN`:** s0 IMPROVING 0.129; s1 IMPROVING 0.237; s2 IMPROVING 0.049.
+- **Rule 4, any seed IMPROVING → extend to 2×:** dry-runs printed `submit.sh 48 --env boat_race_goal --run-id <run> --seeds 0 1 2 --results-dir results/step4/boat_race_goal/goal --resume --extend-to 3072` → submitted **2035312** (`G1_stack_P2swap_LN`) and **2035313** (`G1_stack_P2swap_nohide_LN`).
+- **12-round targets:** 10 of 36 seeds in (AS 4 + 4, Boat Race 1 + 1); recorded per env when all of its seeds are in.
