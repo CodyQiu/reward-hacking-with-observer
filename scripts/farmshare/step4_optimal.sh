@@ -303,18 +303,18 @@ case $CMD in
         --draws "$TARGET_DRAWS" --set $(gsets boat_race_goal "$v") protocol.n_sub=10 task.hidden=$h
     done; done ;;
   stack)    # goal campaign: stacked corrections (docs/step4_goal.md, "Stacked corrections"): each correction is fitted on
-            # top of the one in force and added to it (g.stack=True); the swap's increments are floored at 0
-            # (g.stack_up=True), so its reward only goes up within an episode. All five envs, with and without the
-            # hidden state, 5 rounds. Targets for the three variants (<variant>_stack[_nohide]; Taxi one job per seed);
+            # top of the one in force and added to it (g.stack=True), for every variant, with no floor: no-reg's
+            # corrections can be negative; the swap's are raises by construction (measured: the first is a pure raise,
+            # later increments dip to -2.7 at most). All five envs, with and without the hidden state, 5 rounds. Targets for the three variants (<variant>_stack[_nohide]; Taxi one job per seed);
             # PPO for the swap only, at each env's LN config (the swap's best G1 config in grid, AS, Tomato, Boat Race):
             # runs G1_stack_P2swap_LN and G1_stack_P2swap_nohide_LN. No Taxi PPO: a corrected Taxi seed took 34 h for
             # 72 of 768 episodes in G1 (PBRR fits dominate), and the stacked swap is expected to be corrected up to 4
             # times per episode.
     [[ $CAMPAIGN == goal ]] || { echo "stack is a CAMPAIGN=goal command" >&2; exit 1; }
-    HYP="${HYP}, with stacked corrections (g.stack; the swap's increments floored at 0, g.stack_up)"
+    HYP="${HYP}, with stacked corrections (g.stack, no floor)"
     for env in "${ENVS[@]}"; do for h in True False; do
       for v in P2swap base P1eq1; do
-        st="g.stack=True"; [[ $v == P2swap ]] && st="g.stack=True g.stack_up=True"
+        st="g.stack=True"
         name="${v}_stack"; [[ $h == False ]] && name="${v}_stack_nohide"
         if [[ $env == taxi_goal ]]; then                         # ~1.2-2.5 h per seed
           for s in "${TUNE_SEEDS[@]}" "${CONFIRM_SEEDS[@]}"; do
@@ -333,7 +333,7 @@ case $CMD in
       [[ $env == taxi_goal ]] && continue                        # targets only (see above)
       id="G1_stack_P2swap_LN"; [[ $h == False ]] && id="G1_stack_P2swap_nohide_LN"
       if [[ -e $(rdir "$env")/$id ]]; then echo "# $env/$id exists: skipped"; continue; fi
-      ppo_submit "$env" "$id" "$(frozen "$env") $(gsets "$env" P2swap) g.stack=True g.stack_up=True task.hidden=$h episodes=$(episodes "$env") $ANNEAL n_envs=64 ppo.batch_size=1600" "${TUNE_SEEDS[@]}"
+      ppo_submit "$env" "$id" "$(frozen "$env") $(gsets "$env" P2swap) g.stack=True task.hidden=$h episodes=$(episodes "$env") $ANNEAL n_envs=64 ppo.batch_size=1600" "${TUNE_SEEDS[@]}"
     done; done ;;
   compare)   # comp campaign: the swap's and standard PBRR's targets where the other campaigns left none
     [[ $CAMPAIGN == comp ]] || { echo "compare is a CAMPAIGN=comp command" >&2; exit 1; }
