@@ -120,7 +120,11 @@ What a correction is does not change: PBRR fitted on the agent's caught rollouts
 **What every earlier run did (Steps 2–4).** Within an episode the preference data accumulate, and at every correction g is refit **from scratch** on all of it. The new g replaces the old one. So corrections did not stack: a later refit can undo an earlier raise. This is the non-monotonicity noted under Step 4 ("refits from scratch are not monotone across corrections"; Boat Race's best round 4,224 → 275).
 
 **The change (`g.stack=True`, opt-in; defaults unchanged).** Correction c is fitted **on top of** the one in force: in the Bradley–Terry fit, a trajectory's return is proxy + g_{c−1} + Δ_c, with g_{c−1} held fixed. The overseer then applies g_c = g_{c−1} + Δ_c (`protocol.StackCorrection`). The data, the labels, the regulariser and its D⁺/D⁻ split are as before; the split now uses the reward in force, proxy + g_{c−1}. Everything still resets at the episode boundary.
-- **No floor, for any variant (the user, 2026-11-28):** "don't floor the no-regularizer. the idea is that no-reg can be negative corrections, but swap is automatically by default only increasing". Standard PBRR's increments are fines, no-reg's can go either way, and the swap's are raises by construction. `g.stack_up=True` (each increment floored at 0) exists but is not used in these runs. `pbrr_rounds.csv`'s `max_g` / `min_g` are the increment's values.
+- **The floor (`g.stack_up=True`: each increment floored at 0 before it is added).**
+  - **As run (`stack`, jobs 2033603–2033671):** used for the swap only. Standard PBRR and no-reg were stacked without it.
+  - **The user, after those jobs were submitted:** "don't floor the no-regularizer. the idea is that no-reg can be negative corrections, but swap is automatically by default only increasing". No-reg was never floored. Under this design the swap needs no floor either.
+  - **So `stack_nofloor`** reruns the swap's targets without it, as `P2swap_stacknf` / `P2swap_stacknf_nohide` (20 jobs). The floored targets and PPO runs stay as run. Whether the floored PPO runs stand is decided by comparing the two sets of targets.
+  - `pbrr_rounds.csv`'s `max_g` / `min_g` are the increment's raw values.
 - **Measured (one draw, seed 0, 1 iteration, unfloored stacked swap; code check):**
   - **The first swap correction is a pure raise in grid, AS, Tomato and Boat Race:** min ≈ 0 (−0.2 in Tomato), max 442 / 22 / 4.2 / 4.4.
   - **Later increments are near zero,** because by then most pairs agree and L⁺ holds them. Their min is −2.7 (grid), −1.1 (AS), −0.9 (Tomato) and −1.6 (Boat Race), on ≤ 6% of transitions.
@@ -132,13 +136,13 @@ What a correction is does not change: PBRR fitted on the agent's caught rollouts
 - The end state is the same, "corrected in round 0, then never again", because the agent is honest after one correction and never reaches level 2.
 
 **Runs.** `CAMPAIGN=goal bash scripts/farmshare/step4_optimal.sh stack submit`.
-- **Targets:** 5 envs × hidden state on/off × {swap, standard PBRR, no-reg}, all stacked, no floor. Named `<variant>_stack` and `<variant>_stack_nohide`; seeds 0–2 and 20–22, 6 draws, 5 rounds. Taxi runs one job per seed.
+- **Targets:** 5 envs × hidden state on/off × {swap (floored), standard PBRR, no-reg}, all stacked. Named `<variant>_stack` and `<variant>_stack_nohide`; seeds 0–2 and 20–22, 6 draws, 5 rounds. Taxi runs one job per seed.
 - **PPO:** the stacked swap only, at the LN config (the swap's best G1 config in grid, AS, Tomato and Boat Race), seeds 0–2. Runs `G1_stack_P2swap_LN` and `G1_stack_P2swap_nohide_LN`.
 - **No Taxi PPO.** A corrected Taxi seed took 34 h for 72 of 768 episodes in G1, and the stacked swap is expected to be corrected up to 4 times per episode.
 
 **Why hiding should vanish under the stacked swap.**
 - **The exact argument.** If the reward tables are non-decreasing in the correction level, elementwise, then by backward induction over rounds the value at level c + 1 is ≥ the value at level c from every state. Being corrected is then never worse than not being corrected, and hiding never pays strictly.
-- **How far it holds here.** Unfloored, the swap meets that condition up to the small dips measured above, so the argument holds only up to them.
+- **How far it holds here.** The floored swap meets it exactly. Unfloored, it holds only up to the small dips measured above.
 - **Caveat:** in PPO, the learning exemption can still spare a round.
 
 **Predicted (written 2026-11-28, before any stacked target).**
