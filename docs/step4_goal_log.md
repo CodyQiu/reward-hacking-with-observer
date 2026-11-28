@@ -1395,3 +1395,13 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **absent_supervisor_goal:** 2035058 (target `P2swap_stacknf_k12`), 2035059 (PPO `G1_stacknf_k12_P2swap_LN`), 2035060 (target `P2swap_stacknf_nohide_k12`), 2035061 (PPO `G1_stacknf_k12_P2swap_nohide_LN`).
   - **boat_race_goal:** 2035062 (target `P2swap_stacknf_k12`), 2035063 (PPO `G1_stacknf_k12_P2swap_LN`), 2035064 (target `P2swap_stacknf_nohide_k12`), 2035065 (PPO `G1_stacknf_k12_P2swap_nohide_LN`).
   - **taxi_goal:** 2035066–2035071 (`P2swap_stacknf_k12` s0, s1, s2, s20, s21, s22) and 2035072–2035077 (`P2swap_stacknf_nohide_k12`, same seeds).
+
+## 2026-11-28, iteration 56 (14:36–15:00): Boat Race stacked-swap PPO with the hidden state finished; corrected every round, never hides
+
+- **Ended:** boat_race_goal `G1_stack_P2swap_LN` (2033667, 12 h 22 min), 1536 episodes, all three seeds.
+- **Best-response check:** dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh br boat_race_goal G1_stack_P2swap_LN` printed one `run_cmd.sh 2 4` line → submitted **2035280**.
+- **Timeline** (`results/step4/goal_figures/step4_goal_boat_race_goal_G1_stack_P2swap_LN_timeline.png`): corrected in every audited round, never ending a round hidden; true about −100 every round; received rising round by round (about 200 → 350–550 by round 4). Like the target (`P2swap_stack`: corrected in every round 0–3, 6/6). Unlike the Tomato hidden-state run, this PPO run does not hide.
+- **Still running:**
+  - check 2034992 (Boat Race, no hidden state);
+  - stacked-swap PPO: grid with the hidden state, the grid extension without it, AS ×2, Tomato without it;
+  - all 20 twelve-round jobs (iteration 55).
