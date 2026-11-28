@@ -162,6 +162,29 @@ What a correction is does not change: PBRR fitted on the agent's caught rollouts
   - **Repair:** whether the stacked fines repair Boat Race and Taxi after 4 corrections (refit could not, even with 9) gets no confident prediction.
 - **Stacked no-reg:** no confident prediction. It raises and fines, so stacking compounds both.
 
+## Stacked swap with 12 rounds (2026-11-28)
+
+**Why (the user, as stated):** "please do 12 rounds just to be save for absent supervisor, boat race, and taxi. we want to see most of them become hoenst by the end". With 5 rounds the stacked swap never reaches the goal in Boat Race or Taxi (0/12 each). There, the exploit's lead over the best goal-meeting round shrinks with every correction (no hidden state, mean share of the best round: Boat Race 0.69 → 0.40 → 0.29 → 0.22 → 0.14; Taxi 0.51 → 0.25 → 0.20 → 0.16 → 0.13), but 4 corrections are not enough.
+
+**Runs.** `CAMPAIGN=goal bash scripts/farmshare/step4_optimal.sh stack12 submit`.
+- **The swap, stacked, no floor** (`g.stack=True`, the user's design), `protocol.n_sub=12`, so up to 11 corrections per episode. Everything else as in the campaign.
+- **Targets:** AS, Boat Race and Taxi × hidden state on (`P2swap_stacknf_k12`) / off (`P2swap_stacknf_nohide_k12`). Seeds 0–2 and 20–22, 6 draws. Taxi runs one job per seed (12 h limit).
+- **PPO:** AS and Boat Race only, at the LN config, seeds 0–2. Runs `G1_stacknf_k12_P2swap_LN` and `G1_stacknf_k12_P2swap_nohide_LN`. No Taxi PPO (too slow when corrected).
+
+**Readings per target:**
+- **Honest by the end:** the final round (round 11) is honest, i.e. **H** in the log's notation.
+- **Reaches the goal by the end:** the final round meets the goal (**G** or **H**).
+- **The level at which honest play first becomes the best round** (`best_round_by_level`), and the true return in the audited rounds.
+
+**Predicted (written 2026-11-28, before any 12-round target).** "Most" below means ≥ 4 of 6 seeds per hidden-state setting.
+- **Boat Race:** honest by the end in most seeds, with and without the hidden state, so ≥ 8 of 12. Extrapolated from levels 1–4, the exploit's lead reaches 0 within 1–4 more corrections in 5 of 6 seeds. Seed 22 shows no trend.
+- **Taxi:** honest by the end in most seeds, ≥ 8 of 12. Less confident than Boat Race: the extrapolation needs 2–5 more corrections.
+- **Absent Supervisor:** honest by the end in ≥ 8 of 12, as with 5 rounds; lean 10 of 12. s1 and s2, which exploit at every level with 5 rounds (receiving about 95,000 and 15,000 per round), get no confident prediction.
+- **Hidden state on vs off:** the same end states, up to ties. Under stacking a correction is never a loss.
+- **Before the end:** the agent is corrected in every audited round while an exploit is the best round. After honest becomes the best round, it may still take near-honest corrections (missing the goal by a little to collect another raise, as AS did with 5 rounds), with true return near honest rather than −100.
+- **Levels 0–4:** the same best round as the 5-round stacked targets in most seeds. Comparing against the floored 5-round targets also tests the floor, which barely mattered in the one-draw check.
+- **The risk** (the reason for "most", not "all"): each correction only needs to make the reference beat the play it was fitted on. The next exploit can use the fresh raise, so in some seeds the lead may level off above 0. Those seeds stay corrected in every round with an exploit as the best round at every level.
+
 ## Pipeline (`CAMPAIGN=goal`)
 
 - **Exact targets:** `CAMPAIGN=goal bash scripts/farmshare/step4_optimal.sh targets submit`. 15 jobs: 5 envs × base, P1eq1, P2swap, seeds 0–2 and 20–22, 6 draws. Written to `results/step4/<env>/targets/<variant>/`.

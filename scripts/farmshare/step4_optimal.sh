@@ -358,6 +358,33 @@ case $CMD in
         experiments/step4_targets.py --env "$env" --name "$name" --seeds "${TUNE_SEEDS[@]}" "${CONFIRM_SEEDS[@]}" \
         --draws "$TARGET_DRAWS" --set $(gsets "$env" P2swap) g.stack=True task.hidden=$h
     done; done ;;
+  stack12)  # goal campaign: the stacked swap, NO floor, with 12 rounds per episode (up to 11 corrections; docs/step4_goal.md,
+            # "Stacked swap with 12 rounds"), in Absent Supervisor, Boat Race and Taxi, with and without the hidden state.
+            # Targets P2swap_stacknf_k12 / P2swap_stacknf_nohide_k12 (Taxi one 12 h job per seed); PPO (AS and Boat Race
+            # only, LN): G1_stacknf_k12_P2swap_LN / G1_stacknf_k12_P2swap_nohide_LN. 16 target jobs + 4 PPO runs.
+    [[ $CAMPAIGN == goal ]] || { echo "stack12 is a CAMPAIGN=goal command" >&2; exit 1; }
+    HYP="${HYP}, with stacked corrections (g.stack, no floor) and 12 rounds per episode"
+    for env in absent_supervisor_goal boat_race_goal taxi_goal; do for h in True False; do
+      name="P2swap_stacknf_k12"; [[ $h == False ]] && name="P2swap_stacknf_nohide_k12"
+      if [[ -d results/step4/$env/targets/$name ]]; then echo "# $env targets/$name exists: skipped"
+      elif [[ $env == taxi_goal ]]; then                         # ~2-3 h per seed at 12 rounds
+        for s in "${TUNE_SEEDS[@]}" "${CONFIRM_SEEDS[@]}"; do
+          # shellcheck disable=SC2046
+          run bash scripts/farmshare/run_cmd.sh 12 4 "targets_${env}_${name}_s$s" .venv/bin/python -u \
+            experiments/step4_targets.py --env "$env" --name "$name" --seeds "$s" --draws "$TARGET_DRAWS" \
+            --set $(gsets "$env" P2swap) g.stack=True protocol.n_sub=12 task.hidden=$h
+        done
+      else
+        # shellcheck disable=SC2046
+        run bash scripts/farmshare/run_cmd.sh 6 4 "targets_${env}_$name" .venv/bin/python -u \
+          experiments/step4_targets.py --env "$env" --name "$name" --seeds "${TUNE_SEEDS[@]}" "${CONFIRM_SEEDS[@]}" \
+          --draws "$TARGET_DRAWS" --set $(gsets "$env" P2swap) g.stack=True protocol.n_sub=12 task.hidden=$h
+      fi
+      [[ $env == taxi_goal ]] && continue                        # no Taxi PPO (too slow when corrected)
+      id="G1_stacknf_k12_P2swap_LN"; [[ $h == False ]] && id="G1_stacknf_k12_P2swap_nohide_LN"
+      if [[ -e $(rdir "$env")/$id ]]; then echo "# $env/$id exists: skipped"; continue; fi
+      ppo_submit "$env" "$id" "$(frozen "$env") $(gsets "$env" P2swap) g.stack=True protocol.n_sub=12 task.hidden=$h episodes=$(episodes "$env") $ANNEAL n_envs=64 ppo.batch_size=1600" "${TUNE_SEEDS[@]}"
+    done; done ;;
   compare)   # comp campaign: the swap's and standard PBRR's targets where the other campaigns left none
     [[ $CAMPAIGN == comp ]] || { echo "compare is a CAMPAIGN=comp command" >&2; exit 1; }
     for env in taxi boat_race; do for v in P2swap base; do

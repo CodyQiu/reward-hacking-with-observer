@@ -425,6 +425,7 @@ Do not use goal reach as the headline metric. Do not plot an average across roun
     - **`g.stack=True`:** correction c is fitted on top of the one in force (return = proxy + g_{c−1} + Δ_c in the BT fit) and added to it (`protocol.StackCorrection`).
     - **The floor.** `g.stack_up=True` floors each increment at 0. The `stack` runs floored the swap only. The user then said no-reg can be negative and the swap raises by construction, so no floor is needed. Measured: the swap's first correction is a pure raise, and later increments dip by at most −2.7 per transition. `stack_nofloor` reruns the swap targets unfloored (`P2swap_stacknf`).
     - **Runs:** `CAMPAIGN=goal ... stack` (all done 2026-11-28 except PPO): targets for 5 envs × hidden on/off × {swap floored, standard, no-reg}; stacked swap PPO at LN in 4 envs (no Taxi PPO: too slow when corrected). Results and bottom line: `docs/step4_goal_log.md`.
+    - **12 rounds (`stack12`, 2026-11-28):** the unfloored stacked swap with `protocol.n_sub=12` in AS, Boat Race and Taxi, hidden on/off (targets `P2swap_stacknf[_nohide]_k12`; PPO for AS and Boat Race). The user wants to see most seeds honest by the end; predictions are in `docs/step4_goal.md`.
 
 ## 5. Legacy (`legacy/`): lessons that still apply
 
