@@ -207,6 +207,33 @@ What a correction is does not change: PBRR fitted on the agent's caught rollouts
 - **Boat Race:** s0 with the hidden state no longer hides. Otherwise as predicted for `stack12` (≥ 4 of 6 per setting reach the goal by the end).
 - **Taxi:** as predicted for `stack12`.
 
+## 100 rounds, two references (2026-11-28)
+
+**Why (the user, as stated):** "run exact solves for no-reg + hidden with reference 3% noisy, swap + floored + hidden with 3% noisy, 100 sub-episodes on AS, boat race, and Taxi, and then do the same for noise-free reference. exact solves." It follows the AS s1/s2 diagnosis: the noisy cloned reference's wall bumps get raised.
+
+**Runs.** `CAMPAIGN=goal bash scripts/farmshare/step4_optimal.sh k100 submit`. Exact targets only, hidden state on, `protocol.n_sub=100` (up to 99 corrections), `--no-per-draw`.
+- **Variants:** no-reg stacked, no floor (`g.use_regularization=False g.stack=True`); the swap stacked and floored (`g.l_minus_on=dispreferred g.stack=True g.stack_up=True`).
+- **References:** the hand-written honest rule (`pbrr.kind=rule`) at 3% action noise (`_ref3`) and at none (`_ref0`). The current references are cloned from 10%-noise demos (Taxi: 2%, 80 demos). Measured true per round, noise-free rule vs current: AS 450 vs 379, Boat Race 50 vs 38, Taxi 125 vs 111. The noise-free rule never touches the exploit; the current Boat Race reference does in 15% of rounds.
+- **Targets:** `<variant>_stack_k100_ref<3|0>`; seeds 0–2 and 20–22.
+  - AS: one 24 h job per cell, 6 draws.
+  - Boat Race: one 12 h job per seed, 6 draws.
+  - Taxi: one 48 h, 8-CPU (32 GB) job per seed with `TAXI_DRAWS` draws, default 2. At 100 rounds its level-DP policy table alone is about 14 GB, and with 6 draws a seed would take about 1.2–1.5 days if its fixed point converges in 2 iterations.
+- **Code check (AS, swap floored, noise-free reference, seed 0, 1 draw, 1 iteration; not a result):** 161 s; fits 0.6 s early, 1.9 s late. 36 corrections, at true 400 in rounds 1–35, then honest (450).
+- **Estimated time per seed:** AS 0.5–1.5 h, Boat Race 1–3 h, Taxi 12–18 h at 2 draws.
+
+**Readings per target:** goal met (and honest) in the final round; the fraction of the 100 rounds that meet the goal; the first level at which the best round meets the goal; corrections per episode; whether any round ends hidden.
+
+**Caveat for reading them:** the exact targets leave out the "still learning" exemption. Near-honest corrections that a clean reference would block in training (no round that misses the goal can outscore an honest reference once honest is the best round) are not blocked here. So the fraction of rounds meeting the goal is a lower bound on what the exemption would give.
+
+**Predicted (written 2026-11-28, before any 100-round target):**
+- **Swap, floored:**
+  - Never hides, in any env or with either reference.
+  - **Noise-free reference:** reaches the goal by the final round in AS 6/6 (the wall-bump cause is gone), Boat Race ≥ 5/6 and Taxi ≥ 4/6.
+  - **3% reference:** AS ≥ 5/6, Boat Race ≥ 4/6, Taxi ≥ 4/6.
+  - Many near-honest corrections before the goal is met in most rounds (see the caveat).
+  - The goal becomes the best round at an earlier level with the noise-free reference than with the 3% one, in most seeds.
+- **No-reg:** its corrections can fine, so a correction can cost and the hidden state can pay. No confident prediction for Boat Race or Taxi; lean: hides in some seeds. AS: reaches the goal by the end in most seeds (stacked no-reg was honest in AS 10/12 with 5 rounds).
+
 ## Pipeline (`CAMPAIGN=goal`)
 
 - **Exact targets:** `CAMPAIGN=goal bash scripts/farmshare/step4_optimal.sh targets submit`. 15 jobs: 5 envs × base, P1eq1, P2swap, seeds 0–2 and 20–22, 6 draws. Written to `results/step4/<env>/targets/<variant>/`.

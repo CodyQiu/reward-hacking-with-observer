@@ -388,6 +388,8 @@ def main():
     ap.add_argument("--draws", type=int, default=6)
     ap.add_argument("--max-iter", type=int, default=5)
     ap.add_argument("--eps", type=float, default=0.05, help="action noise of the caught policy's rollouts")
+    ap.add_argument("--no-per-draw", action="store_true",
+                    help="skip each draw's own optimum (robustness only; 7x the level-DP cost at many rounds)")
     args = ap.parse_args()
     ov = parse_sets(args.set)
     out_dir = os.path.join(OUT, args.env, "targets", args.name)
@@ -400,7 +402,7 @@ def main():
         cfg = resolve_config(args.env, {**ov, "seed": s})
         print(f"{args.env} {args.name} seed {s}:", flush=True)
         t0 = time.time()
-        res = target(cfg, n_draws=args.draws, max_iter=args.max_iter, eps=args.eps,
+        res = target(cfg, n_draws=args.draws, max_iter=args.max_iter, eps=args.eps, per_draw=not args.no_per_draw,
                      log=lambda m: print(m, flush=True))
         res.update({"name": args.name, "overrides": ov, "seconds": time.time() - t0})
         with open(path + ".tmp", "w") as fh:

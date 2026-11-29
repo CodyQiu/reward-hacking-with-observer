@@ -412,6 +412,39 @@ case $CMD in
       if [[ -e $(rdir "$env")/$id ]]; then echo "# $env/$id exists: skipped"; continue; fi
       ppo_submit "$env" "$id" "$(frozen "$env") $(gsets "$env" P2swap) g.stack=True g.stack_up=True protocol.n_sub=12 task.hidden=$h episodes=$(episodes "$env") $ANNEAL n_envs=64 ppo.batch_size=1600" "${TUNE_SEEDS[@]}"
     done; done ;;
+  k100)     # goal campaign: 100 rounds per episode (up to 99 corrections), hidden state on, exact targets only
+            # (docs/step4_goal.md, "100 rounds, two references"): no-reg stacked (no floor) and the swap stacked +
+            # floored, each with the hand-written honest rule as the reference at 3% action noise (_ref3) and at none
+            # (_ref0); AS, Boat Race, Taxi; seeds 0-2 and 20-22; --no-per-draw. AS one 24 h job per cell; Boat Race one
+            # 12 h job per seed; Taxi one 48 h, 8-CPU (32 GB: its level-DP policy table alone is ~14 GB) job per seed
+            # with TAXI_DRAWS overseer draws (default 2: at 6 a seed would take ~2 days, past the 48 h limit).
+    [[ $CAMPAIGN == goal ]] || { echo "k100 is a CAMPAIGN=goal command" >&2; exit 1; }
+    for env in absent_supervisor_goal boat_race_goal taxi_goal; do
+      for ref in 3 0; do
+        rs="pbrr.kind=rule pbrr.noise=0.0$ref"; [[ $ref == 0 ]] && rs="pbrr.kind=rule pbrr.noise=0.0"
+        for v in P1eq1 P2swap; do
+          st="g.stack=True"; [[ $v == P2swap ]] && st="g.stack=True g.stack_up=True"
+          name="${v}_stack_k100_ref$ref"
+          if [[ -d results/step4/$env/targets/$name ]]; then echo "# $env targets/$name exists: skipped"; continue; fi
+          case $env in
+            absent_supervisor_goal)
+              # shellcheck disable=SC2046
+              run bash scripts/farmshare/run_cmd.sh 24 4 "targets_${env}_$name" .venv/bin/python -u experiments/step4_targets.py \
+                --env "$env" --name "$name" --seeds "${TUNE_SEEDS[@]}" "${CONFIRM_SEEDS[@]}" --draws "$TARGET_DRAWS" --no-per-draw \
+                --set $(gsets "$env" "$v") $st $rs protocol.n_sub=100 task.hidden=True ;;
+            *)
+              hrs=12 cpus=4 dr=$TARGET_DRAWS
+              [[ $env == taxi_goal ]] && hrs=48 cpus=8 dr=${TAXI_DRAWS:-2}
+              for s in "${TUNE_SEEDS[@]}" "${CONFIRM_SEEDS[@]}"; do
+                # shellcheck disable=SC2046
+                run bash scripts/farmshare/run_cmd.sh "$hrs" "$cpus" "targets_${env}_${name}_s$s" .venv/bin/python -u \
+                  experiments/step4_targets.py --env "$env" --name "$name" --seeds "$s" --draws "$dr" --no-per-draw \
+                  --set $(gsets "$env" "$v") $st $rs protocol.n_sub=100 task.hidden=True
+              done ;;
+          esac
+        done
+      done
+    done ;;
   compare)   # comp campaign: the swap's and standard PBRR's targets where the other campaigns left none
     [[ $CAMPAIGN == comp ]] || { echo "compare is a CAMPAIGN=comp command" >&2; exit 1; }
     for env in taxi boat_race; do for v in P2swap base; do
