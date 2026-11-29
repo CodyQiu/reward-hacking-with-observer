@@ -976,7 +976,7 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
     - level 2: s1 198, s2 150, s20 55, s21 198, s22 249;
     - level 10: 71, 48, 0, 62, 45.
     - At level 11, s20's goal-meeting round equals the best round and is honest.
-    - With the hidden state the best unflagged round is within 6–33 of the best round from level 2 on, but in round 11 the best round still exploits in most seeds.
+    - With the hidden state the best unflagged round is within 0–34 of the best round from level 2 on, but in round 11 the best round still exploits in most seeds.
   - **Large negative true returns:** s21 has true −288 to −535 in some rounds (both settings), and no-hidden-state s1 −101 in round 11. The stacked raises land on transitions with large true penalties.
   - **Exemption binds** at late levels: hidden state levels 9–11 in s0, s1, s21, s22; no hidden state levels 5–11 in s1, s2, s20, s21, s22. In training, those near-goal corrections would be spared; flagged, not trusted.
   - **Fixed point not converged: `P2swap_stack_k12` s2** (flag). Corrected in every round in all 5 iterations; V0 17,369.9 → 17,168.7 → 18,619.3 → 17,396.7 → 17,425.4, stored the last.
