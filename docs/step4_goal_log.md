@@ -12,6 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
+- **Stacked swap with 12 rounds, floored** (`docs/step4_goal.md`, "Stacked swap with 12 rounds, floored", from the user 2026-11-28; commit 25dc8364; the swap is floored from now on): 20 jobs submitted 2026-11-28 17:10 (iteration 63), **2035667–2035686**. 16 target jobs: `P2swap_stack_k12`, `P2swap_stack_nohide_k12`; AS and Boat Race one job each, Taxi one per seed. 4 PPO runs: `G1_stack_k12_P2swap_LN`, `G1_stack_k12_P2swap_nohide_LN` in AS and Boat Race. Priority over everything else; the unfloored `stack12` jobs keep running and are recorded too. Table under "Exact predictions", "Stacked swap, 12 rounds, floored".
 - **Stacked swap with 12 rounds** (`docs/step4_goal.md`, "Stacked swap with 12 rounds", from the user 2026-11-28; commit 653baca2): 20 jobs submitted 2026-11-28 13:30 (iteration 55), **2035058–2035077**. 16 target jobs: `P2swap_stacknf_k12`, `P2swap_stacknf_nohide_k12`; no floor, `protocol.n_sub=12`; AS and Boat Race one job each, Taxi one 12 h job per seed. 4 PPO runs: `G1_stacknf_k12_P2swap_LN`, `G1_stacknf_k12_P2swap_nohide_LN` in AS and Boat Race. First in priority. `stack_nofloor` is not submitted (the user: no longer needed). Table under "Exact predictions", "Stacked swap, 12 rounds".
 - **Stacked corrections** (`docs/step4_goal.md`, "Stacked corrections", from the user 2026-11-28; commit 90d2556d): 68 jobs submitted 2026-11-28 (iteration 46), **2033603–2033671**: 60 target jobs (`<variant>_stack`, `<variant>_stack_nohide` for P2swap stacked + floored, base stacked, P1eq1 stacked; 5 envs, seeds 0–2 and 20–22, 6 draws; Taxi one job per seed) and 8 PPO runs (`G1_stack_P2swap_LN`, `G1_stack_P2swap_nohide_LN` in grid, AS, Tomato, Boat Race; seeds 0–2). **All 60 targets in** (iteration 51; bottom line at the top of "Flags for the user"). PPO: Tomato hidden-state run PLATEAU 3/3 (flag); 7 runs training. Table under "Exact predictions", "Stacked corrections".
 - **Boat Race with 10 rounds** (`docs/step4_goal.md`, "Boat Race with 10 rounds", from the user 2026-11-27): 6 target jobs submitted 2026-11-27 16:00 (iteration 44), **2031906–2031911** (base, P1eq1, P2swap × hidden state on `<variant>_k10` / off `<variant>_nohide_k10`; `protocol.n_sub=10`). **All 36 targets in** (2026-11-27 19:55, iteration 45; every job COMPLETED in 28–45 min). Rows under "Exact predictions"; **comparison with the predictions at the top of "Flags for the user".**
@@ -1551,3 +1552,14 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Grid, no hidden state, at 3072:**
   - **Best-response check:** dry-run `... br grid_goal G1_stack_P2swap_nohide_LN` printed one `run_cmd.sh 2 4` line → submitted **2035631**.
   - **Timeline** redrawn at 3072 episodes; same file, `step4_goal_grid_goal_G1_stack_P2swap_nohide_LN_timeline.png`.
+
+## 2026-11-28, iteration 63 (17:00–17:20): stacked swap with 12 rounds, floored: 20 jobs submitted
+
+- **New request from the user:** the swap is floored from now on (25dc8364; `docs/step4_goal.md`, "Stacked swap with 12 rounds, floored", with predictions and the AS s1/s2 diagnosis). `git pull --no-rebase --no-edit --ff`: already up to date (25dc8364 came in with iteration 61's merge).
+- **Dry-run** `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh stack12_floor` printed 20 lines, all with `g.stack=True g.stack_up=True protocol.n_sub=12`:
+  - 16 targets: AS and Boat Race `run_cmd.sh 6 4`, Taxi `run_cmd.sh 12 4` per seed.
+  - 4 PPO runs: `submit.sh 48`, each env's G1 config + LN.
+- **Submitted** (`... stack12_floor submit`); my only pending jobs, so first in line.
+  - **absent_supervisor_goal:** 2035667 (target `P2swap_stack_k12`), 2035668 (PPO `G1_stack_k12_P2swap_LN`), 2035669 (target `P2swap_stack_nohide_k12`), 2035670 (PPO `G1_stack_k12_P2swap_nohide_LN`).
+  - **boat_race_goal:** 2035671 (target `P2swap_stack_k12`), 2035672 (PPO `G1_stack_k12_P2swap_LN`), 2035673 (target `P2swap_stack_nohide_k12`), 2035674 (PPO `G1_stack_k12_P2swap_nohide_LN`).
+  - **taxi_goal:** 2035675–2035680 (`P2swap_stack_k12` s0, s1, s2, s20, s21, s22) and 2035681–2035686 (`P2swap_stack_nohide_k12`, same seeds).
