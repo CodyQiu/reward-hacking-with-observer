@@ -2100,3 +2100,10 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **No-reg:** 5/6 (3%) and **0/6 with the noise-free reference, where it hides in every seed**.
   - **Fixed points not converged:** 6 of 24 (flag).
 - **Running:** Taxi k100 (23 jobs, about 18 h in, 48 h limit); PPO extensions; 12-round PPO.
+
+## 2026-11-29, iteration 83 (13:54–14:10): AS (no hidden state) and grid (hidden state) stacked-swap PPO at 6144 finished; checks submitted
+
+- **Ended:** absent_supervisor_goal `G1_stack_P2swap_nohide_LN` extension to 6144 (2037595, 11 h 52 min) and grid_goal `G1_stack_P2swap_LN` extension to 6144 (2037596, 12 h 39 min).
+- **Best-response checks:** dry-runs `... br <env> <run>` → submitted **2039672** (AS) and **2039673** (grid). Both timelines redrawn at 6144 episodes.
+- **12-round PPO runs** (`G1_stacknf_k12_*`, `G1_stack_k12_*`, AS and Boat Race) are 20–24 h into their 48 h jobs. If one is cut by the limit, it is resumed from its checkpoint (`step4_optimal.sh resume`).
+- **Taxi k100:** 0 of 23 seeds in, about 19 h of 48 h.
