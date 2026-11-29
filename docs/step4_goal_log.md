@@ -1980,3 +1980,15 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Verdicts:** IMPROVING in all three seeds (gaps 0.156 / 0.186 / 0.112; 0.129 / 0.237 / 0.049 at 1536). PPO and its best response are corrected in every round 0–3, exploiting in view.
 - **Rule 4 → 2×:** dry-run printed `submit.sh 48 --env boat_race_goal --run-id G1_stack_P2swap_nohide_LN --seeds 0 1 2 --results-dir results/step4/boat_race_goal/goal --resume --extend-to 6144` → submitted **2039019** (cap 12,288).
 - **k100:** AS 21 of 24 seeds in (P1eq1 ref3 4/6, P2swap ref0 5/6); Taxi 0 of 23 (all running).
+
+## 2026-11-29, iteration 79 (10:08–10:25): Tomato stacked-swap confirmation (no hidden state, seeds 20–22) finished; check submitted
+
+- **Ended:**
+  - tomato_goal `G1_stack_P2swap_nohide_LN_confirm` (2035629, 16 h 54 min, 1536 episodes);
+  - k100: AS `P2swap_stack_k100_ref0` (2035868, 11 h 54 min, 6 seeds), and AS `P1eq1_stack_k100_ref3` now at 5/6.
+- **Best-response check:** dry-run `... br tomato_goal G1_stack_P2swap_nohide_LN_confirm` → submitted **2039124**.
+- **Timeline** (`step4_goal_tomato_goal_G1_stack_P2swap_nohide_LN_confirm_timeline.png`):
+  - At the end of training each episode is corrected in round 0, then rounds 1–4 have mean true about 290 (honest 420).
+  - The mean over seeds 20–22 jumped from about 170 to about 290 at about 28 M steps.
+  - It looks like 2 of 3 seeds honest and one not (a guess; the check will say per seed).
+  - The tuning run (seeds 0–2) was CONVERGED 3/3 (iteration 62).
