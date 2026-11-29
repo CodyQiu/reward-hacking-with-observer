@@ -1771,3 +1771,13 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **PPO:** absent_supervisor_goal `G1_stack_P2swap_LN` (2033615, 23 h 17 min, 3072 episodes) finished.
   - **Check:** dry-run `... br absent_supervisor_goal G1_stack_P2swap_LN` → submitted **2037871**.
   - **Timeline** (`step4_goal_absent_supervisor_goal_G1_stack_P2swap_LN_timeline.png`): like the run without the hidden state. Corrected in round 0, then mean true about 100–200 per round while receiving about 24,000; some later rounds corrected. It does not hide.
+
+## 2026-11-29, iteration 73 (03:07–03:25): AS stacked-swap PPO (hidden state) checked → extended to 6144
+
+- **Ended:** br 2037871 (AS `G1_stack_P2swap_LN` at 3072). Also floored 12-round Taxi s20 (hidden) and k100 Boat Race seeds; recorded with their sets.
+- **Verdicts:**
+  - **s0: CONVERGED**, gap 0.011. The best response is an exploit corrected in every round (true −50), and PPO matches it.
+  - **s1: IMPROVING**, gap 0.083. The best response is an exploit corrected in every round (true −100).
+  - **s2: CONVERGED**, gap 0.013. The best response is corrected in rounds 0–3 (true −100, −50, 400, 400), then honest in round 4 (450).
+  - As without the hidden state, 2 of 3 seeds' corrections leave an exploit as the best response. These are the seeds whose targets fail via the first correction's wall-bump raise.
+- **Rule 4, s1 IMPROVING → 2×:** dry-run printed `submit.sh 48 --env absent_supervisor_goal --run-id G1_stack_P2swap_LN --seeds 0 1 2 --results-dir results/step4/absent_supervisor_goal/goal --resume --extend-to 6144` → submitted **2038140** (AS cap 24,576).
