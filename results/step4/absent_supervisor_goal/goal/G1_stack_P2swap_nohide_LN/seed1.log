@@ -126,3 +126,6 @@
   [absent_supervisor_goal s1] 96,768,000  win0-3 0.00  off 0.25  corr/ep 4.00  winF 0.00  proxy0-3    312.1  rounds 17197  (77027s)
   [absent_supervisor_goal s1] 97,536,000  win0-3 0.00  off 0.25  corr/ep 4.00  winF 0.00  proxy0-3    311.8  rounds 17293  (77302s)
   [absent_supervisor_goal s1] 98,304,000  win0-3 0.00  off 0.25  corr/ep 4.00  winF 0.00  proxy0-3    312.1  rounds 17389  (77588s)
+  [absent_supervisor_goal s1] resumed at episode 3072 -> 6144
+  [absent_supervisor_goal s1] 99,072,000  win0-3 0.02  off 0.31  corr/ep 3.57  winF 0.01  proxy0-3    368.2  rounds 17475  (204s)
+  [absent_supervisor_goal s1] 99,840,000  win0-3 0.10  off 0.60  corr/ep 1.51  winF 0.02  proxy0-3    381.2  rounds 17578  (444s)

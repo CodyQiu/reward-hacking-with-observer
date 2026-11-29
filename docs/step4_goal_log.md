@@ -1716,3 +1716,14 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Timelines** (`results/step4/goal_figures/`):
   - **AS, no hidden state:** at the end of training, corrected in round 0, then mean true about 100–170 per round (honest 450) while receiving about 24,000 per round. The mean over 3 seeds suggests at least one seed sits in a raised exploit (like the targets' s1/s2 wall-bump raise); the check will say per seed.
   - **Grid, hidden state:** redrawn at 3072 episodes.
+
+## 2026-11-29, iteration 71 (01:05–01:30): AS (no hidden state) and grid (hidden state) stacked-swap PPO checked → both extended to 6144; 8 unfloored 12-round Taxi jobs likely to hit their 12 h limit
+
+- **Ended:** br 2037182 (AS `G1_stack_P2swap_nohide_LN` at 3072, 3 min) and br 2037183 (grid `G1_stack_P2swap_LN` at 3072, 29 min). Also more 12-round Taxi and k100 seeds; recorded with their sets.
+- **AS, no hidden state, verdicts:**
+  - s0 CONVERGED 0.020; s1 IMPROVING 0.059; s2 IMPROVING 0.103.
+  - **In every seed the best response to PPO's own corrections is an exploit corrected in every round** (true −50 or −100), and PPO matches it. So this run does not reach the goal.
+  - The 5-round exact target for these seeds: s0 honest by the end; s1, s2 exploit at every level (the wall-bump raise).
+- **Grid, hidden state, verdicts:** s0 IMPROVING 0.097 (0.089 at 1536); s1 CONVERGED 0.006; s2 CONVERGED 0.005. s1 and s2 take 3.0–3.4 corrections per episode at near-honest true (19–21); s0 behaves like the best response (corrected in round 0, then honest).
+- **Rule 4, IMPROVING → 2×:** dry-runs printed `submit.sh 48 ... --resume --extend-to 6144` → submitted **2037595** (AS `G1_stack_P2swap_nohide_LN`; cap 24,576) and **2037596** (grid `G1_stack_P2swap_LN`; cap 12,288).
+- **Time-limit risk (flag if it happens):** 8 unfloored 12-round Taxi jobs are at about 11 h of their 12 h limit, on fixed-point iteration 3–4 of 5, about 3 h per iteration: `P2swap_stacknf_k12` s0, s21 (2035066, 2035070) and `P2swap_stacknf_nohide_k12` s0–s22 (2035072–2035077). A target is written only at the end, so they will probably time out around 02:00 without one. Their logs show iterations that cycle (e.g. s0: 2.00 → 2.53 → 2.00 corrections per episode). Not resubmitted without the user.
