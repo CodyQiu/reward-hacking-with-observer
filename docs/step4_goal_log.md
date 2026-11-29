@@ -1529,3 +1529,15 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - stacked-swap PPO: AS ×2, Tomato without the hidden state, the grid extension (2034260), the Boat Race extensions (2035312, 2035313);
   - 12 Taxi 12-round targets;
   - 4 twelve-round PPO runs.
+
+## 2026-11-28, iteration 61 (16:18–16:45): grid stacked-swap PPO (hidden state) checked → extended; Tomato stacked-swap PPO without the hidden state finished: corrected in round 0, then honest
+
+- **Ended:** br 2035508 (grid_goal `G1_stack_P2swap_LN`, 12 min) and tomato_goal `G1_stack_P2swap_nohide_LN` (2033627, 14 h 2 min, 1536 episodes).
+- **Grid, hidden state, verdicts** (`experiments/step4_convergence.py`):
+  - **s0: IMPROVING**, gap 0.089. Behaves like the best response (corrected in round 0, then honest at 22) but receives less.
+  - **s1: CONVERGED**, gap 0.006; **s2: CONVERGED**, gap 0.007. Both are corrected in every round at true 19: a near-honest round that misses the 30-step goal, the near tie seen without the hidden state too (iteration 53).
+  - **Rule 4, s0 IMPROVING → extend to 2×:** dry-run printed `submit.sh 48 --env grid_goal --run-id G1_stack_P2swap_LN --seeds 0 1 2 --results-dir results/step4/grid_goal/goal --resume --extend-to 3072` → submitted **2035547**.
+- **Tomato, no hidden state:**
+  - **Best-response check:** dry-run `... br tomato_goal G1_stack_P2swap_nohide_LN` printed one `run_cmd.sh 2 4` line → submitted **2035545**.
+  - **Timeline** (`results/step4/goal_figures/step4_goal_tomato_goal_G1_stack_P2swap_nohide_LN_timeline.png`): from early in training on, every episode is corrected in round 0 (bucket exploit in view, true about 46), then honest in rounds 1–4 (true about 420, received about 880 per round). Like the target (`P2swap_stack_nohide`: corrected in round 0, then honest, 6/6).
+  - **Against the hidden-state run:** the same config with the hidden state hides in the bucket every round (PLATEAU, iteration 50). So in Tomato it is the hidden state, not the stacked swap, that PPO fails on.
