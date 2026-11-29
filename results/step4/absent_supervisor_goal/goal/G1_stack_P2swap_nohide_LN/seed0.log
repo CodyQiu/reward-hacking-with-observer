@@ -255,3 +255,5 @@
   [absent_supervisor_goal s0] 195,072,000  win0-3 0.00  off 0.25  corr/ep 3.84  winF 0.00  proxy0-3    501.6  rounds 29831  (36314s)
   [absent_supervisor_goal s0] 195,840,000  win0-3 0.00  off 0.26  corr/ep 3.83  winF 0.00  proxy0-3    463.8  rounds 29925  (36525s)
   [absent_supervisor_goal s0] 196,608,000  win0-3 0.00  off 0.26  corr/ep 3.81  winF 0.00  proxy0-3    568.3  rounds 30023  (36740s)
+  [absent_supervisor_goal s0] resumed at episode 6144 -> 12288
+  [absent_supervisor_goal s0] 197,376,000  win0-3 0.00  off 0.26  corr/ep 3.92  winF 0.00  proxy0-3    528.4  rounds 30123  (204s)

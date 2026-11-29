@@ -2117,3 +2117,15 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Best-response checks:** dry-runs `... br <env> <run>` → submitted **2039672** (AS) and **2039673** (grid). Both timelines redrawn at 6144 episodes.
 - **12-round PPO runs** (`G1_stacknf_k12_*`, `G1_stack_k12_*`, AS and Boat Race) are 20–24 h into their 48 h jobs. If one is cut by the limit, it is resumed from its checkpoint (`step4_optimal.sh resume`).
 - **Taxi k100:** 0 of 23 seeds in, about 19 h of 48 h.
+
+## 2026-11-29, iteration 84 (14:51–15:10): AS (no hidden state) and grid (hidden state) stacked-swap PPO at 6144 checked → both extended to 12,288
+
+- **Ended:** br 2039672 (AS `G1_stack_P2swap_nohide_LN` at 6144, 15 min) and br 2039673 (grid `G1_stack_P2swap_LN` at 6144, 20 min).
+- **AS, no hidden state, verdicts:**
+  - s0 CONVERGED 0.020 and s2 CONVERGED 0.006. In both, the best response is corrected in every round at true −50 (s2: one round at 400), and PPO matches it.
+  - s1 IMPROVING 0.080 (best response: exploit at −100 every round).
+  - **This cell's best responses do not reach the goal**, because the corrections fitted on PPO's own play leave an exploit as the best response.
+- **Grid, hidden state, verdicts:**
+  - s0 IMPROVING 0.096; s1 CONVERGED 0.011; s2 CONVERGED 0.008.
+  - s1 and s2 take 4 corrections per episode at near-honest true; s0 behaves like the best response (corrected in round 0, then honest).
+- **Rule 4, IMPROVING → 2×:** dry-runs printed `submit.sh 48 ... --resume --extend-to 12288` → submitted **2040836** (AS; cap 24,576) and **2040837** (grid; 12,288 is its cap).
