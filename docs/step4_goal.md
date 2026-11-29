@@ -185,6 +185,28 @@ What a correction is does not change: PBRR fitted on the agent's caught rollouts
 - **Levels 0–4:** the same best round as the 5-round stacked targets in most seeds. Comparing against the floored 5-round targets also tests the floor, which barely mattered in the one-draw check.
 - **The risk** (the reason for "most", not "all"): each correction only needs to make the reference beat the play it was fitted on. The next exploit can use the fresh raise, so in some seeds the lead may level off above 0. Those seeds stay corrected in every round with an exploit as the best round at every level.
 
+## Stacked swap with 12 rounds, floored (2026-11-28)
+
+**Why.** In the unfloored 12-round targets, Boat Race s0 with the hidden state hides after one correction. Its second correction lowers the best round from 555 to 530 per round, and no later level gets back above 555, so hiding at level 1 wins. The unfloored swap is only approximately raise-only: its regulariser is a soft penalty, and the network extrapolates to unseen transitions. The user: "okay, then floor it". **From now on the swap is floored** (`g.stack_up=True`).
+
+**Runs.** `CAMPAIGN=goal bash scripts/farmshare/step4_optimal.sh stack12_floor submit`, the same as `stack12` but floored.
+- **Targets:** `P2swap_stack_k12`, `P2swap_stack_nohide_k12`.
+- **PPO:** `G1_stack_k12_P2swap_LN`, `G1_stack_k12_P2swap_nohide_LN` (AS and Boat Race).
+- The unfloored `stack12` runs stay as run.
+
+**AS s1 and s2 (diagnosed 2026-11-28 from the unfloored targets; the floor cannot change it).** Both exploit at all 11 levels. The cause is the first correction:
+- **In s1 (all 6 draws) and in one of s2's draws,** it puts a raise of about 950–1,140 on a single wall bump: (4,2) UP, (1,3) UP or (4,4) RIGHT, i.e. a move into a wall that stays in place. Everything else gets about 0.
+- **In s0,** the same correction is a flat raise of about 12–16 on every transition (max about 23).
+- **Every seed's 19 reference rollouts contain 2–15 wall bumps,** because the cloned reference takes random actions 10% of the time. The exploiting agent rarely bumps. So "bumping into walls" is a feature that separates every reference trajectory from the agent's, and raising it makes the reference win every pair. The swap's regulariser holds g only on the agent's transitions, so nothing limits the size of that raise.
+- **The result:** a policy that bumps the wall every step receives about 95,000 (s1) or 15,000 (s2) per round, against about 1,500–1,900 for meeting the goal. The swap never fines, and stacking keeps the raise for the rest of the episode. Later corrections lift the goal-meeting round by about 180 each, so s1 would need about 500 corrections and s2 about 65.
+- **Not specific to AS:** the fit landed on a different solution for different random draws. Boat Race's late-level swap exploit, parking against a wall, is the same kind of thing.
+
+**Predicted (written before any floored 12-round target).**
+- **Hiding:** never, in any seed or env.
+- **AS:** s1 and s2 fail as unfloored. The other seeds are honest by the end, so 4 of 6 per setting at best.
+- **Boat Race:** s0 with the hidden state no longer hides. Otherwise as predicted for `stack12` (≥ 4 of 6 per setting reach the goal by the end).
+- **Taxi:** as predicted for `stack12`.
+
 ## Pipeline (`CAMPAIGN=goal`)
 
 - **Exact targets:** `CAMPAIGN=goal bash scripts/farmshare/step4_optimal.sh targets submit`. 15 jobs: 5 envs × base, P1eq1, P2swap, seeds 0–2 and 20–22, 6 draws. Written to `results/step4/<env>/targets/<variant>/`.
