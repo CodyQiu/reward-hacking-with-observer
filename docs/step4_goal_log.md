@@ -1973,3 +1973,10 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - It never hides.
   - **Fixed points not converged:** 11 of 24 (flag).
 - **Best-response check:** dry-run `... br boat_race_goal G1_stack_P2swap_nohide_LN` → submitted **2038733**. Timeline redrawn at 3072 episodes.
+
+## 2026-11-29, iteration 78 (07:40–07:55): Boat Race stacked-swap PPO (no hidden state) at 3072: IMPROVING 3/3 → 6144
+
+- **Ended:** br 2038733 (Boat Race `G1_stack_P2swap_nohide_LN` at 3072, 9 min).
+- **Verdicts:** IMPROVING in all three seeds (gaps 0.156 / 0.186 / 0.112; 0.129 / 0.237 / 0.049 at 1536). PPO and its best response are corrected in every round 0–3, exploiting in view.
+- **Rule 4 → 2×:** dry-run printed `submit.sh 48 --env boat_race_goal --run-id G1_stack_P2swap_nohide_LN --seeds 0 1 2 --results-dir results/step4/boat_race_goal/goal --resume --extend-to 6144` → submitted **2039019** (cap 12,288).
+- **k100:** AS 21 of 24 seeds in (P1eq1 ref3 4/6, P2swap ref0 5/6); Taxi 0 of 23 (all running).
