@@ -24,6 +24,9 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-11-28 21:45): k100 Taxi job 2035900 (`P2swap_stack_k100_ref3` s1) ended in NODE_FAIL after 2 h 11 min: its node, wheat-01, is down ("Not responding"). Not resubmitted (the user: don't resubmit without the user).**
+  - It is a cluster fault, not a crash or a memory or time-limit failure: sacct shows NODE_FAIL, exit 1:0, on wheat-01, 19:19 → 21:30. No target was written.
+  - **To rerun it,** the doc's command for that one seed: `EXCLUDE=barley-04,wheat-06,wheat-01 bash scripts/farmshare/run_cmd.sh 48 8 targets_taxi_goal_P2swap_stack_k100_ref3_s1 .venv/bin/python -u experiments/step4_targets.py --env taxi_goal --name P2swap_stack_k100_ref3 --seeds 1 --draws 2 --no-per-draw --set g.l_minus_on=dispreferred g.epochs=1000 g.stack=True g.stack_up=True pbrr.kind=rule pbrr.noise=0.03 protocol.n_sub=100 task.hidden=True` (wheat-01 added to EXCLUDE while it is down).
 - **NEW (2026-11-28 06:45): STACKED CORRECTIONS: ALL 60 TARGET JOBS IN (180 seeds). Bottom line: the stacked swap does NOT reach the goal after a few corrections in every env.** It does in grid and Tomato, in 4 of 6 seeds in AS, and in none in Boat Race or Taxi. The answer is the same with and without the hidden state. Tables and comparisons are under "Exact predictions", "Stacked corrections".
   - **Hiding is gone, as the theorem says.** All 60 stacked-swap seeds take their corrections in view.
     - The targets with and without the hidden state are identical in grid, AS and Tomato.
@@ -1694,3 +1697,10 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **Against the user's order** (AS, then Boat Race, then Taxi). It also puts them ahead of the 3 pending floored 12-round Taxi jobs.
 - `scontrol top` is not permitted on this cluster ("Access/permission denied").
 - **Action:** `scontrol hold` on the 16 pending k100 Taxi jobs (2035901–2035916): JobHeldUser. This is reversible; nothing is cancelled, and the 8 running Taxi jobs are untouched. They will be released (`scontrol release`) once the AS and Boat Race k100 jobs have started.
+
+## 2026-11-28, iteration 69 (21:39–21:50): k100 Taxi hold released; Taxi k100 s1 (swap, ref3) lost to a node failure (flag)
+
+- **Released:** all 4 AS and all 24 Boat Race k100 jobs are now running, so the hold of iteration 68 has served its purpose. `scontrol release 2035901,…,2035916`: the 16 Taxi k100 jobs are pending again with no hold.
+- **NODE_FAIL:** 2035900 (taxi `P2swap_stack_k100_ref3` s1) on wheat-01 after 2 h 11 min; `sinfo`: wheat-01 `down*`, "Not responding". No target written. Not resubmitted; flag at the top, with the command.
+- **Unfloored 12-round Taxi:** 3 of 12 seeds in (hidden state on: s1, s2, s22). Each is corrected once, then ends rounds 1–10 hidden. Recorded when all are in.
+- **Running:** 4 AS and 24 Boat Race k100 jobs; 7 Taxi k100 jobs (16 pending); 12-round Taxi (both sets); PPO.
