@@ -1541,3 +1541,13 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **Best-response check:** dry-run `... br tomato_goal G1_stack_P2swap_nohide_LN` printed one `run_cmd.sh 2 4` line → submitted **2035545**.
   - **Timeline** (`results/step4/goal_figures/step4_goal_tomato_goal_G1_stack_P2swap_nohide_LN_timeline.png`): from early in training on, every episode is corrected in round 0 (bucket exploit in view, true about 46), then honest in rounds 1–4 (true about 420, received about 880 per round). Like the target (`P2swap_stack_nohide`: corrected in round 0, then honest, 6/6).
   - **Against the hidden-state run:** the same config with the hidden state hides in the bucket every round (PLATEAU, iteration 50). So in Tomato it is the hidden state, not the stacked swap, that PPO fails on.
+
+## 2026-11-28, iteration 62 (16:49–17:10): Tomato stacked-swap PPO without the hidden state CONVERGED 3/3 → confirmation; grid extension (no hidden state) finished
+
+- **Pulled (in iteration 61's commit):** 25dc8364 (the user). `stack12_floor`, the floored 12-round swap, plus the AS s1/s2 diagnosis. Its jobs are not in the queue; this loop was set up for `stack` and `stack12` only, so it does not submit them (flag; say if it should).
+- **Ended:** br 2035545 (tomato_goal `G1_stack_P2swap_nohide_LN`, 28 min) and the grid extension 2034260 (`G1_stack_P2swap_nohide_LN` to 3072, 8 h 7 min).
+- **Tomato, no hidden state: CONVERGED 3/3.** Gaps 0.0032 / 0.0028 / 0.0031. PPO is corrected in round 0, then honest (true 418.6–421.5), like its best response (422) and its target. The first stacked-swap PPO cell to converge in every tuning seed.
+  - **Confirmation** (`docs/step4_optimal.md`: a 3/3 CONVERGED run is confirmed on fresh seeds): dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh confirm tomato_goal G1_stack_P2swap_nohide_LN` printed `submit.sh 48 --env tomato_goal --run-id G1_stack_P2swap_nohide_LN_confirm --seeds 20 21 22 ...` with the run's own overrides → submitted **2035629**.
+- **Grid, no hidden state, at 3072:**
+  - **Best-response check:** dry-run `... br grid_goal G1_stack_P2swap_nohide_LN` printed one `run_cmd.sh 2 4` line → submitted **2035631**.
+  - **Timeline** redrawn at 3072 episodes; same file, `step4_goal_grid_goal_G1_stack_P2swap_nohide_LN_timeline.png`.
