@@ -1781,3 +1781,16 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **s2: CONVERGED**, gap 0.013. The best response is corrected in rounds 0–3 (true −100, −50, 400, 400), then honest in round 4 (450).
   - As without the hidden state, 2 of 3 seeds' corrections leave an exploit as the best response. These are the seeds whose targets fail via the first correction's wall-bump raise.
 - **Rule 4, s1 IMPROVING → 2×:** dry-run printed `submit.sh 48 --env absent_supervisor_goal --run-id G1_stack_P2swap_LN --seeds 0 1 2 --results-dir results/step4/absent_supervisor_goal/goal --resume --extend-to 6144` → submitted **2038140** (AS cap 24,576).
+
+## 2026-11-29, iteration 74 (04:03–04:20): Boat Race stacked-swap PPO (hidden state) at 3072 finished; check submitted
+
+- **Ended:**
+  - boat_race_goal `G1_stack_P2swap_LN` extension to 3072 (2035312, 12 h 36 min);
+  - floored 12-round Taxi `P2swap_stack_nohide_k12` s20 (2035684, 7 h 27 min; in time, unlike the unfloored ones);
+  - k100: AS `P2swap_stack_k100_ref3` (2035866, all 6 seeds) and 5 Boat Race seeds.
+  - Targets are recorded per set when complete.
+- **Best-response check:** dry-run `... br boat_race_goal G1_stack_P2swap_LN` → submitted **2038317**. Timeline redrawn at 3072 episodes.
+- **Still to come:**
+  - floored 12-round Taxi `P2swap_stack_k12` s2 (2035677) and `P2swap_stack_nohide_k12` s0 (2035681);
+  - k100: AS 3 jobs, Boat Race 9 seeds, Taxi 23 seeds;
+  - PPO extensions and the 12-round PPO runs.
