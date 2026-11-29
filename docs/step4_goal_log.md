@@ -24,6 +24,16 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-11-29 14:15): the 12-round PPO runs are very slow; Boat Race would need about two weeks of 48 h jobs.**
+  - **After 20–24 h of their first 48 h job:**
+    - AS `G1_stacknf_k12_P2swap_LN` (unfloored): 312–840 of 3072 episodes;
+    - AS `G1_stack_k12_P2swap_LN` (floored): 480–624 of 3072;
+    - Boat Race `G1_stacknf_k12_P2swap_LN`: 120–144 of 1536;
+    - Boat Race `G1_stack_k12_P2swap_LN`: 72–120 of 1536;
+    - the `_nohide` runs are similar.
+  - **Why:** with 12 rounds and corrections in most rounds, each episode runs up to 11 PBRR fits.
+  - **At this pace,** Boat Race reaches 1536 episodes only after about 6 resumes, about 13 days. AS takes about 3–4 days.
+  - **The rules resume them at each 48 h limit,** and the loop will do so. Say if you want any of them stopped or shortened instead (this loop never cancels runs on its own).
 - **NEW (2026-11-29 13:15): 100 ROUNDS, AS COMPLETE (24/24). The reference decides it, in opposite directions for the two variants:** the floored swap is honest by the end in 6/6 with the noise-free reference but 1/6 with the 3% one; no-reg is honest in 5/6 with the 3% reference but **hides in 6/6 with the noise-free one**.
 
   | variant | 3% reference: honest / meets goal by the end | noise-free reference: honest / meets goal |
