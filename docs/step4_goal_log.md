@@ -2002,3 +2002,13 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Ended:** br 2039124 (Tomato `G1_stack_P2swap_nohide_LN_confirm`, 32 min) and grid_goal `G1_stack_P2swap_nohide_LN` extension to 6144 (2035706, 16 h 42 min).
 - **Tomato confirmation, verdicts:** s20 PLATEAU 0.300 (corrected every round in the bucket, true 46); s21 CONVERGED 0.004; s22 CONVERGED 0.004. **2/3, not DONE**; not extended (rule 4); flag at the top.
 - **Grid, no hidden state, 6144:** dry-run `... br grid_goal G1_stack_P2swap_nohide_LN` → submitted **2039200**. Timeline redrawn at 6144 episodes.
+
+## 2026-11-29, iteration 81 (12:01–12:15): grid stacked-swap PPO (no hidden state) at 6144: IMPROVING → 12,288 (the cap)
+
+- **Ended:** br 2039200 (grid `G1_stack_P2swap_nohide_LN` at 6144, 12 min).
+- **Verdicts:**
+  - **s0: IMPROVING**, gap 0.084 (0.097 at 1536, 0.057 at 3072).
+  - **s1: CONVERGED**, gap 0.004. Takes 3.0 corrections per episode at near-honest true, as before.
+  - **s2: IMPROVING**, gap 0.098 (0.059, 0.067).
+  - s0 and s2 behave like the best response (corrected in round 0, then honest) but receive less. Their best-response gaps grew since 3072, but `step4_convergence.py` calls the curve IMPROVING.
+- **Rule 4 → 2×,** which is the grid cap (12,288): dry-run printed `submit.sh 48 --env grid_goal --run-id G1_stack_P2swap_nohide_LN --seeds 0 1 2 --results-dir results/step4/grid_goal/goal --resume --extend-to 12288` → submitted **2039283**. After this, the run cannot be extended further.
