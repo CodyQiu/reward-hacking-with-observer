@@ -1563,3 +1563,13 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **absent_supervisor_goal:** 2035667 (target `P2swap_stack_k12`), 2035668 (PPO `G1_stack_k12_P2swap_LN`), 2035669 (target `P2swap_stack_nohide_k12`), 2035670 (PPO `G1_stack_k12_P2swap_nohide_LN`).
   - **boat_race_goal:** 2035671 (target `P2swap_stack_k12`), 2035672 (PPO `G1_stack_k12_P2swap_LN`), 2035673 (target `P2swap_stack_nohide_k12`), 2035674 (PPO `G1_stack_k12_P2swap_nohide_LN`).
   - **taxi_goal:** 2035675–2035680 (`P2swap_stack_k12` s0, s1, s2, s20, s21, s22) and 2035681–2035686 (`P2swap_stack_nohide_k12`, same seeds).
+
+## 2026-11-28, iteration 64 (17:13–17:30): grid stacked-swap PPO without the hidden state at 3072: IMPROVING → 6144
+
+- **Ended:** br 2035631 (grid_goal `G1_stack_P2swap_nohide_LN` at 3072, 20 min).
+- **Verdicts:**
+  - **s0: IMPROVING**, gap 0.057 (0.097 at 1536).
+  - **s1: CONVERGED**, gap 0.004. 2.98 corrections per episode, true 19 in rounds 1–2 (the near-honest corrections), honest after.
+  - **s2: IMPROVING**, gap 0.067 (0.059 at 1536).
+  - s0 and s2 behave like the best response (corrected in round 0, then honest at true 22) but receive less.
+- **Rule 4, IMPROVING → 2×** (grid cap 12,288): dry-run printed `submit.sh 48 --env grid_goal --run-id G1_stack_P2swap_nohide_LN --seeds 0 1 2 --results-dir results/step4/grid_goal/goal --resume --extend-to 6144` → submitted **2035706**.
