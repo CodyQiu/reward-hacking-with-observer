@@ -848,7 +848,7 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **The floor makes the honest seeds farm longer.** They take 9–11 corrections per episode (unfloored: 4–6), playing a near-goal round at true 400 (or −50) that misses the goal in most audited rounds, and are honest only in round 9, 10 or 11.
     - True by round, for example s0: −100, 400 ×2, −50, 400 ×7, then 450.
     - **Why it pays:** every correction is free under the floor and still adds a little to later rounds (s0: best round 1,945 → 2,026 over 11 levels). Unfloored, the dips stopped this after 4–6.
-    - **So "honest by the end" holds, but "honest after a few corrections" does not:** mean true in rounds 1–10 is about 360–400 floored, against about 430 unfloored.
+    - **So "honest by the end" holds, but "honest after a few corrections" does not.** Mean true in rounds 1–10 is 310–410 floored against 335–435 unfloored, 20–75 lower per seed (s0 355 / 385, s20 315 / 335, s21 410 / 435, s22 310 / 385).
   - **Levels 0–4 against the 5-round floored targets:** the same best round in 6/6 per setting, as expected for the same mechanism.
   - Every fixed point converged.
 
