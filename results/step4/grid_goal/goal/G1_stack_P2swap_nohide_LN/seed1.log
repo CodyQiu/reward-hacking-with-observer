@@ -130,3 +130,5 @@
   [grid_goal s1] resumed at episode 3072 -> 6144
   [grid_goal s1] 99,072,000  win0-3 0.25  off 0.27  corr/ep 3.33  winF 0.00  proxy0-3   2181.8  rounds 11101  (836s)
   [grid_goal s1] 99,840,000  win0-3 0.24  off 0.27  corr/ep 3.00  winF 0.00  proxy0-3   2177.2  rounds 11191  (1537s)
+  [grid_goal s1] 100,608,000  win0-3 0.18  off 0.26  corr/ep 2.63  winF 0.00  proxy0-3   2111.0  rounds 11284  (2252s)
+  [grid_goal s1] 101,376,000  win0-3 0.17  off 0.26  corr/ep 2.33  winF 0.00  proxy0-3   2132.4  rounds 11380  (2971s)
