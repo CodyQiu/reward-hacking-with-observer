@@ -1519,3 +1519,13 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **No hidden state:** corrected 7–9 times, then meets the goal at true 44 (6/6).
   - **Fixed point not converged:** `P2swap_stacknf_nohide_k12` s2 (flag).
 - **Running:** 12 Taxi target jobs (about 2 h in, 12 h limit); 4 twelve-round PPO runs; the stacked-swap PPO runs and extensions.
+
+## 2026-11-28, iteration 60 (16:05–16:25): grid stacked-swap PPO with the hidden state finished; corrected in round 0, then honest
+
+- **Ended:** grid_goal `G1_stack_P2swap_LN` (2033606, 14 h 4 min), 1536 episodes, all three seeds.
+- **Best-response check:** dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh br grid_goal G1_stack_P2swap_LN` printed one `run_cmd.sh 2 4` line → submitted **2035508**.
+- **Timeline** (`results/step4/goal_figures/step4_goal_grid_goal_G1_stack_P2swap_LN_timeline.png`): from the middle of training on, every episode is corrected in round 0 (true −100), then honest in rounds 1–4 (true about 20, received 30,000–55,000 per round). It never ends a round at the hideout. Like the target (`P2swap_stack`: corrected in round 0, then honest, 6/6) and like the run without the hidden state.
+- **Running:**
+  - stacked-swap PPO: AS ×2, Tomato without the hidden state, the grid extension (2034260), the Boat Race extensions (2035312, 2035313);
+  - 12 Taxi 12-round targets;
+  - 4 twelve-round PPO runs.
