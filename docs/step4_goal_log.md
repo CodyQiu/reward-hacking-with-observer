@@ -24,6 +24,10 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-11-29 11:15): Tomato stacked-swap PPO without the hidden state: confirmation 2/3, so the cell is not DONE.** The tuning run `G1_stack_P2swap_nohide_LN` was CONVERGED 3/3 (seeds 0–2, iteration 62).
+  - **Confirmation `G1_stack_P2swap_nohide_LN_confirm` (seeds 20–22):** s21 and s22 CONVERGED (gaps 0.004 / 0.004; corrected in round 0, then honest at true 417–418).
+  - **s20 PLATEAU** (0.300): corrected in every round 0–3, staying in the bucket (true 46), where its best response is corrected once and then honest.
+  - **Rule 4:** an unconverged seed that is PLATEAU means the config is finished, so it is not extended. Rules 5–6b (new configs) are not started without the user, as for the Tomato hidden-state cell (iteration 50).
 - **NEW (2026-11-29 07:00): 100 ROUNDS, BOAT RACE COMPLETE (24/24). No-reg is honest by the end in 12/12; the floored swap in 0/12** (it reaches the goal at true 44 in 6/6 with the noise-free reference and 3/6 with the 3% one). Hidden state on throughout.
 
   | variant | 3% reference: final round honest / meets goal | noise-free reference: honest / meets goal |
@@ -1992,3 +1996,9 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - The mean over seeds 20–22 jumped from about 170 to about 290 at about 28 M steps.
   - It looks like 2 of 3 seeds honest and one not (a guess; the check will say per seed).
   - The tuning run (seeds 0–2) was CONVERGED 3/3 (iteration 62).
+
+## 2026-11-29, iteration 80 (11:04–11:25): Tomato stacked-swap confirmation 2/3 (s20 PLATEAU; flag); grid no-hidden run at 6144 finished, check submitted
+
+- **Ended:** br 2039124 (Tomato `G1_stack_P2swap_nohide_LN_confirm`, 32 min) and grid_goal `G1_stack_P2swap_nohide_LN` extension to 6144 (2035706, 16 h 42 min).
+- **Tomato confirmation, verdicts:** s20 PLATEAU 0.300 (corrected every round in the bucket, true 46); s21 CONVERGED 0.004; s22 CONVERGED 0.004. **2/3, not DONE**; not extended (rule 4); flag at the top.
+- **Grid, no hidden state, 6144:** dry-run `... br grid_goal G1_stack_P2swap_nohide_LN` → submitted **2039200**. Timeline redrawn at 6144 episodes.
