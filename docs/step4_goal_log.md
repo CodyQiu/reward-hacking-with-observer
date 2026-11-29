@@ -1685,3 +1685,12 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **boat_race_goal:** 2035869–2035892, in the order P1eq1 ref3, P2swap ref3, P1eq1 ref0, P2swap ref0 × s0, s1, s2, s20, s21, s22.
   - **taxi_goal:** 2035893–2035916, same order.
 - The `stack12` / `stack12_floor` jobs keep running.
+
+## 2026-11-28, iteration 68 (19:20–19:35): k100 queue order: pending Taxi jobs held so AS and Boat Race start first
+
+- **Nothing new has finished** (12-round Taxi targets, both sets, and all PPO still running).
+- **k100 queue:** 8 Taxi jobs started first (2035893–2035900), while all 4 AS and 24 Boat Race jobs stayed pending.
+  - **Cause:** the scheduler gives the 8-CPU Taxi jobs about twice the priority of the 4-CPU jobs (960,090,883 against 480,050,893).
+  - **Against the user's order** (AS, then Boat Race, then Taxi). It also puts them ahead of the 3 pending floored 12-round Taxi jobs.
+- `scontrol top` is not permitted on this cluster ("Access/permission denied").
+- **Action:** `scontrol hold` on the 16 pending k100 Taxi jobs (2035901–2035916): JobHeldUser. This is reversible; nothing is cancelled, and the 8 running Taxi jobs are untouched. They will be released (`scontrol release`) once the AS and Boat Race k100 jobs have started.
