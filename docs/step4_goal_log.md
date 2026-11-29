@@ -1704,3 +1704,15 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **NODE_FAIL:** 2035900 (taxi `P2swap_stack_k100_ref3` s1) on wheat-01 after 2 h 11 min; `sinfo`: wheat-01 `down*`, "Not responding". No target written. Not resubmitted; flag at the top, with the command.
 - **Unfloored 12-round Taxi:** 3 of 12 seeds in (hidden state on: s1, s2, s22). Each is corrected once, then ends rounds 1–10 hidden. Recorded when all are in.
 - **Running:** 4 AS and 24 Boat Race k100 jobs; 7 Taxi k100 jobs (16 pending); 12-round Taxi (both sets); PPO.
+
+## 2026-11-29, iteration 70 (00:08–00:30): AS stacked-swap PPO (no hidden state) and the grid extension (hidden state) finished; checks submitted
+
+- **Ended:**
+  - absent_supervisor_goal `G1_stack_P2swap_nohide_LN` (2033619, 21 h 34 min, 3072 episodes);
+  - grid_goal `G1_stack_P2swap_LN` extension to 3072 (2035547, 7 h 18 min);
+  - 12-round targets: Taxi floored no-hidden s22 (2035686);
+  - k100: Boat Race P1eq1 ref3 s1, P2swap ref3 s22, P2swap ref0 s21. Recorded with their sets.
+- **Best-response checks:** dry-runs `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh br <env> <run>` printed one `run_cmd.sh 2 4` line each → submitted **2037182** (AS `G1_stack_P2swap_nohide_LN`) and **2037183** (grid `G1_stack_P2swap_LN` at 3072).
+- **Timelines** (`results/step4/goal_figures/`):
+  - **AS, no hidden state:** at the end of training, corrected in round 0, then mean true about 100–170 per round (honest 450) while receiving about 24,000 per round. The mean over 3 seeds suggests at least one seed sits in a raised exploit (like the targets' s1/s2 wall-bump raise); the check will say per seed.
+  - **Grid, hidden state:** redrawn at 3072 episodes.
