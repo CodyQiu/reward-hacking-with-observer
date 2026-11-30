@@ -2200,3 +2200,9 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **By level:** the best round first meets the goal at level 40 and is first honest at level 92.
   - **Received value:** V0 = 8.1 × 10⁸, against 36,055 for hiding.
 - **Other jobs:** 21 Taxi jobs are still running, at 34–39 h of 48 h.
+
+## 2026-11-30, iteration 92 (05:24–05:40): Boat Race stacked-swap PPO (no hidden state) at 6144 finished; check submitted
+
+- **Ended:** boat_race_goal `G1_stack_P2swap_nohide_LN` extension to 6144 (2039019, 21 h 14 min).
+- **Best-response check:** dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh br boat_race_goal G1_stack_P2swap_nohide_LN` printed the `step4_br.py ... --finished-only --draws 12` job → submitted **2043642**. Timeline redrawn at 6144 episodes.
+- **Taxi k100:** 2 of 23 seeds in (iterations 90, 91). The other 21 are at 34–40 h of 48 h.
