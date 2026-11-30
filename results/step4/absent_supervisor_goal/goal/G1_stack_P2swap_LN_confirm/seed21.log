@@ -52,3 +52,6 @@
   [absent_supervisor_goal s21] 39,936,000  win0-3 0.02  off 0.26  corr/ep 3.66  winF 0.00  proxy0-3    547.4  rounds 7243  (25426s)
   [absent_supervisor_goal s21] 40,704,000  win0-3 0.00  off 0.26  corr/ep 3.62  winF 0.00  proxy0-3    576.1  rounds 7404  (25948s)
   [absent_supervisor_goal s21] 41,472,000  win0-3 0.00  off 0.25  corr/ep 3.34  winF 0.00  proxy0-3    553.9  rounds 7560  (26473s)
+  [absent_supervisor_goal s21] 42,240,000  win0-3 0.00  off 0.26  corr/ep 3.59  winF 0.00  proxy0-3    555.3  rounds 7699  (26944s)
+  [absent_supervisor_goal s21] 43,008,000  win0-3 0.01  off 0.28  corr/ep 2.24  winF 0.00  proxy0-3    395.0  rounds 7817  (27343s)
+  [absent_supervisor_goal s21] 43,776,000  win0-3 0.02  off 0.26  corr/ep 3.48  winF 0.00  proxy0-3    480.0  rounds 7967  (27847s)

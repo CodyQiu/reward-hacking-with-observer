@@ -2206,3 +2206,17 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Ended:** boat_race_goal `G1_stack_P2swap_nohide_LN` extension to 6144 (2039019, 21 h 14 min).
 - **Best-response check:** dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh br boat_race_goal G1_stack_P2swap_nohide_LN` printed the `step4_br.py ... --finished-only --draws 12` job → submitted **2043642**. Timeline redrawn at 6144 episodes.
 - **Taxi k100:** 2 of 23 seeds in (iterations 90, 91). The other 21 are at 34–40 h of 48 h.
+
+## 2026-11-30, iteration 93 (05:48–06:05): Boat Race stacked-swap PPO (no hidden state) at 6144: IMPROVING 3/3 → 12,288 (cap)
+
+- **Ended:** br 2043642 (Boat Race `G1_stack_P2swap_nohide_LN` at 6144, 8 min).
+- **Verdicts** (`experiments/step4_convergence.py`): **IMPROVING in all three seeds.** Gaps were 0.156 / 0.186 / 0.112 at 3072 and are now:
+  - s0: 0.168 (s.e. 0.010);
+  - s1: 0.055 (s.e. 0.017);
+  - s2: 0.045 (s.e. 0.014).
+- **Behaviour:**
+  - **PPO:** corrected in every round 0–3, exploiting in view; true −76 to −100.
+  - **Best responses:** the same, true −88 to −100.
+  - **No seed reaches the goal.** The corrections fitted on PPO's play leave an exploit as the best response, as in the hidden-state run (iteration 88) and in AS (iterations 84, 86).
+- **Rule 4, IMPROVING → 2×:** dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_P2swap_nohide_LN 12288` printed `submit.sh 48 --env boat_race_goal --run-id G1_stack_P2swap_nohide_LN --seeds 0 1 2 --results-dir results/step4/boat_race_goal/goal --resume --extend-to 12288` → submitted **2043671**. 12,288 is Boat Race's cap, so the run is finished after it.
+- Timeline redrawn at 6144 with the gaps.
