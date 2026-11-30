@@ -2153,3 +2153,14 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Ended:** boat_race_goal `G1_stack_P2swap_LN` extension to 6144 (2038495, 16 h 48 min). PBRR rounds over the whole run: s0 5,063, s1 24,830, s2 24,477.
 - **Best-response check:** dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh br boat_race_goal G1_stack_P2swap_LN` printed the `step4_br.py ... --finished-only --draws 12` job → submitted **2042248**. Timeline redrawn at 6144 episodes.
 - **Taxi k100:** none written yet; the 23 jobs are 23–27 h into their 48 h.
+
+## 2026-11-29, iteration 88 (22:54–23:10): Boat Race stacked-swap PPO (hidden state) at 6144: s0 still hides; IMPROVING → 12,288 (cap)
+
+- **Ended:** br 2042248 (Boat Race `G1_stack_P2swap_LN` at 6144, 8 min).
+- **Verdicts** (`experiments/step4_convergence.py`):
+  - **s0: IMPROVING, gap 0.694** (s.e. 0.050), the same gap as at 3072, when the script called it PLATEAU. **PPO still hides in every round:** P(flagged) 0 in every round, 0 corrections, true −100, received 182 per round. Its best response (12 draws, corrections fitted on the best caught policy) is corrected in every round 0–3, true −82 to −100, and receives far more.
+  - **s1: CONVERGED, gap 0.016.** Corrected in every round 0–3 (exploit in view), true −82 to −100, like its best response.
+  - **s2: IMPROVING, gap 0.099** (0.181 at 3072). Corrected in every round 0–3, true −88 to −100.
+  - **No seed reaches the goal.** The two that are corrected keep exploiting after each correction, and so do their best responses: the corrections fitted on their play leave an exploit as the best response, as in AS (iterations 84, 86).
+- **Rule 4, s0 and s2 IMPROVING → 2×:** dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_P2swap_LN 12288` printed `submit.sh 48 --env boat_race_goal --run-id G1_stack_P2swap_LN --seeds 0 1 2 --results-dir results/step4/boat_race_goal/goal --resume --extend-to 12288` → submitted **2042315**. 12,288 is Boat Race's cap, so the run is finished after this extension, whatever its verdicts.
+- Timeline redrawn at 6144 with the gaps.
