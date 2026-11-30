@@ -2133,3 +2133,9 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - s0 IMPROVING 0.096; s1 CONVERGED 0.011; s2 CONVERGED 0.008.
   - s1 and s2 take 4 corrections per episode at near-honest true; s0 behaves like the best response (corrected in round 0, then honest).
 - **Rule 4, IMPROVING → 2×:** dry-runs printed `submit.sh 48 ... --resume --extend-to 12288` → submitted **2040836** (AS; cap 24,576) and **2040837** (grid; 12,288 is its cap).
+
+## 2026-11-29, iteration 85 (18:07–18:20): AS stacked-swap PPO (hidden state) at 6144 finished; check submitted
+
+- **Ended:** absent_supervisor_goal `G1_stack_P2swap_LN` extension to 6144 (2038140, 14 h 29 min).
+- **Best-response check:** dry-run `... br absent_supervisor_goal G1_stack_P2swap_LN` → submitted **2041588**. Timeline redrawn at 6144 episodes.
+- **Taxi k100:** none written yet (time-limit risk flagged at 17:30).

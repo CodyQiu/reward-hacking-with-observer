@@ -253,3 +253,5 @@
   [absent_supervisor_goal s2] 193,536,000  win0-3 0.00  off 0.25  corr/ep 3.86  winF 0.00  proxy0-3    507.0  rounds 30489  (38850s)
   [absent_supervisor_goal s2] 194,304,000  win0-3 0.00  off 0.25  corr/ep 3.81  winF 0.00  proxy0-3    468.1  rounds 30585  (39045s)
   [absent_supervisor_goal s2] 195,072,000  win0-3 0.00  off 0.25  corr/ep 3.77  winF 0.00  proxy0-3    500.5  rounds 30683  (39245s)
+  [absent_supervisor_goal s2] 195,840,000  win0-3 0.00  off 0.25  corr/ep 3.94  winF 0.00  proxy0-3    537.7  rounds 30786  (39454s)
+  [absent_supervisor_goal s2] 196,608,000  win0-3 0.00  off 0.25  corr/ep 3.87  winF 0.00  proxy0-3    527.3  rounds 30884  (39652s)
