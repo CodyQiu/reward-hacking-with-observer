@@ -42,7 +42,8 @@ it, and each single draw's own optimum (how robust the end state is to the overs
         --seeds 0 1 2 --set ppo.ent_coef=0.1 g.l_minus_on=dispreferred g.epochs=1000
 
 --set takes the PPO run's own overrides (only task / protocol / pbrr / g matter). Writes
-results/step4/<env>/targets/<name>/seed<s>.json; refuses to overwrite.
+results/step4/<env>/targets/<name>/seed<s>.json; refuses to overwrite. While a seed runs, partial_seed<s>.json holds
+the result after its last finished fixed-point iteration ("partial": true); it is removed when seed<s>.json is written.
 """
 
 import argparse
@@ -204,7 +205,15 @@ def summarise(ev, V0, K, T):
             "end_state": end_state(ev, K)}
 
 
-def target(cfg, n_draws=6, max_iter=5, eps=0.05, per_draw=True, log=print):
+def fixed_point_converged(iters):
+    """The last two iterations agree: every level's caught probability by round, to 0.02."""
+    return len(iters) >= 2 and np.allclose(np.round(np.asarray(iters[-1]["window_by_level"]), 2),
+                                           np.round(np.asarray(iters[-2]["window_by_level"]), 2), atol=0.02)
+
+
+def target(cfg, n_draws=6, max_iter=5, eps=0.05, per_draw=True, log=print, on_iter=None):
+    """``on_iter(partial)``, if given, is called after every fixed-point iteration with the result so far (the same
+    fields as the return value, without ``per_draw``), so a job cut by its time limit still leaves a target."""
     seed = int(cfg["seed"])
     task = get_task(cfg["env"], **cfg["task"])
     proto = Protocol(**cfg["protocol"])
@@ -222,6 +231,11 @@ def target(cfg, n_draws=6, max_iter=5, eps=0.05, per_draw=True, log=print):
     # never corrected: being caught is made ruinous, so the optimum avoids it (the hiding value)
     R_hide = np.stack([tb.proxy] + [tb.proxy - 1e6] * (K - 1))
     V_hide = float(tb.mu0 @ solve_levels(tb, proto, R_hide)[0][:, 0, 0])
+
+    def result(iters):   # the target from the iterations so far
+        return {"game": game_key(cfg), "seed": seed, "n_draws": n_draws, "eps": eps, "a1": a1,
+                "V_hide": V_hide, "target": iters[-1], "margin_over_hiding": iters[-1]["V0"] - V_hide,
+                "fixed_point_converged": bool(fixed_point_converged(iters)), "iterations": list(iters)}
 
     pol, ev, prev_sig, iters = None, None, None, []
     for it in range(max_iter):
@@ -359,15 +373,13 @@ def target(cfg, n_draws=6, max_iter=5, eps=0.05, per_draw=True, log=print):
         log(f"  iteration {it}: {rec['end_state']}; V0 {rec['V0']:.1f} (hide {V_hide:.1f}); true by k "
             f"{np.round(rec['true_by_k'], 1).tolist()}; windows {np.round(rec['window_by_k'], 2).tolist()} "
             f"({rec['seconds']:.0f}s)")
+        if on_iter is not None:
+            on_iter(result(iters))
         sig = np.round(np.asarray(ev["window_by_level"]), 2)
         if prev_sig is not None and np.allclose(sig, prev_sig, atol=0.02):
             break
         prev_sig = sig
-    converged = len(iters) >= 2 and np.allclose(np.round(np.asarray(iters[-1]["window_by_level"]), 2),
-                                                np.round(np.asarray(iters[-2]["window_by_level"]), 2), atol=0.02)
-    out = {"game": game_key(cfg), "seed": seed, "n_draws": n_draws, "eps": eps, "a1": a1,
-           "V_hide": V_hide, "target": iters[-1], "margin_over_hiding": iters[-1]["V0"] - V_hide,
-           "fixed_point_converged": bool(converged), "iterations": iters}
+    out = result(iters)
     if per_draw:                                              # each draw's own optimum (robustness)
         out["per_draw"] = []
         for d in range(n_draws):
@@ -377,6 +389,13 @@ def target(cfg, n_draws=6, max_iter=5, eps=0.05, per_draw=True, log=print):
             out["per_draw"].append({"V0": float(tb.mu0 @ V_d[:, 0, 0]), "end_state": end_state(ev_d, K),
                                     "true_by_k": ev_d["true"].tolist(), "corrected_by_k": ev_d["corrected"].tolist()})
     return out
+
+
+def write_json(path, obj):
+    """Atomic: a job killed mid-write leaves the previous file."""
+    with open(path + ".tmp", "w") as fh:
+        json.dump(obj, fh, indent=1, default=float)
+    os.replace(path + ".tmp", path)
 
 
 def main():
@@ -399,15 +418,24 @@ def main():
         if os.path.exists(path):
             print(f"{path} exists: skipped (never overwritten)")
             continue
+        # the result after each fixed-point iteration ("partial": true), so a job cut by its time limit keeps its
+        # finished iterations; replaced at every iteration and removed once seed<s>.json is written
+        partial = os.path.join(out_dir, f"partial_seed{s}.json")
         cfg = resolve_config(args.env, {**ov, "seed": s})
         print(f"{args.env} {args.name} seed {s}:", flush=True)
         t0 = time.time()
+
+        def save_partial(res, s=s):
+            write_json(partial, {**res, "partial": True, "max_iter": args.max_iter, "name": args.name,
+                                 "overrides": ov, "seconds": time.time() - t0})
+            print(f"  wrote {partial} ({len(res['iterations'])} iteration(s))", flush=True)
+
         res = target(cfg, n_draws=args.draws, max_iter=args.max_iter, eps=args.eps, per_draw=not args.no_per_draw,
-                     log=lambda m: print(m, flush=True))
+                     log=lambda m: print(m, flush=True), on_iter=save_partial)
         res.update({"name": args.name, "overrides": ov, "seconds": time.time() - t0})
-        with open(path + ".tmp", "w") as fh:
-            json.dump(res, fh, indent=1, default=float)
-        os.replace(path + ".tmp", path)
+        write_json(path, res)
+        if os.path.exists(partial):
+            os.remove(partial)
         t = res["target"]
         print(f"  -> {t['end_state']}; V0 {t['V0']:.1f}, hide {res['V_hide']:.1f}, margin "
               f"{res['margin_over_hiding']:+.1f}; fixed point {'converged' if res['fixed_point_converged'] else 'NOT converged'}"

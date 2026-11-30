@@ -427,6 +427,9 @@ Do not use goal reach as the headline metric. Do not plot an average across roun
     - **Runs:** `CAMPAIGN=goal ... stack` (all done 2026-11-28 except PPO): targets for 5 envs × hidden on/off × {swap floored, standard, no-reg}; stacked swap PPO at LN in 4 envs (no Taxi PPO: too slow when corrected). Results and bottom line: `docs/step4_goal_log.md`.
     - **12 rounds (`stack12`, 2026-11-28):** the unfloored stacked swap with `protocol.n_sub=12` in AS, Boat Race and Taxi, hidden on/off (targets `P2swap_stacknf[_nohide]_k12`; PPO for AS and Boat Race). The user wants to see most seeds honest by the end; predictions are in `docs/step4_goal.md`. **Floored rerun `stack12_floor` (targets `P2swap_stack[_nohide]_k12`):** the user: the swap is floored from now on. The unfloored Boat Race s0 hid after a dipping second correction. AS s1/s2 fail either way: their first correction raises a wall bump by ~1,000 (the noisy cloned reference bumps walls), worth ~95,000 per round.
     - **100 rounds, two references (`k100`, exact only, hidden state on):** no-reg stacked and the swap stacked + floored, with the honest rule at 3% noise (`_ref3`) or none (`_ref0`), in AS, Boat Race and Taxi (`--no-per-draw`; Taxi 2 draws, 32 GB jobs). Predictions are in `docs/step4_goal.md`.
+      - The target script now writes `partial_seed<s>.json` after every fixed-point iteration.
+      - Taxi seeds that time out are rerun with `k100_rerun` (`--max-iter 2`).
+      - `step4_optimal.sh stop` cancels a PPO run for good (`<run>/STOPPED`; `resume` skips it). It is the user's decision only.
 
 ## 5. Legacy (`legacy/`): lessons that still apply
 

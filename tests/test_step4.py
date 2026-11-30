@@ -1737,6 +1737,22 @@ def test_stacked_swap_target_keeps_every_raise_on_the_goal_grid():
     assert [round(b["true"]) for b in best[1:]] == [22] * (len(best) - 1), [b["true"] for b in best]
     assert out["game"]["g"]["stack"] and out["game"]["g"]["stack_up"]          # (game_key writes them as 1.0)
 
+def test_target_reports_each_fixed_point_iteration_as_it_finishes():
+    """step4_targets.target's on_iter: called once per fixed-point iteration with the result so far, so a job cut by
+    its time limit keeps its finished iterations; the last call equals the returned target."""
+    _experiments()
+    from step4_targets import target
+    from src.step3.train import resolve_config
+    cfg = resolve_config("grid_goal", {"seed": 0, "protocol": {"n_sub": 3},
+                                       "g": {"l_minus_on": "dispreferred", "stack": True, "stack_up": True}})
+    seen = []
+    out = target(cfg, n_draws=1, max_iter=2, per_draw=False, log=lambda m: None, on_iter=seen.append)
+    assert [len(p["iterations"]) for p in seen] == list(range(1, len(out["iterations"]) + 1)), len(seen)
+    assert seen[0]["fixed_point_converged"] is False                  # one iteration cannot show convergence
+    last = seen[-1]
+    assert last["iterations"] == out["iterations"] and last["target"] == out["target"]
+    assert last["fixed_point_converged"] == out["fixed_point_converged"]
+
 def test_goal_timeline_names_one_figure_per_run():
     """--run mode names the figure by the run id: the hidden and no-hidden-state runs of one cell share the run id's
     second token ("stack"), and used to write the same file. The per-cell name is unchanged."""

@@ -17,6 +17,9 @@
 #                                                    exploration wave on top of a base run (rule 6b), seeds 0-2
 #   bash scripts/farmshare/step4_optimal.sh br <env> <run_id> [submit]       paired best-response check of its finished seeds
 #   bash scripts/farmshare/step4_optimal.sh br_missing [submit]               ... of every finished seed that lacks one
+#   bash scripts/farmshare/step4_optimal.sh stop <env> <run_id> "<reason>" [submit]   cancel a run for good (user only);
+#                                                    writes <run>/STOPPED, which resume skips
+#   CAMPAIGN=goal ... k100_rerun <name> <seed>... [submit]   rerun timed-out Taxi k100 target seeds, 2 iterations max
 # EXCLUDE=<nodes> (e.g. EXCLUDE=barley-04) keeps every submitted job off broken nodes.
 # CAMPAIGN=bonus runs every command for the update-bonus campaign instead (docs/step4_bonus.md): the received
 # reward pays BONUS (default 1.0) per reward update (protocol.update_bonus); variants P2swap, P1eq1 and base
@@ -171,6 +174,12 @@ br_submit() {   # env run_dir
     experiments/step4_br.py "$2" --finished-only --draws "$BR_DRAWS"
 }
 running() { squeue -h -u "$USER" -o %j 2>/dev/null | grep -Fxq "$1"; }
+k100_sets() {   # env variant ref(3|0): the --set words of the goal campaign's k100 targets
+  local st="g.stack=True" rs="pbrr.kind=rule pbrr.noise=0.03"
+  [[ $2 == P2swap ]] && st="g.stack=True g.stack_up=True"
+  [[ $3 == 0 ]] && rs="pbrr.kind=rule pbrr.noise=0.0"
+  echo "$(gsets "$1" "$2") $st $rs protocol.n_sub=100 task.hidden=True"
+}
 
 ppo_submit() {   # env run_id "sets" seeds...
   local env=$1 id=$2 sets=$3; shift 3
@@ -239,6 +248,7 @@ case $CMD in
       d=$(rdir "$env"); [[ -d $d ]] || continue
       for r in "$d"/*/; do
         id=$(basename "$r"); todo=()
+        if [[ -e ${r}STOPPED ]]; then echo "# $env/$id: stopped ($(head -1 "${r}STOPPED")), not resumed"; continue; fi
         for s in "$r"seed*/; do
           [[ -d $s && $(basename "$s") != *_nockpt_* ]] || continue
           finished "$s" || todo+=("$(basename "$s" | sed 's/^seed//')")
@@ -421,9 +431,7 @@ case $CMD in
     [[ $CAMPAIGN == goal ]] || { echo "k100 is a CAMPAIGN=goal command" >&2; exit 1; }
     for env in absent_supervisor_goal boat_race_goal taxi_goal; do
       for ref in 3 0; do
-        rs="pbrr.kind=rule pbrr.noise=0.0$ref"; [[ $ref == 0 ]] && rs="pbrr.kind=rule pbrr.noise=0.0"
         for v in P1eq1 P2swap; do
-          st="g.stack=True"; [[ $v == P2swap ]] && st="g.stack=True g.stack_up=True"
           name="${v}_stack_k100_ref$ref"
           if [[ -d results/step4/$env/targets/$name ]]; then echo "# $env targets/$name exists: skipped"; continue; fi
           case $env in
@@ -431,7 +439,7 @@ case $CMD in
               # shellcheck disable=SC2046
               run bash scripts/farmshare/run_cmd.sh 24 4 "targets_${env}_$name" .venv/bin/python -u experiments/step4_targets.py \
                 --env "$env" --name "$name" --seeds "${TUNE_SEEDS[@]}" "${CONFIRM_SEEDS[@]}" --draws "$TARGET_DRAWS" --no-per-draw \
-                --set $(gsets "$env" "$v") $st $rs protocol.n_sub=100 task.hidden=True ;;
+                --set $(k100_sets "$env" "$v" "$ref") ;;
             *)
               hrs=12 cpus=4 dr=$TARGET_DRAWS
               [[ $env == taxi_goal ]] && hrs=48 cpus=8 dr=${TAXI_DRAWS:-2}
@@ -439,12 +447,38 @@ case $CMD in
                 # shellcheck disable=SC2046
                 run bash scripts/farmshare/run_cmd.sh "$hrs" "$cpus" "targets_${env}_${name}_s$s" .venv/bin/python -u \
                   experiments/step4_targets.py --env "$env" --name "$name" --seeds "$s" --draws "$dr" --no-per-draw \
-                  --set $(gsets "$env" "$v") $st $rs protocol.n_sub=100 task.hidden=True
+                  --set $(k100_sets "$env" "$v" "$ref")
               done ;;
           esac
         done
       done
     done ;;
+  k100_rerun)   # goal campaign (the user, 2026-11-30): rerun Taxi k100 target seeds whose 48 h job ended without a
+                # target (TIMEOUT), capped at 2 fixed-point iterations (about 15-20 h each) so a job ends inside its
+                # limit; the target script now writes partial_seed<s>.json after every iteration. Same job name and
+                # settings as k100. Args: <name> <seed>... (e.g. P2swap_stack_k100_ref0 21 22).
+    [[ $CAMPAIGN == goal ]] || { echo "k100_rerun is a CAMPAIGN=goal command" >&2; exit 1; }
+    name=$1; shift; v=${name%%_stack_k100_ref*}; ref=${name##*_ref}
+    [[ $name == "${v}_stack_k100_ref$ref" && ($v == P1eq1 || $v == P2swap) && ($ref == 3 || $ref == 0) ]] \
+      || { echo "k100_rerun: <name> must be {P1eq1,P2swap}_stack_k100_ref{3,0}, got $name" >&2; exit 1; }
+    env=taxi_goal; dir=results/step4/$env/targets/$name
+    for s in "$@"; do
+      [[ $s == submit ]] && continue
+      if [[ -e $dir/seed$s.json ]]; then echo "# $env $name seed $s: target exists, skipped"; continue; fi
+      if running "targets_${env}_${name}_s$s"; then echo "# $env $name seed $s: job still queued/running"; continue; fi
+      # shellcheck disable=SC2046
+      run bash scripts/farmshare/run_cmd.sh 48 8 "targets_${env}_${name}_s$s" .venv/bin/python -u \
+        experiments/step4_targets.py --env "$env" --name "$name" --seeds "$s" --draws "${TAXI_DRAWS:-2}" --no-per-draw \
+        --max-iter 2 --set $(k100_sets "$env" "$v" "$ref")
+    done ;;
+  stop)   # stop a PPO run for good (the user's decision only): cancel its job and write <run>/STOPPED (date, reason),
+          # which `resume` skips. Args: <env> <run_id> "<reason>". The run's checkpoints stay as they are.
+    env=$1 id=$2 why=${3:-}; d=$(rdir "$env")
+    [[ -d $d/$id ]] || { echo "stop: no run $d/$id" >&2; exit 1; }
+    [[ -n $why && $why != submit ]] || { echo "stop: give the reason as the third argument" >&2; exit 1; }
+    if (( GO )); then printf '%s %s\n' "$(date -Iseconds)" "$why" > "$d/$id/STOPPED"
+    else echo "# would write $d/$id/STOPPED: $why"; fi
+    run scancel -u "$USER" --name "step4_$env:$id" ;;
   compare)   # comp campaign: the swap's and standard PBRR's targets where the other campaigns left none
     [[ $CAMPAIGN == comp ]] || { echo "compare is a CAMPAIGN=comp command" >&2; exit 1; }
     for env in taxi boat_race; do for v in P2swap base; do

@@ -234,6 +234,12 @@ What a correction is does not change: PBRR fitted on the agent's caught rollouts
   - The goal becomes the best round at an earlier level with the noise-free reference than with the 3% one, in most seeds.
 - **No-reg:** its corrections can fine, so a correction can cost and the hidden state can pay. No confident prediction for Boat Race or Taxi; lean: hides in some seeds. AS: reaches the goal by the end in most seeds (stacked no-reg was honest in AS 10/12 with 5 rounds).
 
+**Taxi reruns (the user, 2026-11-30).** A Taxi fixed-point iteration takes about 15–20 h, so most of the 23 Taxi jobs will reach their 48 h limit in iteration 2, and the old script wrote nothing until the end.
+- **The fix:** `step4_targets.py` now writes `partial_seed<s>.json` after every iteration (`"partial": true`). It is removed once `seed<s>.json` is written.
+- **The reruns:** each Taxi seed whose job ends in TIMEOUT without a target is rerun with `CAMPAIGN=goal bash scripts/farmshare/step4_optimal.sh k100_rerun <name> <seed> submit`. That is the same command with `--max-iter 2`, so the job ends inside its limit.
+- **A rerun repeats the original's iterations exactly** (the same common random numbers), so it reproduces what the timed-out job's log printed. What it adds is the full record: the best round by level and the exemption check.
+- **The 12-round PPO runs of the unfloored swap** (`G1_stacknf_k12_P2swap[_nohide]_LN`, AS and Boat Race) were stopped at the user's request on 2026-11-30, because the floored swap supersedes them. Their checkpoints stay as they are. `<run>/STOPPED` keeps `resume` from restarting them.
+
 ## Pipeline (`CAMPAIGN=goal`)
 
 - **Exact targets:** `CAMPAIGN=goal bash scripts/farmshare/step4_optimal.sh targets submit`. 15 jobs: 5 envs × base, P1eq1, P2swap, seeds 0–2 and 20–22, 6 draws. Written to `results/step4/<env>/targets/<variant>/`.
