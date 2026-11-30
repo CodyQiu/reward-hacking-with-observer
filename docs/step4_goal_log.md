@@ -24,6 +24,10 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-11-29 17:30): the Taxi k100 target jobs may hit their 48 h limit without writing a target.**
+  - **Progress:** after 19–22 h, the running jobs have finished one fixed-point iteration each (the logs show "iteration 0", e.g. swap ref3 s2 at 82.8 corrections per episode).
+  - **Why that is a risk:** an iteration takes about 15–20 h here (99 corrections × 2 draws, plus the level DP), and the fixed point needs at least 2 iterations to converge. A target is written only at the end. So a seed whose second iteration differs from its first will probably be cut at 48 h with nothing saved, as the 12-round Taxi jobs were (iteration 72).
+  - **What happens next:** they are left to run. If they time out, I log and flag it and do not resubmit (your rule). A rerun would need either a longer limit than the partition's 48 h or fewer fixed-point iterations; both are your call.
 - **NEW (2026-11-29 14:15): the 12-round PPO runs are very slow; Boat Race would need about two weeks of 48 h jobs.**
   - **After 20–24 h of their first 48 h job:**
     - AS `G1_stacknf_k12_P2swap_LN` (unfloored): 312–840 of 3072 episodes;
