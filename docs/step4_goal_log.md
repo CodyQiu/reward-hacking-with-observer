@@ -2220,3 +2220,17 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **No seed reaches the goal.** The corrections fitted on PPO's play leave an exploit as the best response, as in the hidden-state run (iteration 88) and in AS (iterations 84, 86).
 - **Rule 4, IMPROVING → 2×:** dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_P2swap_nohide_LN 12288` printed `submit.sh 48 --env boat_race_goal --run-id G1_stack_P2swap_nohide_LN --seeds 0 1 2 --results-dir results/step4/boat_race_goal/goal --resume --extend-to 12288` → submitted **2043671**. 12,288 is Boat Race's cap, so the run is finished after it.
 - Timeline redrawn at 6144 with the gaps.
+
+## 2026-11-30, iteration 94 (14:15–14:35): unfloored 12-round PPO ended at its 48 h limit (not resumed); AS stacked-swap PPO (no hidden state) at 12,288 finished, check submitted
+
+- **Unfloored 12-round PPO** (`G1_stacknf_k12_P2swap[_nohide]_LN`): jobs 2035059 / 2035061 / 2035063 / 2035065 ended at 13:58:43 in TIMEOUT (`*** JOB ... CANCELLED AT 2026-11-30T13:58:43 DUE TO TIME LIMIT ***`).
+  - **Not resumed**, per your decision (docs/step4_goal.md, "Taxi reruns").
+  - **Checkpoints kept, episodes reached:**
+    - AS hidden: 1152 / 552 / 672 of 3072;
+    - AS no hidden: 1368 / 864 / 1224 of 3072;
+    - Boat Race hidden: 360 / 264 / 576 of 1536;
+    - Boat Race no hidden: 408 / 576 / 936 of 1536.
+  - **The runs still have no `STOPPED` file,** because my `stop` was denied (iteration 89), so `resume` would list them. When the floored 12-round runs need resuming, I will submit only their resume commands.
+- **Ended:** absent_supervisor_goal `G1_stack_P2swap_nohide_LN` extension to 12,288 (2040836, 22 h 40 min). AS's cap is 24,576.
+- **Best-response check:** dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh br absent_supervisor_goal G1_stack_P2swap_nohide_LN` printed the `step4_br.py ... --finished-only --draws 12` job → submitted **2045074**. Timeline redrawn at 12,288 episodes.
+- **Taxi k100:** still 2 of 23 in.
