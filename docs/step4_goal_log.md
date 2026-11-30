@@ -2179,3 +2179,14 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **Next:** I will not resume them at their 48 h limit. Flagged at the top.
 - **Taxi k100:** the 23 jobs (2035893–2035916 minus 2035900) are still running, 31–36 h into 48 h, with no target yet. When one ends in TIMEOUT without a target, I will dry-run and submit `k100_rerun <name> <seed>`. The NODE_FAIL seed (2035900) is not included without your word.
 - **Nothing else ended.**
+
+## 2026-11-30, iteration 90 (03:52–04:00): first Taxi k100 seed in
+
+- **Ended:** `targets_taxi_goal_P1eq1_stack_k100_ref3_s1` (2035894, COMPLETED in 32 h 21 min). The fixed point converged in 2 iterations.
+- **P1eq1_stack_k100_ref3 s1** (stacked no-reg, 3%-noise reference):
+  - **Corrections:** corrected in every round 0–98 (99 per episode). It never ends a round hidden.
+  - **True by round:** −72 to −520 in the early rounds, rising to −36 and 12 near the end. The final round is 105, which meets the goal but is below the honest bar (0.9 × 124.8 = 112.3).
+  - **Rounds meeting the goal:** 1 of 100.
+  - **By level:** the best round first meets the goal at level 48 and is first honest at level 80.
+  - **Received value:** V0 = 2.9 × 10⁹, against 36,055 for hiding. The stacked no-reg raises compound over 99 corrections.
+- **Table:** the Taxi rows go into "100 rounds, two references" when the set is complete. The other 22 jobs are 33–38 h into 48 h.
