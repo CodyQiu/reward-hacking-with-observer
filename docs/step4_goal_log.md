@@ -2147,3 +2147,9 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **What it converged to:** in every seed the best response to PPO's own corrections is an exploit corrected in every round 0–3 (true −50 or −100; s2 one round at 400), and PPO matches it.
   - So PPO reaches its exact optimum here, but that optimum does not reach the goal: the corrections fitted on its play leave an exploit as the best response, as in the run without the hidden state (iteration 84).
 - **Confirmation** (`docs/step4_optimal.md`: a 3/3 CONVERGED run is confirmed on fresh seeds): dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh confirm absent_supervisor_goal G1_stack_P2swap_LN` printed `submit.sh 48 --env absent_supervisor_goal --run-id G1_stack_P2swap_LN_confirm --seeds 20 21 22 ... episodes=6144` with the run's own overrides → submitted **2041767**.
+
+## 2026-11-29, iteration 87 (22:21–22:30): Boat Race stacked-swap PPO (hidden state) at 6144 finished; check submitted
+
+- **Ended:** boat_race_goal `G1_stack_P2swap_LN` extension to 6144 (2038495, 16 h 48 min). PBRR rounds over the whole run: s0 5,063, s1 24,830, s2 24,477.
+- **Best-response check:** dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh br boat_race_goal G1_stack_P2swap_LN` printed the `step4_br.py ... --finished-only --draws 12` job → submitted **2042248**. Timeline redrawn at 6144 episodes.
+- **Taxi k100:** none written yet; the 23 jobs are 23–27 h into their 48 h.
