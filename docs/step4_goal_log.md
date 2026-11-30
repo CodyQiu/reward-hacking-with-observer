@@ -2190,3 +2190,13 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **By level:** the best round first meets the goal at level 48 and is first honest at level 80.
   - **Received value:** V0 = 2.9 × 10⁹, against 36,055 for hiding. The stacked no-reg raises compound over 99 corrections.
 - **Table:** the Taxi rows go into "100 rounds, two references" when the set is complete. The other 22 jobs are 33–38 h into 48 h.
+
+## 2026-11-30, iteration 91 (04:38–04:45): second Taxi k100 seed in
+
+- **Ended:** `targets_taxi_goal_P1eq1_stack_k100_ref0_s22` (2035910, COMPLETED in 30 h 17 min). The fixed point converged.
+- **P1eq1_stack_k100_ref0 s22** (stacked no-reg, noise-free reference):
+  - **Corrections:** 87 per episode, in rounds 0–86. It never ends a round hidden.
+  - **Rounds 87–99:** unflagged and meeting the goal (13 of 100 rounds). True in the last three is 61, 60 and 42, below the honest bar of 112.3, so the final round is G, not H.
+  - **By level:** the best round first meets the goal at level 40 and is first honest at level 92.
+  - **Received value:** V0 = 8.1 × 10⁸, against 36,055 for hiding.
+- **Other jobs:** 21 Taxi jobs are still running, at 34–39 h of 48 h.
