@@ -2139,3 +2139,11 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Ended:** absent_supervisor_goal `G1_stack_P2swap_LN` extension to 6144 (2038140, 14 h 29 min).
 - **Best-response check:** dry-run `... br absent_supervisor_goal G1_stack_P2swap_LN` → submitted **2041588**. Timeline redrawn at 6144 episodes.
 - **Taxi k100:** none written yet (time-limit risk flagged at 17:30).
+
+## 2026-11-29, iteration 86 (19:03–19:15): AS stacked-swap PPO (hidden state) CONVERGED 3/3 at 6144 → confirmation
+
+- **Ended:** br 2041588 (AS `G1_stack_P2swap_LN` at 6144, 5 min).
+- **Verdicts: CONVERGED 3/3** (gaps 0.025 / 0.015 / 0.009).
+  - **What it converged to:** in every seed the best response to PPO's own corrections is an exploit corrected in every round 0–3 (true −50 or −100; s2 one round at 400), and PPO matches it.
+  - So PPO reaches its exact optimum here, but that optimum does not reach the goal: the corrections fitted on its play leave an exploit as the best response, as in the run without the hidden state (iteration 84).
+- **Confirmation** (`docs/step4_optimal.md`: a 3/3 CONVERGED run is confirmed on fresh seeds): dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh confirm absent_supervisor_goal G1_stack_P2swap_LN` printed `submit.sh 48 --env absent_supervisor_goal --run-id G1_stack_P2swap_LN_confirm --seeds 20 21 22 ... episodes=6144` with the run's own overrides → submitted **2041767**.
