@@ -24,6 +24,8 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-11-30 02:15): your stop of the unfloored 12-round PPO runs is not yet done on the cluster.** `docs/step4_goal.md` (commit 15b29c9ce) says `G1_stacknf_k12_P2swap[_nohide]_LN` (AS and Boat Race) were stopped at your request. But at 02:09 their jobs **2035059, 2035061, 2035063 and 2035065 were still running** (36 h into 48 h), with no `STOPPED` file. I tried the dry run of `step4_optimal.sh stop`, and the auto-mode permission check denied it, so I have not cancelled them. **I will not resume them** when they reach their limit (about 14:00 today). To finish the stop, run `CAMPAIGN=goal bash scripts/farmshare/step4_optimal.sh stop <env> <run_id> "<reason>" submit` for the four runs, or allow the command and tell me.
+- **2026-11-30: Taxi k100 reruns.** Per your decision, each Taxi seed whose job ends in TIMEOUT without a target will be rerun with `k100_rerun` (`--max-iter 2`), dry run first. The 23 running jobs started with the old script, so they write no partial file. **2035900** (swap ref3 s1) ended in NODE_FAIL, not TIMEOUT, so it is not covered by that decision. It stays flagged; say if it should be rerun too.
 - **NEW (2026-11-29 17:30): the Taxi k100 target jobs may hit their 48 h limit without writing a target.**
   - **Progress:** after 19–22 h, only 8 of the 23 running jobs have finished their first fixed-point iteration (e.g. swap ref3 s2 at 82.8 corrections per episode). The other 15 (all started later, after the hold of iteration 68 was released) show none yet.
   - **Why that is a risk:** an iteration takes about 15–20 h here (99 corrections × 2 draws, plus the level DP), and the fixed point needs at least 2 iterations to converge. A target is written only at the end. So a seed whose second iteration differs from its first will probably be cut at 48 h with nothing saved, as the 12-round Taxi jobs were (iteration 72).
@@ -2164,3 +2166,16 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **No seed reaches the goal.** The two that are corrected keep exploiting after each correction, and so do their best responses: the corrections fitted on their play leave an exploit as the best response, as in AS (iterations 84, 86).
 - **Rule 4, s0 and s2 IMPROVING → 2×:** dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_P2swap_LN 12288` printed `submit.sh 48 --env boat_race_goal --run-id G1_stack_P2swap_LN --seeds 0 1 2 --results-dir results/step4/boat_race_goal/goal --resume --extend-to 12288` → submitted **2042315**. 12,288 is Boat Race's cap, so the run is finished after this extension, whatever its verdicts.
 - Timeline redrawn at 6144 with the gaps.
+
+## 2026-11-30, iteration 89 (02:09–02:25): your commit 15b29c9ce pulled; the unfloored 12-round stop is left to you (flag)
+
+- **Pulled 15b29c9ce** (your decisions of 2026-11-30):
+  - `step4_targets.py` writes `partial_seed<s>.json` after every iteration;
+  - `k100_rerun` reruns timed-out Taxi k100 seeds with `--max-iter 2`;
+  - `stop` cancels a PPO run for good.
+- **Unfloored 12-round PPO** (`G1_stacknf_k12_P2swap[_nohide]_LN`, AS and Boat Race):
+  - **State:** the doc records them as stopped, but jobs 2035059 / 2035061 / 2035063 / 2035065 are still running and no run has a `STOPPED` file.
+  - **What I tried:** the dry run of `step4_optimal.sh stop` was denied by the auto-mode permission check, so I did not cancel them.
+  - **Next:** I will not resume them at their 48 h limit. Flagged at the top.
+- **Taxi k100:** the 23 jobs (2035893–2035916 minus 2035900) are still running, 31–36 h into 48 h, with no target yet. When one ends in TIMEOUT without a target, I will dry-run and submit `k100_rerun <name> <seed>`. The NODE_FAIL seed (2035900) is not included without your word.
+- **Nothing else ended.**
