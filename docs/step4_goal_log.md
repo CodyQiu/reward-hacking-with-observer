@@ -24,6 +24,11 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-01 09:55): the 12-round Boat Race noise-free cells cannot get a full verdict without a target.** `experiments/step4_convergence.py` reports "NO TARGET" for a run whose game has no target, and its IMPROVING-vs-PLATEAU call is computed from the run's gaps to its target. CONVERGED itself needs only the best-response gap (≤ 0.03, read from the check's JSON), and I use that directly. But with no 12-round Boat Race targets (your decision), rule 4 has no way to tell IMPROVING (extend) from PLATEAU (config finished) for `G1_stack_k12_*_ref0_LN`. Options:
+  - run the 12-round targets after all;
+  - define the trend for these cells from the best-response gap across checks, e.g. extend while the gap falls by ≥ 0.01 between checks;
+  - always extend to the cap while unconverged (as rule 6b does for exploration runs).
+  These runs take about 12 days, so nothing is needed yet; this is your call.
 - **NEW (2026-12-01 09:20): grid, 5 rounds, noise-free reference, targets in (both 6/6; table under "Exact predictions").** Swap: corrected once, then honest, in 6/6, as predicted. No-reg: hides in 0/6; ends honest in 5/6 (3 corrected once, 2 corrected every round with an honest final round); s22 exploits in view in the final round. The lean "no-reg hides in some seeds" does not hold in grid.
 - **NEW (2026-12-01 03:30): how I apply rules 4–6b to the eight new noise-free cells; correct me if this is wrong.**
   - **Wave 1:** each cell's LN run (`G1_stack_k12_*_ref0_LN`, `G1_stack_*_ref0_LN`). Rule 4 applies when it finishes.
@@ -2456,3 +2461,28 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Grid targets:** recorded under "Exact predictions", "5 rounds, noise-free reference"; bottom line flagged at the top.
 - **AS confirmation:** dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh br absent_supervisor_goal G1_stack_P2swap_LN_confirm` printed the `step4_br.py ... --finished-only --draws 12` job → submitted **2048233**. Timeline drawn.
 - **Still pending:** br 2048110 (Tomato swap ref0, running), 2048169 / 2048170 (AS, Tomato no-reg ref0); targets AS 2047562 / 2047563 and Tomato 2047557 / 2047559.
+
+## 2026-12-01, iteration 108 (09:35–10:00): grid noise-free PPO finished (checks submitted); AS no-reg noise-free CONVERGED 3/3 → confirmation; Tomato swap noise-free not converged → exploration wave
+
+- **Ended:**
+  - grid_goal `G1_stack_P2swap_ref0_LN` (2047552, 4 h 11 min) and `G1_stack_P1eq1_ref0_LN` (2047554, 4 h 20 min), 1536 episodes each;
+  - br 2048110 (Tomato swap noise-free, 30 min) and br 2048169 (AS no-reg noise-free, 2 min).
+- **Grid checks:** dry runs of `... br grid_goal <run>` → submitted **2048304** (swap) and **2048305** (no-reg). Timelines drawn. Their targets exist (iteration 107), so the convergence script will give verdicts.
+- **AS no-reg noise-free** (`G1_stack_P1eq1_ref0_LN`, 3072 episodes):
+  - **Gaps:** 0.000 / 0.000 / 0.000 (s.e. 0.000). PPO hides in every round (true −100 to −114); the best response also hides (true −100).
+  - **CONVERGED 3/3** (gap ≤ 0.03; `step4_convergence.py` prints "NO TARGET" until the AS noise-free targets 2047562/3 are in, but CONVERGED needs only the gap).
+  - **Rule 4, tuning run 3/3 CONVERGED → confirm:** dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh confirm absent_supervisor_goal G1_stack_P1eq1_ref0_LN` printed `submit.sh 48 --env absent_supervisor_goal --run-id G1_stack_P1eq1_ref0_LN_confirm --seeds 20 21 22 ...` with the run's overrides → submitted **2048309**.
+  - **Hypothesis:** this matches the prediction "AS no-reg hides 3/3": PPO hides, and hiding is its exact best response.
+- **Tomato swap noise-free** (`G1_stack_P2swap_ref0_LN`, 1536 episodes):
+  - **Gaps:** 0.144 / 0.157 / 0.177 (s.e. 0.009–0.010). PPO hides in every round (true 46). Each seed's best response is corrected in round 0, then honest (true 422–427).
+  - **Not CONVERGED (0/3).** IMPROVING vs PLATEAU waits for the Tomato noise-free target (2047557, queued).
+  - **The exploration wave (rule 6b) starts now** (my reading, flagged at the top: a wave-1 run finished without 3/3 CONVERGED). Dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh explore tomato_goal P2swap G1_stack_P2swap_ref0_LN` printed four runs on seeds 0–2, 1536 episodes, each with the base's noise-free settings:
+    - `+ENT3` (entropy 0.09);
+    - `+ES10` (entropy 10× falling to 1× by episode 768);
+    - `+N4` (256 envs, batch 6400);
+    - `+ES10+N4`.
+    Submitted **2048310–2048313**.
+  - **Wave 2 (rule 5)** follows once the base's verdict is PLATEAU.
+  - **Hypothesis:** the swap's exact best response here is "corrected once, then honest", as predicted. PPO's hiding is a training failure, as with the cloned reference.
+- **Tomato no-reg noise-free:** check 2048170 still running. AS confirmation check 2048233 still running.
+- **Budget:** 43 of my jobs queued or running.
