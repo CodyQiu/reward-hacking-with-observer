@@ -42,3 +42,4 @@
   [absent_supervisor_goal s2] resumed at episode 984 -> 3072
   [absent_supervisor_goal s2] 77,414,400  win0-3 0.04  off 0.41  corr/ep 3.97  winF 0.04  proxy0-3    318.5  rounds 53574  (3559s)
   [absent_supervisor_goal s2] 79,257,600  win0-3 0.07  off 0.47  corr/ep 5.04  winF 0.10  proxy0-3    403.3  rounds 55254  (8322s)
+  [absent_supervisor_goal s2] 81,100,800  win0-3 0.04  off 0.56  corr/ep 6.00  winF 0.04  proxy0-3    488.8  rounds 57169  (13859s)

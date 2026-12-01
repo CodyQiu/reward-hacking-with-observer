@@ -2402,3 +2402,14 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Behaviour** (timeline `results/step4/goal_figures/step4_goal_tomato_goal_G1_stack_P2swap_ref0_LN_timeline.png`; training log): from about episode 7 on, the received return sits on the "best uncorrected round (exploit, then hidden)" line (about 588 per round), with true return about 45. In the last log lines corrections per episode are 0.00. **So PPO exploits and ends the round in the hidden state (the bucket), uncorrected.** This is the PPO risk docs/step4_goal.md names for this cell; the cloned-reference stacked swap PPO also sat hidden (PLATEAU 3/3).
 - **Best-response check:** dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh br tomato_goal G1_stack_P2swap_ref0_LN` printed the `step4_br.py ... --finished-only --draws 12` job → submitted **2048110**.
 - **Next, by the rules:** rule 4 on the verdicts (extend if IMPROVING, confirm if 3/3 CONVERGED). If not 3/3 CONVERGED, the cell's waves 2–3 and the exploration wave 6b start on this run as the base (my reading, flagged at the top).
+
+## 2026-12-01, iteration 106 (08:28–08:45): AS and Tomato noise-free stacked no-reg PPO (wave 1) finished; checks submitted
+
+- **Ended:**
+  - absent_supervisor_goal `G1_stack_P1eq1_ref0_LN` (2047556, COMPLETED in 2 h 39 min, 3072 episodes; PBRR rounds 1,308 / 935 / 978);
+  - tomato_goal `G1_stack_P1eq1_ref0_LN` (2047560, COMPLETED in 2 h 39 min, 1536 episodes; PBRR rounds 70 / 157 / 2,683).
+- **Training-log end state** (last log line per seed; the verdicts come from the checks):
+  - **AS no-reg, all three seeds:** received 1,500 per round in rounds 0–3, 0.00 corrections per episode. The timeline (`results/step4/goal_figures/step4_goal_absent_supervisor_goal_G1_stack_P1eq1_ref0_LN_timeline.png`) sits on the "best uncorrected round (exploit, then hidden)" line, true about −100 to −150 per round. **It hides, as predicted for no-reg in AS** (docs/step4_goal.md: hides 3/3).
+  - **Tomato no-reg s0 and s1:** received 588.7 / 588.9, 0.00 corrections per episode: the same hidden-in-the-bucket state as the Tomato swap (iteration 105).
+  - **Tomato no-reg s2:** received 469.4, 1.00 correction per episode. This seed is corrected once per episode instead of hiding.
+- **Best-response checks:** dry runs of `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh br <env> G1_stack_P1eq1_ref0_LN` printed one `step4_br.py ... --finished-only --draws 12` job each → submitted **2048169** (AS) and **2048170** (Tomato). Tomato swap check 2048110 is still queued. Timelines drawn.
