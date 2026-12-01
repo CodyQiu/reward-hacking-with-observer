@@ -25,16 +25,7 @@ This log is append-only below the three summary sections.
 ## Flags for the user
 
 - **NEW (2026-12-01 10:25): `absent_supervisor_goal` stacked floored swap with the cloned reference and the hidden state (`G1_stack_P2swap_LN`) is DONE:** 3/3 CONVERGED on seeds 0–2 at 6144 (iteration 86) and 3/3 CONVERGED on fresh seeds 20–22 at 6144 (gaps 0.005 / 0.007 / 0.024). **What it converged to is not the goal.** The best responses to PPO's own corrections are corrected in every round 0–3, with true −50 in rounds 1–2 and 400 / 450 at the end for s20/s21, and −50 throughout for s22. PPO's true climbs from about −100 to 298–371 by the final round.
-- **RESOLVED (2026-12-01 13:10; you ran the targets after all, commit caaf8138f; submitted 2048992–2048993, iteration 111) — was: the 12-round Boat Race noise-free cells cannot get a full verdict without a target.** `experiments/step4_convergence.py` reports "NO TARGET" for a run whose game has no target, and its IMPROVING-vs-PLATEAU call is computed from the run's gaps to its target. CONVERGED itself needs only the best-response gap (≤ 0.03, read from the check's JSON), and I use that directly. But with no 12-round Boat Race targets (your decision), rule 4 has no way to tell IMPROVING (extend) from PLATEAU (config finished) for `G1_stack_k12_*_ref0_LN`. Options:
-  - run the 12-round targets after all;
-  - define the trend for these cells from the best-response gap across checks, e.g. extend while the gap falls by ≥ 0.01 between checks;
-  - always extend to the cap while unconverged (as rule 6b does for exploration runs).
-  These runs take about 12 days, so nothing is needed yet; this is your call.
 - **NEW (2026-12-01 09:20): grid, 5 rounds, noise-free reference, targets in (both 6/6; table under "Exact predictions").** Swap: corrected once, then honest, in 6/6, as predicted. No-reg: hides in 0/6; ends honest in 5/6 (3 corrected once, 2 corrected every round with an honest final round); s22 exploits in view in the final round. The lean "no-reg hides in some seeds" does not hold in grid.
-- **RESOLVED (2026-12-01; you agreed, commit caaf8138f) — how I apply rules 4–6b to the eight new noise-free cells.**
-  - **Wave 1:** each cell's LN run (`G1_stack_k12_*_ref0_LN`, `G1_stack_*_ref0_LN`). Rule 4 applies when it finishes.
-  - **Waves 2–3 and the exploration wave** (rules 5, 6, 6b) start for a cell once its wave-1 run has finished without 3/3 CONVERGED. 6b's bases are the cell's LN run; stage 2 follows the rule.
-  - **Why not start 6b now:** I read its "start it now in every cell that is not DONE" as written for the old campaign's stuck cells. Starting it now would add 32 runs before any wave-1 result and exceed rule 8's 60-job budget (42 jobs after these submissions). The 12-round Boat Race runs alone take about 12 days.
 - **NEW (2026-11-30 22:05, corrected 22:50): five Taxi k100 swap seeds finished no fixed-point iteration in 48 h.** They are swap ref3 s0, s20, s21, s22 (TIMEOUT) and swap ref0 s21 (2035915, 0 iterations after about 47 h); all five ran on rye-01.
   - **The node alone does not explain it** (this corrects the 22:05 version): swap ref0 s2 and s20 also ran on rye-01 and finished 2 iterations each, in about 62,000–67,000 s per iteration (2035913, 2035914).
   - **More likely, these seeds' iteration 0 is just slow.** A 2-iteration rerun of them may finish nothing again.
@@ -2526,7 +2517,7 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Pulled caaf8138f** (docs/step4_goal.md, CLAUDE.md, `step4_optimal.sh k12_ref0_targets`), with two decisions of yours:
   - **12-round noise-free Boat Race targets after all:** "yeah, run the 2 12-round-noise-free boat race targets". These give rule 4 its IMPROVING/PLATEAU trend for `G1_stack_k12_*_ref0_LN`. Predicted in the doc before the targets: never hides; swap reaches the goal by the final round in ≥ 4 of 6 at true 44; no-reg honest (50) by the final round in ≥ 4 of 6.
   - **Tuning waves start per cell** once its wave-1 run has finished without 3/3 CONVERGED: you agreed with my reading (iteration 104).
-  - **Both flags at the top marked resolved.**
+  - **Both flags removed from the top** (your instruction); the decisions stay on record in iterations 104, 108 and here.
 - **Dry run:** `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh k12_ref0_targets` printed two `run_cmd.sh 6 4 targets_boat_race_goal_<variant>_stack_k12_ref0 ... --seeds 0 1 2 20 21 22 --draws 6` jobs. Both have `pbrr.kind=rule pbrr.noise=0.0 protocol.n_sub=12 task.hidden=True g.epochs=1000 g.stack=True`; the swap also has `g.l_minus_on=dispreferred g.stack_up=True`, and no-reg has `g.use_regularization=False`. That is the PPO runs' game.
 - **Submitted:** **2048992** (`P2swap_stack_k12_ref0`) and **2048993** (`P1eq1_stack_k12_ref0`). When they are in, they go under "Exact predictions" with the other noise-free targets, compared with the doc's predictions.
 - **Nothing else ended.** 47 of my jobs queued or running.
