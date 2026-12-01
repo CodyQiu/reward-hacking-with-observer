@@ -20,6 +20,7 @@
 #   bash scripts/farmshare/step4_optimal.sh stop <env> <run_id> "<reason>" [submit]   cancel a run for good (user only);
 #                                                    writes <run>/STOPPED, which resume skips
 #   CAMPAIGN=goal ... k100_rerun <name> <seed>... [submit]   rerun timed-out Taxi k100 target seeds, 2 iterations max
+#   CAMPAIGN=goal ... k12_ref0 [submit]       Boat Race PPO, 12 rounds, noise-free rule reference (swap, no-reg)
 # EXCLUDE=<nodes> (e.g. EXCLUDE=barley-04) keeps every submitted job off broken nodes.
 # CAMPAIGN=bonus runs every command for the update-bonus campaign instead (docs/step4_bonus.md): the received
 # reward pays BONUS (default 1.0) per reward update (protocol.update_bonus); variants P2swap, P1eq1 and base
@@ -422,6 +423,21 @@ case $CMD in
       if [[ -e $(rdir "$env")/$id ]]; then echo "# $env/$id exists: skipped"; continue; fi
       ppo_submit "$env" "$id" "$(frozen "$env") $(gsets "$env" P2swap) g.stack=True g.stack_up=True protocol.n_sub=12 task.hidden=$h episodes=$(episodes "$env") $ANNEAL n_envs=64 ppo.batch_size=1600" "${TUNE_SEEDS[@]}"
     done; done ;;
+  k12_ref0)  # goal campaign (the user, 2026-12-01): Boat Race PPO with 12 rounds (up to 11 corrections) and the
+             # noise-free honest rule as the reference (pbrr.kind=rule pbrr.noise=0.0), hidden state on, PPO only (the
+             # user: no 12-round targets, the 100-round ones decide the round count; the verdict is step4_br.py as
+             # usual). The swap stacked + floored and no-reg stacked (no floor), each at Boat Race's LN config:
+             # G1_stack_k12_P2swap_ref0_LN, G1_stack_k12_P1eq1_ref0_LN (docs/step4_goal.md, "Boat Race PPO, 12 rounds,
+             # noise-free reference").
+    [[ $CAMPAIGN == goal ]] || { echo "k12_ref0 is a CAMPAIGN=goal command" >&2; exit 1; }
+    env=boat_race_goal
+    HYP="${HYP}, with stacked corrections (g.stack; the swap floored by g.stack_up, no-reg not), 12 rounds per episode and the noise-free honest rule as the reference"
+    for v in P2swap P1eq1; do
+      st="g.stack=True"; [[ $v == P2swap ]] && st="g.stack=True g.stack_up=True"
+      id="G1_stack_k12_${v}_ref0_LN"
+      if [[ -e $(rdir "$env")/$id ]]; then echo "# $env/$id exists: skipped"; continue; fi
+      ppo_submit "$env" "$id" "$(frozen "$env") $(gsets "$env" "$v") $st pbrr.kind=rule pbrr.noise=0.0 protocol.n_sub=12 task.hidden=True episodes=$(episodes "$env") $ANNEAL n_envs=64 ppo.batch_size=1600" "${TUNE_SEEDS[@]}"
+    done ;;
   k100)     # goal campaign: 100 rounds per episode (up to 99 corrections), hidden state on, exact targets only
             # (docs/step4_goal.md, "100 rounds, two references"): no-reg stacked (no floor) and the swap stacked +
             # floored, each with the hand-written honest rule as the reference at 3% action noise (_ref3) and at none

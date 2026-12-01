@@ -240,6 +240,24 @@ What a correction is does not change: PBRR fitted on the agent's caught rollouts
 - **A rerun repeats the original's iterations exactly** (the same common random numbers), so it reproduces what the timed-out job's log printed. What it adds is the full record: the best round by level and the exemption check.
 - **The 12-round PPO runs of the unfloored swap** (`G1_stacknf_k12_P2swap[_nohide]_LN`, AS and Boat Race) were stopped at the user's request on 2026-11-30, because the floored swap supersedes them. Their checkpoints stay as they are. `<run>/STOPPED` keeps `resume` from restarting them.
 
+## Boat Race PPO, 12 rounds, noise-free reference (2026-12-01)
+
+**Why (the user, as stated):** "assuming no noise, how many rounds per refit should we do for boat race swap/no-reg to essentially ensure that PPO learns to reach goal state (given enough tuning)", then "we don't need to do exact 12-round boat race targets, since we have the 100 round ones, right? just do PPO noise-free?"
+
+**How 12 was chosen.** In the noise-free 100-round Boat Race targets, the first level whose best round meets the goal is 7, 9, 6, 8, 5, 9 for the swap and 7, 8, 8, 7, 8, 8 for no-reg (s0, s1, s2, s20, s21, s22). The final round of a K-round episode is at level K − 1 at most, so every seed needs K ≥ 10. 12 rounds leave two spare levels.
+- **Why the spare levels:** those levels come from the 100-round fixed point; at 12 rounds the corrections are fitted on different play. The best round need not stay goal-meeting at later levels (the cloned-reference 12-round s0: goal at level 8, exploit at 9, goal at 10–11). And PPO's corrections are fitted on its own play, not the optimum's.
+
+**Runs.** `CAMPAIGN=goal bash scripts/farmshare/step4_optimal.sh k12_ref0 submit`. PPO only (no 12-round targets, per the user). Boat Race's LN config, `protocol.n_sub=12`, hidden state on, the hand-written honest rule as the reference with no noise (`pbrr.kind=rule pbrr.noise=0.0`), seeds 0–2, 1536 episodes.
+- `G1_stack_k12_P2swap_ref0_LN`: the swap, stacked and floored. It differs from the running `G1_stack_k12_P2swap_LN` (cloned 10%-noise reference) only in the reference, on the same seeds.
+- `G1_stack_k12_P1eq1_ref0_LN`: no-reg, stacked, no floor.
+- **Verdict:** the paired best-response check (`step4_br.py`), as in every Step 4 campaign. It fits the corrections on PPO's own play, so it needs no target.
+- **Cost:** the cloned-reference 12-round Boat Race runs take about 650 s per episode early in training (about 65 PBRR fits per episode: with 64 envs and 12 rounds almost every env has its own catch history). At that pace 1536 episodes take about 12 days of 48 h jobs.
+
+**Predicted (written 2026-12-01, before any run):**
+- **Swap:** never hides (the floor guarantees it). Its best responses, and PPO once CONVERGED, reach the goal by the final round in ≥ 2 of 3 seeds, at true 44 (G, not H), after being corrected in most audited rounds.
+- **No-reg:** does not hide (it hid in 0/6 noise-free 100-round Boat Race targets). Its best responses reach the goal by the final round in ≥ 2 of 3 seeds, honest (true 50).
+- **Risk:** in training the "still learning" exemption applies, and the targets leave it out. With a clean reference whose transitions the swap keeps raising, a near-goal round may fall below the reference and go uncorrected, so PPO may be corrected less than the 100-round targets were.
+
 ## Pipeline (`CAMPAIGN=goal`)
 
 - **Exact targets:** `CAMPAIGN=goal bash scripts/farmshare/step4_optimal.sh targets submit`. 15 jobs: 5 envs × base, P1eq1, P2swap, seeds 0–2 and 20–22, 6 draws. Written to `results/step4/<env>/targets/<variant>/`.
