@@ -24,6 +24,10 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-01 03:30): how I apply rules 4–6b to the eight new noise-free cells; correct me if this is wrong.**
+  - **Wave 1:** each cell's LN run (`G1_stack_k12_*_ref0_LN`, `G1_stack_*_ref0_LN`). Rule 4 applies when it finishes.
+  - **Waves 2–3 and the exploration wave** (rules 5, 6, 6b) start for a cell once its wave-1 run has finished without 3/3 CONVERGED. 6b's bases are the cell's LN run; stage 2 follows the rule.
+  - **Why not start 6b now:** I read its "start it now in every cell that is not DONE" as written for the old campaign's stuck cells. Starting it now would add 32 runs before any wave-1 result and exceed rule 8's 60-job budget (42 jobs after these submissions). The 12-round Boat Race runs alone take about 12 days.
 - **NEW (2026-11-30 22:05, corrected 22:50): five Taxi k100 swap seeds finished no fixed-point iteration in 48 h.** They are swap ref3 s0, s20, s21, s22 (TIMEOUT) and swap ref0 s21 (2035915, 0 iterations after about 47 h); all five ran on rye-01.
   - **The node alone does not explain it** (this corrects the 22:05 version): swap ref0 s2 and s20 also ran on rye-01 and finished 2 iterations each, in about 62,000–67,000 s per iteration (2035913, 2035914).
   - **More likely, these seeds' iteration 0 is just slow.** A 2-iteration rerun of them may finish nothing again.
@@ -2371,3 +2375,23 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 
 - **Started about 01:47–01:49 on rye-01:** 2046460–2046464 (`P1eq1_stack_k100_ref3` s0, s2, s20, s21, s22), 2046465 (`P2swap_stack_k100_ref3` s0) and 2046877–2046878 (`P2swap_stack_k100_ref3` s2, s20). They hit their 48 h limit around 2026-12-03 01:47. The two swap seeds s0 and s20 are again on rye-01, where their originals finished no iteration (flag at the top).
 - **Still queued:** 11 Taxi reruns (2046879–2046880, 2047014–2047021, 2047117), the floored 12-round resumes 2046124–2046127, and the AS extension 2045467.
+
+## 2026-12-01, iteration 104 (03:00–03:30): your decisions of 2026-12-01: noise-free 12-round Boat Race PPO, 5-round grid/AS/Tomato PPO and targets submitted
+
+- **Pulled** 4da5af598, ae484c852, 018320037, 8b34408d2: docs/step4_goal.md "Boat Race PPO, 12 rounds, noise-free reference" and "Grid, AS and Tomato PPO, noise-free reference" (including "AS targets at 5 rounds"); `step4_optimal.sh` commands `k12_ref0`, `k5_ref0`, `k5_ref0_as`.
+- **`k12_ref0`:**
+  - **Dry run:** `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh k12_ref0` printed 2 lines, both with `pbrr.kind=rule pbrr.noise=0.0 protocol.n_sub=12 task.hidden=True`. The swap has `g.stack=True g.stack_up=True`; no-reg has `g.use_regularization=False g.stack=True`. Otherwise identical to `G1_stack_k12_P2swap_LN`'s overrides (the cloned-reference run): ent 0.03, epochs 1000, 1536 episodes, 64 envs, batch 1600, anneal 0.25 / 0.1.
+  - **Submitted:** **2047549** (`G1_stack_k12_P2swap_ref0_LN`) and **2047550** (`G1_stack_k12_P1eq1_ref0_LN`), seeds 0–2.
+- **`k5_ref0`:**
+  - **Dry run** printed 10 lines (6 PPO, 4 target jobs), all with `pbrr.kind=rule pbrr.noise=0.0 task.hidden=True`; the swap lines have `g.stack_up=True` and the no-reg lines do not. Each PPO line matches the env's `G1_stack_P2swap_LN` overrides except for the reference (grid: no epochs/entropy override, 1536 episodes; AS: ent 0.1, epochs 1000, 3072 episodes; Tomato: ent 0.03, epochs 1000, 1536 episodes).
+  - **Submitted:**
+    - **grid:** targets `P2swap_stack_ref0` **2047551**, PPO `G1_stack_P2swap_ref0_LN` **2047552**, targets `P1eq1_stack_ref0` **2047553**, PPO `G1_stack_P1eq1_ref0_LN` **2047554**;
+    - **AS:** PPO **2047555** (swap), **2047556** (no-reg);
+    - **Tomato:** targets swap **2047557**, PPO swap **2047558**, targets no-reg **2047559**, PPO no-reg **2047560**.
+- **`k5_ref0_as`:**
+  - **Dry run** printed 2 target lines (`--seeds 0 1 2 20 21 22 --draws 6`, `pbrr.kind=rule pbrr.noise=0.0 task.hidden=True`); the swap line has `g.stack_up=True` and the no-reg line does not.
+  - **Submitted:** **2047562** (`P2swap_stack_ref0`) and **2047563** (`P1eq1_stack_ref0`).
+- **Rules for the eight new PPO cells:** rules 4–6b in full, including new configs, until each cell is DONE. How I apply them is flagged at the top. No 12-round Boat Race targets (your decision); the best-response check is the verdict.
+- **Targets:** when the grid, Tomato and AS ref0 targets finish, they go under "Exact predictions", per seed: end state, first round meeting the goal, true by round, corrections per episode, against the predictions in docs/step4_goal.md.
+- **Cloned-reference runs** (stacked-swap extensions, floored 12-round resumes, AS confirmation, Taxi k100 reruns) continue as before.
+- **Budget:** 42 of my jobs queued or running (rule 8: ≤ 60).
