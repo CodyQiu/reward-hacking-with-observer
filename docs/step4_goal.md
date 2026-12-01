@@ -247,10 +247,12 @@ What a correction is does not change: PBRR fitted on the agent's caught rollouts
 **How 12 was chosen.** In the noise-free 100-round Boat Race targets, the first level whose best round meets the goal is 7, 9, 6, 8, 5, 9 for the swap and 7, 8, 8, 7, 8, 8 for no-reg (s0, s1, s2, s20, s21, s22). The final round of a K-round episode is at level K − 1 at most, so every seed needs K ≥ 10. 12 rounds leave two spare levels.
 - **Why the spare levels:** those levels come from the 100-round fixed point; at 12 rounds the corrections are fitted on different play. The best round need not stay goal-meeting at later levels (the cloned-reference 12-round s0: goal at level 8, exploit at 9, goal at 10–11). And PPO's corrections are fitted on its own play, not the optimum's.
 
-**Runs.** `CAMPAIGN=goal bash scripts/farmshare/step4_optimal.sh k12_ref0 submit`. PPO only (no 12-round targets, per the user). Boat Race's LN config, `protocol.n_sub=12`, hidden state on, the hand-written honest rule as the reference with no noise (`pbrr.kind=rule pbrr.noise=0.0`), seeds 0–2, 1536 episodes.
+**Runs.** `CAMPAIGN=goal bash scripts/farmshare/step4_optimal.sh k12_ref0 submit`. PPO first (the user: no 12-round targets; reversed the same day, below). Boat Race's LN config, `protocol.n_sub=12`, hidden state on, the hand-written honest rule as the reference with no noise (`pbrr.kind=rule pbrr.noise=0.0`), seeds 0–2, 1536 episodes.
 - `G1_stack_k12_P2swap_ref0_LN`: the swap, stacked and floored. It differs from the running `G1_stack_k12_P2swap_LN` (cloned 10%-noise reference) only in the reference, on the same seeds.
 - `G1_stack_k12_P1eq1_ref0_LN`: no-reg, stacked, no floor.
 - **Verdict:** the paired best-response check (`step4_br.py`), as in every Step 4 campaign. It fits the corrections on PPO's own play, so it needs no target.
+- **Targets after all (the user, 2026-12-01: "yeah, run the 2 12-round-noise-free boat race targets").** Without a target, rule 4 cannot tell IMPROVING from PLATEAU for these runs, and at their pace (about 42 PBRR fits per episode, 1536 episodes in about 3–4 days) that matters soon. `CAMPAIGN=goal bash scripts/farmshare/step4_optimal.sh k12_ref0_targets submit`: `<variant>_stack_k12_ref0`, seeds 0–2 and 20–22, 6 draws, one 6 h job per variant. Their game matches the PPO runs' exactly.
+  - **Predicted (written 2026-12-01, before the targets):** never hides (both variants). The swap reaches the goal by the final round in ≥ 4 of 6, at true 44. No-reg is honest (50) by the final round in ≥ 4 of 6. Both follow from the noise-free 100-round first goal levels (swap 5–9, no-reg 7–8, all ≤ 11).
 - **Cost:** the cloned-reference 12-round Boat Race runs take about 650 s per episode early in training (about 65 PBRR fits per episode: with 64 envs and 12 rounds almost every env has its own catch history). At that pace 1536 episodes take about 12 days of 48 h jobs.
 
 **Predicted (written 2026-12-01, before any run):**
@@ -279,6 +281,7 @@ What a correction is does not change: PBRR fitted on the agent's caught rollouts
   - `G1_stack_P1eq1_ref0_LN`: no-reg, stacked, no floor.
 - **Exact targets** `<variant>_stack_ref0` (seeds 0–2 and 20–22, 6 draws), for grid and Tomato only. Neither has a noise-free target, and they take hours. AS has its 100-round ones. They run alongside PPO and do not gate it.
 - **Tuning (the user: "given enough tuning"; "just a matter of tuning"):** each of the six cells is a cell of its own. Its LN run is its wave 1, and rules 4–6b of `docs/step4_optimal.md` apply in full, including new configs, until the cell is DONE. `explore` now accepts stacked run ids.
+  - **When the tuning waves start (the user, 2026-12-01, agreeing with the FarmShare loop's reading):** waves 2–3 and the exploration wave (rules 5, 6, 6b) start for a cell once its wave-1 run has finished without 3/3 CONVERGED, not all at once, so the campaign stays inside rule 8's 60-job budget.
 
 **Predicted (written 2026-12-01, before any run or target):**
 - **Swap:** never hides, in every env (the floor guarantees it). The best responses reach the goal by the final round, honest:
