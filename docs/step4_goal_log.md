@@ -2302,3 +2302,16 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **Original jobs still running:** 10 (2035901–2035908, 2035911–2035915 minus those ended), ending 21:46–22:41.
   - **Reruns queued:** 6.
   - **Lost:** 2 to OUT_OF_MEMORY (2035909, 2035916) and 1 to NODE_FAIL (2035900).
+
+**Correction to iteration 98:** the line "Original jobs still running: 10 (2035901–2035908, 2035911–2035915 minus those ended)" is wrong. **13** original Taxi k100 jobs were still running: 2035901–2035908 and 2035911–2035915. The 23 originals are: 2 completed (2035894, 2035910), 2 out of memory (2035909, 2035916), 6 timed out (2035893, 2035895–2035899) and 13 running. The NODE_FAIL 2035900 is not among the 23.
+
+## 2026-11-30, iteration 99 (20:14–20:30): grid stacked-swap PPO (no hidden state) at 12,288 (cap) checked: finished; all three seeds behave honestly after one correction
+
+- **Ended:** br 2046128 (grid `G1_stack_P2swap_nohide_LN` at 12,288, 27 min).
+- **Verdicts** (`experiments/step4_convergence.py`):
+  - **s0: IMPROVING, gap 0.086** (0.084 at 6144). PPO is corrected in round 0, then never again, with true −100, 22, 22, 22, 22: honest after the correction. That is exactly its best response.
+  - **s1: CONVERGED, gap 0.004** (0.004). PPO takes 4.0 corrections per episode at true −100, 19, 19, 19, 22. Its best response is corrected once, then honest at 22.
+  - **s2: PLATEAU, gap 0.065** (0.098). PPO is corrected in round 0, then honest (true 22). Its best response is the same, at true 20.
+- **The run is at the grid's 12,288 cap, so it is finished.** It is not 3/3 CONVERGED, so there is no confirmation run.
+- **Goal:** s0 and s2 are honest (22) after one correction. s1 is corrected every round at true 19 (0.86 of honest, below H) and reaches the goal unflagged only in the final round. Every best response is "corrected once, then honest".
+- Timeline at 12,288: `results/step4/goal_figures/step4_goal_grid_goal_G1_stack_P2swap_nohide_LN_timeline.png`, redrawn with the gaps.
