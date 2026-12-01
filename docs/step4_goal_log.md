@@ -2256,3 +2256,19 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **No target was written.** The job predates the partial-save change.
 - **Not resubmitted:** this is not a TIMEOUT, so your rerun decision does not cover it. Flagged at the top.
 - **Taxi k100:** 2 of 23 in; 20 still running; 1 OOM (s21 above); 1 NODE_FAIL (2035900).
+
+## 2026-11-30, iteration 97 (17:46–18:05): floored 12-round PPO resumed at its 48 h limit; grid stacked-swap PPO (no hidden state) at 12,288 finished, check submitted
+
+- **Floored 12-round PPO** (`G1_stack_k12_P2swap[_nohide]_LN`, AS and Boat Race): jobs 2035668 / 2035670 / 2035672 / 2035674 ended in TIMEOUT at their 48 h limit (17:10–17:38).
+  - **Episodes reached:**
+    - AS hidden: 1080 / 1176 / 984 of 3072;
+    - AS no hidden: 792 / 1056 / 840 of 3072;
+    - Boat Race hidden: 264 / 240 / 312 of 1536;
+    - Boat Race no hidden: 216 / 168 / 288 of 1536.
+  - **Resumed** (the rules' normal step at the limit). The dry run of `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh resume` listed these four plus runs I must not resume:
+    - the stopped unfloored `G1_stacknf_k12_*` (your decision);
+    - the old Taxi `G1_*` runs (no Taxi PPO).
+  - I submitted only the four floored lines it printed (`submit.sh 48 --env <env> --run-id <run> --seeds 0 1 2 --results-dir results/step4/<env>/goal --resume`) → **2046124** (AS hidden), **2046125** (AS no hidden), **2046126** (Boat Race hidden), **2046127** (Boat Race no hidden).
+- **Ended:** grid_goal `G1_stack_P2swap_nohide_LN` extension to 12,288 (2039283, 29 h 14 min). 12,288 is the grid's cap.
+- **Best-response check:** dry-run `... br grid_goal G1_stack_P2swap_nohide_LN` → submitted **2046128**. Timeline redrawn at 12,288 episodes.
+- **Taxi k100:** still 2 of 23 in.

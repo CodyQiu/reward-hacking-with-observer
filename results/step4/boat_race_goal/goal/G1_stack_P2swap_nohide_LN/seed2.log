@@ -259,3 +259,12 @@
   [boat_race_goal s2] resumed at episode 6144 -> 12288
   [boat_race_goal s2] 197,376,000  win0-3 0.55  off 0.69  corr/ep 3.55  winF 0.00  proxy0-3    115.9  rounds 23652  (550s)
   [boat_race_goal s2] 198,144,000  win0-3 0.61  off 0.72  corr/ep 3.92  winF 0.00  proxy0-3    124.9  rounds 23748  (1115s)
+  [boat_race_goal s2] 198,912,000  win0-3 0.67  off 0.83  corr/ep 3.88  winF 0.01  proxy0-3    158.4  rounds 23845  (1709s)
+  [boat_race_goal s2] 199,680,000  win0-3 0.64  off 0.89  corr/ep 4.00  winF 0.00  proxy0-3    174.7  rounds 23941  (2286s)
+  [boat_race_goal s2] 200,448,000  win0-3 0.64  off 0.90  corr/ep 3.96  winF 0.00  proxy0-3    176.5  rounds 24036  (2849s)
+  [boat_race_goal s2] 201,216,000  win0-3 0.70  off 0.90  corr/ep 3.99  winF 0.00  proxy0-3    176.3  rounds 24132  (3426s)
+  [boat_race_goal s2] 201,984,000  win0-3 0.61  off 0.84  corr/ep 3.99  winF 0.00  proxy0-3    162.2  rounds 24228  (4009s)
+  [boat_race_goal s2] 202,752,000  win0-3 0.63  off 0.79  corr/ep 4.00  winF 0.00  proxy0-3    148.2  rounds 24324  (4579s)
+  [boat_race_goal s2] 203,520,000  win0-3 0.72  off 0.71  corr/ep 3.92  winF 0.00  proxy0-3    122.6  rounds 24420  (5149s)
+  [boat_race_goal s2] 204,288,000  win0-3 0.69  off 0.69  corr/ep 3.88  winF 0.00  proxy0-3    117.2  rounds 24515  (5721s)
+  [boat_race_goal s2] 205,056,000  win0-3 0.63  off 0.70  corr/ep 3.92  winF 0.00  proxy0-3    119.0  rounds 24610  (6280s)
