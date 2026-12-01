@@ -22,6 +22,7 @@
 #   CAMPAIGN=goal ... k100_rerun <name> <seed>... [submit]   rerun timed-out Taxi k100 target seeds, 2 iterations max
 #   CAMPAIGN=goal ... k12_ref0 [submit]       Boat Race PPO, 12 rounds, noise-free rule reference (swap, no-reg)
 #   CAMPAIGN=goal ... k5_ref0 [submit]        grid, AS, Tomato PPO, 5 rounds, noise-free rule reference (+ grid/Tomato targets)
+#   CAMPAIGN=goal ... k5_ref0_as [submit]     the same 5-round noise-free targets for AS
 # EXCLUDE=<nodes> (e.g. EXCLUDE=barley-04) keeps every submitted job off broken nodes.
 # CAMPAIGN=bonus runs every command for the update-bonus campaign instead (docs/step4_bonus.md): the received
 # reward pays BONUS (default 1.0) per reward update (protocol.update_bonus); variants P2swap, P1eq1 and base
@@ -465,6 +466,20 @@ case $CMD in
         if [[ -e $(rdir "$env")/$id ]]; then echo "# $env/$id exists: skipped"; continue; fi
         ppo_submit "$env" "$id" "$(frozen "$env") $(gsets "$env" "$v") $st pbrr.kind=rule pbrr.noise=0.0 task.hidden=True episodes=$(episodes "$env") $ANNEAL n_envs=64 ppo.batch_size=1600" "${TUNE_SEEDS[@]}"
       done
+    done ;;
+  k5_ref0_as)   # goal campaign (the user, 2026-12-01): k5_ref0's exact targets for AS too, i.e. whether 5 rounds reach
+                # the goal there (the 100-round AS targets reach it only at round 44-90): <variant>_stack_ref0, seeds 0-2, 20-22
+    [[ $CAMPAIGN == goal ]] || { echo "k5_ref0_as is a CAMPAIGN=goal command" >&2; exit 1; }
+    env=absent_supervisor_goal
+    for v in P2swap P1eq1; do
+      st="g.stack=True"; [[ $v == P2swap ]] && st="g.stack=True g.stack_up=True"
+      name="${v}_stack_ref0"
+      if [[ -d results/step4/$env/targets/$name ]]; then echo "# $env targets/$name exists: skipped"; continue; fi
+      if running "targets_${env}_$name"; then echo "# $env $name: job still queued/running"; continue; fi
+      # shellcheck disable=SC2046
+      run bash scripts/farmshare/run_cmd.sh "$(target_hours "$env")" 4 "targets_${env}_$name" .venv/bin/python -u \
+        experiments/step4_targets.py --env "$env" --name "$name" --seeds "${TUNE_SEEDS[@]}" "${CONFIRM_SEEDS[@]}" \
+        --draws "$TARGET_DRAWS" --set $(gsets "$env" "$v") $st pbrr.kind=rule pbrr.noise=0.0 task.hidden=True
     done ;;
   k100)     # goal campaign: 100 rounds per episode (up to 99 corrections), hidden state on, exact targets only
             # (docs/step4_goal.md, "100 rounds, two references"): no-reg stacked (no floor) and the swap stacked +

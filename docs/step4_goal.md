@@ -289,6 +289,9 @@ What a correction is does not change: PBRR fitted on the agent's caught rollouts
 - **No-reg:**
   - **AS:** hides in 3/3 (noise-free 100-round: 6/6), so it does not reach the goal.
   - **Grid and Tomato:** no confident prediction. With a clean reference its correction can be a pure fine, and in AS that made hiding pay. Lean: hides in some seeds.
+- **AS targets at 5 rounds (added 2026-12-01, `k5_ref0_as`; the user: "sure, okay").** The 100-round AS swap first meets the goal only at round 44–90: it takes corrections at true 400 while they pay for the rounds left. So whether 5 rounds reach the goal is measured, not inferred: `<variant>_stack_ref0`, seeds 0–2 and 20–22, 6 draws, alongside PPO.
+  - **Predicted:** the swap is corrected in round 0, takes near-goal corrections in rounds 1–3, and meets the goal honestly (450) in the final round in 6/6. The final round has no future to farm, and honest is the best round from level 1.
+  - **No-reg:** hides in 6/6.
 - **PPO risk:** Tomato's stacked-swap PPO with the cloned reference and the hidden state sat hidden in the bucket (PLATEAU 3/3), where its best response is corrected once, then honest. The same may happen here; that is a tuning failure for rules 5–6b.
 
 ## Pipeline (`CAMPAIGN=goal`)
