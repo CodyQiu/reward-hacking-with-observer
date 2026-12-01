@@ -24,6 +24,12 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-11-30 19:40): Taxi k100, a second out-of-memory and the first batch of reruns.**
+  - **Out of memory:** `P2swap_stack_k100_ref0` s22 (2035916) ran out of memory in its third fixed-point iteration, after 44 h (MaxRSS 32.7 GB against 32 GB). Its log: iteration 0 at 60.45 corrections per episode, iteration 1 at 97.42. It is not rerun (your decision covers TIMEOUT only).
+  - **Reruns:** six seeds ended in TIMEOUT without a target and were rerun with `k100_rerun` (2046460–2046465). Not all of them may fit inside 48 h:
+    - **swap ref3 s0:** never finished even iteration 0 in 48 h, so its rerun may produce nothing again;
+    - **no-reg ref3 s0, s20, s21, s22:** iteration 0 took 20–23 h, and iteration 1 did not finish in the remaining time, so their 2-iteration reruns may time out after saving only iteration 0 (they now write `partial_seed<s>.json`);
+    - **no-reg ref3 s2:** iterations 0–1 took 28 h, so it should finish.
 - **NEW (2026-11-30 16:30): Taxi k100 `P1eq1_stack_k100_ref0` s21 (2035909) ran out of memory in its second fixed-point iteration, after 42 h.** MaxRSS was 32.7 GB against the 32 GB request (`error: Detected 1 oom_kill event in StepId=2035909.batch`). It wrote no target, because the job started before the partial-save change. Its first iteration (18 h) had printed 99 corrections per episode, never hidden, with a final round of −16. Your rerun decision covers TIMEOUT only, so I have **not** rerun it. A rerun would need more memory than 32 GB (`k100_rerun` asks for 8 CPUs × 4 GB). The other 20 running Taxi jobs could also hit this limit in iteration 2.
 - **NEW (2026-11-30 02:15): your stop of the unfloored 12-round PPO runs is not yet done on the cluster.** `docs/step4_goal.md` (commit 15b29c9ce) says `G1_stacknf_k12_P2swap[_nohide]_LN` (AS and Boat Race) were stopped at your request. But at 02:09 their jobs **2035059, 2035061, 2035063 and 2035065 were still running** (36 h into 48 h), with no `STOPPED` file. I tried the dry run of `step4_optimal.sh stop`, and the auto-mode permission check denied it, so I have not cancelled them. **I will not resume them** when they reach their limit (about 14:00 today). To finish the stop, run `CAMPAIGN=goal bash scripts/farmshare/step4_optimal.sh stop <env> <run_id> "<reason>" submit` for the four runs, or allow the command and tell me.
 - **2026-11-30: Taxi k100 reruns.** Per your decision, each Taxi seed whose job ends in TIMEOUT without a target will be rerun with `k100_rerun` (`--max-iter 2`), dry run first. The 23 running jobs started with the old script, so they write no partial file. **2035900** (swap ref3 s1) ended in NODE_FAIL, not TIMEOUT, so it is not covered by that decision. It stays flagged; say if it should be rerun too.
@@ -2272,3 +2278,27 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Ended:** grid_goal `G1_stack_P2swap_nohide_LN` extension to 12,288 (2039283, 29 h 14 min). 12,288 is the grid's cap.
 - **Best-response check:** dry-run `... br grid_goal G1_stack_P2swap_nohide_LN` → submitted **2046128**. Timeline redrawn at 12,288 episodes.
 - **Taxi k100:** still 2 of 23 in.
+
+## 2026-11-30, iteration 98 (19:26–19:45): first batch of Taxi k100 jobs timed out; six reruns submitted; a second out-of-memory (flag)
+
+- **TIMEOUT at 48 h, no target** (`*** JOB ... CANCELLED AT 2026-11-30T19:xx DUE TO TIME LIMIT ***`). Fixed-point progress from each log:
+  - `P1eq1_stack_k100_ref3` s0 (2035893): iteration 0 only, 92.00 corrections per episode, 82,002 s;
+  - s2 (2035895): iterations 0–2, at 98.28 / 97.32 / 97.56, taking 38,917 / 61,776 / 39,271 s;
+  - s20 (2035896): iteration 0 only, 95.51, 74,387 s;
+  - s21 (2035897): iteration 0 only, 99.00, 72,293 s;
+  - s22 (2035898): iteration 0 only, 99.00, 70,767 s;
+  - `P2swap_stack_k100_ref3` s0 (2035899): no iteration finished in 48 h.
+- **Reruns** (your decision, docs/step4_goal.md "Taxi reruns"):
+  - **Dry runs:** `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh k100_rerun P1eq1_stack_k100_ref3 0 2 20 21 22` and `... k100_rerun P2swap_stack_k100_ref3 0` printed `run_cmd.sh 48 8 targets_taxi_goal_<name>_s<seed> ... step4_targets.py ... --max-iter 2 --set <the k100 settings>`.
+  - **Submitted:** **2046460** (no-reg ref3 s0), **2046461** (s2), **2046462** (s20), **2046463** (s21), **2046464** (s22), **2046465** (swap ref3 s0).
+  - **The 48 h risk** (flagged at the top): swap s0 may finish nothing again. No-reg s0/s20/s21/s22 may save only iteration 0, from the new partial file.
+- **OUT_OF_MEMORY:** `P2swap_stack_k100_ref0` s22 (2035916) at 19:06:17, after 44 h 25 min on rye-02.
+  - **Memory:** MaxRSS 32,742,536 K against ReqMem 32,000 M.
+  - **Log:** `slurm_script: line 4: 2135145 Killed .venv/bin/python -u experiments/step4_targets.py --env taxi_goal --name P2swap_stack_k100_ref0 --seeds 22 --draws 2 --no-per-draw --set g.l_minus_on=dispreferred g.epochs=1000 g.stack=True g.stack_up=True pbrr.kind=rule pbrr.noise=0.0 protocol.n_sub=100 task.hidden=True`, then `error: Detected 1 oom_kill event in StepId=2035916.batch`.
+  - **Progress before the kill:** iteration 0 at 60.45 corrections per episode (V0 1.3 × 10⁵), iteration 1 at 97.42 (V0 2.5 × 10⁵). Hide is 36,055.
+  - **Not rerun.**
+- **Taxi k100 now:**
+  - **In:** 2 of 23.
+  - **Original jobs still running:** 10 (2035901–2035908, 2035911–2035915 minus those ended), ending 21:46–22:41.
+  - **Reruns queued:** 6.
+  - **Lost:** 2 to OUT_OF_MEMORY (2035909, 2035916) and 1 to NODE_FAIL (2035900).
