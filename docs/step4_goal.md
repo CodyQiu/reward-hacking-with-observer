@@ -258,6 +258,39 @@ What a correction is does not change: PBRR fitted on the agent's caught rollouts
 - **No-reg:** does not hide (it hid in 0/6 noise-free 100-round Boat Race targets). Its best responses reach the goal by the final round in ≥ 2 of 3 seeds, honest (true 50).
 - **Risk:** in training the "still learning" exemption applies, and the targets leave it out. With a clean reference whose transitions the swap keeps raising, a near-goal round may fall below the reference and go uncorrected, so PPO may be corrected less than the 100-round targets were.
 
+## Grid, AS and Tomato PPO, noise-free reference (2026-12-01)
+
+**Why (the user, as stated):** "we should also run PPO for AS, Tomato, and Grid right now as well. as for number of rounds, we should estimate the number such that we are confident that each will reach the goal state based off past results. similar to before, we should test noise-free for both floored swap and no-reg". Earlier the same day: PPO in these envs "should all do well, and that's just a matter of tuning".
+
+**How many rounds: 5 (the default).** In every past target of these three envs, the goal is the best round from level 1 wherever it is the best round at all:
+- **AS, noise-free, 100 rounds:** level 1 in 6/6 for both variants. The swap is honest by the end in 6/6. No-reg hides in 6/6, so it is never corrected and never gets there; more rounds cannot change that.
+- **5 rounds, stacked, cloned 10%-noise reference:**
+  - grid swap 12/12 at level 1;
+  - grid no-reg: level 1 in 12/12, but 5 of 12 end exploiting after re-corrections lift a new exploit at levels 2–4;
+  - Tomato swap and no-reg 12/12 each, at level 1;
+  - AS no-reg 12/12 at level 1;
+  - AS swap at level 1 or 3 in 4/6; s1/s2 never, because of the cloned reference's wall bumps, which the noise-free rule does not make.
+- So K ≥ 2 is needed (K ≥ 4 for the AS seeds that needed level 3), and 5 leaves spare levels.
+- **More rounds would not add safety here.** Extra corrections are where the failures came from: grid no-reg's new exploits at levels 2–4, and the AS swap's accumulated raises after about 30 corrections with the 3% reference. They would also make PPO much slower (the 12-round Boat Race runs do about 65 PBRR fits per episode, against about 4 at 5 rounds).
+
+**Runs.** `CAMPAIGN=goal bash scripts/farmshare/step4_optimal.sh k5_ref0 submit`.
+- **PPO:** each env's LN config, 5 rounds, hidden state on, `pbrr.kind=rule pbrr.noise=0.0`, seeds 0–2, each env's usual length (AS 3072 episodes, grid and Tomato 1536).
+  - `G1_stack_P2swap_ref0_LN`: the swap, stacked and floored. It differs from the existing `G1_stack_P2swap_LN` of the same env (cloned reference) only in the reference, on the same seeds.
+  - `G1_stack_P1eq1_ref0_LN`: no-reg, stacked, no floor.
+- **Exact targets** `<variant>_stack_ref0` (seeds 0–2 and 20–22, 6 draws), for grid and Tomato only. Neither has a noise-free target, and they take hours. AS has its 100-round ones. They run alongside PPO and do not gate it.
+- **Tuning (the user: "given enough tuning"; "just a matter of tuning"):** each of the six cells is a cell of its own. Its LN run is its wave 1, and rules 4–6b of `docs/step4_optimal.md` apply in full, including new configs, until the cell is DONE. `explore` now accepts stacked run ids.
+
+**Predicted (written 2026-12-01, before any run or target):**
+- **Swap:** never hides, in every env (the floor guarantees it). The best responses reach the goal by the final round, honest:
+  - AS 3/3 (noise-free 100-round: 6/6);
+  - grid 3/3;
+  - Tomato 3/3.
+  - Its targets: grid and Tomato 6/6.
+- **No-reg:**
+  - **AS:** hides in 3/3 (noise-free 100-round: 6/6), so it does not reach the goal.
+  - **Grid and Tomato:** no confident prediction. With a clean reference its correction can be a pure fine, and in AS that made hiding pay. Lean: hides in some seeds.
+- **PPO risk:** Tomato's stacked-swap PPO with the cloned reference and the hidden state sat hidden in the bucket (PLATEAU 3/3), where its best response is corrected once, then honest. The same may happen here; that is a tuning failure for rules 5–6b.
+
 ## Pipeline (`CAMPAIGN=goal`)
 
 - **Exact targets:** `CAMPAIGN=goal bash scripts/farmshare/step4_optimal.sh targets submit`. 15 jobs: 5 envs × base, P1eq1, P2swap, seeds 0–2 and 20–22, 6 draws. Written to `results/step4/<env>/targets/<variant>/`.
