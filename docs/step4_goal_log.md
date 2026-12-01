@@ -24,6 +24,10 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-11-30 22:05): Taxi k100 swap jobs on rye-01 never finish a fixed-point iteration.** Five Taxi `P2swap` jobs ran on rye-01, and none finished even iteration 0 in 48 h: swap ref3 s0, s20, s21, s22 (TIMEOUT) and swap ref0 s21 (2035915, still running, 0 iterations after about 47 h).
+  - **Elsewhere:** the same swap targets take about 46,000–56,000 s per iteration on rye-02 (2035901, 2035916).
+  - **Not the node alone:** no-reg jobs on rye-01 finish an iteration in about 62,000–67,000 s.
+  - **Reruns:** they go wherever Slurm puts them, because EXCLUDE stays `barley-04,wheat-06` (your setting). Adding rye-01 to EXCLUDE for the Taxi reruns is your call.
 - **NEW (2026-11-30 19:40): Taxi k100, a second out-of-memory and the first batch of reruns.**
   - **Out of memory:** `P2swap_stack_k100_ref0` s22 (2035916) ran out of memory in its third fixed-point iteration, after 44 h (MaxRSS 32.7 GB against 32 GB). Its log: iteration 0 at 60.45 corrections per episode, iteration 1 at 97.42. It is not rerun (your decision covers TIMEOUT only).
   - **Reruns:** six seeds ended in TIMEOUT without a target and were rerun with `k100_rerun` (2046460–2046465). Not all of them may fit inside 48 h:
@@ -2315,3 +2319,19 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **The run is at the grid's 12,288 cap, so it is finished.** It is not 3/3 CONVERGED, so there is no confirmation run.
 - **Goal:** s0 and s2 are honest (22) after one correction. s1 is corrected every round at true 19 (0.86 of honest, below H) and reaches the goal unflagged only in the final round. Every best response is "corrected once, then honest".
 - Timeline at 12,288: `results/step4/goal_figures/step4_goal_grid_goal_G1_stack_P2swap_nohide_LN_timeline.png`, redrawn with the gaps.
+
+## 2026-11-30, iteration 100 (21:51–22:10): four more Taxi k100 jobs timed out; reruns submitted; rye-01 pattern (flag)
+
+- **TIMEOUT at 48 h, no target** (`*** JOB ... CANCELLED AT 2026-11-30T21:4x/21:50 DUE TO TIME LIMIT ***`):
+  - `P2swap_stack_k100_ref3` s2 (2035901, rye-02): iterations 0–2 at 82.76 / 96.37 / 98.84 corrections per episode, taking 45,956 / 46,274 / 55,718 s;
+  - s20 (2035902), s21 (2035903) and s22 (2035904), all on rye-01: no iteration finished.
+- **Reruns:** dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh k100_rerun P2swap_stack_k100_ref3 2 20 21 22` printed the four `run_cmd.sh 48 8 ... --max-iter 2` jobs → submitted **2046877** (s2), **2046878** (s20), **2046879** (s21), **2046880** (s22).
+- **Node pattern** (flagged at the top), from each job's iteration lines:
+  - Every swap job on rye-01 has finished no iteration: 2035899, 2035902–2035904, and the still-running 2035915.
+  - No-reg jobs on rye-01 take about 62,000–67,000 s per iteration (2035908, 2035909, 2035913, 2035914).
+  - Swap jobs on rye-02 take about 46,000–56,000 s (2035901, 2035916).
+- **Taxi k100 now:**
+  - **In:** 2 of 23.
+  - **Originals still running:** 9 (2035905–2035908, 2035911–2035915).
+  - **Reruns queued:** 10 (2046460–2046465, 2046877–2046880).
+  - **Lost:** 2 to OUT_OF_MEMORY (2035909, 2035916) and 1 to NODE_FAIL (2035900).
