@@ -2395,3 +2395,10 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Targets:** when the grid, Tomato and AS ref0 targets finish, they go under "Exact predictions", per seed: end state, first round meeting the goal, true by round, corrections per episode, against the predictions in docs/step4_goal.md.
 - **Cloned-reference runs** (stacked-swap extensions, floored 12-round resumes, AS confirmation, Taxi k100 reruns) continue as before.
 - **Budget:** 42 of my jobs queued or running (rule 8: ≤ 60).
+
+## 2026-12-01, iteration 105 (07:55–08:15): Tomato noise-free stacked-swap PPO (wave 1) finished; it hides; check submitted
+
+- **Ended:** tomato_goal `G1_stack_P2swap_ref0_LN` (2047558, COMPLETED in 1 h 56 min; seeds 3,647 / 3,515 / 4,815 s). PBRR rounds over the whole run: 89 / 42 / 429, against tens of thousands in the cloned-reference stacked runs.
+- **Behaviour** (timeline `results/step4/goal_figures/step4_goal_tomato_goal_G1_stack_P2swap_ref0_LN_timeline.png`; training log): from about episode 7 on, the received return sits on the "best uncorrected round (exploit, then hidden)" line (about 588 per round), with true return about 45. In the last log lines corrections per episode are 0.00. **So PPO exploits and ends the round in the hidden state (the bucket), uncorrected.** This is the PPO risk docs/step4_goal.md names for this cell; the cloned-reference stacked swap PPO also sat hidden (PLATEAU 3/3).
+- **Best-response check:** dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh br tomato_goal G1_stack_P2swap_ref0_LN` printed the `step4_br.py ... --finished-only --draws 12` job → submitted **2048110**.
+- **Next, by the rules:** rule 4 on the verdicts (extend if IMPROVING, confirm if 3/3 CONVERGED). If not 3/3 CONVERGED, the cell's waves 2–3 and the exploration wave 6b start on this run as the base (my reading, flagged at the top).
