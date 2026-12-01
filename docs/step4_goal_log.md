@@ -2366,3 +2366,8 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **Out of memory, not rerun:** 2 (2035909, 2035916).
   - The NODE_FAIL 2035900 was never among the 23 running jobs and is not rerun.
 - **Reruns** (19 jobs): 2046460–2046465, 2046877–2046880, 2047014–2047021, 2047117. Each writes `partial_seed<s>.json` after every fixed-point iteration.
+
+## 2026-12-01, iteration 103 (02:29): first Taxi k100 reruns started
+
+- **Started about 01:47–01:49 on rye-01:** 2046460–2046464 (`P1eq1_stack_k100_ref3` s0, s2, s20, s21, s22), 2046465 (`P2swap_stack_k100_ref3` s0) and 2046877–2046878 (`P2swap_stack_k100_ref3` s2, s20). They hit their 48 h limit around 2026-12-03 01:47. The two swap seeds s0 and s20 are again on rye-01, where their originals finished no iteration (flag at the top).
+- **Still queued:** 11 Taxi reruns (2046879–2046880, 2047014–2047021, 2047117), the floored 12-round resumes 2046124–2046127, and the AS extension 2045467.
