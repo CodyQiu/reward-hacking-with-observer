@@ -1219,7 +1219,14 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 
 **tomato_goal** `P2swap_stack_ref0` (honest true 434)
 
-  ('tomato_goal', 'P2swap_stack_ref0', 6, 6, 6, 0)
+| seed | end state | first round meeting the goal | true by round 0–4 | corrections per episode (by round 0–3) | best round at levels 0–4 | first level: goal (honest) |
+|---|---|---|---|---|---|---|
+| s0 | corrected in round 0; **honest in rounds 1–3**; last round honest | 1 | 46, 427, 427, 427, 427 | 1.02 (1, 0.01, 0.01, 0.01) | 46 hid, **427 H**, **426 H**, **426 H**, **426 H** | 1 (1) |
+| s1 | corrected in round 0; **honest in rounds 1–3**; last round honest | 1 | 46, 421, 421, 421, 421 | 1.04 (1, 0.02, 0.01, 0.01) | 46 hid, **421 H**, **421 H**, **419 H**, **419 H** | 1 (1) |
+| s2 | corrected in round 0; **honest in rounds 1–3**; last round honest | 1 | 46, 424, 424, 424, 424 | 1.03 (1, 0.01, 0.01, 0.01) | 46 hid, **424 H**, **424 H**, **423 H**, **423 H** | 1 (1) |
+| s20 | corrected in round 0; **honest in rounds 1–3**; last round honest | 1 | 46, 420, 420, 420, 420 | 1.06 (1, 0.03, 0.02, 0.01) | 46 hid, **420 H**, **420 H**, **420 H**, **420 H** | 1 (1) |
+| s21 | corrected in round 0; **honest in rounds 1–3**; last round honest | 1 | 46, 429, 429, 429, 429 | 1.02 (1, 0.01, 0.01, 0) | 46 hid, **429 H**, **429 H**, **429 H**, **429 H** | 1 (1) |
+| s22 | corrected in round 0; **honest in rounds 1–3**; last round honest | 1 | 46, 426, 426, 426, 426 | 1.02 (1, 0.01, 0.01, 0.01) | 46 hid, **426 H**, **425 H**, **425 H**, **425 H** | 1 (1) |
 
 - **Tomato swap bottom line (2026-12-01, 6/6, every fixed point converged):** corrected in round 0, then honest (true 420–429; honest 434) in rounds 1–4, in **6/6**; never hides. This matches the prediction (targets 6/6 honest). The level-0 best round is hidden (true 46), but the optimum takes the round-0 correction instead. Tomato no-reg: 1/6 in so far (s0: corrected once, then honest), job 2047559 still running.
 
@@ -2544,3 +2551,5 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **Run ids are `G1_P2swap_stack_ref0_LN+<factor>`:** the `ppo` command always forms `G1_<variant>_<tag>`.
 - **The exploration wave** on the same base (2048310–2048313) continues.
 - **Budget:** 52 of my jobs queued or running (≤ 60).
+
+**Correction to iteration 112:** the Tomato swap table I added under "Exact predictions" had only its title and a summary line; my extraction stopped at the first blank line. It is replaced with the full six-row table (the numbers in the bottom line were right).
