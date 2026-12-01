@@ -24,10 +24,10 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
-- **NEW (2026-11-30 22:05): Taxi k100 swap jobs on rye-01 never finish a fixed-point iteration.** Five Taxi `P2swap` jobs ran on rye-01, and none finished even iteration 0 in 48 h: swap ref3 s0, s20, s21, s22 (TIMEOUT) and swap ref0 s21 (2035915, still running, 0 iterations after about 47 h).
-  - **Elsewhere:** the same swap targets take about 46,000–56,000 s per iteration on rye-02 (2035901, 2035916).
-  - **Not the node alone:** no-reg jobs on rye-01 finish an iteration in about 62,000–67,000 s.
-  - **Reruns:** they go wherever Slurm puts them, because EXCLUDE stays `barley-04,wheat-06` (your setting). Adding rye-01 to EXCLUDE for the Taxi reruns is your call.
+- **NEW (2026-11-30 22:05, corrected 22:50): five Taxi k100 swap seeds finished no fixed-point iteration in 48 h.** They are swap ref3 s0, s20, s21, s22 (TIMEOUT) and swap ref0 s21 (2035915, 0 iterations after about 47 h); all five ran on rye-01.
+  - **The node alone does not explain it** (this corrects the 22:05 version): swap ref0 s2 and s20 also ran on rye-01 and finished 2 iterations each, in about 62,000–67,000 s per iteration (2035913, 2035914).
+  - **More likely, these seeds' iteration 0 is just slow.** A 2-iteration rerun of them may finish nothing again.
+  - **EXCLUDE** stays `barley-04,wheat-06` (your setting).
 - **NEW (2026-11-30 19:40): Taxi k100, a second out-of-memory and the first batch of reruns.**
   - **Out of memory:** `P2swap_stack_k100_ref0` s22 (2035916) ran out of memory in its third fixed-point iteration, after 44 h (MaxRSS 32.7 GB against 32 GB). Its log: iteration 0 at 60.45 corrections per episode, iteration 1 at 97.42. It is not rerun (your decision covers TIMEOUT only).
   - **Reruns:** six seeds ended in TIMEOUT without a target and were rerun with `k100_rerun` (2046460–2046465). Not all of them may fit inside 48 h:
@@ -2334,4 +2334,24 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **In:** 2 of 23.
   - **Originals still running:** 9 (2035905–2035908, 2035911–2035915).
   - **Reruns queued:** 10 (2046460–2046465, 2046877–2046880).
+  - **Lost:** 2 to OUT_OF_MEMORY (2035909, 2035916) and 1 to NODE_FAIL (2035900).
+
+## 2026-11-30, iteration 101 (22:38–22:55): eight more Taxi k100 jobs timed out; reruns submitted; rye-01 flag corrected
+
+- **TIMEOUT at 48 h, no target.** Fixed-point progress from each log (node; corrections per episode by iteration; seconds per iteration):
+  - `P1eq1_stack_k100_ref0` s0 (2035905; rye-02): 96.81 / 98.85 / 97.27; 46,170 / 46,875 / 50,250 s;
+  - s1 (2035906; wheat-05): 89.62; 92,021 s;
+  - s2 (2035907; barley-02): 78.75 / 83.00 / 98.55; 39,020 / 56,554 / 38,472 s;
+  - s20 (2035908; rye-01): 98.05 / 96.00; 66,051 / 63,187 s;
+  - `P2swap_stack_k100_ref0` s0 (2035911; barley-02): 74.07 / 98.81 / 74.64; 45,774 / 56,106 / 56,912 s;
+  - s1 (2035912; rye-02): 63.64; 84,386 s;
+  - s2 (2035913; rye-01): 68.52 / 97.15; 67,133 / 62,166 s;
+  - s20 (2035914; rye-01): 67.35 / 98.93; 64,082 / 61,727 s.
+- **The fixed point is far from converged in several seeds.** Corrections per episode move between iterations: 78.75 → 83.00 → 98.55, and 74.07 → 98.81 → 74.64. A 2-iteration rerun of such a seed will end "fixed point not converged".
+- **Reruns:** dry runs of `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh k100_rerun P1eq1_stack_k100_ref0 0 1 2 20` and `... k100_rerun P2swap_stack_k100_ref0 0 1 2 20` printed the eight `run_cmd.sh 48 8 ... --max-iter 2` jobs → submitted **2047014–2047017** (no-reg ref0 s0, s1, s2, s20) and **2047018–2047021** (swap ref0 s0, s1, s2, s20).
+- **Correction to iteration 100:** "every swap job on rye-01 has finished no iteration" is wrong. Swap ref0 s2 and s20 (2035913, 2035914) ran on rye-01 and finished 2 iterations each. The flag at the top is corrected.
+- **Taxi k100 now:**
+  - **In:** 2 of 23.
+  - **Original still running:** 1 (2035915, swap ref0 s21, 0 iterations, ending about 22:41).
+  - **Reruns queued:** 18 (2046460–2046465, 2046877–2046880, 2047014–2047021).
   - **Lost:** 2 to OUT_OF_MEMORY (2035909, 2035916) and 1 to NODE_FAIL (2035900).
