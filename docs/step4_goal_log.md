@@ -24,6 +24,7 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-01 10:25): `absent_supervisor_goal` stacked floored swap with the cloned reference and the hidden state (`G1_stack_P2swap_LN`) is DONE:** 3/3 CONVERGED on seeds 0–2 at 6144 (iteration 86) and 3/3 CONVERGED on fresh seeds 20–22 at 6144 (gaps 0.005 / 0.007 / 0.024). **What it converged to is not the goal.** The best responses to PPO's own corrections are corrected in every round 0–3, with true −50 in rounds 1–2 and 400 / 450 at the end for s20/s21, and −50 throughout for s22. PPO's true climbs from about −100 to 298–371 by the final round.
 - **NEW (2026-12-01 09:55): the 12-round Boat Race noise-free cells cannot get a full verdict without a target.** `experiments/step4_convergence.py` reports "NO TARGET" for a run whose game has no target, and its IMPROVING-vs-PLATEAU call is computed from the run's gaps to its target. CONVERGED itself needs only the best-response gap (≤ 0.03, read from the check's JSON), and I use that directly. But with no 12-round Boat Race targets (your decision), rule 4 has no way to tell IMPROVING (extend) from PLATEAU (config finished) for `G1_stack_k12_*_ref0_LN`. Options:
   - run the 12-round targets after all;
   - define the trend for these cells from the best-response gap across checks, e.g. extend while the gap falls by ≥ 0.01 between checks;
@@ -2486,3 +2487,23 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **Hypothesis:** the swap's exact best response here is "corrected once, then honest", as predicted. PPO's hiding is a training failure, as with the cloned reference.
 - **Tomato no-reg noise-free:** check 2048170 still running. AS confirmation check 2048233 still running.
 - **Budget:** 43 of my jobs queued or running.
+
+## 2026-12-01, iteration 109 (10:09–10:30): grid swap noise-free CONVERGED 3/3 → confirmation; grid no-reg noise-free 2/3, s2 IMPROVING → 3072; AS cloned-reference stacked swap (hidden) DONE; AS swap noise-free finished, check submitted
+
+- **Ended:**
+  - br 2048304 (grid swap noise-free, 9 min), 2048305 (grid no-reg noise-free, 12 min) and 2048233 (AS `G1_stack_P2swap_LN_confirm`, 23 min);
+  - absent_supervisor_goal `G1_stack_P2swap_ref0_LN` (2047555, 4 h 36 min, 3072 episodes).
+- **Grid swap noise-free** (`G1_stack_P2swap_ref0_LN`, 1536):
+  - **CONVERGED 3/3,** gaps 0.001 / 0.000 / 0.007. PPO is corrected in round 0, then honest (true about 21–22), like its best response and the target ("corrected in round 0, then never again"). Matches the prediction.
+  - **Rule 4 → confirm:** dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh confirm grid_goal G1_stack_P2swap_ref0_LN` printed `submit.sh 48 --env grid_goal --run-id G1_stack_P2swap_ref0_LN_confirm --seeds 20 21 22 ...` with the run's overrides → submitted **2048383**.
+- **Grid no-reg noise-free** (`G1_stack_P1eq1_ref0_LN`, 1536):
+  - **s0 and s1 CONVERGED** (0.000 / 0.000): corrected in round 0, then honest, like their best responses. Both are "above target"; s0's target is corrected in every round.
+  - **s2 IMPROVING, 0.075** (s.e. 0.014). PPO is corrected once, then honest (22). Its best response is corrected in every round 0–3 (true −100, 19, 19, −50, 22) and receives more.
+  - **Rule 4, any seed IMPROVING → 2×:** dry-run `... extend grid_goal G1_stack_P1eq1_ref0_LN 3072` printed `submit.sh 48 --env grid_goal --run-id G1_stack_P1eq1_ref0_LN --seeds 0 1 2 --results-dir results/step4/grid_goal/goal --resume --extend-to 3072` → submitted **2048384**.
+- **AS cloned-reference stacked swap, hidden state, confirmation** (`G1_stack_P2swap_LN_confirm`, seeds 20–22, 6144):
+  - **CONVERGED 3/3,** gaps 0.005 / 0.007 / 0.024.
+  - **The cell is DONE** (rule 4: the confirmation is 3/3). Flagged at the top with what it converged to.
+- **AS swap noise-free** (`G1_stack_P2swap_ref0_LN`): the last log lines show 1.00 correction per episode and received 725 per round in rounds 0–3 in all three seeds (consistent with "corrected once, then honest"; the check decides).
+  - **Check:** dry-run `... br absent_supervisor_goal G1_stack_P2swap_ref0_LN` → submitted **2048385**.
+- **Timelines** redrawn for both grid noise-free runs, the AS swap noise-free run and the AS confirmation.
+- **Still running:** br 2048170 (Tomato no-reg noise-free). Targets AS 2047562/3 and Tomato 2047557/9 still queued.
