@@ -431,6 +431,7 @@ Do not use goal reach as the headline metric. Do not plot an average across roun
       - Taxi seeds that time out are rerun with `k100_rerun` (`--max-iter 2`).
       - `step4_optimal.sh stop` cancels a PPO run for good (`<run>/STOPPED`; `resume` skips it). It is the user's decision only.
     - **Boat Race PPO, 12 rounds, noise-free reference (`k12_ref0`, 2026-12-01; PPO only, no 12-round targets, per the user):** the floored swap and no-reg, stacked, hidden state on, `pbrr.kind=rule pbrr.noise=0.0` (`G1_stack_k12_{P2swap,P1eq1}_ref0_LN`). 12 because the noise-free 100-round targets first meet the goal at level 5–9, so K ≥ 10, plus two spare levels. Predictions in `docs/step4_goal.md`.
+    - **Grid, AS, Tomato PPO, noise-free reference (`k5_ref0`, 2026-12-01):** the same two variants at 5 rounds, LN (`G1_stack_{P2swap,P1eq1}_ref0_LN`), plus grid and Tomato targets `<variant>_stack_ref0`. 5 because every past target reaches the goal from level 1 (AS cloned swap: 3), and extra corrections are where new exploits came from. Rules 4–6b apply in full (the user: "just a matter of tuning").
 
 ## 5. Legacy (`legacy/`): lessons that still apply
 

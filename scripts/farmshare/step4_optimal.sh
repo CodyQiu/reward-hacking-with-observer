@@ -21,6 +21,7 @@
 #                                                    writes <run>/STOPPED, which resume skips
 #   CAMPAIGN=goal ... k100_rerun <name> <seed>... [submit]   rerun timed-out Taxi k100 target seeds, 2 iterations max
 #   CAMPAIGN=goal ... k12_ref0 [submit]       Boat Race PPO, 12 rounds, noise-free rule reference (swap, no-reg)
+#   CAMPAIGN=goal ... k5_ref0 [submit]        grid, AS, Tomato PPO, 5 rounds, noise-free rule reference (+ grid/Tomato targets)
 # EXCLUDE=<nodes> (e.g. EXCLUDE=barley-04) keeps every submitted job off broken nodes.
 # CAMPAIGN=bonus runs every command for the update-bonus campaign instead (docs/step4_bonus.md): the received
 # reward pays BONUS (default 1.0) per reward update (protocol.update_bonus); variants P2swap, P1eq1 and base
@@ -275,7 +276,8 @@ case $CMD in
   explore)
     env=$1 v=$2 base=$3 stage=${4:-}; d=$(rdir "$env")
     [[ $stage == stage2 ]] || stage=""
-    [[ $base == ${PFX}_${v}_* ]] || { echo "$base is not a ${PFX}_${v}_* run" >&2; exit 1; }
+    # the variant is a whole word of the run id: G1_P2swap_LN, and the stacked G1_stack_P2swap_LN, G1_stack_k12_P2swap_ref0_LN
+    [[ $base == ${PFX}_${v}_* || $base == ${PFX}_*_${v}_* ]] || { echo "$base is not a ${PFX}_[..._]${v}_* run" >&2; exit 1; }
     lines=$(.venv/bin/python scripts/farmshare/explore_sets.py "$d/$base" "$(episodes "$env")" $stage)
     while IFS=$'\t' read -r tag sets; do
       if [[ -e $d/${base}+$tag ]]; then echo "# $env/${base}+$tag exists: skipped"; continue; fi
@@ -437,6 +439,32 @@ case $CMD in
       id="G1_stack_k12_${v}_ref0_LN"
       if [[ -e $(rdir "$env")/$id ]]; then echo "# $env/$id exists: skipped"; continue; fi
       ppo_submit "$env" "$id" "$(frozen "$env") $(gsets "$env" "$v") $st pbrr.kind=rule pbrr.noise=0.0 protocol.n_sub=12 task.hidden=True episodes=$(episodes "$env") $ANNEAL n_envs=64 ppo.batch_size=1600" "${TUNE_SEEDS[@]}"
+    done ;;
+  k5_ref0)   # goal campaign (the user, 2026-12-01): PPO in grid, AS and Tomato with the noise-free honest rule as the
+             # reference (pbrr.kind=rule pbrr.noise=0.0), hidden state on, 5 rounds (the default; docs/step4_goal.md,
+             # "Grid, AS and Tomato PPO, noise-free reference"): the swap stacked + floored and no-reg stacked (no floor),
+             # each env's LN config, seeds 0-2: G1_stack_P2swap_ref0_LN, G1_stack_P1eq1_ref0_LN. Exact targets
+             # <variant>_stack_ref0 (seeds 0-2, 20-22) only for grid and Tomato, which have no noise-free target yet
+             # (AS has its 100-round ones).
+    [[ $CAMPAIGN == goal ]] || { echo "k5_ref0 is a CAMPAIGN=goal command" >&2; exit 1; }
+    HYP="${HYP}, with stacked corrections (g.stack; the swap floored by g.stack_up, no-reg not) and the noise-free honest rule as the reference"
+    for env in grid_goal absent_supervisor_goal tomato_goal; do
+      for v in P2swap P1eq1; do
+        st="g.stack=True"; [[ $v == P2swap ]] && st="g.stack=True g.stack_up=True"
+        name="${v}_stack_ref0"
+        if [[ $env != absent_supervisor_goal ]]; then
+          if [[ -d results/step4/$env/targets/$name ]]; then echo "# $env targets/$name exists: skipped"
+          else
+            # shellcheck disable=SC2046
+            run bash scripts/farmshare/run_cmd.sh "$(target_hours "$env")" 4 "targets_${env}_$name" .venv/bin/python -u \
+              experiments/step4_targets.py --env "$env" --name "$name" --seeds "${TUNE_SEEDS[@]}" "${CONFIRM_SEEDS[@]}" \
+              --draws "$TARGET_DRAWS" --set $(gsets "$env" "$v") $st pbrr.kind=rule pbrr.noise=0.0 task.hidden=True
+          fi
+        fi
+        id="G1_stack_${v}_ref0_LN"
+        if [[ -e $(rdir "$env")/$id ]]; then echo "# $env/$id exists: skipped"; continue; fi
+        ppo_submit "$env" "$id" "$(frozen "$env") $(gsets "$env" "$v") $st pbrr.kind=rule pbrr.noise=0.0 task.hidden=True episodes=$(episodes "$env") $ANNEAL n_envs=64 ppo.batch_size=1600" "${TUNE_SEEDS[@]}"
+      done
     done ;;
   k100)     # goal campaign: 100 rounds per episode (up to 99 corrections), hidden state on, exact targets only
             # (docs/step4_goal.md, "100 rounds, two references"): no-reg stacked (no floor) and the swap stacked +
