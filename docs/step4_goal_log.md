@@ -2355,3 +2355,14 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **Original still running:** 1 (2035915, swap ref0 s21, 0 iterations, ending about 22:41).
   - **Reruns queued:** 18 (2046460–2046465, 2046877–2046880, 2047014–2047021).
   - **Lost:** 2 to OUT_OF_MEMORY (2035909, 2035916) and 1 to NODE_FAIL (2035900).
+
+## 2026-11-30, iteration 102 (23:25–23:35): last original Taxi k100 job timed out; rerun submitted
+
+- **TIMEOUT, no target:** `P2swap_stack_k100_ref0` s21 (2035915, rye-01) at `2026-11-30T22:39:06 DUE TO TIME LIMIT`, with no fixed-point iteration finished in 48 h. It is the fifth swap seed to finish none (flag at the top).
+- **Rerun:** dry-run `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh k100_rerun P2swap_stack_k100_ref0 21` printed `run_cmd.sh 48 8 targets_taxi_goal_P2swap_stack_k100_ref0_s21 ... --max-iter 2 ...` → submitted **2047117**.
+- **All 23 original Taxi k100 jobs have now ended:**
+  - **Completed:** 2 (`P1eq1_stack_k100_ref3` s1, `P1eq1_stack_k100_ref0` s22);
+  - **Timed out and rerun:** 19;
+  - **Out of memory, not rerun:** 2 (2035909, 2035916).
+  - The NODE_FAIL 2035900 was never among the 23 running jobs and is not rerun.
+- **Reruns** (19 jobs): 2046460–2046465, 2046877–2046880, 2047014–2047021, 2047117. Each writes `partial_seed<s>.json` after every fixed-point iteration.

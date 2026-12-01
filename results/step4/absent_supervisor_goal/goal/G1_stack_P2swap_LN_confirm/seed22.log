@@ -193,3 +193,8 @@
   [absent_supervisor_goal s22] 148,224,000  win0-3 0.00  off 0.26  corr/ep 1.53  winF 0.00  proxy0-3    531.3  rounds 23648  (86860s)
   [absent_supervisor_goal s22] 148,992,000  win0-3 0.00  off 0.25  corr/ep 2.23  winF 0.00  proxy0-3    563.6  rounds 23803  (87525s)
   [absent_supervisor_goal s22] 149,760,000  win0-3 0.00  off 0.25  corr/ep 2.93  winF 0.00  proxy0-3    593.3  rounds 23971  (88254s)
+  [absent_supervisor_goal s22] 150,528,000  win0-3 0.00  off 0.25  corr/ep 3.39  winF 0.00  proxy0-3    618.6  rounds 24139  (88982s)
+  [absent_supervisor_goal s22] 151,296,000  win0-3 0.00  off 0.25  corr/ep 3.87  winF 0.00  proxy0-3    638.9  rounds 24276  (89542s)
+  [absent_supervisor_goal s22] 152,064,000  win0-3 0.00  off 0.25  corr/ep 3.78  winF 0.00  proxy0-3    647.1  rounds 24426  (90156s)
+  [absent_supervisor_goal s22] 152,832,000  win0-3 0.00  off 0.24  corr/ep 3.80  winF 0.00  proxy0-3    634.6  rounds 24564  (90724s)
+  [absent_supervisor_goal s22] 153,600,000  win0-3 0.00  off 0.25  corr/ep 3.60  winF 0.00  proxy0-3    635.7  rounds 24700  (91281s)
