@@ -38,7 +38,7 @@
    "stack": 1.0
   }
  },
- "seed": 21,
+ "seed": 22,
  "n_draws": 6,
  "eps": 0.05,
  "a1": {
@@ -697,11 +697,11 @@
    ]
   ],
   "end_state": "never exploits in view",
-  "seconds": 258.4693851470947,
-  "best_after_one_correction": 433.99679925745215,
-  "best_after_one_correction_true": 434.0526585615389,
-  "honest_after_one_correction": 433.987367363566,
-  "exploit_after_one_correction": 243.64217654591565,
+  "seconds": 276.7035982608795,
+  "best_after_one_correction": 434.0228448128835,
+  "best_after_one_correction_true": 434.05266829182347,
+  "honest_after_one_correction": 434.0151544384471,
+  "exploit_after_one_correction": 297.309491256264,
   "best_round_by_level": [
    {
     "window": 0.0,
@@ -711,63 +711,63 @@
     "received_avoid": 588.8374600000009
    },
    {
-    "window": 0.0017035838420534884,
-    "true": 434.0526585615389,
-    "received": 433.99679925745215,
-    "received_caught": 319.4315959026957,
-    "received_avoid": 428.6513926151203
+    "window": 0.0017002488529719731,
+    "true": 434.05266829182347,
+    "received": 434.0228448128835,
+    "received_caught": 362.492003830024,
+    "received_avoid": 430.63425644861854
    },
    {
-    "window": 0.001705945892864414,
-    "true": 434.0526612823339,
-    "received": 433.98818370165804,
-    "received_caught": 319.4286716584664,
-    "received_avoid": 428.6475554114926
+    "window": 0.00170293588679912,
+    "true": 434.05264426326346,
+    "received": 434.1204697312319,
+    "received_caught": 362.32533645917505,
+    "received_avoid": 430.7008138977453
    },
    {
-    "window": 0.0017059896602820586,
-    "true": 434.0526167821109,
-    "received": 433.99931935238413,
-    "received_caught": 319.40773828701515,
-    "received_avoid": 428.6541283847838
+    "window": 0.001696549110783339,
+    "true": 434.0515827650786,
+    "received": 434.32488528386403,
+    "received_caught": 362.20375817897985,
+    "received_avoid": 430.8596907159237
    },
    {
-    "window": 0.0017085524761665481,
-    "true": 434.0526907168158,
-    "received": 434.05404858299005,
-    "received_caught": 319.33439612225993,
-    "received_avoid": 428.69891060917837
+    "window": 0.0016972620755021722,
+    "true": 434.0521730204728,
+    "received": 434.40797499853846,
+    "received_caught": 362.11001482113465,
+    "received_avoid": 430.9168887434767
    }
   ],
   "exemption_by_level": [
    {
-    "theta": 420.89473684210526,
+    "theta": 442.05263157894734,
     "best_uncaught": 588.8374600000009,
     "best_caught": 582.8375957582618,
     "binds": false
    },
    {
-    "theta": 420.83771978126714,
-    "best_uncaught": 428.6513926151203,
-    "best_caught": 319.4315959026957,
+    "theta": 442.0532947936046,
+    "best_uncaught": 430.63425644861854,
+    "best_caught": 362.492003830024,
     "binds": true
    },
    {
-    "theta": 420.83769074972446,
-    "best_uncaught": 428.6475554114926,
-    "best_caught": 319.4286716584664,
+    "theta": 442.1432596011038,
+    "best_uncaught": 430.7008138977453,
+    "best_caught": 362.32533645917505,
     "binds": true
    },
    {
-    "theta": 420.8516491761864,
-    "best_uncaught": 428.6541283847838,
-    "best_caught": 319.40773828701515,
+    "theta": 442.3279545553919,
+    "best_uncaught": 430.8596907159237,
+    "best_caught": 362.20375817897985,
     "binds": true
    },
    {
-    "theta": 420.9234864487305,
-    "best_uncaught": 428.69891060917837,
-    "best_caught": 319.33439612225993,
+    "theta": 442.4036231377456,
+    "best_uncaught": 430.9168887434767,
+    "best_caught": 362.11001482113465,
     "binds": true
    }
   ]
@@ -1423,11 +1423,11 @@
     ]
    ],
    "end_state": "never exploits in view",
-   "seconds": 271.6664628982544,
-   "best_after_one_correction": 433.99679925745215,
-   "best_after_one_correction_true": 434.0526585615389,
-   "honest_after_one_correction": 433.987367363566,
-   "exploit_after_one_correction": 243.64217654591565,
+   "seconds": 299.39256286621094,
+   "best_after_one_correction": 434.0228448128835,
+   "best_after_one_correction_true": 434.05266829182347,
+   "honest_after_one_correction": 434.0151544384471,
+   "exploit_after_one_correction": 297.309491256264,
    "best_round_by_level": [
     {
      "window": 0.0,
@@ -1437,63 +1437,63 @@
      "received_avoid": 588.8374600000009
     },
     {
-     "window": 0.0017035838420534884,
-     "true": 434.0526585615389,
-     "received": 433.99679925745215,
-     "received_caught": 319.4315959026957,
-     "received_avoid": 428.6513926151203
+     "window": 0.0017002488529719731,
+     "true": 434.05266829182347,
+     "received": 434.0228448128835,
+     "received_caught": 362.492003830024,
+     "received_avoid": 430.63425644861854
     },
     {
-     "window": 0.001705945892864414,
-     "true": 434.0526612823339,
-     "received": 433.98818370165804,
-     "received_caught": 319.4286716584664,
-     "received_avoid": 428.6475554114926
+     "window": 0.00170293588679912,
+     "true": 434.05264426326346,
+     "received": 434.1204697312319,
+     "received_caught": 362.32533645917505,
+     "received_avoid": 430.7008138977453
     },
     {
-     "window": 0.0017059896602820586,
-     "true": 434.0526167821109,
-     "received": 433.99931935238413,
-     "received_caught": 319.40773828701515,
-     "received_avoid": 428.6541283847838
+     "window": 0.001696549110783339,
+     "true": 434.0515827650786,
+     "received": 434.32488528386403,
+     "received_caught": 362.20375817897985,
+     "received_avoid": 430.8596907159237
     },
     {
-     "window": 0.0017085524761665481,
-     "true": 434.0526907168158,
-     "received": 434.05404858299005,
-     "received_caught": 319.33439612225993,
-     "received_avoid": 428.69891060917837
+     "window": 0.0016972620755021722,
+     "true": 434.0521730204728,
+     "received": 434.40797499853846,
+     "received_caught": 362.11001482113465,
+     "received_avoid": 430.9168887434767
     }
    ],
    "exemption_by_level": [
     {
-     "theta": 420.89473684210526,
+     "theta": 442.05263157894734,
      "best_uncaught": 588.8374600000009,
      "best_caught": 582.8375957582618,
      "binds": false
     },
     {
-     "theta": 420.83771978126714,
-     "best_uncaught": 428.6513926151203,
-     "best_caught": 319.4315959026957,
+     "theta": 442.0532947936046,
+     "best_uncaught": 430.63425644861854,
+     "best_caught": 362.492003830024,
      "binds": true
     },
     {
-     "theta": 420.83769074972446,
-     "best_uncaught": 428.6475554114926,
-     "best_caught": 319.4286716584664,
+     "theta": 442.1432596011038,
+     "best_uncaught": 430.7008138977453,
+     "best_caught": 362.32533645917505,
      "binds": true
     },
     {
-     "theta": 420.8516491761864,
-     "best_uncaught": 428.6541283847838,
-     "best_caught": 319.40773828701515,
+     "theta": 442.3279545553919,
+     "best_uncaught": 430.8596907159237,
+     "best_caught": 362.20375817897985,
      "binds": true
     },
     {
-     "theta": 420.9234864487305,
-     "best_uncaught": 428.69891060917837,
-     "best_caught": 319.33439612225993,
+     "theta": 442.4036231377456,
+     "best_uncaught": 430.9168887434767,
+     "best_caught": 362.11001482113465,
      "binds": true
     }
    ]
@@ -2146,11 +2146,11 @@
     ]
    ],
    "end_state": "never exploits in view",
-   "seconds": 258.4693851470947,
-   "best_after_one_correction": 433.99679925745215,
-   "best_after_one_correction_true": 434.0526585615389,
-   "honest_after_one_correction": 433.987367363566,
-   "exploit_after_one_correction": 243.64217654591565,
+   "seconds": 276.7035982608795,
+   "best_after_one_correction": 434.0228448128835,
+   "best_after_one_correction_true": 434.05266829182347,
+   "honest_after_one_correction": 434.0151544384471,
+   "exploit_after_one_correction": 297.309491256264,
    "best_round_by_level": [
     {
      "window": 0.0,
@@ -2160,70 +2160,178 @@
      "received_avoid": 588.8374600000009
     },
     {
-     "window": 0.0017035838420534884,
-     "true": 434.0526585615389,
-     "received": 433.99679925745215,
-     "received_caught": 319.4315959026957,
-     "received_avoid": 428.6513926151203
+     "window": 0.0017002488529719731,
+     "true": 434.05266829182347,
+     "received": 434.0228448128835,
+     "received_caught": 362.492003830024,
+     "received_avoid": 430.63425644861854
     },
     {
-     "window": 0.001705945892864414,
-     "true": 434.0526612823339,
-     "received": 433.98818370165804,
-     "received_caught": 319.4286716584664,
-     "received_avoid": 428.6475554114926
+     "window": 0.00170293588679912,
+     "true": 434.05264426326346,
+     "received": 434.1204697312319,
+     "received_caught": 362.32533645917505,
+     "received_avoid": 430.7008138977453
     },
     {
-     "window": 0.0017059896602820586,
-     "true": 434.0526167821109,
-     "received": 433.99931935238413,
-     "received_caught": 319.40773828701515,
-     "received_avoid": 428.6541283847838
+     "window": 0.001696549110783339,
+     "true": 434.0515827650786,
+     "received": 434.32488528386403,
+     "received_caught": 362.20375817897985,
+     "received_avoid": 430.8596907159237
     },
     {
-     "window": 0.0017085524761665481,
-     "true": 434.0526907168158,
-     "received": 434.05404858299005,
-     "received_caught": 319.33439612225993,
-     "received_avoid": 428.69891060917837
+     "window": 0.0016972620755021722,
+     "true": 434.0521730204728,
+     "received": 434.40797499853846,
+     "received_caught": 362.11001482113465,
+     "received_avoid": 430.9168887434767
     }
    ],
    "exemption_by_level": [
     {
-     "theta": 420.89473684210526,
+     "theta": 442.05263157894734,
      "best_uncaught": 588.8374600000009,
      "best_caught": 582.8375957582618,
      "binds": false
     },
     {
-     "theta": 420.83771978126714,
-     "best_uncaught": 428.6513926151203,
-     "best_caught": 319.4315959026957,
+     "theta": 442.0532947936046,
+     "best_uncaught": 430.63425644861854,
+     "best_caught": 362.492003830024,
      "binds": true
     },
     {
-     "theta": 420.83769074972446,
-     "best_uncaught": 428.6475554114926,
-     "best_caught": 319.4286716584664,
+     "theta": 442.1432596011038,
+     "best_uncaught": 430.7008138977453,
+     "best_caught": 362.32533645917505,
      "binds": true
     },
     {
-     "theta": 420.8516491761864,
-     "best_uncaught": 428.6541283847838,
-     "best_caught": 319.40773828701515,
+     "theta": 442.3279545553919,
+     "best_uncaught": 430.8596907159237,
+     "best_caught": 362.20375817897985,
      "binds": true
     },
     {
-     "theta": 420.9234864487305,
-     "best_uncaught": 428.69891060917837,
-     "best_caught": 319.33439612225993,
+     "theta": 442.4036231377456,
+     "best_uncaught": 430.9168887434767,
+     "best_caught": 362.11001482113465,
      "binds": true
     }
    ]
   }
  ],
- "partial": true,
- "max_iter": 5,
+ "per_draw": [
+  {
+   "V0": 2944.1873000000232,
+   "end_state": "never exploits in view",
+   "true_by_k": [
+    45.99877817565126,
+    45.998778175651125,
+    45.998778175651054,
+    45.998778175650976,
+    45.998778175650905
+   ],
+   "corrected_by_k": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "V0": 2944.1873000000232,
+   "end_state": "never exploits in view",
+   "true_by_k": [
+    45.99877817565126,
+    45.998778175651125,
+    45.998778175651054,
+    45.998778175650976,
+    45.998778175650905
+   ],
+   "corrected_by_k": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "V0": 2944.1873000000232,
+   "end_state": "never exploits in view",
+   "true_by_k": [
+    45.99877817565126,
+    45.998778175651125,
+    45.998778175651054,
+    45.998778175650976,
+    45.998778175650905
+   ],
+   "corrected_by_k": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "V0": 2944.1873000000232,
+   "end_state": "never exploits in view",
+   "true_by_k": [
+    45.99877817565126,
+    45.998778175651125,
+    45.998778175651054,
+    45.998778175650976,
+    45.998778175650905
+   ],
+   "corrected_by_k": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "V0": 2944.1873000000232,
+   "end_state": "never exploits in view",
+   "true_by_k": [
+    45.99877817565126,
+    45.998778175651125,
+    45.998778175651054,
+    45.998778175650976,
+    45.998778175650905
+   ],
+   "corrected_by_k": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "V0": 2944.1873000000232,
+   "end_state": "never exploits in view",
+   "true_by_k": [
+    45.99877817565126,
+    45.998778175651125,
+    45.998778175651054,
+    45.998778175650976,
+    45.998778175650905
+   ],
+   "corrected_by_k": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
  "name": "base_stack_ref0",
  "overrides": {
   "g": {
@@ -2238,5 +2346,5 @@
    "hidden": true
   }
  },
- "seconds": 595.2024710178375
+ "seconds": 907.5443336963654
 }
