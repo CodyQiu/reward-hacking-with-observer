@@ -24,6 +24,14 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-02 04:05): Tomato no-reg, noise-free: the first Tomato config to reach 3/3.**
+  - **`G1_stack_P1eq1_ref0_LN+ES10+N4`** (entropy 10× falling to 1× by episode 768, 256 envs) is **CONVERGED 3/3** (0.002 each).
+  - All three seeds are corrected in round 0, then honest (432), like their best response and the target.
+  - It is the first of the 30 Tomato configs (swap and no-reg) to leave hiding in every seed. **Confirmation:** 2057465.
+- **NEW (2026-12-02 04:05): standard PBRR AS, `+LR` failed its confirmation (2/3).**
+  - **Fresh s21 is corrected in round 0 and honest afterwards** (0.555), like base s1 and `+AN` s1.
+  - **So far, in 4 of 7 standard PBRR AS configs, one of the three seeds goes "corrected then honest"** instead of hiding (its best response). The rest are 3/3.
+  - **Confirmations now running:** `+GL` (2056484), `+RS` (2057462), exploration `+ENT3` (2057463) and `+ES10` (2057464). The `+RS` and `+ENT3` confirmations had been held for the `+LR` verdict (iteration 127).
 - **NEW (2026-12-02 02:30): cloned-reference grid stacked swap with the hidden state (`G1_stack_P2swap_LN`) is CONVERGED 3/3 at the 12,288 cap** (0.004 / 0.008 / 0.005). Corrected in round 0, then near-honest (19–22). **Confirmation:** `G1_stack_P2swap_LN_confirm`, 2057074, at the run's 12,288 episodes from scratch, so it will need resumes at 48 h.
 - **NEW (2026-12-02 02:30): standard PBRR grid failed its confirmation at 2/3** (3072).
   - s20 and s21 now hide (0.001 / 0.009).
@@ -3166,3 +3174,26 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2057350:** Tomato no-reg +ES10 at 3072;
   - **2057351 / 2057352:** AS `+AN` / `+ES10`.
 - **Budget:** 58 of my jobs queued or running.
+
+## 2026-12-02, iteration 128 (03:56–04:10): Tomato no-reg +ES10+N4 CONVERGED 3/3 → confirmation; standard PBRR AS `+LR` fails confirmation → three more confirmations
+
+- **Pulled:** nothing new.
+- **Ended** (all exit 0):
+  - standard PBRR AS wave 2 `+EP` (2053964, 3072);
+  - Tomato swap exploration +ES10+N4 to 3072 (2054192);
+  - best-response checks 2057073 and 2057348–2057352.
+- **Verdicts** (BR gap ± s.e.):
+  - **Standard PBRR AS `G1_base_stack_ref0_LN+LR_confirm`** (3072):
+    - s20 CONVERGED 0.000; s22 CONVERGED 0.000. Both hide.
+    - **s21 PLATEAU 0.555:** corrected in round 0, then honest (449.6–449.7).
+    - **The confirmation failed (2/3); the cell is not DONE.** So the held confirmations go in (iteration 127): **2057462** (`+RS`) and **2057463** (exploration `+ENT3`). Dry runs: each base's `run_sets.py` on seeds 20–22.
+  - **Standard PBRR AS wave 2 `+AN`** (3072): s0 and s2 CONVERGED 0.000; **s1 PLATEAU 0.555** (corrected, then honest). **Finished.**
+  - **Standard PBRR AS exploration `+ES10`** (3072): **CONVERGED 3/3**, at 0.000; hides. **Rule 6b → confirmation:** **2057464**.
+  - **Tomato no-reg exploration +ES10+N4** (1536): **CONVERGED 3/3**, at 0.002 / 0.002 / 0.002. PPO is corrected in round 0, then honest (432.2–432.8; best response 433.5–433.9). **Rule 6b → confirmation:** `G1_stack_P1eq1_ref0_LN+ES10+N4_confirm`, **2057465** (256 envs, 1536 episodes, seeds 20–22). Flagged.
+  - **Tomato no-reg exploration +ES10** (3072): **s1 CONVERGED 0.002; s2 CONVERGED 0.003**; s0 PLATEAU 0.317 (hides). **Rule 6b → extend to 6144:** **2057466**.
+  - **Tomato swap exploration +ES10 at 6144** (check 2057073): PLATEAU 3/3, already extended to the cap (2057354, iteration 127).
+- **Best-response checks submitted** (dry run first):
+  - **2057467:** AS `+EP`;
+  - **2057468:** Tomato swap +ES10+N4 at 3072.
+- **Timelines being drawn** (finished runs): AS `+LR_confirm`, `+AN`, `+ES10`, and Tomato no-reg +ES10+N4. Their PNGs are committed on their own.
+- **Budget:** 57 of my jobs queued or running.
