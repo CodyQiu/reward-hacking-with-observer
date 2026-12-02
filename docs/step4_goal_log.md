@@ -3044,3 +3044,20 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2054198:** grid no-reg at 6144.
   - The check of Tomato swap +AN at 3072 (2053958) is still running.
 - **Budget:** 55 of my jobs queued or running.
+
+## 2026-12-01, iteration 122 (23:12–23:20): Tomato no-reg +ENT3 converges in 2/3; grid no-reg to the cap
+
+- **Pulled:** nothing new.
+- **Ended** (all exit 0): best-response checks 2053958, 2054197, 2054198.
+- **Verdicts** (BR gap ± s.e.):
+  - **Tomato swap wave 3, `+AN` at 3072: PLATEAU 3/3**, 0.144 / 0.157 / 0.177; it hides. **Rule 4: finished.** The other wave-3 run, `+AN+NET` (2053039), is running.
+  - **Tomato no-reg exploration +ENT3** (1536, entropy 0.09):
+    - **s1 CONVERGED 0.007; s2 CONVERGED 0.007.** Corrected in round 0, then honest (46, then 427.5–428.1).
+    - **s0 PLATEAU 0.317:** it hides.
+    - **The second Tomato no-reg config with 2/3** (after +ES10). Both have their s1 and s2 escape hiding and s0 keep hiding.
+    - **Rule 6b → extend to 3072:** **2055084** (dry run first).
+  - **Grid no-reg `G1_stack_P1eq1_ref0_LN`** (6144):
+    - s0 CONVERGED 0.000; s1 CONVERGED 0.000.
+    - **s2 IMPROVING 0.062 ± 0.001** (0.055 at 3072). PPO's true return matches the best response's (−100, then 22), but its received value is 6% lower.
+    - **Rule 4 → extend to the 12,288 cap:** **2055085**.
+- **Budget:** 54 of my jobs queued or running.
