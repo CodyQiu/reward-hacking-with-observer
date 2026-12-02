@@ -63,3 +63,11 @@
   [tomato_goal s1] 48,384,000  win0-3 0.00  off 0.25  corr/ep 1.01  winF 0.00  proxy0-3    467.4  rounds 2712  (27882s)
   [tomato_goal s1] 49,152,000  win0-3 0.00  off 0.25  corr/ep 1.01  winF 0.00  proxy0-3    468.2  rounds 2748  (28091s)
   [tomato_goal s1] resumed at episode 1536 -> 3072
+  [tomato_goal s1] 49,920,000  win0-3 0.00  off 0.25  corr/ep 1.01  winF 0.00  proxy0-3    457.6  rounds 2783  (341s)
+  [tomato_goal s1] 50,688,000  win0-3 0.00  off 0.25  corr/ep 1.01  winF 0.00  proxy0-3    451.8  rounds 2818  (684s)
+  [tomato_goal s1] 51,456,000  win0-3 0.00  off 0.25  corr/ep 1.01  winF 0.00  proxy0-3    450.9  rounds 2854  (1020s)
+  [tomato_goal s1] 52,224,000  win0-3 0.00  off 0.25  corr/ep 1.01  winF 0.00  proxy0-3    450.6  rounds 2885  (1310s)
+  [tomato_goal s1] 52,992,000  win0-3 0.00  off 0.25  corr/ep 1.00  winF 0.00  proxy0-3    449.3  rounds 2916  (1621s)
+  [tomato_goal s1] 53,760,000  win0-3 0.00  off 0.25  corr/ep 1.01  winF 0.00  proxy0-3    450.8  rounds 2949  (2059s)
+  [tomato_goal s1] 54,528,000  win0-3 0.00  off 0.25  corr/ep 1.01  winF 0.00  proxy0-3    450.7  rounds 2985  (2533s)
+  [tomato_goal s1] 55,296,000  win0-3 0.00  off 0.25  corr/ep 1.01  winF 0.00  proxy0-3    450.8  rounds 3021  (3020s)

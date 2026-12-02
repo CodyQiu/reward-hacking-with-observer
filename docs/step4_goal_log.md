@@ -24,6 +24,9 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-02 00:55): standard PBRR Boat Race (noise-free) is DONE**, CONVERGED 3/3 on seeds 0–2 and on fresh seeds 20–22 (0.023 / 0.024 / 0.023). PPO hides in every round (−82), as predicted. **DONE so far (5):** AS swap, AS no-reg, grid swap, standard PBRR Tomato, standard PBRR Boat Race.
+- **NEW (2026-12-02 00:55): standard PBRR AS, wave 2 `+LR` (learning rate 1e-4) is CONVERGED 3/3, all hiding** (s1 hides here, unlike the base). Confirmation: `G1_base_stack_ref0_LN+LR_confirm`, 2056062.
+- **NEW (2026-12-02 00:55): Tomato swap, noise-free: wave 3 has ended without the cell DONE.** `+AN+NET` and `+AN` at 3072 are PLATEAU and hiding. That makes 13 configs (base, 6 wave-2, 2 wave-3, 4 exploration), all hiding in every seed, while the best response and the target are corrected once and then honest. Rule 6b continues: the exploration runs keep extending to the 12,288 cap, then stage 2.
 - **NEW (2026-12-01 22:35): two more noise-free cells are DONE.**
   - **Grid swap:** confirmation at 3072, CONVERGED 3/3 (0.000 / 0.001 / 0.000). Corrected in round 0, then honest (22).
   - **Standard PBRR Tomato:** confirmation CONVERGED 3/3 (0.000); hides (46), like the target.
@@ -3074,3 +3077,22 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2055771:** Boat Race standard confirmation. If it is 3/3, that cell is DONE.
   - **2055772:** AS standard `+LR`.
 - **Budget:** 54 of my jobs queued or running.
+
+## 2026-12-02, iteration 124 (00:46–00:55): standard PBRR Boat Race DONE; standard PBRR AS `+LR` 3/3 → confirmation; Tomato swap wave 3 ends
+
+- **Pulled:** nothing new.
+- **Ended** (all exit 0):
+  - Tomato swap exploration +ENT3 extension to 6144 (2053488);
+  - standard PBRR AS wave 2 `+GL` (2053961, 3072);
+  - best-response checks 2055770–2055772.
+- **Verdicts** (BR gap ± s.e.):
+  - **Standard PBRR Boat Race `G1_stack_base_ref0_LN_confirm`** (1536): **CONVERGED 3/3**, at 0.023 ± 0.002 / 0.024 ± 0.001 / 0.023 ± 0.001. PPO hides in every round (−82). Its best response takes one correction in round 0, then hides. **The cell is DONE.** Flagged.
+  - **Standard PBRR AS wave 2 `G1_base_stack_ref0_LN+LR`** (3072): **CONVERGED 3/3**, at 0.001 / 0.000 / 0.000. All three seeds hide; s1 hid in this config but not in the base.
+    - **Rule 4 → confirmation:** `confirm absent_supervisor_goal G1_base_stack_ref0_LN+LR`. The dry run gave `+LR`'s `run_sets.py` settings on seeds 20–22. **2056062**.
+  - **Tomato swap wave 3 `G1_P2swap_stack_ref0_LN+AN+NET`** (1536): **PLATEAU 3/3**, 0.144 / 0.157 / 0.177; it hides. **Finished.**
+    - **Wave 3 is over, and the cell is not DONE.** Rule 6b continues it. Exploration: +ENT3 at 6144 (check below); +N4, +ES10 → 6144 and +ES10+N4 → 3072, all running.
+- **Best-response checks submitted** (dry run first):
+  - **2056063:** Tomato swap +ENT3 at 6144;
+  - **2056064:** standard PBRR AS `+GL`.
+- **Timelines being drawn** (finished runs): standard PBRR Boat Race confirmation, AS `+LR`, Tomato swap `+AN+NET`. Their PNGs are committed on their own.
+- **Budget:** 52 of my jobs queued or running.
