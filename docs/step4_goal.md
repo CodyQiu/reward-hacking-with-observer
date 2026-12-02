@@ -297,6 +297,31 @@ What a correction is does not change: PBRR fitted on the agent's caught rollouts
   - **No-reg:** hides in 6/6.
 - **PPO risk:** Tomato's stacked-swap PPO with the cloned reference and the hidden state sat hidden in the bucket (PLATEAU 3/3), where its best response is corrected once, then honest. The same may happen here; that is a tuning failure for rules 5–6b.
 
+## Standard PBRR PPO, noise-free reference, all five envs (2026-12-01)
+
+**Why (the user, as stated):** "PBRR on all environments (want to see hiding) for the noise-free references". Every standard-PBRR PPO run so far refit its corrections from scratch and used the cloned 10%-noise reference (`G1_base_*`); none was stacked or noise-free.
+
+**Runs.** `CAMPAIGN=goal bash scripts/farmshare/step4_optimal.sh k5_ref0_base submit`.
+- **Setup:** standard PBRR, stacked (`g.stack=True`, no floor), `pbrr.kind=rule pbrr.noise=0.0`, hidden state on, 5 rounds.
+- **Exact targets** `base_stack_ref0`, seeds 0–2 and 20–22, 6 draws, in all five envs.
+- **PPO** `G1_stack_base_ref0_LN`: each env's LN config and usual length, seeds 0–2.
+- **Tuning:** rules 4–6b of `docs/step4_optimal.md` apply in full, as for the `k5_ref0` cells. The tuning waves start per cell once its wave-1 run has finished without 3/3 CONVERGED.
+- **Taxi:** Taxi PPO is slow while it is being corrected. Under the standing decision, a Taxi seed that reaches the 48 h limit is resumed.
+- **5 rounds:** hiding needs only the audited rounds 0–3. The stacked standard targets with the cloned reference already hide in 30/30 at 5 rounds.
+
+**Predicted (written 2026-12-01, before any run or target; my predictions, not the user's):**
+- **Targets:** hide in 6/6 in grid, AS, Tomato and Taxi.
+  - **Boat Race:** takes 1–2 cheap corrections and then hides, as with the cloned reference. Each fine hits only the caught route.
+- **PPO:**
+  - **AS, Tomato and Boat Race:** hides in 3/3, as the refit cloned-reference runs did.
+  - **Grid:** no confident prediction. The refit runs mostly never found the hideout and stayed corrected every round.
+  - **Taxi:** no confident prediction (slow; the refit runs were still short of their best response).
+
+**Not planned: swap / no-reg PPO in Taxi with enough rounds to reach the goal.**
+- In the 100-round no-reg targets, the best round first meets the goal at level 40 (noise-free s22) and 48 (3% s1). PPO would therefore need at least 41 rounds.
+- With a corrected Taxi round costing about 90 s of PBRR fit, that is about an hour per episode, or about a month for 768 episodes.
+- Taxi's goal-reaching rests on its exact targets.
+
 ## Pipeline (`CAMPAIGN=goal`)
 
 - **Exact targets:** `CAMPAIGN=goal bash scripts/farmshare/step4_optimal.sh targets submit`. 15 jobs: 5 envs × base, P1eq1, P2swap, seeds 0–2 and 20–22, 6 draws. Written to `results/step4/<env>/targets/<variant>/`.

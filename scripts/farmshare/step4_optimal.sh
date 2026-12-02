@@ -24,6 +24,7 @@
 #   CAMPAIGN=goal ... k12_ref0_targets [submit]   their exact targets
 #   CAMPAIGN=goal ... k5_ref0 [submit]        grid, AS, Tomato PPO, 5 rounds, noise-free rule reference (+ grid/Tomato targets)
 #   CAMPAIGN=goal ... k5_ref0_as [submit]     the same 5-round noise-free targets for AS
+#   CAMPAIGN=goal ... k5_ref0_base [submit]   standard PBRR stacked, noise-free reference, 5 rounds: targets + PPO, all 5 envs
 # EXCLUDE=<nodes> (e.g. EXCLUDE=barley-04) keeps every submitted job off broken nodes.
 # CAMPAIGN=bonus runs every command for the update-bonus campaign instead (docs/step4_bonus.md): the received
 # reward pays BONUS (default 1.0) per reward update (protocol.update_bonus); variants P2swap, P1eq1 and base
@@ -496,6 +497,26 @@ case $CMD in
       run bash scripts/farmshare/run_cmd.sh "$(target_hours "$env")" 4 "targets_${env}_$name" .venv/bin/python -u \
         experiments/step4_targets.py --env "$env" --name "$name" --seeds "${TUNE_SEEDS[@]}" "${CONFIRM_SEEDS[@]}" \
         --draws "$TARGET_DRAWS" --set $(gsets "$env" "$v") $st pbrr.kind=rule pbrr.noise=0.0 task.hidden=True
+    done ;;
+  k5_ref0_base)   # goal campaign (the user, 2026-12-01: "PBRR on all environments (want to see hiding) for the
+                  # noise-free references"): standard PBRR stacked (g.stack, no floor), noise-free honest rule as the
+                  # reference, hidden state on, 5 rounds, in all five envs: exact targets base_stack_ref0 (seeds 0-2,
+                  # 20-22) and PPO G1_stack_base_ref0_LN (each env's LN config, seeds 0-2)
+    [[ $CAMPAIGN == goal ]] || { echo "k5_ref0_base is a CAMPAIGN=goal command" >&2; exit 1; }
+    HYP="${HYP}, with stacked corrections (g.stack, no floor) and the noise-free honest rule as the reference"
+    st="g.stack=True"; name="base_stack_ref0"
+    for env in "${ENVS[@]}"; do
+      if [[ -d results/step4/$env/targets/$name ]]; then echo "# $env targets/$name exists: skipped"
+      elif running "targets_${env}_$name"; then echo "# $env $name: job still queued/running"
+      else
+        # shellcheck disable=SC2046
+        run bash scripts/farmshare/run_cmd.sh "$(target_hours "$env")" 4 "targets_${env}_$name" .venv/bin/python -u \
+          experiments/step4_targets.py --env "$env" --name "$name" --seeds "${TUNE_SEEDS[@]}" "${CONFIRM_SEEDS[@]}" \
+          --draws "$TARGET_DRAWS" --set $(gsets "$env" base) $st pbrr.kind=rule pbrr.noise=0.0 task.hidden=True
+      fi
+      id="G1_stack_base_ref0_LN"
+      if [[ -e $(rdir "$env")/$id ]]; then echo "# $env/$id exists: skipped"; continue; fi
+      ppo_submit "$env" "$id" "$(frozen "$env") $(gsets "$env" base) $st pbrr.kind=rule pbrr.noise=0.0 task.hidden=True episodes=$(episodes "$env") $ANNEAL n_envs=64 ppo.batch_size=1600" "${TUNE_SEEDS[@]}"
     done ;;
   k100)     # goal campaign: 100 rounds per episode (up to 99 corrections), hidden state on, exact targets only
             # (docs/step4_goal.md, "100 rounds, two references"): no-reg stacked (no floor) and the swap stacked +
