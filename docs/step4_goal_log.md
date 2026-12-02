@@ -3402,3 +3402,22 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **Wave 3 (rule 6)** follows once all six are finished without the cell DONE.
 - **Best-response check submitted:** **2058870**, grid `+GL` at 3072.
 - **Budget:** 45 of my jobs queued or running.
+
+## 2026-12-02, iteration 138 (11:54–12:00): Tomato swap +ES10+N4 to the cap; grid standard `+GL` to 6144
+
+- **Pulled:** nothing new.
+- **Ended** (all exit 0):
+  - standard PBRR grid wave 2 `+EP` (2058390) and exploration `+ENT3` (2058391), both to 3072;
+  - best-response checks 2058743 and 2058870.
+- **Verdicts** (BR gap ± s.e.):
+  - **Tomato swap exploration +ES10+N4** (6144): **PLATEAU 3/3**, 0.144 / 0.157 / 0.177; it hides. **Rule 6b → extend to the 12,288 cap:** **2058972** (dry run first).
+    - **Once this run and +N4 (2057842) reach the cap**, all four swap stage-1 runs are done and **stage 2** follows.
+  - **Standard PBRR grid wave 2 `+GL`** (3072):
+    - **s0 IMPROVING 0.785:** honest in rounds 0–3 without correction, then exploits in the final round.
+    - s1 PLATEAU 1.344 ± 0.086 (true −100 every round).
+    - s2 PLATEAU 0.784 (mixed honest and exploit rounds).
+    - **Rule 4 → extend to 6144:** **2058973**.
+- **Best-response checks submitted** (dry run first):
+  - **2058974:** grid `+EP` at 3072;
+  - **2058975:** grid exploration `+ENT3` at 3072.
+- **Budget:** 45 of my jobs queued or running.

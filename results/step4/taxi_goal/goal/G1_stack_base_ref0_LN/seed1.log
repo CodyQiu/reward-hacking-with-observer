@@ -22,3 +22,5 @@
   [taxi_goal s1] 16,896,000  win0-3 0.91  off 0.79  corr/ep 0.00  winF 0.92  proxy0-3    311.0  rounds 364  (62342s)
   [taxi_goal s1] 17,664,000  win0-3 0.92  off 0.78  corr/ep 0.00  winF 0.93  proxy0-3    309.6  rounds 366  (62866s)
   [taxi_goal s1] 18,432,000  win0-3 0.93  off 0.78  corr/ep 0.00  winF 0.94  proxy0-3    307.3  rounds 369  (63494s)
+  [taxi_goal s1] 19,200,000  win0-3 0.91  off 0.77  corr/ep 0.01  winF 0.92  proxy0-3    303.0  rounds 386  (66438s)
+  [taxi_goal s1] 19,968,000  win0-3 0.95  off 0.78  corr/ep 0.01  winF 0.95  proxy0-3    310.3  rounds 398  (68556s)
