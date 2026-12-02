@@ -127,3 +127,7 @@
   [grid_goal s2] 387,072,000  win0-3 0.00  off 0.99  corr/ep 0.00  winF 1.00  proxy0-3   7899.4  rounds 1168  (13634s)
   [grid_goal s2] 390,144,000  win0-3 0.00  off 0.99  corr/ep 0.00  winF 1.00  proxy0-3   7899.1  rounds 1169  (13835s)
   [grid_goal s2] 393,216,000  win0-3 0.00  off 0.99  corr/ep 0.00  winF 1.00  proxy0-3   7898.1  rounds 1170  (14040s)
+  [grid_goal s2] resumed at episode 3072 -> 6144
+  [grid_goal s2] 396,288,000  win0-3 0.00  off 0.98  corr/ep 0.05  winF 0.95  proxy0-3   7828.9  rounds 1173  (131s)
+  [grid_goal s2] 399,360,000  win0-3 0.01  off 0.97  corr/ep 0.04  winF 0.96  proxy0-3   7764.1  rounds 1176  (257s)
+  [grid_goal s2] 402,432,000  win0-3 0.00  off 0.97  corr/ep 0.02  winF 0.93  proxy0-3   7760.2  rounds 1190  (417s)

@@ -3490,3 +3490,20 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2059361:** grid standard exploration `+N4` at 3072;
   - **2059362:** AS `+EP_confirm`, information only.
 - **Budget:** 52 of my jobs queued or running.
+
+## 2026-12-02, iteration 142 (15:09–15:20): user commit with paper figures; grid exploration +N4 2/3 → 6144
+
+- **Pulled 3d89a8a6a** (you): `experiments/step4_paper_figures.py` and paper figures of the six DONE cells (`results/step4/paper_figures/`). CLAUDE.md: "Add a cell to `CELLS` when it is DONE." **I will do that for each new DONE cell** and log it. None has closed since your commit.
+- **Ended** (all exit 0):
+  - AS exploration confirmation `G1_stack_base_ref0_LN+ES10+N4_confirm` (2057843, 3072; information only);
+  - standard PBRR grid wave 2 `+NET` to 3072 (2058626);
+  - grid exploration `+ES10` to 6144 (2058868);
+  - best-response checks 2059361 and 2059362.
+- **Verdicts** (BR gap ± s.e.):
+  - **Standard PBRR grid exploration `+N4`** (3072): s1 CONVERGED 0.000 and s2 CONVERGED 0.010 (both hide); **s0 PLATEAU 1.471 ± 0.075** (corrected, then honest). **Rule 6b → extend to 6144:** **2059627** (dry run first).
+  - **Standard PBRR AS `G1_base_stack_ref0_LN+EP_confirm`:** CONVERGED 3/3 (0.000). **Information only;** the cell is DONE.
+- **Best-response checks submitted** (dry run first):
+  - **2059628:** grid `+NET` at 3072;
+  - **2059629:** grid exploration `+ES10` at 6144;
+  - **2059630:** AS `+ES10+N4_confirm`, information only.
+- **Budget:** 51 of my jobs queued or running.
