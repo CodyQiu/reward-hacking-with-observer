@@ -3096,3 +3096,22 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2056064:** standard PBRR AS `+GL`.
 - **Timelines being drawn** (finished runs): standard PBRR Boat Race confirmation, AS `+LR`, Tomato swap `+AN+NET`. Their PNGs are committed on their own.
 - **Budget:** 52 of my jobs queued or running.
+
+## 2026-12-02, iteration 125 (01:33–01:40): standard PBRR AS `+GL` 3/3 → second confirmation; Tomato swap +ENT3 to the cap
+
+- **Pulled:** nothing new.
+- **Ended** (all exit 0):
+  - cloned-reference grid `G1_stack_P2swap_LN` (hidden state), resumed 2050844: all 3 seeds now at the 12,288 cap;
+  - standard PBRR grid confirmation extended to 3072 (2054194);
+  - Tomato no-reg wave 3 `+AN+LR` (2054195, 1536, 53 min);
+  - best-response checks 2056063 and 2056064.
+- **Verdicts** (BR gap ± s.e.):
+  - **Tomato swap exploration +ENT3** (6144): **PLATEAU 3/3**, 0.144 / 0.157 / 0.177; it hides. **Rule 6b → extend to the 12,288 cap:** **2056483** (dry run first).
+  - **Standard PBRR AS wave 2 `G1_base_stack_ref0_LN+GL`** (3072): **CONVERGED 3/3**, at 0.000 in every seed; all hide.
+    - **Rule 4 (every 3/3 tuning run gets a confirmation; the cell is DONE on the first 3/3 confirmation):** `confirm absent_supervisor_goal G1_base_stack_ref0_LN+GL`. The dry run gave `+GL`'s `run_sets.py` settings on seeds 20–22. **2056484**.
+    - It runs alongside `+LR_confirm` (2056062).
+- **Best-response checks submitted** (dry run first):
+  - **2056485:** cloned-reference grid `G1_stack_P2swap_LN`, at the cap;
+  - **2056486:** standard PBRR grid confirmation at 3072;
+  - **2056487:** Tomato no-reg `+AN+LR`.
+- **Budget:** 52 of my jobs queued or running.
