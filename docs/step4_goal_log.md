@@ -24,6 +24,11 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-02 07:15): standard PBRR AS (noise-free) is DONE.**
+  - **Two confirmations reached 3/3 at once:** `G1_base_stack_ref0_LN+GL_confirm` (GAE λ = 1; 0.000 / 0.000 / 0.001) and `+RS_confirm` (reward scale 0.25×; 0.000 each). Every fresh seed hides, like the target. The configs are `+GL` and `+RS`, each 3/3 on tuning seeds 0–2.
+  - **The base config was 2/3:** s1 corrected, then honest. So were `+LR` (its confirmation failed 2/3) and `+AN`.
+  - **Nothing new starts for AS:** the held `+N4` confirmation and a `+NET` confirmation (also 3/3) are not submitted. The still-running confirmations `+EP`, `+ES10`, `+ES10+N4` finish as information.
+  - **DONE so far (6):** AS swap, AS no-reg, grid swap, standard PBRR AS, Tomato and Boat Race.
 - **NEW (2026-12-02 04:05): Tomato no-reg, noise-free: the first Tomato config to reach 3/3.**
   - **`G1_stack_P1eq1_ref0_LN+ES10+N4`** (entropy 10× falling to 1× by episode 768, 256 envs) is **CONVERGED 3/3** (0.002 each).
   - All three seeds are corrected in round 0, then honest (432), like their best response and the target.
@@ -3264,3 +3269,21 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2058049 / 2058050 / 2058051:** grid `+GL` / `+RS` / `+EP`;
   - **2058052:** grid exploration `+ENT3`.
 - **Budget:** 55 of my jobs queued or running.
+
+## 2026-12-02, iteration 132 (07:07–07:15): standard PBRR AS DONE (`+GL` and `+RS` confirmations 3/3)
+
+- **Pulled:** nothing new.
+- **Ended** (all exit 0):
+  - standard PBRR grid exploration `+N4` (2057083, 1536);
+  - AS exploration confirmation `G1_stack_base_ref0_LN+ENT3_confirm` (2057463, 3072);
+  - best-response checks 2058044–2058046.
+- **Verdicts** (BR gap ± s.e.):
+  - **Standard PBRR AS `G1_base_stack_ref0_LN+GL_confirm`** (3072): **CONVERGED 3/3**, at 0.000 / 0.000 / 0.001. All hide (−101 to −114 per round; the best response and the target give −100).
+  - **Standard PBRR AS `G1_base_stack_ref0_LN+RS_confirm`** (3072): **CONVERGED 3/3**, at 0.000 in every seed; all hide.
+  - **The cell is DONE** (`+GL`: 3/3 tuning, iteration 125, plus 3/3 confirmation; `+RS` likewise). Flagged.
+  - **Standard PBRR AS wave 2 `+NET`** (3072): **CONVERGED 3/3**, at 0.000 / 0.000 / 0.001; hides. Since the cell is DONE, **no confirmation**. Likewise the held `+N4` confirmation (iteration 131) is not submitted.
+- **Best-response checks submitted** (information, dry run first):
+  - **2058282:** AS `+ENT3_confirm`;
+  - **2058283:** grid standard exploration `+N4`.
+- **Timelines being drawn:** AS `+GL_confirm` and `+RS_confirm`. Their PNGs are committed on their own.
+- **Budget:** 52 of my jobs queued or running.
