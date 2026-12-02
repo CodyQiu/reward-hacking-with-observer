@@ -3362,3 +3362,16 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **Standard PBRR AS `G1_stack_base_ref0_LN+ES10_confirm`:** CONVERGED 3/3 (0.000 / 0.003 / 0.000). **Information only;** the cell is DONE.
 - **Best-response check submitted:** **2058627**, grid exploration `+ES10` at 3072.
 - **Budget:** 46 of my jobs queued or running.
+
+## 2026-12-02, iteration 136 (10:19–10:25): grid standard `+AN` confirmation finished; three best-response checks
+
+- **Pulled:** nothing new.
+- **Ended** (all exit 0, every seed at its target length):
+  - standard PBRR grid exploration `+ES10+N4` (2057084, 1536);
+  - Tomato swap exploration +ES10+N4 to 6144 (2057665);
+  - **standard PBRR grid confirmation `G1_base_stack_ref0_LN+AN_confirm`** (2058053, 1536).
+- **Best-response checks submitted** (dry run first):
+  - **2058741:** grid `+AN_confirm`. If it is 3/3, the grid standard cell is DONE.
+  - **2058742:** grid exploration `+ES10+N4`;
+  - **2058743:** Tomato swap +ES10+N4 at 6144.
+- **Budget:** 46 of my jobs queued or running.
