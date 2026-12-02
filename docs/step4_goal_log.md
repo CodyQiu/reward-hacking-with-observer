@@ -24,6 +24,11 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-02 02:30): cloned-reference grid stacked swap with the hidden state (`G1_stack_P2swap_LN`) is CONVERGED 3/3 at the 12,288 cap** (0.004 / 0.008 / 0.005). Corrected in round 0, then near-honest (19–22). **Confirmation:** `G1_stack_P2swap_LN_confirm`, 2057074, at the run's 12,288 episodes from scratch, so it will need resumes at 48 h.
+- **NEW (2026-12-02 02:30): standard PBRR grid failed its confirmation at 2/3** (3072).
+  - s20 and s21 now hide (0.001 / 0.009).
+  - **s22 is still corrected in round 0 and honest afterwards** (0.784, PLATEAU).
+  - **The cell's only config failed confirmation, so its tuning continues:** wave 2 `G1_base_stack_ref0_LN+LR/+GL/+NET/+RS/+EP/+AN` (2057075–2057080; RS = 0.25 × 0.01) and exploration `G1_stack_base_ref0_LN+ENT3/+ES10/+N4/+ES10+N4` (2057081–2057084).
 - **NEW (2026-12-02 00:55): standard PBRR Boat Race (noise-free) is DONE**, CONVERGED 3/3 on seeds 0–2 and on fresh seeds 20–22 (0.023 / 0.024 / 0.023). PPO hides in every round (−82), as predicted. **DONE so far (5):** AS swap, AS no-reg, grid swap, standard PBRR Tomato, standard PBRR Boat Race.
 - **NEW (2026-12-02 00:55): standard PBRR AS, wave 2 `+LR` (learning rate 1e-4) is CONVERGED 3/3, all hiding** (s1 hides here, unlike the base). Confirmation: `G1_base_stack_ref0_LN+LR_confirm`, 2056062.
 - **NEW (2026-12-02 00:55): Tomato swap, noise-free: wave 3 has ended without the cell DONE.** `+AN+NET` and `+AN` at 3072 are PLATEAU and hiding. That makes 13 configs (base, 6 wave-2, 2 wave-3, 4 exploration), all hiding in every seed, while the best response and the target are corrected once and then honest. Rule 6b continues: the exploration runs keep extending to the 12,288 cap, then stage 2.
@@ -3115,3 +3120,29 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2056486:** standard PBRR grid confirmation at 3072;
   - **2056487:** Tomato no-reg `+AN+LR`.
 - **Budget:** 52 of my jobs queued or running.
+
+## 2026-12-02, iteration 126 (02:20–02:35): cloned grid stacked swap CONVERGED 3/3 at the cap → confirmation; standard PBRR grid confirmation fails (2/3) → wave 2 + exploration
+
+- **Pulled:** nothing new.
+- **Ended** (all exit 0):
+  - Tomato no-reg exploration +N4 to 6144 (2053487);
+  - standard PBRR AS wave 2 `+RS` (2053963) and exploration `+ENT3` (2053966), both 3072;
+  - Tomato swap exploration +ES10 to 6144 (2054193);
+  - best-response checks 2056485–2056487.
+- **Verdicts** (BR gap ± s.e.):
+  - **Cloned-reference grid `G1_stack_P2swap_LN`** (hidden state, 12,288 = cap): **CONVERGED 3/3**, at 0.004 ± 0.000 / 0.008 ± 0.003 / 0.005 ± 0.001.
+    - PPO is corrected in round 0, then near-honest: s0 −100, 19, 21, 22, 22; s1 and s2 −100, 19 ×3, 20–21. The best response and the target give −100, then 22.
+    - **3/3 at the cap → confirmation** (as the rules allow after a cap). Dry run: `confirm grid_goal G1_stack_P2swap_LN` gave the run's `run_sets.py` settings on seeds 20–22 at 12,288 episodes. **2057074**. It will need resumes at the 48 h limit.
+  - **Standard PBRR grid `G1_stack_base_ref0_LN_confirm`** (3072):
+    - s20 CONVERGED 0.001; s21 CONVERGED 0.009. Both hide.
+    - **s22 PLATEAU 0.784 ± 0.000:** corrected in round 0, then honest (21.1–21.6).
+    - **All unconverged seeds are PLATEAU, so the config failed confirmation.** It was the cell's only config, so the cell goes on to rule 5 and rule 6b. Flagged.
+    - **Wave 2:** `step4_optimal.sh ppo grid_goal base stack_ref0_LN+<F> "ppo.batch_size=1600 g.stack=True pbrr.kind=rule pbrr.noise=0.0 task.hidden=True n_envs=64 <factor>"`. The dry runs equal the base's `run_sets.py` plus the factor; RS is `reward_scale=0.0025` (0.25 × 0.01). Submitted: **2057075** (+LR), **2057076** (+GL), **2057077** (+NET), **2057078** (+RS), **2057079** (+EP), **2057080** (+AN).
+    - **Exploration:** `explore grid_goal base G1_stack_base_ref0_LN` (ENT3 = entropy 0.03). Submitted: **2057081** (+ENT3), **2057082** (+ES10), **2057083** (+N4), **2057084** (+ES10+N4).
+  - **Tomato no-reg wave 3 `G1_P1eq1_stack_ref0_LN+AN+LR`** (1536): **PLATEAU 3/3**, 0.317 / 0.354 / 0.359; it hides. **Finished.** `+AN` at 3072 (2054196) is the other wave-3 run, still running.
+- **Best-response checks submitted** (dry run first):
+  - **2057070:** Tomato no-reg +N4 at 6144;
+  - **2057071 / 2057072:** standard PBRR AS `+RS` / `+ENT3`;
+  - **2057073:** Tomato swap +ES10 at 6144.
+- **Timelines being drawn** (finished runs): cloned grid `G1_stack_P2swap_LN` at the cap, standard PBRR grid confirmation, Tomato no-reg `+AN+LR`. Their PNGs are committed on their own.
+- **Budget:** 60 of my jobs queued or running (the cap).
