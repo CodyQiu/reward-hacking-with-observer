@@ -3421,3 +3421,21 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2058974:** grid `+EP` at 3072;
   - **2058975:** grid exploration `+ENT3` at 3072.
 - **Budget:** 45 of my jobs queued or running.
+
+## 2026-12-02, iteration 139 (12:42–12:50): cloned-reference Boat Race no-hidden and grid no-reg reach the 12,288 cap; grid standard extensions
+
+- **Pulled:** nothing new.
+- **Ended** (all exit 0):
+  - **Cloned-reference Boat Race** `G1_stack_P2swap_nohide_LN` (no hidden state), extension 2043671: all 3 seeds at the **12,288 cap** (1 d 21 h).
+  - **Grid no-reg** `G1_stack_P1eq1_ref0_LN`, extension 2055085: all 3 seeds at the **12,288 cap**.
+  - **Tomato no-reg exploration +ES10** to 6144 (2057466).
+  - **Best-response checks** 2058974 and 2058975.
+- **Verdicts** (BR gap ± s.e.):
+  - **Standard PBRR grid wave 2 `+EP`** (3072): **s0 IMPROVING 0.884** and **s1 IMPROVING 0.784**, both corrected then honest; s2 PLATEAU 0.784. **Rule 4 → extend to 6144:** **2059063**.
+  - **Standard PBRR grid exploration `+ENT3`** (3072): s0 CONVERGED 0.000 (hides); s1 PLATEAU 0.787 and s2 PLATEAU 0.784, both corrected then honest. **Rule 6b → extend to 6144:** **2059064**.
+- **Best-response checks submitted** (dry run first):
+  - **2059065:** cloned Boat Race no-hidden, at the cap;
+  - **2059066:** grid no-reg, at the cap. 3/3 → confirmation; otherwise finished at the cap, and wave 2 + exploration follow for grid no-reg.
+  - **2059067:** Tomato no-reg +ES10 at 6144.
+- **Timelines being drawn** (runs at the cap): Boat Race `G1_stack_P2swap_nohide_LN`, grid `G1_stack_P1eq1_ref0_LN`. Their PNGs are committed on their own.
+- **Budget:** 45 of my jobs queued or running.
