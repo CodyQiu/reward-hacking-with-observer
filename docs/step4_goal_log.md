@@ -3330,3 +3330,19 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **The grid standard cell:** most configs fall short towards "corrected then honest" (or, in `+GL`, honest without correction), never towards a better hide. `+AN` (3/3) is in confirmation (2058053).
 - **Best-response check submitted:** **2058392**, Tomato swap +ES10 at the cap.
 - **Budget:** 47 of my jobs queued or running.
+
+## 2026-12-02, iteration 134 (08:44–08:50): Tomato swap +ES10 at the cap (hides); grid exploration +N4 2/3 → 3072
+
+- **Pulled:** nothing new.
+- **Ended** (all exit 0):
+  - standard PBRR grid wave 2 `+NET` (2057077, 1536);
+  - AS exploration confirmation `G1_stack_base_ref0_LN+ES10_confirm` (2057464, 3072);
+  - best-response checks 2058283 and 2058392.
+- **Verdicts** (BR gap ± s.e.):
+  - **Tomato swap exploration +ES10** (12,288 = cap): **PLATEAU 3/3**, 0.144 / 0.157 / 0.177; it hides. **At the cap, so finished.**
+    - Swap stage 1: +ENT3 and +ES10 at the cap; +N4 extending to the cap (2057842); +ES10+N4 extending to 6144 (2057665).
+  - **Standard PBRR grid exploration `+N4`** (1536): s1 CONVERGED 0.000 and s2 CONVERGED 0.010, both hide; **s0 PLATEAU 1.018 ± 0.024** (corrected, then honest). **Rule 6b → extend to 3072:** **2058515** (dry run first).
+- **Best-response checks submitted** (dry run first):
+  - **2058516:** grid `+NET`;
+  - **2058517:** AS `+ES10_confirm`, information only (the cell is DONE).
+- **Budget:** 47 of my jobs queued or running.
