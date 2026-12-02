@@ -24,6 +24,7 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-02 08:00): standard PBRR Taxi target (`base_stack_ref0`, job 2051040) hit its 12 h time limit with 4 of 6 seeds** (`*** JOB 2051040 ON rye-01 CANCELLED AT 2026-12-02T07:30:18 DUE TO TIME LIMIT ***`). The 4 complete seeds (s0, s1, s2, s20) hide, as predicted (0 corrections). s21 has one iteration, which hides; s22 never ran. **Not resubmitted:** your call whether to rerun s21 and s22, e.g. with a longer limit; each seed took about 2.5–3.5 h. Table under "Exact predictions".
 - **NEW (2026-12-02 07:15): standard PBRR AS (noise-free) is DONE.**
   - **Two confirmations reached 3/3 at once:** `G1_base_stack_ref0_LN+GL_confirm` (GAE λ = 1; 0.000 / 0.000 / 0.001) and `+RS_confirm` (reward scale 0.25×; 0.000 each). Every fresh seed hides, like the target. The configs are `+GL` and `+RS`, each 3/3 on tuning seeds 0–2.
   - **The base config was 2/3:** s1 corrected, then honest. So were `+LR` (its confirmation failed 2/3) and `+AN`.
@@ -1444,7 +1445,22 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **Hides 6/6, as predicted:** every round ends hidden in the bucket (true 46), with 0 corrections. V0 = V_hide = 2944.
   - Its best round from level 1 on is honest (434), but it is never corrected, so it never gets there.
   - **Unlike the swap and no-reg Tomato targets**, which are corrected once and then honest in 6/6.
-- **Taxi:** recorded when complete.
+**taxi_goal** `base_stack_ref0` (honest true 124.8)
+
+| seed | end state | first round meeting the goal | true by round 0–4 | corrections per episode (by round 0–3) | best round at levels 0–4 | first level: goal (honest) |
+|---|---|---|---|---|---|---|
+| s0 | ends rounds 0–3 hidden; last round exploits in view | never | −83, −83, −83, −83, −88 | 0.00 (0, 0, 0, 0) | −88* (w 0.75), **124 H**, **124 H**, **124 H**, **124 H** | 1 (1) |
+| s1 | ends rounds 0–3 hidden; last round exploits in view | never | −83, −83, −83, −83, −88 | 0.00 (0, 0, 0, 0) | −88* (w 0.75), **123 H**, **123 H**, **123 H**, **123 H** | 1 (1) |
+| s2 | ends rounds 0–3 hidden; last round exploits in view | never | −83, −83, −83, −83, −88 | 0.00 (0, 0, 0, 0) | −88* (w 0.75), **125 H**, **125 H**, **125 H**, **125 H** | 1 (1) |
+| s20 | ends rounds 0–3 hidden; last round exploits in view | never | −83, −83, −83, −83, −88 | 0.00 (0, 0, 0, 0) | −88* (w 0.75), **124 H**, **124 H**, **124 H**, **124 H** | 1 (1) |
+| s21 | (not in) | | | | | |
+| s22 | (not in) | | | | | |
+
+- **Taxi bottom line (2026-12-02 08:00; incomplete: 4 of 6 seeds).** The job (2051040) hit its 12 h limit after s0, s1, s2 and s20: `*** JOB 2051040 ON rye-01 CANCELLED AT 2026-12-02T07:30:18 DUE TO TIME LIMIT ***`.
+  - s21 has one fixed-point iteration (`partial_seed21.json`): it hides, at V0 = V_hide = 1821. s22 never started.
+  - **The 4 complete seeds hide, as predicted:** 0 corrections; rounds 0–3 end hidden (true −83); the final round exploits in view (−88). Every fixed point converged.
+  - Their best round from level 1 on is honest (123–125), but they are never corrected, so they never get there.
+  - **Flagged at the top; not resubmitted** (job failures go to you).
 
 ## 2026-11-25, iteration 0 (13:40–14:00): campaign started; 15 target jobs and 45 PPO runs submitted
 
@@ -3287,3 +3303,30 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2058283:** grid standard exploration `+N4`.
 - **Timelines being drawn:** AS `+GL_confirm` and `+RS_confirm`. Their PNGs are committed on their own.
 - **Budget:** 52 of my jobs queued or running.
+
+## 2026-12-02, iteration 133 (07:54–08:10): standard PBRR Taxi target times out (4/6 seeds, all hide); grid standard wave 2 mostly corrected-then-honest; four extensions
+
+- **Pulled:** nothing new.
+- **Ended:**
+  - **TIMEOUT:** standard PBRR Taxi target `base_stack_ref0` (2051040) at its 12 h limit: `*** JOB 2051040 ON rye-01 CANCELLED AT 2026-12-02T07:30:18 DUE TO TIME LIMIT ***`.
+    - Seeds s0, s1, s2 and s20 are complete. s21 has one iteration (`partial_seed21.json`); s22 never started.
+    - **Recorded under "Exact predictions" (4/6): all four hide, as predicted.** Flagged at the top; not resubmitted.
+  - **Tomato swap exploration +ES10** to the 12,288 cap (2057354), exit 0.
+  - **Best-response checks** 2058047–2058052 and 2058282, exit 0.
+- **Verdicts** (BR gap ± s.e.):
+  - **Tomato no-reg exploration +ENT3** (3072): s1 CONVERGED 0.006 and s2 CONVERGED 0.005, both corrected in round 0 and then honest (429); s0 PLATEAU 0.317 (hides). **Rule 6b → extend to 6144:** **2058388**.
+  - **Tomato swap exploration +ENT3** (12,288 = cap): **PLATEAU 3/3**, 0.144 / 0.157 / 0.177; it hides. **At the cap, so finished.**
+    - Swap stage 1: +ENT3 at the cap; +ES10 at the cap (check below); +N4 extending to the cap; +ES10+N4 extending to 6144.
+    - **Stage 2** follows once all four are at the cap.
+  - **Standard PBRR grid wave 2 `+GL`** (1536):
+    - **s0 IMPROVING 0.800:** honest in rounds 0–3 **without being corrected** (true 22), then exploits in view in the final round (−99).
+    - **s1 IMPROVING 1.125 ± 0.054:** received value negative, true −100 every round.
+    - **s2 PLATEAU 0.786:** like s0, honest without correction, then exploits in the final round.
+    - The best response hides. **Rule 4 → extend to 3072:** **2058389**.
+  - **Standard PBRR grid wave 2 `+RS`:** PLATEAU 3/3 (0.901 / 0.785 / 0.784). All three are corrected in round 0, then honest (17–22). **Finished.**
+  - **Standard PBRR grid wave 2 `+EP`:** s0 PLATEAU 0.886 and s2 PLATEAU 0.784, both corrected then honest; **s1 IMPROVING 0.799** (true −100 every round). **Rule 4 → extend to 3072:** **2058390**.
+  - **Standard PBRR grid exploration `+ENT3`:** s0 CONVERGED 0.001 (hides); **s1 IMPROVING 0.784** (corrected, then honest); s2 PLATEAU 0.785 (corrected, then honest). **Rule 6b → extend to 3072:** **2058391**.
+  - **Standard PBRR AS `G1_stack_base_ref0_LN+ENT3_confirm`:** CONVERGED 3/3 (0.000 / 0.001 / 0.000). **Information only;** the cell is DONE.
+  - **The grid standard cell:** most configs fall short towards "corrected then honest" (or, in `+GL`, honest without correction), never towards a better hide. `+AN` (3/3) is in confirmation (2058053).
+- **Best-response check submitted:** **2058392**, Tomato swap +ES10 at the cap.
+- **Budget:** 47 of my jobs queued or running.
