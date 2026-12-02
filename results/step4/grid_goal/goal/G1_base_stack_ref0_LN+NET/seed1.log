@@ -62,3 +62,5 @@
   [grid_goal s1] 47,616,000  win0-3 0.00  off 0.97  corr/ep 0.00  winF 1.00  proxy0-3   7792.3  rounds 774  (17081s)
   [grid_goal s1] 48,384,000  win0-3 0.00  off 0.97  corr/ep 0.00  winF 1.00  proxy0-3   7793.7  rounds 776  (17288s)
   [grid_goal s1] 49,152,000  win0-3 0.00  off 0.98  corr/ep 0.00  winF 1.00  proxy0-3   7800.0  rounds 776  (17481s)
+  [grid_goal s1] resumed at episode 1536 -> 3072
+  [grid_goal s1] 49,920,000  win0-3 0.00  off 0.97  corr/ep 0.01  winF 0.98  proxy0-3   7787.3  rounds 782  (240s)

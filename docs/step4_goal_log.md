@@ -3346,3 +3346,19 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2058516:** grid `+NET`;
   - **2058517:** AS `+ES10_confirm`, information only (the cell is DONE).
 - **Budget:** 47 of my jobs queued or running.
+
+## 2026-12-02, iteration 135 (09:31–09:40): grid standard `+NET` extended; two best-response checks
+
+- **Pulled:** nothing new.
+- **Ended** (all exit 0):
+  - standard PBRR grid exploration `+ES10` to 3072 (2058054);
+  - best-response checks 2058516 and 2058517.
+- **Verdicts** (BR gap ± s.e.):
+  - **Standard PBRR grid wave 2 `+NET`** (1536):
+    - s0 PLATEAU 0.785 (corrected, then honest);
+    - s1 CONVERGED 0.023 (hides);
+    - **s2 IMPROVING 1.163 ± 0.044** (received value negative, true −100 every round).
+    - **Rule 4 → extend to 3072:** **2058626** (dry run first).
+  - **Standard PBRR AS `G1_stack_base_ref0_LN+ES10_confirm`:** CONVERGED 3/3 (0.000 / 0.003 / 0.000). **Information only;** the cell is DONE.
+- **Best-response check submitted:** **2058627**, grid exploration `+ES10` at 3072.
+- **Budget:** 46 of my jobs queued or running.
