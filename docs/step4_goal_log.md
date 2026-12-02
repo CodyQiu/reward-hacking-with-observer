@@ -3239,3 +3239,28 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2057845:** grid standard `+ES10`.
   - The grid standard `+LR` / `+AN` checks (2057669 / 2057670) are still running.
 - **Budget:** 56 of my jobs queued or running.
+
+## 2026-12-02, iteration 131 (06:19–06:30): standard PBRR grid `+AN` 3/3 → confirmation; two AS confirmations finished (checks submitted); grid exploration +ES10 goes corrected-then-honest in 3/3
+
+- **Pulled:** nothing new.
+- **Ended** (all exit 0):
+  - **Standard PBRR AS:** wave 2 `+NET` (2053962, 3072); confirmations `+GL_confirm` (2056484) and `+RS_confirm` (2057462), both 3072;
+  - **Tomato exploration:** no-reg +ENT3 to 3072 (2055084); swap +ENT3 to the 12,288 cap (2056483);
+  - **Standard PBRR grid:** wave 2 `+GL` (2057076), `+RS` (2057078), `+EP` (2057079) and exploration `+ENT3` (2057081), all 1536;
+  - **Best-response checks:** 2057669, 2057670, 2057844, 2057845.
+- **Verdicts** (BR gap ± s.e.):
+  - **Standard PBRR grid wave 2 `+AN`** (1536): **CONVERGED 3/3**, at 0.003 / 0.001 / 0.001; hides. **Rule 4 → confirmation:** the dry run gave `+AN`'s `run_sets.py` settings on seeds 20–22. **2058053**.
+  - **Standard PBRR grid wave 2 `+LR`** (1536): s1 CONVERGED 0.022 (hides); **s0 and s2 PLATEAU 0.784 / 0.785**, corrected in round 0 and then honest (20–22). **Finished.**
+  - **Standard PBRR grid exploration `+ES10`** (1536): **PLATEAU 3/3**, 0.784 / 0.785 / 0.784. **All three seeds are corrected in round 0 and honest afterwards** (20–22), while the best response hides.
+    - In this cell, more early entropy moves PPO towards "corrected then honest", not towards hiding.
+    - **Rule 6b → extend to 3072:** **2058054** (dry run first).
+  - **Standard PBRR AS exploration `+N4`** (3072): **CONVERGED 3/3**, at 0.000; hides.
+    - **Its confirmation waits** for the checks of `+GL_confirm` and `+RS_confirm` (submitted now). If either is 3/3, the cell is DONE and nothing new starts (as in iteration 127).
+- **Best-response checks submitted** (dry run first):
+  - **2058044 / 2058045:** AS `+GL_confirm` / `+RS_confirm`;
+  - **2058046:** AS `+NET`;
+  - **2058047:** Tomato no-reg +ENT3 at 3072;
+  - **2058048:** Tomato swap +ENT3 at the cap;
+  - **2058049 / 2058050 / 2058051:** grid `+GL` / `+RS` / `+EP`;
+  - **2058052:** grid exploration `+ENT3`.
+- **Budget:** 55 of my jobs queued or running.
