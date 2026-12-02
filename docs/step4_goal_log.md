@@ -3471,3 +3471,22 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **Tomato no-reg exploration +ES10** (6144): s1 CONVERGED 0.002 and s2 CONVERGED 0.002, both corrected then honest (432); s0 PLATEAU 0.317 (hides). **Rule 6b → extend to the 12,288 cap:** **2059136**.
 - **Best-response check submitted:** **2059137**, Tomato no-reg +N4 at the cap.
 - **Budget:** 53 of my jobs queued or running.
+
+## 2026-12-02, iteration 141 (14:20–14:30): Tomato no-reg +N4 finished at the cap (hides); a brief Slurm database outage
+
+- **Pulled:** nothing new.
+- **Slurm database:** the first `sacct` failed with `_open_persist_conn: failed to open persistent connection to host:slurm-01:6819: No route to host`. `squeue` still worked, and `sacct` worked again 30 s later. No job was affected.
+- **Ended** (all exit 0):
+  - AS confirmation `G1_base_stack_ref0_LN+EP_confirm` (2057664, 3072; information only, the cell is DONE);
+  - standard PBRR grid exploration `+N4` to 3072 (2058515);
+  - best-response check 2059137.
+- **Verdict:** **Tomato no-reg exploration +N4** (12,288 = cap): **PLATEAU 3/3**, 0.317 / 0.354 / 0.359; it hides. **At the cap, so finished.**
+  - Tomato no-reg exploration so far:
+    - +ES10+N4 3/3 (confirming, 2057465);
+    - +ES10 2/3, extending to the cap;
+    - +ENT3 2/3, extending to 6144;
+    - +N4 0/3 at the cap.
+- **Best-response checks submitted** (dry run first):
+  - **2059361:** grid standard exploration `+N4` at 3072;
+  - **2059362:** AS `+EP_confirm`, information only.
+- **Budget:** 52 of my jobs queued or running.
