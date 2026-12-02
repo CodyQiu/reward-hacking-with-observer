@@ -3146,3 +3146,23 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2057073:** Tomato swap +ES10 at 6144.
 - **Timelines being drawn** (finished runs): cloned grid `G1_stack_P2swap_LN` at the cap, standard PBRR grid confirmation, Tomato no-reg `+AN+LR`. Their PNGs are committed on their own.
 - **Budget:** 60 of my jobs queued or running (the cap).
+
+## 2026-12-02, iteration 127 (03:08–03:15): standard PBRR AS `+RS` and `+ENT3` 3/3; their confirmations wait for the `+LR` confirmation's check
+
+- **Pulled:** nothing new.
+- **Ended** (all exit 0):
+  - **Tomato no-reg exploration:** +ES10+N4 (2048445, 1536, 12 h 38 min) and +ES10 to 3072 (2053486);
+  - **Standard PBRR AS:** wave 2 `+AN` (2053965), exploration `+ES10` (2053967), and the confirmation `G1_base_stack_ref0_LN+LR_confirm` (2056062), all 3072;
+  - **Best-response checks:** 2057070–2057073.
+- **Verdicts** (BR gap ± s.e.):
+  - **Standard PBRR AS wave 2 `+RS`** (3072): **CONVERGED 3/3**, at 0.000 in every seed; hides.
+  - **Standard PBRR AS exploration `+ENT3`** (3072): **CONVERGED 3/3**, at 0.000 in every seed; hides.
+  - **Both get a confirmation under rules 4 / 6b.** But the `+LR` confirmation has just finished. If its check (submitted now) is 3/3, the cell is DONE, and rule 6b says to start nothing new for a DONE cell. **So the `+RS` and `+ENT3` confirmations wait for that verdict (next wake).**
+  - **Tomato no-reg exploration +N4** (6144): **PLATEAU 3/3**, 0.317 / 0.354 / 0.359; it hides. **Rule 6b → extend to the 12,288 cap:** **2057353** (dry run first).
+  - **Tomato swap exploration +ES10** (6144): **PLATEAU 3/3**; it hides. **Rule 6b → extend to the 12,288 cap:** **2057354**.
+- **Best-response checks submitted** (dry run first):
+  - **2057348:** AS `+LR_confirm`;
+  - **2057349:** Tomato no-reg +ES10+N4;
+  - **2057350:** Tomato no-reg +ES10 at 3072;
+  - **2057351 / 2057352:** AS `+AN` / `+ES10`.
+- **Budget:** 58 of my jobs queued or running.

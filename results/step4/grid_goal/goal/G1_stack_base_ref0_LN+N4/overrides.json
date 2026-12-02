@@ -1,0 +1,21 @@
+{
+ "g": {
+  "stack": true
+ },
+ "pbrr": {
+  "kind": "rule",
+  "noise": 0.0
+ },
+ "task": {
+  "hidden": true
+ },
+ "anneal": {
+  "last": 0.25,
+  "floor": 0.1
+ },
+ "n_envs": 256,
+ "ppo": {
+  "batch_size": 6400
+ },
+ "episodes": 1536
+}
