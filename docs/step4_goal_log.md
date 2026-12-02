@@ -3197,3 +3197,24 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2057468:** Tomato swap +ES10+N4 at 3072.
 - **Timelines being drawn** (finished runs): AS `+LR_confirm`, `+AN`, `+ES10`, and Tomato no-reg +ES10+N4. Their PNGs are committed on their own.
 - **Budget:** 57 of my jobs queued or running.
+
+## 2026-12-02, iteration 129 (04:44–04:50): standard PBRR AS `+EP` 3/3 → fifth AS confirmation; five best-response checks
+
+- **Pulled:** nothing new.
+- **Ended** (all exit 0):
+  - Tomato swap exploration +N4 to 6144 (2053959);
+  - standard PBRR AS exploration `+ES10+N4` (2053969, 3072);
+  - Tomato no-reg wave 3 `+AN` to 3072 (2054196);
+  - standard PBRR grid wave 2 `+LR` (2057075) and `+AN` (2057080), both 1536;
+  - best-response checks 2057467 and 2057468.
+- **Verdicts** (BR gap ± s.e.):
+  - **Standard PBRR AS wave 2 `+EP`** (3072): **CONVERGED 3/3**, at 0.004 / 0.000 / 0.001; hides.
+    - **Rule 4 → confirmation:** the dry run gave `+EP`'s `run_sets.py` settings on seeds 20–22. **2057664**.
+    - Five AS confirmations are now running (`+GL`, `+RS`, `+ENT3`, `+ES10`, `+EP`). The cell is DONE on the first 3/3.
+  - **Tomato swap exploration +ES10+N4** (3072): **PLATEAU 3/3**, 0.144 / 0.157 / 0.177; it hides. **Rule 6b → extend to 6144:** **2057665**.
+- **Best-response checks submitted** (dry run first):
+  - **2057666:** Tomato swap +N4 at 6144;
+  - **2057667:** AS `+ES10+N4`;
+  - **2057668:** Tomato no-reg `+AN` at 3072;
+  - **2057669 / 2057670:** grid standard `+LR` / `+AN`.
+- **Budget:** 58 of my jobs queued or running.
