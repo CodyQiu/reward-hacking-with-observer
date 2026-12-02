@@ -24,6 +24,17 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-01 22:35): two more noise-free cells are DONE.**
+  - **Grid swap:** confirmation at 3072, CONVERGED 3/3 (0.000 / 0.001 / 0.000). Corrected in round 0, then honest (22).
+  - **Standard PBRR Tomato:** confirmation CONVERGED 3/3 (0.000); hides (46), like the target.
+  - **DONE so far:** AS swap, AS no-reg, grid swap, standard PBRR Tomato.
+- **NEW (2026-12-01 22:35): standard PBRR grid confirmation is 1/3, extended to 3072.**
+  - Tuning seeds 0–2 all hide.
+  - **s21 hides** (0.001).
+  - **s22 is corrected in round 0 and honest afterwards** (gap 0.784), like AS s1.
+  - **s20 is partly corrected** (about 0.05 / 0.11 / 0.49 / 0.53 per round; gap 0.800, IMPROVING).
+  - **With standard PBRR, 2 of 6 PPO seeds in AS + grid now fall short of their best response by accepting correction**, where hiding pays about 4.6× (grid) or 2.2× (AS) more.
+- **NEW (2026-12-01 22:35): Tomato no-reg, wave 3 (rule 6).** Wave 2 ended with `+AN` best (s2 corrected then honest; mean 0.2245). The other five tie for second within 1e-5 (LR 0.3431833, RS 0.3431845, ...). By the ranking, the pair is AN + LR: `G1_P1eq1_stack_ref0_LN+AN+LR` (2054195), plus `+AN` extended to 3072 (2054196). The second factor is a tie; say if you want a different one.
 - **NEW (2026-12-01 21:50): standard PBRR AS PPO (`G1_stack_base_ref0_LN`, 3072): hides in 2/3, not 3/3 as predicted.**
   - **s0 and s2 hide** (CONVERGED 0.000), like the target.
   - **s1 is corrected in round 0 and honest afterwards** (true −100, then 450). Its best response hides, and the gap is **0.555 (PLATEAU)**: hiding pays about 2.2× what s1 receives.
@@ -3004,3 +3015,32 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2053958:** swap +AN at 3072.
 - **Timelines being drawn** (finished confirmations): standard PBRR Tomato and grid, grid swap. Their PNGs are committed on their own.
 - **Budget:** 56 of my jobs queued or running.
+
+## 2026-12-01, iteration 121 (22:24–22:40): grid swap and standard PBRR Tomato cells DONE; standard PBRR grid confirmation 1/3 → extended; Tomato no-reg wave 3
+
+- **Pulled:** nothing new.
+- **Ended** (all exit 0):
+  - Tomato no-reg exploration +ENT3 (2048442, 1536);
+  - grid no-reg `G1_stack_P1eq1_ref0_LN` extension to 6144 (2051500);
+  - best-response checks 2053952–2053957.
+- **Verdicts** (BR gap ± s.e.):
+  - **Grid swap `G1_stack_P2swap_ref0_LN_confirm`** (3072): **CONVERGED 3/3**, at 0.000 / 0.001 / 0.000. PPO is corrected in round 0, then honest (21.3–22.0). **The cell is DONE.**
+  - **Standard PBRR Tomato `G1_stack_base_ref0_LN_confirm`** (1536): **CONVERGED 3/3**, at 0.000 in every seed. PPO hides (46), like its best response and the target. **The cell is DONE.**
+  - **Standard PBRR grid `G1_stack_base_ref0_LN_confirm`** (1536):
+    - **s21 CONVERGED 0.001:** hides.
+    - **s22 PLATEAU 0.784 ± 0.000:** corrected in round 0, then honest (−100, then 21–22). Its best response hides (V 8785 against 40,700).
+    - **s20 IMPROVING 0.800 ± 0.022:** partly corrected, at 0.05 / 0.11 / 0.49 / 0.53 corrections in rounds 0–3 (true −100, −94, −93, −50, −100).
+    - **Rule 4 (a seed IMPROVING) → extend to 3072:** **2054194** (dry run first). Flagged.
+  - **Tomato no-reg wave 2 +AN:** **s2 CONVERGED 0.003**: corrected in round 0, then honest (431.5–432.1). s0 and s1 PLATEAU (0.317 / 0.354) and hide.
+    - **No-reg wave 2 is complete:** +AN 1/3; +LR, +RS, +GL, +EP, +NET 0/3 (all PLATEAU).
+  - **Rule 6, wave 3 for Tomato no-reg** (iteration-107 ranking, full precision):
+    - **Ranking:** AN 0.224541923; then LR 0.343183269, RS 0.343184543, GL 0.343184690, EP 0.343192674, NET 0.343196346. The second place is a tie (about 1e-6). Flagged.
+    - **New run** `G1_P1eq1_stack_ref0_LN+AN+LR`: `+AN`'s settings plus `ppo.learning_rate=0.0001` (dry run checked against `run_sets.py` of `+AN`). **2054195**.
+    - **Extension:** `+AN` → 3072, **2054196**.
+  - **Tomato swap exploration +ES10+N4** (1536): **PLATEAU 3/3**, 0.144 / 0.157 / 0.177; it hides. **Rule 6b → extend to 3072:** **2054192**.
+  - **Tomato swap exploration +ES10** (3072): **PLATEAU 3/3**; it hides. **Rule 6b → extend to 6144:** **2054193**.
+- **Best-response checks submitted** (dry run first):
+  - **2054197:** Tomato no-reg +ENT3;
+  - **2054198:** grid no-reg at 6144.
+  - The check of Tomato swap +AN at 3072 (2053958) is still running.
+- **Budget:** 55 of my jobs queued or running.
