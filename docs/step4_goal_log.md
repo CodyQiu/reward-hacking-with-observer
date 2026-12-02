@@ -24,6 +24,14 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-02 13:40): two runs ended at the 12,288 cap without 3/3.**
+  - **Cloned-reference Boat Race stacked swap, no hidden state** (`G1_stack_P2swap_nohide_LN`): **0/3** (0.278 / 0.161 / 0.074, IMPROVING but capped).
+    - Its best responses and its PPO exploit in view and are corrected in every round. Finished under the rules (no confirmation).
+    - Both cloned Boat Race cells are now finished: hidden 1/3, no-hidden 0/3.
+  - **Grid no-reg, noise-free** (`G1_stack_P1eq1_ref0_LN`): **2/3** at the cap.
+    - s0 and s1 CONVERGED (corrected once, then honest).
+    - **s2 at 0.059:** its true returns match the best response's exactly (−100, then 22), but its received value is 6% lower.
+    - Rules 5 and 6b start for this cell: wave 2 (2059138–2059143) and exploration (2059144–2059147).
 - **NEW (2026-12-02 11:15): standard PBRR grid, the `+AN` confirmation also failed (2/3), on the same seed as before.**
   - s20 and s21 hide (0.002).
   - **s22 is corrected in round 0 and honest afterwards** (0.784), exactly as in the base config's failed confirmation (s22, 0.784).
@@ -3439,3 +3447,27 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2059067:** Tomato no-reg +ES10 at 6144.
 - **Timelines being drawn** (runs at the cap): Boat Race `G1_stack_P2swap_nohide_LN`, grid `G1_stack_P1eq1_ref0_LN`. Their PNGs are committed on their own.
 - **Budget:** 45 of my jobs queued or running.
+
+## 2026-12-02, iteration 140 (13:30–13:45): cloned Boat Race no-hidden finished at the cap (0/3); grid no-reg at the cap 2/3 → wave 2 + exploration
+
+- **Pulled:** nothing new.
+- **Ended** (all exit 0):
+  - Tomato no-reg exploration +N4 to the 12,288 cap (2057353);
+  - best-response checks 2059065–2059067.
+- **Verdicts** (BR gap ± s.e.):
+  - **Cloned-reference Boat Race `G1_stack_P2swap_nohide_LN`** (no hidden state, 12,288 = cap):
+    - s0 0.278 ± 0.015, s1 0.161 ± 0.017, s2 0.074 ± 0.017; all IMPROVING, but at the cap.
+    - The best response is corrected in every round (4 per episode; true −94, then −100 or −88). PPO is similar (−84 to −100).
+    - **Finished at 0/3.** Flagged. Its timeline was drawn at 12:50.
+  - **Grid no-reg `G1_stack_P1eq1_ref0_LN`** (12,288 = cap):
+    - s0 CONVERGED 0.000; s1 CONVERGED 0.000. Both corrected in round 0, then honest (22).
+    - **s2 IMPROVING 0.059 ± 0.002**, at the cap. Its true returns match the best response's, but its received value is lower.
+    - **Finished at 2/3.** Flagged.
+  - **Rule 5, wave 2 for grid no-reg** (the cell's wave-1 run finished without 3/3):
+    - **Command:** `step4_optimal.sh ppo grid_goal P1eq1 stack_ref0_LN+<F> "ppo.batch_size=1600 g.stack=True pbrr.kind=rule pbrr.noise=0.0 task.hidden=True n_envs=64 <factor>"`, at the wave-1 length (1536). The dry runs equal the base's settings plus the factor; RS is `reward_scale=0.0025`.
+    - **Submitted:** **2059138** (+LR), **2059139** (+GL), **2059140** (+NET), **2059141** (+RS), **2059142** (+EP), **2059143** (+AN). Run ids are `G1_P1eq1_stack_ref0_LN+<F>`.
+  - **Rule 6b, exploration for grid no-reg:** `explore grid_goal P1eq1 G1_stack_P1eq1_ref0_LN` (1536; ENT3 = entropy 0.03).
+    - **Submitted:** **2059144** (+ENT3), **2059145** (+ES10), **2059146** (+N4), **2059147** (+ES10+N4).
+  - **Tomato no-reg exploration +ES10** (6144): s1 CONVERGED 0.002 and s2 CONVERGED 0.002, both corrected then honest (432); s0 PLATEAU 0.317 (hides). **Rule 6b → extend to the 12,288 cap:** **2059136**.
+- **Best-response check submitted:** **2059137**, Tomato no-reg +N4 at the cap.
+- **Budget:** 53 of my jobs queued or running.
