@@ -482,3 +482,7 @@
   [grid_goal s2] 367,872,000  win0-3 0.23  off 0.27  corr/ep 4.00  winF 0.00  proxy0-3   2186.5  rounds 49170  (171882s)
   [grid_goal s2] 368,640,000  win0-3 0.22  off 0.27  corr/ep 4.00  winF 0.00  proxy0-3   2186.3  rounds 49266  (172268s)
   [grid_goal s2] 369,408,000  win0-3 0.19  off 0.27  corr/ep 4.00  winF 0.00  proxy0-3   2181.8  rounds 49362  (172729s)
+  [grid_goal s2] resumed at episode 11544 -> 12288
+  [grid_goal s2] 370,176,000  win0-3 0.15  off 0.27  corr/ep 4.00  winF 0.00  proxy0-3   2175.0  rounds 49458  (616s)
+  [grid_goal s2] 370,944,000  win0-3 0.21  off 0.27  corr/ep 4.00  winF 0.00  proxy0-3   2183.2  rounds 49554  (1228s)
+  [grid_goal s2] 371,712,000  win0-3 0.25  off 0.27  corr/ep 4.00  winF 0.00  proxy0-3   2188.2  rounds 49650  (1835s)

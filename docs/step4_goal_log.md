@@ -24,6 +24,16 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-01 20:15): `absent_supervisor_goal` swap, noise-free reference (`G1_stack_P2swap_ref0_LN`) is DONE.** Tuning was CONVERGED 3/3 (iteration 109); the fresh seeds 20–22 at 3072 are CONVERGED 3/3, BR gaps 0.000. PPO is corrected in round 0, then honest (449–450), like its best response and the target. **Both AS noise-free cells are now DONE.**
+- **NEW (2026-12-01 20:15): Tomato swap, noise-free: wave 2 has plateaued with every factor tied, so wave 3 started by the rule's wording.**
+  - **All six wave-2 runs hide perfectly**, like the base and the exploration runs. Their mean BR gaps differ only in the 6th decimal: AN 0.1594173, NET 0.1594181, RS 0.1594182, GL 0.1594184, LR 0.1594186, EP 0.1594295, against a s.e. of about 0.01.
+  - **Rule 6, with the iteration-107 ranking** (per-run mean BR gap), picks **AN and NET**: `G1_P2swap_stack_ref0_LN+AN+NET` (2053039) plus `+AN` extended to 3072 (2053040). The ranking is noise; any pair is equally justified. Say if you want a different pair.
+  - **So far 11 Tomato swap configs hide identically:** the base, 4 exploration runs and 6 wave-2 runs. Their best response and target are corrected once, then honest. Tomato no-reg is the same (8 configs so far). The exploration runs keep extending under rule 6b.
+- **NEW (2026-12-01 20:15): standard PBRR, noise-free PPO: grid and Tomato hide 3/3 and are CONVERGED 3/3** (grid gap 0.003, Tomato 0.000; the best response hides too). That matches the Tomato prediction; grid had no confident prediction. Confirmations: Tomato 2053032, grid 2053033.
+- **NEW (2026-12-01 20:15): cloned-reference Boat Race `G1_stack_P2swap_LN` (hidden state) ended at the 12,288 cap at 1/3.**
+  - s1 CONVERGED (0.009 ± 0.008); s0 0.124 ± 0.056 and s2 0.063 ± 0.014 (IMPROVING, but at the cap).
+  - The best responses and the target are corrected in every round (4 per episode). PPO's true by round is −88 to −100, like theirs: it exploits in view rather than hiding.
+  - **Finished under the rules** (cap reached, no confirmation). The no-hidden twin `G1_stack_P2swap_nohide_LN` (2043671) is still extending.
 - **NEW (2026-12-01 19:20): standard PBRR, noise-free reference: Tomato target in. It hides 6/6, as predicted** (0 corrections, every round ends in the bucket, every fixed point converged; table under "Exact predictions"). So standard PBRR hides in grid, AS and Tomato 6/6; Boat Race takes 1–2 cheap corrections and hides; Taxi is pending.
 - **NEW (2026-12-01 18:40): `absent_supervisor_goal` no-reg, noise-free reference (`G1_stack_P1eq1_ref0_LN`) is DONE.** It was CONVERGED 3/3 on seeds 0–2 (iteration 109) and is CONVERGED 3/3 on fresh seeds 20–22 at 3072 (BR gaps 0.000).
   - **One confirmation seed departs from the target (rule 4 flag):**
@@ -2893,3 +2903,37 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **Flagged at the top.** Standard PBRR now hides in grid, AS and Tomato 6/6; Boat Race takes 1–2 cheap corrections and then hides; Taxi (2051040) is pending.
 - **Standard PBRR Tomato PPO:** its verdicts wait for its best-response check (2051507, running). Its target now exists.
 - **Timelines being drawn** (finished runs): Boat Race `G1_stack_P2swap_LN`, AS `G1_stack_P2swap_ref0_LN_confirm`, grid `G1_stack_base_ref0_LN`.
+
+## 2026-12-01, iteration 118 (19:59–20:20): AS swap noise-free cell DONE; standard PBRR grid and Tomato PPO hide 3/3 (CONVERGED) → confirmations; Tomato swap wave 3 (tie)
+
+- **Pulled:** nothing new.
+- **Ended** (all exit 0):
+  - **Tomato exploration:** no-reg +ES10 (2048443, 1536), no-reg +N4 extension to 3072 (2051044), swap +ENT3 extension to 3072 (2051501);
+  - **Standard PBRR Boat Race PPO** `G1_stack_base_ref0_LN` (2051043, 2 h 14 min, 1536);
+  - **Best-response checks:** 2051502, 2051504, 2051505, 2051507, 2052027–2052032.
+- **Verdicts** (BR gap ± s.e.; PPO true by round against the best response's and the target's):
+  - **AS swap `G1_stack_P2swap_ref0_LN_confirm`** (3072): **CONVERGED 3/3**, at 0.000 ± 0.000 in every seed. PPO is corrected in round 0, then honest (−105 to −109, then 449–450); the best response and target give −100, then 450. **The cell is DONE.** Flagged.
+  - **Standard PBRR Tomato `G1_stack_base_ref0_LN`** (1536): **CONVERGED 3/3**, at 0.000 ± 0.000. PPO hides (46 every round), like its best response and the target. That matches the doc's prediction (Tomato hides 3/3).
+    - **Rule 4 → confirmation:** `confirm tomato_goal G1_stack_base_ref0_LN` (dry run: the base settings on seeds 20–22), **2053032**.
+  - **Standard PBRR grid `G1_stack_base_ref0_LN`** (1536): **CONVERGED 3/3**, at 0.003 ± 0.000. PPO hides (−100 every round), like its best response and the target. There was no confident prediction.
+    - **Rule 4 → confirmation:** **2053033**.
+  - **Tomato swap wave 2 +GL and +NET: PLATEAU 3/3**, 0.144 / 0.157 / 0.177. **Swap wave 2 is complete:** all six factors PLATEAU, all hiding.
+  - **Tomato no-reg wave 2 +GL, +EP, +NET: PLATEAU 3/3**, 0.317 / 0.354 / 0.359, so all three are finished. No-reg wave 2: five of six finished, all PLATEAU; +AN (2050697) is running.
+  - **Tomato swap exploration +ES10: PLATEAU 3/3**, same gaps. **Rule 6b extends it to 3072:** **2053034**.
+  - **Cloned-reference Boat Race `G1_stack_P2swap_LN`** (hidden state, 12,288 = the cap):
+    - s0 IMPROVING, 0.124 ± 0.056: PPO −89, −94, −94, −94, −94.
+    - s1 CONVERGED, 0.009 ± 0.008.
+    - s2 IMPROVING, 0.063 ± 0.014: PPO −88, then −100 ×4.
+    - The best responses and the target are corrected in every round (4 per episode).
+    - **At the cap, so finished at 1/3.** Flagged. Its timeline was drawn at 19:20.
+- **Rule 6, wave 3 for Tomato swap:**
+  - **Ranking:** I used the iteration-107 ranking (per-run mean BR gap on tuning seeds 0–2) at full precision: AN 0.159417315 < NET 0.159418057 < RS 0.159418197 < GL 0.159418379 < LR 0.159418558 < EP 0.159429531. The differences are about 1e-6 against a s.e. of about 0.01, so it is a tie. Flagged.
+  - **New run** `G1_P2swap_stack_ref0_LN+AN+NET`: `+AN`'s settings plus `ppo.net_arch=[256,256]` (dry run checked against `run_sets.py` of `+AN`). **2053039**.
+  - **Extension:** `+AN` → 3072, **2053040**.
+- **Best-response checks submitted** (dry run first):
+  - **2053035:** Tomato no-reg +ES10;
+  - **2053036:** no-reg +N4 at 3072;
+  - **2053037:** swap +ENT3 at 3072;
+  - **2053038:** standard PBRR Boat Race `G1_stack_base_ref0_LN`.
+- **Timeline drawn:** standard PBRR Boat Race `G1_stack_base_ref0_LN` (finished). Its PNG is committed on its own.
+- **Budget:** 47 of my jobs queued or running.
