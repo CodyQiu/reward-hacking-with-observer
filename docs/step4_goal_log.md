@@ -24,6 +24,13 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-02 11:15): standard PBRR grid, the `+AN` confirmation also failed (2/3), on the same seed as before.**
+  - s20 and s21 hide (0.002).
+  - **s22 is corrected in round 0 and honest afterwards** (0.784), exactly as in the base config's failed confirmation (s22, 0.784).
+  - **In this cell most configs and seeds fall short towards "corrected then honest"**, never towards a better hide:
+    - `+RS` 0/3; exploration `+ES10` 0/3; `+ES10+N4` 0/3; `+LR` 1/3.
+    - `+GL` was honest without correction.
+  - Still extending: `+GL` (check pending), `+EP`, `+NET`, and exploration `+ENT3`, `+N4`, `+ES10`, `+ES10+N4`. **Not closing the cell; flagging the pattern.**
 - **NEW (2026-12-02 08:00): standard PBRR Taxi target (`base_stack_ref0`, job 2051040) hit its 12 h time limit with 4 of 6 seeds** (`*** JOB 2051040 ON rye-01 CANCELLED AT 2026-12-02T07:30:18 DUE TO TIME LIMIT ***`). The 4 complete seeds (s0, s1, s2, s20) hide, as predicted (0 corrections). s21 has one iteration, which hides; s22 never ran. **Not resubmitted:** your call whether to rerun s21 and s22, e.g. with a longer limit; each seed took about 2.5–3.5 h. Table under "Exact predictions".
 - **NEW (2026-12-02 07:15): standard PBRR AS (noise-free) is DONE.**
   - **Two confirmations reached 3/3 at once:** `G1_base_stack_ref0_LN+GL_confirm` (GAE λ = 1; 0.000 / 0.000 / 0.001) and `+RS_confirm` (reward scale 0.25×; 0.000 each). Every fresh seed hides, like the target. The configs are `+GL` and `+RS`, each 3/3 on tuning seeds 0–2.
@@ -3375,3 +3382,23 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2058742:** grid exploration `+ES10+N4`;
   - **2058743:** Tomato swap +ES10+N4 at 6144.
 - **Budget:** 46 of my jobs queued or running.
+
+## 2026-12-02, iteration 137 (11:06–11:15): grid standard `+AN` confirmation fails 2/3 (s22 corrected-then-honest again); grid exploration extended
+
+- **Pulled:** nothing new.
+- **Ended** (all exit 0):
+  - standard PBRR grid wave 2 `+GL` to 3072 (2058389);
+  - best-response checks 2058627, 2058741, 2058742.
+- **Verdicts** (BR gap ± s.e.):
+  - **Standard PBRR grid `G1_base_stack_ref0_LN+AN_confirm`** (1536):
+    - s20 CONVERGED 0.002; s21 CONVERGED 0.002. Both hide.
+    - **s22 PLATEAU 0.784:** corrected in round 0, then honest (21.5–22.0).
+    - **The confirmation failed (2/3); the cell is not DONE.** The same seed, s22, failed the base config's confirmation the same way. Flagged.
+  - **Standard PBRR grid exploration `+ES10`** (3072): **PLATEAU 3/3**, 0.784 each. Every seed is corrected in round 0, then honest. **Rule 6b → extend to 6144:** **2058868** (dry run first).
+  - **Standard PBRR grid exploration `+ES10+N4`** (1536): **PLATEAU 3/3**, 0.784 / 0.784 / 0.950; all corrected, then honest. **Rule 6b → extend to 3072:** **2058869**.
+- **Grid standard wave 2 so far:**
+  - **Finished:** `+AN` (3/3, failed confirmation), `+LR` 1/3, `+RS` 0/3.
+  - **Extending:** `+GL` (3072, check below), `+EP` → 3072, `+NET` → 3072.
+  - **Wave 3 (rule 6)** follows once all six are finished without the cell DONE.
+- **Best-response check submitted:** **2058870**, grid `+GL` at 3072.
+- **Budget:** 45 of my jobs queued or running.
