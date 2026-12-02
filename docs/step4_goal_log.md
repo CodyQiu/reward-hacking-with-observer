@@ -3061,3 +3061,16 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
     - **s2 IMPROVING 0.062 ± 0.001** (0.055 at 3072). PPO's true return matches the best response's (−100, then 22), but its received value is 6% lower.
     - **Rule 4 → extend to the 12,288 cap:** **2055085**.
 - **Budget:** 54 of my jobs queued or running.
+
+## 2026-12-01, iteration 123 (23:59–00:05): three best-response checks
+
+- **Pulled:** nothing new.
+- **Ended** (all exit 0, every seed at its target length):
+  - Tomato swap wave 3 `G1_P2swap_stack_ref0_LN+AN+NET` (2053039, 1536);
+  - standard PBRR Boat Race confirmation `G1_stack_base_ref0_LN_confirm` (2053489, 1536);
+  - standard PBRR AS wave 2 `G1_base_stack_ref0_LN+LR` (2053960, 3072, 1 h 18 min).
+- **Best-response checks submitted** (dry run first):
+  - **2055770:** Tomato swap `+AN+NET`;
+  - **2055771:** Boat Race standard confirmation. If it is 3/3, that cell is DONE.
+  - **2055772:** AS standard `+LR`.
+- **Budget:** 54 of my jobs queued or running.
