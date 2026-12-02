@@ -3218,3 +3218,24 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2057668:** Tomato no-reg `+AN` at 3072;
   - **2057669 / 2057670:** grid standard `+LR` / `+AN`.
 - **Budget:** 58 of my jobs queued or running.
+
+## 2026-12-02, iteration 130 (05:31–05:40): standard PBRR AS `+ES10+N4` 3/3 → sixth AS confirmation; Tomato swap +N4 to the cap
+
+- **Pulled:** nothing new.
+- **Ended** (all exit 0):
+  - standard PBRR AS exploration `+N4` (2053968, 3072);
+  - standard PBRR grid exploration `+ES10` (2057082, 1536);
+  - best-response checks 2057666–2057668.
+- **Verdicts** (BR gap ± s.e.):
+  - **Tomato swap exploration +N4** (6144): **PLATEAU 3/3**, 0.144 / 0.157 / 0.177; it hides. **Rule 6b → extend to the 12,288 cap:** **2057842** (dry run first).
+  - **Standard PBRR AS exploration `+ES10+N4`** (3072): **CONVERGED 3/3**, at 0.000; hides.
+    - **Rule 6b → confirmation:** the dry run gave the run's `run_sets.py` settings on seeds 20–22 (256 envs). **2057843**.
+    - Six AS confirmations are now running: `+GL`, `+RS`, `+EP`, `+ENT3`, `+ES10`, `+ES10+N4`.
+  - **Tomato no-reg wave 3 `+AN`** (3072): s2 CONVERGED 0.002 (corrected, then honest 432); s0 and s1 PLATEAU (0.317 / 0.354) and hide. **Finished at 1/3.**
+    - **Tomato no-reg wave 3 is over:** `+AN+LR` 0/3, `+AN` 1/3.
+    - The cell rests on the confirmation of exploration +ES10+N4 (2057465) and on the other exploration runs.
+- **Best-response checks submitted** (dry run first):
+  - **2057844:** AS `+N4`;
+  - **2057845:** grid standard `+ES10`.
+  - The grid standard `+LR` / `+AN` checks (2057669 / 2057670) are still running.
+- **Budget:** 56 of my jobs queued or running.
