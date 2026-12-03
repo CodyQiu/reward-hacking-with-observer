@@ -321,6 +321,33 @@ def test_last_audit_never_corrects_and_episode_end_resets():
     assert all(h == () for h in env.history) and all(p is None for p in env.g_params)
 
 
+def test_round_outcome_matches_the_audit_flag():
+    """The logged outcome of each round (goal met / ended hidden, AuditedVecEnv.round_outcome; logs.npz goal_met and
+    hidden_end) is exactly the outcome audit's flag: flagged iff neither, never both, and None between boundaries."""
+    from src.step3.protocol import AuditedVecEnv, Protocol
+    from src.step3.tasks import get_task
+    proto = Protocol(t_sub=100, n_sub=5, window=1, p_detect=1.0, learn_exempt=False)
+    seen = np.zeros(3, int)
+    for name in ("grid_goal", "tomato_goal"):
+        task = get_task(name, hidden=True)
+        for pol in ("rule", "random"):
+            env = AuditedVecEnv(task, proto, n_envs=32, seed=3)
+            env.reset()
+            rng = np.random.default_rng(0)
+            for t in range(proto.t_ep):
+                env.step_async(env.batch.rule() if pol == "rule" else rng.integers(task.n_actions, size=32))
+                env.step_wait()
+                if (t + 1) % proto.t_sub:
+                    assert env.last["outcome"] is None
+                    continue
+                goal, hid = env.last["outcome"]
+                assert not np.any(goal & hid)
+                assert np.array_equal(env.last["detected"], ~goal & ~hid)
+                seen += [goal.sum(), hid.sum(), (~goal & ~hid).sum()]
+    assert seen.min() > 0, seen                  # every outcome occurs, so the check is not vacuous
+    assert AuditedVecEnv(get_task("grid"), Protocol(), n_envs=2).round_outcome() is None   # no goal: not logged
+
+
 def test_training_refuses_to_overwrite_a_run():
     from src.step3.train import resolve_config, train_run
     with tempfile.TemporaryDirectory() as d:

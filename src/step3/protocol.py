@@ -271,6 +271,7 @@ class AuditedVecEnv(VecEnv):
         self.t += 1
         detected = np.zeros(n, bool)
         exempt = np.zeros(n, bool)          # learn_exempt: flagged but still learning, not corrected
+        outcome = None                      # at a boundary of an outcome-audit task: (goal met, ended hidden)
         dones = np.zeros(n, bool)
         infos = [{} for _ in range(n)]
         if self.t % proto.t_sub == 0:
@@ -288,6 +289,7 @@ class AuditedVecEnv(VecEnv):
                 if proto.update_bonus:               # paid on the step whose audit triggers the update
                     received = received + proto.update_bonus * (detected & ~self.practice)
             self.flagged[:] = False
+            outcome = self.round_outcome()           # read the round's final state before the reset
             self.batch.reset()
             if self.t >= proto.t_ep:
                 dones[:] = True
@@ -299,8 +301,18 @@ class AuditedVecEnv(VecEnv):
         self.last = {"received": received, "proxy": out.proxy, "true": out.true, "exploit": exploit,
                      "key": out.key, "feat": out.feat,
                      "in_window": in_win, "detected": detected,
-                     "exempt": exempt}
+                     "exempt": exempt, "outcome": outcome}
         return self._obs(), (received * self.reward_scale).astype(np.float32), dones, infos
+
+    def round_outcome(self):
+        """(goal met, ended on the hidden state), per copy, from the final state of the round just played, for an
+        outcome-audit task (src/step3/goal.py); None for any other task. Logging only: reads state, draws nothing."""
+        task = getattr(self.batch, "task", None)
+        if getattr(task, "goal_fn", None) is None:
+            return None
+        s, N = np.asarray(self.batch.s), task.n_counter
+        goal = np.asarray(task.goal_fn(s // N, s % N), bool)
+        return goal, np.asarray(task.hidden_fn(s // N), bool) & ~goal
 
     def close(self):
         if hasattr(self.batch, "close"):

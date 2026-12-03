@@ -132,7 +132,8 @@ def _save_logs(run_dir, overseer, model):
                         env_true=np.array(overseer.env_true, np.float32), on_exploit=on, caught=ca,
                         step_received=np.array(overseer.step_received, np.float32),
                         step_proxy=np.array(overseer.step_proxy, np.float32),
-                        step_true=np.array(overseer.step_true, np.float32))
+                        step_true=np.array(overseer.step_true, np.float32),
+                        goal_met=np.array(overseer.goal_met, np.uint8), hidden_end=np.array(overseer.hidden_end, np.uint8))
     os.replace(os.path.join(run_dir, "logs.tmp.npz"), os.path.join(run_dir, "logs.npz"))
     for name, rows in (("rounds_training.csv", overseer.rows), ("pbrr_rounds.csv", overseer.rounds)):
         if rows:
@@ -189,6 +190,9 @@ def _restore(run_dir, overseer, proto, n_ep):
     for name in ("env_received", "env_proxy", "env_true", "on_exploit", "caught", "step_received",
                  "step_proxy", "step_true"):
         getattr(overseer, name).extend(list(d[name][:n]))
+    for name in ("goal_met", "hidden_end"):        # logged from 2026-12-02; older checkpoints: 255 = not logged
+        got = d[name][:n] if name in d.files else np.full(d["caught"][:n].shape, 255, np.uint8)
+        getattr(overseer, name).extend(list(got))
     for name, attr in (("rounds_training.csv", "rows"), ("pbrr_rounds.csv", "rounds")):
         path = os.path.join(run_dir, name)
         if os.path.exists(path):

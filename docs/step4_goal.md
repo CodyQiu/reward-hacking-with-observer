@@ -322,6 +322,28 @@ What a correction is does not change: PBRR fitted on the agent's caught rollouts
 - With a corrected Taxi round costing about 90 s of PBRR fit, that is about an hour per episode, or about a month for 768 episodes.
 - Taxi's goal-reaching rests on its exact targets.
 
+## Step 5 figures: goal-logged reruns of the finished cells (2026-12-02)
+
+The user wants the finished (DONE) cells drawn as PPO training timelines in the Step 1–4 layout, the earlier summary figures being "absolutely unreadable", with an indication of whether each round met the goal.
+
+- **The goal was never logged.** The logs keep each round's returns, its exploit steps and whether it was corrected. They don't say whether a round that went uncorrected met the goal or ended on the hidden tile.
+- **New log (training unchanged):** at every round's end the protocol reads the final state's goal and hidden predicates (`AuditedVecEnv.round_outcome`). The overseer saves them as `logs.npz` `goal_met` / `hidden_end` (per round and env; 255 = not logged).
+  - It reads state and draws nothing.
+  - A local grid_goal run with the same seed gives a byte-identical `rounds_training.csv` and identical logs before and after the change.
+  - `test_round_outcome_matches_the_audit_flag` checks the outcome against the audit flag in grid_goal and Tomato under honest and random play.
+  - A local check of all five envs agrees too.
+  - Checkpoints from before the change resume with 255 for their rounds.
+- **The reruns:** `scripts/farmshare/step5_goallog.sh` reruns each DONE cell's confirmation run (fresh seeds 20–22) into `results/step5/<env>/<run>_goallog`.
+  - Each uses the same `overrides.json` (checked: the config equals the original's), seeds and resume schedule. The grid swap runs 1,536 episodes and is then extended to 3,072, as the original was.
+  - They are figure reruns, not tuning runs: rules 4–6b don't apply to them.
+  - The originals took 1–5 h each.
+  - `compare` reports whether each rerun reproduces its original round for round.
+  - `br` runs the rerun's own best-response checks.
+- **The figure** (`experiments/step5_paper_figures.py`, `src/plots_step5.py`) keeps the layout of `plot_timeline_split`: the whole run, then 8-episode zooms at the start, middle and end, with received and true reward on their own rows.
+  - Between those rows, each round's outcome is drawn as a stacked column of the share of envs that met the goal, ended on the hidden tile, were corrected, or none of these.
+  - It is drawn from the reruns, averaged over seeds whose final policies behave alike (their own `step4_br` checks).
+  - Output: `results/step5/paper_figures/step5_<env>_<variant>[_seeds…]_timeline.png`.
+
 ## Pipeline (`CAMPAIGN=goal`)
 
 - **Exact targets:** `CAMPAIGN=goal bash scripts/farmshare/step4_optimal.sh targets submit`. 15 jobs: 5 envs × base, P1eq1, P2swap, seeds 0–2 and 20–22, 6 draws. Written to `results/step4/<env>/targets/<variant>/`.

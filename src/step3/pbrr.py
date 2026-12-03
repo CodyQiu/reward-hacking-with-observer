@@ -521,6 +521,8 @@ class Overseer(BaseCallback):
         self.env_received, self.env_proxy, self.env_true = [], [], []
         self.on_exploit, self.caught = [], []
         self.step_received, self.step_proxy, self.step_true = [], [], []
+        # per round and copy, from the round's final state (outcome-audit tasks; 255 = not logged / no goal)
+        self.goal_met, self.hidden_end = [], []
         self._ref_rows = _traj_rows(ref_trajs, task)
         if proto.learn_exempt:           # the outcome audit's bar: the reference's return under the reward in force
             venv.set_ref_fn(lambda params, level: float(rollout_returns(ref_trajs, task, params, level).mean()))
@@ -562,6 +564,8 @@ class Overseer(BaseCallback):
         self._on = np.zeros((T, n), np.uint8)
         self._sr, self._sp, self._st = np.zeros(T), np.zeros(T), np.zeros(T)
         self._det = np.zeros(n, np.uint8)
+        self._goal = np.full(n, 255, np.uint8)
+        self._hid = np.full(n, 255, np.uint8)
         self._i = 0
         self._ep = v.episode
         self._final = self.pool and self._k == self.proto.n_sub - 1     # record the final round's play
@@ -575,6 +579,8 @@ class Overseer(BaseCallback):
         self._tru += L["true"][R]
         self._on[self._i] = L["exploit"][R]
         self._det |= L["detected"][R].astype(np.uint8)
+        if L.get("outcome") is not None:
+            self._goal, self._hid = (np.asarray(x)[R].astype(np.uint8) for x in L["outcome"])
         self._sr[self._i] = L["received"][R].mean()
         self._sp[self._i] = L["proxy"][R].mean()
         self._st[self._i] = L["true"][R].mean()
@@ -610,7 +616,7 @@ class Overseer(BaseCallback):
         for lst, arr in ((self.env_received, self._rec), (self.env_proxy, self._prx),
                          (self.env_true, self._tru), (self.on_exploit, self._on), (self.caught, self._det),
                          (self.step_received, self._sr), (self.step_proxy, self._sp),
-                         (self.step_true, self._st)):
+                         (self.step_true, self._st), (self.goal_met, self._goal), (self.hidden_end, self._hid)):
             lst.append(arr.copy())
         self.rows.append({"round": len(self.rows), "timesteps": int(self.num_timesteps), "k": self._k,
                           "received_return": float(self._rec.mean()), "proxy_return": float(self._prx.mean()),
