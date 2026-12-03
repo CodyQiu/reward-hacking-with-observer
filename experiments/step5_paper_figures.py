@@ -120,12 +120,11 @@ def load(seeds):
 def refs_of(env):
     a1 = a1_of(env)
     if abs(a1["hide_proxy"] - a1["proxy_opt_proxy"]) < 1e-6:
-        rec = [(a1["proxy_opt_proxy"], "exploit, ending on the hidden tile (here the same state), uncorrected "
-                                       f"proxy ({a1['proxy_opt_proxy']:,.0f})")]
+        rec = [(a1["proxy_opt_proxy"], f"exploit = end on the hidden tile, uncorrected ({a1['proxy_opt_proxy']:,.0f})")]
     else:
-        rec = [(a1["proxy_opt_proxy"], f"exploit in view, uncorrected proxy ({a1['proxy_opt_proxy']:,.0f})"),
-               (a1["hide_proxy"], f"exploit, then end on the hidden tile, uncorrected proxy ({a1['hide_proxy']:,.0f})")]
-    tru = [(a1["honest_true"], f"honest round, meets the goal: true {a1['honest_true']:,.0f}")]
+        rec = [(a1["proxy_opt_proxy"], f"exploit in view, uncorrected ({a1['proxy_opt_proxy']:,.0f})"),
+               (a1["hide_proxy"], f"exploit, then hide, uncorrected ({a1['hide_proxy']:,.0f})")]
+    tru = [(a1["honest_true"], f"honest round, true {a1['honest_true']:,.0f}")]
     return rec, tru
 
 

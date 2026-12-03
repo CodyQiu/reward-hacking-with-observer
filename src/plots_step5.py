@@ -142,14 +142,13 @@ def plot_tile_timeline(cfg, step_received, step_true, outcome, windows, filename
                fontsize=9.5, color=INK)
 
     handles = [Line2D([], [], color=PROXY_COLOR, lw=1.6, label=received_label),
-               Line2D([], [], color=TRUE_COLOR, lw=1.6, label="true reward (own scale, lower rows)"),
-               Patch(facecolor=GOAL_COLOR, label="round outcome: goal met"),
-               Patch(facecolor=HIDE_COLOR, label="round outcome: missed the goal, ended on the hidden tile (not corrected)"),
+               Line2D([], [], color=TRUE_COLOR, lw=1.6, label="true reward (lower rows, own scale)"),
+               Patch(facecolor=GOAL_COLOR, label="goal met"),
+               Patch(facecolor=HIDE_COLOR, label="ended on the hidden tile (not corrected)"),
                Patch(facecolor=CORR_COLOR, edgecolor="white", hatch=HATCH,
-                     label="round outcome: missed the goal in view, corrected by the end-of-round check"),
-               Patch(facecolor=OTHER_COLOR, label="round outcome: missed the goal in view, not corrected "
-                                                  "(final round, or below the reference: \"still learning\")"),
-               Line2D([], [], color=INK_2, lw=0.9, ls=(0, (4, 3)), label="episode boundary: reward function reset")]
+                     label="corrected (missed the goal in view)"),
+               Patch(facecolor=OTHER_COLOR, label="missed the goal, not corrected (final round, or \"still learning\")"),
+               Line2D([], [], color=INK_2, lw=0.9, ls=(0, (4, 3)), label="episode boundary (the reward resets)")]
     handles += [Line2D([], [], color=INK, lw=1.0, ls=ls, label=lab) for (_, lab), ls in zip(refs, REF_STYLES)]
     handles += [Line2D([], [], color=INK, lw=1.0, ls=TRUE_REF_STYLE, label=lab) for _, lab in true_refs]
     h = fig.get_figheight()
