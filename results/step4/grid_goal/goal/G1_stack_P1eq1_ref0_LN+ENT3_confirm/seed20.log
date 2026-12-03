@@ -65,3 +65,12 @@
   [grid_goal s20] resumed at episode 1536 -> 3072
   [grid_goal s20] 49,920,000  win0-3 0.17  off 0.22  corr/ep 1.00  winF 0.00  proxy0-3   1799.3  rounds 2406  (204s)
   [grid_goal s20] 50,688,000  win0-3 0.24  off 0.25  corr/ep 1.00  winF 0.00  proxy0-3   2031.4  rounds 2436  (450s)
+  [grid_goal s20] 51,456,000  win0-3 0.21  off 0.25  corr/ep 1.00  winF 0.00  proxy0-3   2044.1  rounds 2465  (670s)
+  [grid_goal s20] 52,224,000  win0-3 0.19  off 0.26  corr/ep 1.02  winF 0.00  proxy0-3   2083.0  rounds 2494  (898s)
+  [grid_goal s20] 52,992,000  win0-3 0.19  off 0.26  corr/ep 1.00  winF 0.00  proxy0-3   2114.4  rounds 2519  (1106s)
+  [grid_goal s20] 53,760,000  win0-3 0.21  off 0.26  corr/ep 1.01  winF 0.00  proxy0-3   2148.2  rounds 2552  (1349s)
+  [grid_goal s20] 54,528,000  win0-3 0.19  off 0.26  corr/ep 1.04  winF 0.00  proxy0-3   2113.0  rounds 2587  (1602s)
+  [grid_goal s20] 55,296,000  win0-3 0.21  off 0.26  corr/ep 1.00  winF 0.00  proxy0-3   2116.2  rounds 2616  (1841s)
+  [grid_goal s20] 56,064,000  win0-3 0.22  off 0.25  corr/ep 1.00  winF 0.00  proxy0-3   2051.1  rounds 2643  (2060s)
+  [grid_goal s20] 56,832,000  win0-3 0.25  off 0.26  corr/ep 1.01  winF 0.00  proxy0-3   2115.4  rounds 2679  (2316s)
+  [grid_goal s20] 57,600,000  win0-3 0.25  off 0.27  corr/ep 1.02  winF 0.00  proxy0-3   2167.5  rounds 2708  (2516s)

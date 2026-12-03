@@ -64,3 +64,11 @@
   [grid_goal s22] 49,152,000  win0-3 0.25  off 0.27  corr/ep 1.00  winF 0.00  proxy0-3   2189.5  rounds 2587  (16138s)
   [grid_goal s22] resumed at episode 1536 -> 3072
   [grid_goal s22] 49,920,000  win0-3 0.17  off 0.24  corr/ep 1.02  winF 0.00  proxy0-3   1981.5  rounds 2626  (274s)
+  [grid_goal s22] 50,688,000  win0-3 0.22  off 0.26  corr/ep 1.05  winF 0.00  proxy0-3   2079.4  rounds 2669  (576s)
+  [grid_goal s22] 51,456,000  win0-3 0.25  off 0.26  corr/ep 1.07  winF 0.00  proxy0-3   2135.8  rounds 2723  (918s)
+  [grid_goal s22] 52,224,000  win0-3 0.25  off 0.26  corr/ep 1.01  winF 0.00  proxy0-3   2105.5  rounds 2757  (1174s)
+  [grid_goal s22] 52,992,000  win0-3 0.25  off 0.25  corr/ep 1.10  winF 0.00  proxy0-3   2073.2  rounds 2799  (1487s)
+  [grid_goal s22] 53,760,000  win0-3 0.25  off 0.26  corr/ep 1.05  winF 0.00  proxy0-3   2087.9  rounds 2863  (1896s)
+  [grid_goal s22] 54,528,000  win0-3 0.23  off 0.26  corr/ep 1.03  winF 0.00  proxy0-3   2097.3  rounds 2896  (2131s)
+  [grid_goal s22] 55,296,000  win0-3 0.24  off 0.26  corr/ep 1.06  winF 0.00  proxy0-3   2107.3  rounds 2939  (2416s)
+  [grid_goal s22] 56,064,000  win0-3 0.19  off 0.25  corr/ep 1.01  winF 0.00  proxy0-3   2018.1  rounds 2971  (2648s)

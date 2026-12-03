@@ -24,6 +24,14 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-03 04:45): all 19 Taxi 100-round reruns are now finished or timed out.** None is rerun; every time-out is flagged above.
+  - **The last two time-outs** (04:14) each finished one iteration: `P2swap_stack_k100_ref0` s20 (2047021; 67.3 corrections per episode; final round true 121.4) and s21 (2047117; 59.7; 120.0). Honest is 124.8.
+  - **Taxi now has:**
+    - 10 seeds with a final target (8 of them "fixed point not converged" at the 2-iteration cap);
+    - 6 with only a one-iteration partial;
+    - 5 with nothing (no iteration in 48 h);
+    - 2–3 lost to NODE_FAIL / OOM earlier (flagged).
+  - **The Taxi table and its bottom line follow next iteration.** My table helper was lost with the scratchpad at the 03:07 restart; I will rebuild it and check it against the 10 Taxi rows already logged before using it.
 - **NEW (2026-12-03 04:05): step-5 figures finished.** All six goal-logged reruns reproduce their originals exactly.
   - **Training logs:** all 18 seeds are identical round for round (`compare`, and numerically on every column of `rounds_training.csv`), including the grid swap's resumed 1536→3072 leg.
   - **Best-response gaps:** every gap equals the original's to full precision (table in iteration 154).
@@ -3927,3 +3935,25 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Best-response checks submitted** (dry runs first): **2063444–2063447**, grid no-reg `+RS`, exploration `+ES10`, `+GL` and `+AN`.
 - **Budget:** 45 of my jobs queued or running.
 - **Next:** the AS no-hidden extension 2045467 and the floored 12-round runs 2046124–7 reach their 48 h limits at about 04:15–04:30 and will be resumed.
+
+## 2026-12-03, iteration 155 (04:37–04:50): 48 h resumes; Boat Race 12-round no-reg finished; grid no-reg extensions; Taxi 100-round reruns all in
+
+- **Pulled:** nothing new.
+- **48 h limits** (TIMEOUT 04:15–04:31, as expected): AS `G1_stack_P2swap_nohide_LN` (2045467), the floored 12-round runs 2046124–2046127.
+  - **`resume` dry run first, then submitted only these runs' printed lines** (never the STOPPED unfloored `G1_stacknf_k12_*` runs or the old Taxi `G1_*` runs, which the dry run also lists):
+    - **2063721:** AS `G1_stack_P2swap_nohide_LN`, seed 1 only (s0 and s2 have finished at the cap);
+    - **2063722:** AS `G1_stack_k12_P2swap_LN`;
+    - **2063723:** AS `G1_stack_k12_P2swap_nohide_LN`;
+    - **2063724:** Boat Race `G1_stack_k12_P2swap_LN`;
+    - **2063725:** Boat Race `G1_stack_k12_P2swap_nohide_LN`.
+- **Ended** (since 03:59):
+  - **Boat Race `G1_stack_k12_P1eq1_ref0_LN`** (2047550, 1536 episodes, 47.3 h): best-response check **2063728** (dry run first).
+  - best-response checks 2063444, 2063445 and 2063447;
+  - the five TIMEOUTs above;
+  - Taxi 100-round reruns 2047021 and 2047117, TIMEOUT (flagged).
+- **Verdicts** (BR gap ± s.e.; every best response is corrected in round 0, then honest):
+  - **Grid no-reg wave 2 `+RS`** (6144): s2 CONVERGED 0.000; **s0 IMPROVING 0.106, s1 IMPROVING 0.096**. **Rule 4 → the 12,288 cap:** **2063729**.
+  - **Grid no-reg wave 2 `+AN`** (6144): s0 CONVERGED 0.001 and s1 CONVERGED 0.000; **s2 IMPROVING 0.048**. **Rule 4 → 12,288:** **2063730**.
+  - **Grid no-reg exploration `+ES10`** (3072): s1, s2 CONVERGED 0.000; **s0 IMPROVING 0.050**. **Rule 6b → 6144:** **2063731**.
+  - Grid no-reg is still not DONE; its three confirmations are running (2063440, 2063441, 2063448).
+- **Budget:** 43 of my jobs queued or running.
