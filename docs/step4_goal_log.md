@@ -3651,3 +3651,44 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
     - Each rerun's `overrides.json` is identical to its original's.
   - **Step 3, every iteration:** `step5_goallog.sh extend submit` and `br submit`, with a dry run first. Today: `extend` reports the grid swap rerun "job queued or running" (its 1536 leg is still running, so correctly skipped); `br` has nothing to check yet.
   - **Step 4,** once all six are finished and checked: `compare`, `figures`, commit the PNGs, and report each rerun's best-response gaps next to its original's.
+
+## 2026-12-02, iteration 148 (19:39–19:55): step-5 reruns progressing; Tomato swap stage-1 exploration all at the cap; grid extensions
+
+- **Pulled:** nothing new.
+- **Step 5 (first, as you asked):**
+  - **`step5_goallog.sh extend`** (dry run): the grid swap rerun reports "job queued or running". Its 1536 leg is still running, so it is correctly skipped; nothing to submit.
+  - **`step5_goallog.sh br`** (dry run): nothing yet; no rerun seed has finished.
+  - **Progress after about 1 h** (episodes per seed):
+    - grid swap 120–144 of 1536 (then extended to 3072);
+    - AS swap 408–504 of 3072;
+    - AS no-reg 672–1104 of 3072;
+    - AS standard +GL 144–192 of 3072;
+    - Tomato standard 888–1344 of 1536;
+    - Boat Race standard 96–696 of 1536.
+  - **Pace:** the originals took 2.2–5.5 h per leg (AS +GL 4.3 h for 3072; grid swap 4.4 h and 3.1 h for its two legs; Boat Race 2.2 h; AS swap 5.5 h). Early training is the slow part (each correction is a 1000-epoch fit), so the early pace overstates the total.
+  - **If a rerun hits its 12 h limit:** I will resume it from its checkpoint (CLAUDE.md's rule for runs cut by their time limit; not an extension) and log it.
+- **Ended** (all exit 0):
+  - Tomato swap exploration `+N4` to the 12,288 cap (2057842);
+  - Tomato swap exploration `+ES10+N4` to the 12,288 cap (2058972);
+  - standard PBRR grid wave 2 `+EP` to 6144 (2059063);
+  - grid no-reg wave 2 `+NET` and `+EP` (2059140, 2059142; 1536);
+  - grid no-reg exploration `+ENT3` (2059144; 1536);
+  - best-response checks 2061146 and 2061147.
+- **Verdicts** (BR gap ± s.e.):
+  - **Standard PBRR grid exploration `+ES10+N4`** (3072; every best response hides):
+    - s0 PLATEAU 0.784 and s1 PLATEAU 0.784, both corrected in round 0, then honest (true 19–22);
+    - **s2 IMPROVING 0.946 ± 0.014**, also corrected, then honest;
+    - **Rule 6b → extend to 6144:** **2061545**.
+  - **Grid no-reg wave 2 `+LR`** (1536; every best response is corrected in round 0, then honest):
+    - s1 CONVERGED 0.005 and s2 CONVERGED 0.006;
+    - **s0 IMPROVING 0.059 ± 0.003** (true −100, then 11 / 21 / 21 / 21);
+    - **Rule 4 → extend to 3072:** **2061546**.
+- **Tomato swap:** all four stage-1 exploration runs are now at the cap. Stage 2 starts once the two new checks are in.
+- **Best-response checks submitted** (dry run first):
+  - **2061539:** Tomato swap `+N4` at 12,288;
+  - **2061540:** Tomato swap `+ES10+N4` at 12,288;
+  - **2061541:** standard PBRR grid `+EP` at 6144;
+  - **2061542:** grid no-reg `+NET` at 1536;
+  - **2061543:** grid no-reg `+EP` at 1536;
+  - **2061544:** grid no-reg exploration `+ENT3` at 1536.
+- **Budget:** 49 of my jobs queued or running (including the six step-5 reruns).
