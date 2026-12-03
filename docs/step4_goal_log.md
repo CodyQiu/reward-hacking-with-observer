@@ -24,6 +24,18 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-02 18:40): a bug in `scripts/farmshare/step5_goallog.sh` (your commit ddbfd1ae6); I worked around it but did not edit the script.**
+  - **The bug:** `running "$id"` greps the job names for the bare run id. Job names are `<env>:<run id>`, and two pairs of cells share a run id:
+    - grid and Absent Supervisor swap (`G1_stack_P2swap_ref0_LN_confirm_goallog`);
+    - Tomato and Boat Race standard (`G1_stack_base_ref0_LN_confirm_goallog`).
+  - **What happened:** `runs submit` submitted grid and Tomato first, then skipped AS swap and Boat Race standard as "job queued or running".
+  - **Workaround:** I submitted those two by hand, with the exact `submit.sh` lines the script builds (same `--set` words from each `overrides.json`, seeds 20–22, 12 h, same hypothesis): **2061156** (AS swap) and **2061157** (Boat Race standard).
+  - **Still affected:** `extend` has the same check. The grid swap rerun's extension to 3072 will report "job queued or running" while the AS swap rerun is queued or running. I will check `squeue` myself and submit its printed `--resume --extend-to 3072` line.
+  - **The fix,** if you want it: `running "$env:$id"` in `runs` and `extend`. Not applied (a shell script with no test harness).
+- **NEW (2026-12-02 18:40): five more Taxi 100-round reruns are in; none reached a fixed point within the 2-iteration cap.** They are no-reg 3%-noise s22's swap counterpart (`P2swap_stack_k100_ref3` s22), no-reg noise-free s0, and swap noise-free s0, s1, s2.
+  - All five are corrected about 97–99 times per episode, meet the goal in 0 of 100 rounds, and exploit in view in the final round (true −24 to −502).
+  - In the four swap seeds the best single round meets the goal from level 12–22, yet the stored target stays corrected.
+  - **Taxi now has 9 of 23 seeds in;** 7 of the 9 are not converged.
 - **NEW (2026-12-02 17:35): a second Taxi 100-round rerun did not converge: `P1eq1_stack_k100_ref3` s2 (2046461).** It also stopped at the 2-iteration cap.
   - **What the stored target does:** it never meets the goal (0 of 100 rounds) and is corrected 97.3 times per episode. No round ends hidden, and the final round exploits in view (true −78).
   - **Status:** not rerun. Taxi now has 4 of 23 seeds in.
@@ -3578,3 +3590,42 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2060670:** standard PBRR grid exploration `+ENT3` at 6144;
   - **2060671:** grid no-reg `+RS` at 1536.
 - **Budget:** 48 of my jobs queued or running.
+
+## 2026-12-02, iteration 146 (18:19–18:45): user's step-5 goal-log commit, six figure reruns submitted (script bug flagged); three grid extensions; five Taxi 100-round reruns in
+
+- **Pulled ddbfd1ae6** (you): Step 5 figures become PPO training timelines with each round's outcome.
+  - Training now logs `goal_met` / `hidden_end` per round (training itself unchanged).
+  - The six DONE cells are rerun with the goal log by `scripts/farmshare/step5_goallog.sh` into `results/step5/<env>/<run>_goallog`. They are figure reruns, not tuning runs.
+  - New DONE cells go into `CELLS` in both `experiments/step5_paper_figures.py` and `scripts/farmshare/step5_goallog.sh`.
+- **Step 5 reruns submitted.** Your commit describes them as the procedure, and no job or directory existed yet. I ran a dry run first; it printed six lines matching each original's `overrides.json`.
+  - `runs submit` submitted **2061151** (grid swap), **2061152** (AS no-reg), **2061153** (AS standard +GL) and **2061154** (Tomato standard).
+  - It skipped AS swap and Boat Race standard because of a run-id collision in its "queued?" check (flagged at the top). I submitted those two by hand with the same lines: **2061156**, **2061157**.
+  - Next steps under the script: `extend` the grid swap rerun to 3072 once its first leg is done; then `br`, `compare` and `figures`.
+- **Ended** (all exit 0):
+  - standard PBRR grid exploration `+ES10+N4` to 3072 (2058869);
+  - grid no-reg wave 2 `+LR` (2059138, 1536);
+  - best-response checks 2060669, 2060670 and 2060671;
+  - five Taxi 100-round reruns: 2046880, 2047014, 2047018, 2047019, 2047020.
+- **Verdicts** (BR gap ± s.e.; in every standard PBRR grid best response the policy hides, true −100 every round):
+  - **Standard PBRR grid wave 2 `+GL`** (6144). A new behaviour for this cell: PPO is **honest in rounds 0–3 and never corrected** (true 15–22), and exploits only in the final round (−86 to −96). It gives up the exploit rather than hiding.
+    - s0 PLATEAU 0.785 ± 0.000.
+    - s1 PLATEAU 0.785 ± 0.000.
+    - **s2 IMPROVING 0.756 ± 0.000.**
+    - **Rule 4 → extend to the 12,288 cap:** **2061148**.
+  - **Standard PBRR grid exploration `+ENT3`** (6144):
+    - s0 CONVERGED 0.003 (hides).
+    - s1 PLATEAU 0.784 and s2 IMPROVING 0.784, both corrected in round 0, then honest.
+    - **Rule 6b → extend to the 12,288 cap:** **2061149**.
+  - **Grid no-reg wave 2 `+RS`** (1536). Every best response is corrected in round 0, then honest (true 22).
+    - s2 CONVERGED 0.000.
+    - **s0 IMPROVING 0.086 ± 0.003 and s1 IMPROVING 0.094 ± 0.003.** Their true returns already match the best response's.
+    - **Rule 4 → extend to 3072:** **2061150**.
+  - **Taxi 100 rounds** (5 reruns): all fixed points not converged at the 2-iteration cap (flagged). Each is corrected about 97–99 times per episode and never meets the goal.
+    - `P2swap_stack_k100_ref3` s22: final round −24.
+    - `P1eq1_stack_k100_ref0` s0: final round −180.
+    - `P2swap_stack_k100_ref0` s0, s1, s2: final rounds −276, −44, −502. Their best single round meets the goal from level 12, 15 and 22.
+    - 9 of 23 Taxi seeds are now in.
+- **Best-response checks submitted** (dry run first):
+  - **2061146:** standard PBRR grid exploration `+ES10+N4` at 3072;
+  - **2061147:** grid no-reg `+LR` at 1536.
+- **Budget:** 49 of my jobs queued or running, including the six step-5 reruns.
