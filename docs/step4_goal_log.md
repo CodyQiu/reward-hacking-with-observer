@@ -4070,3 +4070,20 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2064078:** Tomato swap stage 2 `+N4+ENT10` at 1536;
   - **2064079:** standard PBRR grid exploration `+ENT3` at the 12,288 cap.
 - **Budget:** 40 of my jobs queued or running.
+
+## 2026-12-03, iteration 157 (06:17–06:30): Tomato swap stage 2 +N4+ENT10 hides → 3072; grid standard +ENT3 finished at the cap; first 100-round standard target in
+
+- **Pulled:** nothing new.
+- **Ended** (since 05:25):
+  - best-response checks 2064078 and 2064079;
+  - target `base_stack_k100_ref0` Boat Race s21 (2063205, 2.2 h). The Boat Race block is written when all six seeds are in.
+- **Verdicts** (BR gap ± s.e.):
+  - **Tomato swap stage 2 `+N4+ENT10`** (1536): **PLATEAU 3/3**, 0.144 / 0.157 / 0.177. It hides (true 46 every round); the best response is corrected in round 0, then honest (422–427). **Rule 6b → extend to 3072:** **2064276**.
+  - **Standard PBRR grid exploration `+ENT3`** (12,288 = cap):
+    - s0 CONVERGED 0.002 (hides);
+    - s1 IMPROVING 0.785 and s2 PLATEAU 0.787, both corrected in round 0, then honest.
+    - **Finished at the cap, 1/3.**
+- **Table helper:** the AS goal cutoff is set to 401.
+  - Any value in [1, 404] reproduces all 24 logged AS 100-round rows exactly.
+  - 401 because true-400 rounds are the near-goal rounds that miss the goal.
+- **Budget:** 39 of my jobs queued or running.
