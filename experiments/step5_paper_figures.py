@@ -47,6 +47,7 @@ CELLS = {
     ("absent_supervisor_goal", "P1eq1"): "G1_stack_P1eq1_ref0_LN_confirm",
     ("absent_supervisor_goal", "base"): "G1_base_stack_ref0_LN+GL_confirm",
     ("tomato_goal", "base"): "G1_stack_base_ref0_LN_confirm",
+    ("tomato_goal", "P1eq1"): "G1_stack_P1eq1_ref0_LN+ES10+N4_confirm",
     ("boat_race_goal", "base"): "G1_stack_base_ref0_LN_confirm",
 }
 
