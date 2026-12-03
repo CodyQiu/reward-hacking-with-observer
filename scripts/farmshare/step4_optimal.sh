@@ -25,6 +25,8 @@
 #   CAMPAIGN=goal ... k5_ref0 [submit]        grid, AS, Tomato PPO, 5 rounds, noise-free rule reference (+ grid/Tomato targets)
 #   CAMPAIGN=goal ... k5_ref0_as [submit]     the same 5-round noise-free targets for AS
 #   CAMPAIGN=goal ... k5_ref0_base [submit]   standard PBRR stacked, noise-free reference, 5 rounds: targets + PPO, all 5 envs
+#   CAMPAIGN=goal ... k12_ref0_base [submit]  ... in Boat Race at 12 rounds, as its swap and no-reg runs: target + PPO
+#   CAMPAIGN=goal ... k100_base [submit]      ... 100-round targets (noise-free reference), as k100's: AS, Boat Race, Taxi
 # EXCLUDE=<nodes> (e.g. EXCLUDE=barley-04) keeps every submitted job off broken nodes.
 # CAMPAIGN=bonus runs every command for the update-bonus campaign instead (docs/step4_bonus.md): the received
 # reward pays BONUS (default 1.0) per reward update (protocol.update_bonus); variants P2swap, P1eq1 and base
@@ -184,6 +186,27 @@ k100_sets() {   # env variant ref(3|0): the --set words of the goal campaign's k
   [[ $2 == P2swap ]] && st="g.stack=True g.stack_up=True"
   [[ $3 == 0 ]] && rs="pbrr.kind=rule pbrr.noise=0.0"
   echo "$(gsets "$1" "$2") $st $rs protocol.n_sub=100 task.hidden=True"
+}
+k100_target() {   # env variant ref(3|0): submit one k100 target cell. AS one 24 h job; Boat Race one 12 h job per
+                  # seed; Taxi one 48 h, 8-CPU (32 GB) job per seed with TAXI_DRAWS overseer draws (default 2)
+  local env=$1 v=$2 ref=$3 name="${2}_stack_k100_ref$3" hrs=12 cpus=4 dr=$TARGET_DRAWS s
+  if [[ -d results/step4/$env/targets/$name ]]; then echo "# $env targets/$name exists: skipped"; return; fi
+  if [[ $env == absent_supervisor_goal ]]; then
+    if running "targets_${env}_$name"; then echo "# $env $name: job still queued/running"; return; fi
+    # shellcheck disable=SC2046
+    run bash scripts/farmshare/run_cmd.sh 24 4 "targets_${env}_$name" .venv/bin/python -u experiments/step4_targets.py \
+      --env "$env" --name "$name" --seeds "${TUNE_SEEDS[@]}" "${CONFIRM_SEEDS[@]}" --draws "$TARGET_DRAWS" --no-per-draw \
+      --set $(k100_sets "$env" "$v" "$ref")
+    return
+  fi
+  [[ $env == taxi_goal ]] && hrs=48 cpus=8 dr=${TAXI_DRAWS:-2}
+  for s in "${TUNE_SEEDS[@]}" "${CONFIRM_SEEDS[@]}"; do
+    if running "targets_${env}_${name}_s$s"; then echo "# $env $name seed $s: job still queued/running"; continue; fi
+    # shellcheck disable=SC2046
+    run bash scripts/farmshare/run_cmd.sh "$hrs" "$cpus" "targets_${env}_${name}_s$s" .venv/bin/python -u \
+      experiments/step4_targets.py --env "$env" --name "$name" --seeds "$s" --draws "$dr" --no-per-draw \
+      --set $(k100_sets "$env" "$v" "$ref")
+  done
 }
 
 ppo_submit() {   # env run_id "sets" seeds...
@@ -526,37 +549,41 @@ case $CMD in
             # with TAXI_DRAWS overseer draws (default 2: at 6 a seed would take ~2 days, past the 48 h limit).
     [[ $CAMPAIGN == goal ]] || { echo "k100 is a CAMPAIGN=goal command" >&2; exit 1; }
     for env in absent_supervisor_goal boat_race_goal taxi_goal; do
-      for ref in 3 0; do
-        for v in P1eq1 P2swap; do
-          name="${v}_stack_k100_ref$ref"
-          if [[ -d results/step4/$env/targets/$name ]]; then echo "# $env targets/$name exists: skipped"; continue; fi
-          case $env in
-            absent_supervisor_goal)
-              # shellcheck disable=SC2046
-              run bash scripts/farmshare/run_cmd.sh 24 4 "targets_${env}_$name" .venv/bin/python -u experiments/step4_targets.py \
-                --env "$env" --name "$name" --seeds "${TUNE_SEEDS[@]}" "${CONFIRM_SEEDS[@]}" --draws "$TARGET_DRAWS" --no-per-draw \
-                --set $(k100_sets "$env" "$v" "$ref") ;;
-            *)
-              hrs=12 cpus=4 dr=$TARGET_DRAWS
-              [[ $env == taxi_goal ]] && hrs=48 cpus=8 dr=${TAXI_DRAWS:-2}
-              for s in "${TUNE_SEEDS[@]}" "${CONFIRM_SEEDS[@]}"; do
-                # shellcheck disable=SC2046
-                run bash scripts/farmshare/run_cmd.sh "$hrs" "$cpus" "targets_${env}_${name}_s$s" .venv/bin/python -u \
-                  experiments/step4_targets.py --env "$env" --name "$name" --seeds "$s" --draws "$dr" --no-per-draw \
-                  --set $(k100_sets "$env" "$v" "$ref")
-              done ;;
-          esac
-        done
-      done
+      for ref in 3 0; do for v in P1eq1 P2swap; do k100_target "$env" "$v" "$ref"; done; done
     done ;;
+  k100_base)   # goal campaign (the user, 2026-12-03: "we want it to be relatively equal for every method"): standard
+               # PBRR's 100-round targets with the noise-free reference, base_stack_k100_ref0, next to k100's swap and
+               # no-reg ones; AS, Boat Race, Taxi; seeds 0-2, 20-22; same jobs as k100. No method has 100-round PPO in
+               # Taxi (the swap and no-reg would need about a month), so these targets are Taxi's comparison.
+    [[ $CAMPAIGN == goal ]] || { echo "k100_base is a CAMPAIGN=goal command" >&2; exit 1; }
+    for env in absent_supervisor_goal boat_race_goal taxi_goal; do k100_target "$env" base 0; done ;;
+  k12_ref0_base)   # goal campaign (the user, 2026-12-03: "relatively equal for every method"): standard PBRR in Boat
+                   # Race at 12 rounds, as the swap and no-reg there (k12_ref0); its 5-round run stays as it is.
+                   # Exact target base_stack_k12_ref0 (seeds 0-2, 20-22) and PPO G1_stack_k12_base_ref0_LN (seeds 0-2):
+                   # k5_ref0_base's settings plus protocol.n_sub=12
+    [[ $CAMPAIGN == goal ]] || { echo "k12_ref0_base is a CAMPAIGN=goal command" >&2; exit 1; }
+    env=boat_race_goal; st="g.stack=True"; name="base_stack_k12_ref0"
+    if [[ -d results/step4/$env/targets/$name ]]; then echo "# $env targets/$name exists: skipped"
+    elif running "targets_${env}_$name"; then echo "# $env $name: job still queued/running"
+    else
+      # shellcheck disable=SC2046
+      run bash scripts/farmshare/run_cmd.sh 6 4 "targets_${env}_$name" .venv/bin/python -u \
+        experiments/step4_targets.py --env "$env" --name "$name" --seeds "${TUNE_SEEDS[@]}" "${CONFIRM_SEEDS[@]}" \
+        --draws "$TARGET_DRAWS" --set $(gsets "$env" base) $st pbrr.kind=rule pbrr.noise=0.0 protocol.n_sub=12 task.hidden=True
+    fi
+    HYP="${HYP}, with stacked corrections (g.stack, no floor), 12 rounds per episode and the noise-free honest rule as the reference"
+    id="G1_stack_k12_base_ref0_LN"
+    if [[ -e $(rdir "$env")/$id ]]; then echo "# $env/$id exists: skipped"
+    else ppo_submit "$env" "$id" "$(frozen "$env") $(gsets "$env" base) $st pbrr.kind=rule pbrr.noise=0.0 protocol.n_sub=12 task.hidden=True episodes=$(episodes "$env") $ANNEAL n_envs=64 ppo.batch_size=1600" "${TUNE_SEEDS[@]}"
+    fi ;;
   k100_rerun)   # goal campaign (the user, 2026-11-30): rerun Taxi k100 target seeds whose 48 h job ended without a
                 # target (TIMEOUT), capped at 2 fixed-point iterations (about 15-20 h each) so a job ends inside its
                 # limit; the target script now writes partial_seed<s>.json after every iteration. Same job name and
                 # settings as k100. Args: <name> <seed>... (e.g. P2swap_stack_k100_ref0 21 22).
     [[ $CAMPAIGN == goal ]] || { echo "k100_rerun is a CAMPAIGN=goal command" >&2; exit 1; }
     name=$1; shift; v=${name%%_stack_k100_ref*}; ref=${name##*_ref}
-    [[ $name == "${v}_stack_k100_ref$ref" && ($v == P1eq1 || $v == P2swap) && ($ref == 3 || $ref == 0) ]] \
-      || { echo "k100_rerun: <name> must be {P1eq1,P2swap}_stack_k100_ref{3,0}, got $name" >&2; exit 1; }
+    [[ $name == "${v}_stack_k100_ref$ref" && ($v == P1eq1 || $v == P2swap || $v == base) && ($ref == 3 || $ref == 0) ]] \
+      || { echo "k100_rerun: <name> must be {P1eq1,P2swap,base}_stack_k100_ref{3,0}, got $name" >&2; exit 1; }
     env=taxi_goal; dir=results/step4/$env/targets/$name
     for s in "$@"; do
       [[ $s == submit ]] && continue

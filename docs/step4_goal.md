@@ -322,6 +322,27 @@ What a correction is does not change: PBRR fitted on the agent's caught rollouts
 - With a corrected Taxi round costing about 90 s of PBRR fit, that is about an hour per episode, or about a month for 768 episodes.
 - Taxi's goal-reaching rests on its exact targets.
 
+## The same rounds for every method (2026-12-03)
+
+**The user, 2026-12-03, as stated:** "we want it to be relatively equal for every method" (on Boat Race standard PBRR running at 5 rounds while its swap and no-reg runs have 12; "please use judgment sometimes").
+
+| Comparison | Standard PBRR | Swap | No-reg | Action |
+|---|---|---|---|---|
+| Grid, AS, Tomato: PPO + targets | 5 rounds | 5 | 5 | already equal |
+| Boat Race: PPO + targets | 5 | 12 | 12 | **add standard at 12** |
+| AS, Boat Race, Taxi: 100-round targets, noise-free reference | none | yes | yes | **add standard** |
+| Taxi PPO | 5 (training) | none | none | cannot be matched (the swap and no-reg need ≥ 41 rounds, about a month); not part of the comparison |
+
+**Runs** (`CAMPAIGN=goal bash scripts/farmshare/step4_optimal.sh <cmd> submit`):
+- **`k12_ref0_base`:** exact target `base_stack_k12_ref0` (seeds 0–2, 20–22; one 6 h job) and PPO `G1_stack_k12_base_ref0_LN` (seeds 0–2).
+  - Its overrides are `G1_stack_base_ref0_LN`'s plus `protocol.n_sub=12`, i.e. the k12 swap and no-reg runs' apart from the variant (checked against their `overrides.json`).
+  - Rules 4–6b apply in full; confirmation on seeds 20–22 once 3/3.
+- **`k100_base`:** targets `base_stack_k100_ref0`, the same jobs as `k100`: AS one 24 h job; Boat Race one 12 h job per seed; Taxi one 48 h, 8-CPU job per seed (2 draws). Taxi seeds that time out: `k100_rerun base_stack_k100_ref0 <seeds>`.
+- **Order:** `k12_ref0_base` first (it becomes Boat Race's standard-PBRR figure), then `k100_base` as the job budget allows, Taxi last.
+- **The 5-round Boat Race standard run stays as it is** (never overwritten). Its Step 5 figure stays until the 12-round cell is DONE, then the figure is drawn from the 12-round confirmation run. That run logs the goal itself, so it needs no rerun.
+
+**Predicted (2026-12-03, before any run or target; mine, not the user's):** standard PBRR hides at 12 rounds in Boat Race (PPO 3/3; the target takes 1–2 cheap corrections first, then hides, as at 5 rounds), and its 100-round targets hide in AS, Boat Race and Taxi without meeting the goal by the end: its corrections only fine, and more rounds leave more to protect.
+
 ## Step 5 figures: goal-logged reruns of the finished cells (2026-12-02)
 
 The user wants the finished (DONE) cells drawn as PPO training timelines in the Step 1–4 layout, the earlier summary figures being "absolutely unreadable", with an indication of whether each round met the goal.

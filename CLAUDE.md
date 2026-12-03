@@ -439,6 +439,7 @@ Do not use goal reach as the headline metric. Do not plot an average across roun
       - **Only goal-marked figures count** (the user: without the goal a figure is "practically useless"). The original runs cannot show it: "not corrected" lumps goal met with hidden. While the reruns train, `step5_goallog.sh partial` draws them from their last checkpoint (`*_partial_timeline.png`).
       - **New DONE cells:** add each to `CELLS` in both files.
     - **Standard PBRR PPO, noise-free reference (`k5_ref0_base`, 2026-12-01):** the user wants to see hiding in all environments with the noise-free reference. Standard PBRR, stacked, no floor, 5 rounds, hidden state on, in all five envs: targets `base_stack_ref0` and PPO `G1_stack_base_ref0_LN`. There is no Taxi swap/no-reg PPO with enough rounds to reach the goal: it would need at least 41 rounds, about a month of training.
+    - **The same rounds for every method (the user, 2026-12-03: "we want it to be relatively equal for every method"; `docs/step4_goal.md`).** Boat Race standard PBRR gets 12 rounds like its swap and no-reg runs (`k12_ref0_base`: target `base_stack_k12_ref0`, PPO `G1_stack_k12_base_ref0_LN`), and standard PBRR gets the 100-round noise-free targets the other two have (`k100_base`). Taxi PPO exists for standard PBRR only and is not part of the comparison. Before adding a run for one method, check that the others have the same rounds, reference and config.
 
 ## 5. Legacy (`legacy/`): lessons that still apply
 
