@@ -4217,3 +4217,14 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - Taxi 100-round standard targets 2063207–2063212 (limits about 2026-12-05 03:20);
   - Taxi PPO 2051041 (48 h limit about 16:45).
 - **Budget:** 30 of my jobs queued or running.
+
+## 2026-12-03, iteration 164 (11:39–11:42): quiet; progress
+
+- **Pulled:** nothing new. **Ended:** nothing.
+- **Progress:**
+  - **Boat Race 12-round standard confirmation (2064544, 3.8 h in):** s20, s21 finished at 1536; **s22 at 120**, slow, probably still being corrected (PBRR refits dominate corrected Boat Race runs).
+  - **Step-5 reruns:**
+    - grid no-reg (2064704): 432–552 of 1536;
+    - Tomato no-reg (2064542): 360–480 of 1536. It will need a resume at its 12 h limit, about 19:50.
+  - **Taxi PPO 2051041:** 42.6 h of 48. Resume after its limit, about 16:45.
+- **Budget:** 30 of my jobs queued or running.
