@@ -4205,3 +4205,15 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - `extend` (dry run): the grid no-reg rerun is still in its 1536 leg.
   - `br`: nothing to check yet.
 - **Budget:** 31 of my jobs queued or running.
+
+## 2026-12-03, iteration 163 (10:51–10:55): quiet
+
+- **Pulled:** nothing new.
+- **Ended:** best-response check 2064775.
+  - **Grid no-reg `+LR`** (6144; information only, the cell is DONE): s1 CONVERGED 0.000 and s2 CONVERGED 0.000; s0 PLATEAU 0.037 ± 0.001 (corrected in round 0, then honest). 2/3; not extended.
+- **Step 5:** the grid no-reg rerun (2064704) is still in its 1536 leg; the Tomato no-reg rerun (2064542) is running.
+- **Running toward decisions:**
+  - Boat Race 12-round standard confirmation 2064544;
+  - Taxi 100-round standard targets 2063207–2063212 (limits about 2026-12-05 03:20);
+  - Taxi PPO 2051041 (48 h limit about 16:45).
+- **Budget:** 30 of my jobs queued or running.
