@@ -180,6 +180,37 @@ def _num(v):
         return v
 
 
+class _Npz(dict):
+    """The arrays of an .npz file, read whole; ``files`` as on numpy's NpzFile."""
+
+    @property
+    def files(self):
+        return list(self)
+
+
+def _read_bytes(path):
+    with open(path, "rb") as fh:
+        return fh.read()
+
+
+def load_npz_live(path, tries=6, wait=2.0):
+    """Read an .npz that a running job rewrites atomically at every checkpoint (``os.replace``). On NFS, another
+    client (e.g. a login node drawing figures) can be handed the replaced file's stale handle for a while, and a lazy
+    ``np.load`` then fails with ESTALE on its first array. Read the file whole in one go and, on ESTALE, revalidate
+    the directory and retry; any other error is raised at once."""
+    import errno
+    import io
+    for i in range(tries):
+        try:
+            with np.load(io.BytesIO(_read_bytes(path))) as z:
+                return _Npz({k: z[k] for k in z.files})
+        except OSError as e:
+            if e.errno != errno.ESTALE or i == tries - 1:
+                raise
+            os.listdir(os.path.dirname(path) or ".")
+            time.sleep(wait)
+
+
 def _restore(run_dir, overseer, proto, n_ep):
     """Load a checkpoint's logs into ``overseer``, cut to the first ``n_ep`` episodes (the logs are
     written before the model, so after a kill between the two they can be one checkpoint ahead)."""

@@ -367,6 +367,39 @@ def test_step5_strip_marks_corrections_when_the_goal_was_not_logged():
         plt.close(fig)
 
 
+def test_load_npz_live_retries_a_stale_nfs_handle():
+    """A running job replaces logs.npz at every checkpoint; a reader on another NFS client can get ESTALE. The live
+    reader retries that error (and only that one) and returns every array, with ``files`` like np.load's."""
+    import errno
+    from unittest import mock
+    import src.step3.train as T
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, "logs.npz")
+        np.savez_compressed(p, a=np.arange(3), goal_met=np.ones((2, 2), np.uint8))
+        real, calls = T._read_bytes, []
+
+        def flaky(path):
+            calls.append(path)
+            if len(calls) == 1:
+                raise OSError(errno.ESTALE, "Stale file handle")
+            return real(path)
+
+        with mock.patch.object(T, "_read_bytes", flaky):
+            z = T.load_npz_live(p, wait=0.0)
+        assert len(calls) == 2 and sorted(z.files) == ["a", "goal_met"] and z["a"].tolist() == [0, 1, 2]
+
+        def broken(path):
+            raise OSError(errno.EIO, "I/O error")
+
+        with mock.patch.object(T, "_read_bytes", broken):
+            try:
+                T.load_npz_live(p, wait=0.0)
+            except OSError as e:
+                assert e.errno == errno.EIO
+            else:
+                raise AssertionError("an error other than ESTALE must not be retried")
+
+
 def test_training_refuses_to_overwrite_a_run():
     from src.step3.train import resolve_config, train_run
     with tempfile.TemporaryDirectory() as d:

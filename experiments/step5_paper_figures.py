@@ -30,7 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.plots_step5 import plot_tile_timeline, round_outcomes  # noqa: E402
 from src.step3.protocol import Protocol  # noqa: E402
-from src.step3.train import ROOT  # noqa: E402
+from src.step3.train import ROOT, load_npz_live  # noqa: E402
 
 T4, T5 = os.path.join(ROOT, "results", "step4"), os.path.join(ROOT, "results", "step5")
 OUT = os.path.join(T5, "paper_figures")
@@ -108,7 +108,7 @@ def seed_groups(run_dir, seeds, K, a1, br_dir=None):
 
 
 def load(seeds):
-    logs = [np.load(os.path.join(s, "logs.npz")) for s in seeds]
+    logs = [load_npz_live(os.path.join(s, "logs.npz")) for s in seeds]   # runs still training rewrite them
     with open(os.path.join(seeds[0], "config.json")) as fh:
         cfg = json.load(fh)
     proto = Protocol(**cfg["protocol"])
