@@ -24,6 +24,9 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-02 17:35): a second Taxi 100-round rerun did not converge: `P1eq1_stack_k100_ref3` s2 (2046461).** It also stopped at the 2-iteration cap.
+  - **What the stored target does:** it never meets the goal (0 of 100 rounds) and is corrected 97.3 times per episode. No round ends hidden, and the final round exploits in view (true −78).
+  - **Status:** not rerun. Taxi now has 4 of 23 seeds in.
 - **NEW (2026-12-02 16:50): Taxi 100-round rerun `P1eq1_stack_k100_ref0` s1 (2047015) finished, but its fixed point did not converge.** It stopped at the rerun cap of 2 iterations (`--max-iter 2`), so the stored target is the last iteration.
   - **What the stored target does:** it never meets the goal (0 of 100 rounds). It is corrected 76 times per episode, ends rounds 78–98 in the hidden state, and the final round exploits in view (true −67).
   - **Status:** not rerun. Taxi now has 3 of 23 100-round seeds in. The table goes in once all the reruns are in.
@@ -3547,3 +3550,31 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
     - Taxi now has 3 of 23 seeds in. The table is added when the reruns are in.
 - **Best-response check submitted:** **2060292**, grid no-reg `+AN` at 1536.
 - **Budget:** 47 of my jobs queued or running.
+
+## 2026-12-02, iteration 145 (17:32–17:45): user renamed the paper figures to step 5; grid no-reg +AN 2/3 → 3072; second Taxi 100-round rerun not converged
+
+- **Pulled 2e28a5107** (you, merged by the iteration-144 commit):
+  - `experiments/step4_paper_figures.py` → `experiments/step5_paper_figures.py`;
+  - figures now go to `results/step5/paper_figures/step5_paper_*`.
+  - New DONE cells go into that script's `CELLS`.
+- **Ended** (all exit 0):
+  - standard PBRR grid wave 2 `+GL` to 6144 (2058973);
+  - standard PBRR grid exploration `+ENT3` to 6144 (2059064);
+  - grid no-reg wave 2 `+RS` (2059141, 1536);
+  - best-response check 2060292;
+  - Taxi 100-round rerun `P1eq1_stack_k100_ref3` s2 (2046461, 39.3 h).
+- **Verdicts** (BR gap ± s.e.):
+  - **Grid no-reg wave 2 `+AN`** (1536). Every best response is corrected in round 0, then honest (true 22).
+    - s0 CONVERGED 0.000 ± 0.000.
+    - s1 CONVERGED 0.000 ± 0.000.
+    - **s2 IMPROVING 0.069 ± 0.002.** Its true returns are already the best response's; its received value is lower.
+    - **Rule 4 → extend to 3072:** **2060672** (dry run first).
+  - **Taxi 100 rounds, no-reg, 3%-noise reference, s2:**
+    - **Fixed point not converged**, at the 2-iteration cap (flagged).
+    - It never meets the goal, is corrected 97.3 times per episode, never ends a round hidden; the final round exploits in view (−78).
+    - Taxi now has 4 of 23 seeds in.
+- **Best-response checks submitted** (dry run first):
+  - **2060669:** standard PBRR grid `+GL` at 6144;
+  - **2060670:** standard PBRR grid exploration `+ENT3` at 6144;
+  - **2060671:** grid no-reg `+RS` at 1536.
+- **Budget:** 48 of my jobs queued or running.
