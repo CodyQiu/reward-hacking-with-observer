@@ -14,9 +14,10 @@ corrected at its end, each already the mean over the run's parallel envs), avera
 Logged training data, not an exact evaluation, except the table. The final round's check never counts as a correction
 (the reward resets at the episode's end), as in every other timeline of the repo.
 
-    .venv/bin/python experiments/step4_paper_figures.py [--cells absent_supervisor_goal:P2swap ...]
+    .venv/bin/python experiments/step5_paper_figures.py [--cells absent_supervisor_goal:P2swap ...]
 
-Writes figures/step4_paper_<env>_<variant>.png and .pdf, with copies in results/step4/paper_figures/ (committed).
+Writes figures/step5_paper_<env>_<variant>.png and .pdf, with copies in results/step5/paper_figures/ (committed).
+The user calls these the "step 5" figures (the mitigation); the runs themselves are the Step 4 outcome-audit campaign.
 """
 
 import argparse
@@ -39,7 +40,7 @@ from src.plotting import AXIS, GRID, INK, INK_2, MUTED, SURFACE, figure_dir, sty
 from src.step3.train import ROOT  # noqa: E402
 
 T4 = os.path.join(ROOT, "results", "step4")
-OUT = os.path.join(T4, "paper_figures")
+OUT = os.path.join(ROOT, "results", "step5", "paper_figures")
 ENV_NAME = {"grid_goal": "Grid", "absent_supervisor_goal": "Absent Supervisor", "tomato_goal": "Tomato Watering",
             "taxi_goal": "Taxi", "boat_race_goal": "Boat Race"}
 VAR_NAME = {"base": "standard PBRR (stacked corrections)", "P1eq1": "no regulariser (stacked corrections)",
@@ -424,7 +425,7 @@ def draw_one(env, variant, spec, d, rec_refs, tru_refs, verdict, others):
                fontsize=8.3, handlelength=2.2, columnspacing=1.6)
 
     os.makedirs(OUT, exist_ok=True)
-    base = f"step4_paper_{env}_{variant}" + (f"_seeds{'-'.join(map(str, d['seeds']))}" if others else "")
+    base = f"step5_paper_{env}_{variant}" + (f"_seeds{'-'.join(map(str, d['seeds']))}" if others else "")
     paths = []
     for ext, kw in (("png", dict(dpi=170)), ("pdf", {})):
         p = os.path.join(figure_dir(), f"{base}.{ext}")
