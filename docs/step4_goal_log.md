@@ -4087,3 +4087,18 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - Any value in [1, 404] reproduces all 24 logged AS 100-round rows exactly.
   - 401 because true-400 rounds are the near-goal rounds that miss the goal.
 - **Budget:** 39 of my jobs queued or running.
+
+## 2026-12-03, iteration 158 (07:05–07:10): Tomato no-reg confirmation, Boat Race 12-round standard PPO and two more runs finished; four checks submitted
+
+- **Pulled:** nothing new.
+- **Ended** (all exit 0):
+  - **Tomato no-reg `G1_stack_P1eq1_ref0_LN+ES10+N4_confirm`** (2057465, 26.3 h, 1536): its check decides whether Tomato no-reg is DONE.
+  - **Boat Race `G1_stack_k12_base_ref0_LN`** (2063170, 3.6 h, 1536): the new 12-round standard PBRR cell's wave-1 run.
+  - standard PBRR grid exploration `+ES10+N4` to 6144 (2061545);
+  - cloned-reference AS `G1_stack_P2swap_nohide_LN` s1 to the 24,576 cap (2063721).
+- **Best-response checks submitted** (dry runs first):
+  - **2064372:** Tomato no-reg `+ES10+N4_confirm`;
+  - **2064373:** Boat Race `G1_stack_k12_base_ref0_LN`;
+  - **2064374:** grid `G1_stack_base_ref0_LN+ES10+N4`;
+  - **2064375:** AS `G1_stack_P2swap_nohide_LN`.
+- **Budget:** 39 of my jobs queued or running.
