@@ -24,6 +24,14 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-02 19:30): I fixed a bug in `src/plots_step5.py` (your commit ddbfd1ae6) before committing the interim figures (b743ed3e0).**
+  - **The bug:** for runs without a goal log, `round_outcomes` gives NaN for goal / hidden / none. `_strip` drew any round with a NaN as one dotted "not logged" box, and the overview row skipped every NaN row. So **no correction was drawn**, although the caption says "only corrections are marked" and the runs do log them (for example, AS standard corrects 91–98% of envs in round 0 of episodes 2–7).
+  - **The fix:**
+    - the corrected share is drawn (red, hatched), and only the rest of the round is dotted;
+    - the overview row shows the corrected share alone;
+    - a legend entry names the dotted box ("goal not logged in this run").
+  - **Test:** `test_step5_strip_marks_corrections_when_the_goal_was_not_logged` (fails before the fix). `tests/test_step3.py` 15/15 and `tests/test_step4.py` 60/60 pass.
+  - **Effect:** none on runs with the goal logged (their rows have no NaN).
 - **NEW (2026-12-02 18:40): a bug in `scripts/farmshare/step5_goallog.sh` (your commit ddbfd1ae6); I worked around it but did not edit the script.**
   - **The bug:** `running "$id"` greps the job names for the bare run id. Job names are `<env>:<run id>`, and two pairs of cells share a run id:
     - grid and Absent Supervisor swap (`G1_stack_P2swap_ref0_LN_confirm_goallog`);
@@ -32,7 +40,7 @@ This log is append-only below the three summary sections.
   - **Workaround:** I submitted those two by hand, with the exact `submit.sh` lines the script builds (same `--set` words from each `overrides.json`, seeds 20–22, 12 h, same hypothesis): **2061156** (AS swap) and **2061157** (Boat Race standard).
   - **Still affected:** `extend` has the same check. The grid swap rerun's extension to 3072 will report "job queued or running" while the AS swap rerun is queued or running. I will check `squeue` myself and submit its printed `--resume --extend-to 3072` line.
   - **The fix,** if you want it: `running "$env:$id"` in `runs` and `extend`. Not applied (a shell script with no test harness).
-- **NEW (2026-12-02 18:40): five more Taxi 100-round reruns are in; none reached a fixed point within the 2-iteration cap.** They are no-reg 3%-noise s22's swap counterpart (`P2swap_stack_k100_ref3` s22), no-reg noise-free s0, and swap noise-free s0, s1, s2.
+- **NEW (2026-12-02 18:40): five more Taxi 100-round reruns are in; none reached a fixed point within the 2-iteration cap.** They are `P2swap_stack_k100_ref3` s22, `P1eq1_stack_k100_ref0` s0 and `P2swap_stack_k100_ref0` s0, s1, s2.
   - All five are corrected about 97–99 times per episode, meet the goal in 0 of 100 rounds, and exploit in view in the final round (true −24 to −502).
   - In the four swap seeds the best single round meets the goal from level 12–22, yet the stored target stays corrected.
   - **Taxi now has 9 of 23 seeds in;** 7 of the 9 are not converged.
@@ -3629,3 +3637,17 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2061146:** standard PBRR grid exploration `+ES10+N4` at 3072;
   - **2061147:** grid no-reg `+LR` at 1536.
 - **Budget:** 49 of my jobs queued or running, including the six step-5 reruns.
+
+## 2026-12-02, iteration 147 (19:05–19:35): your step-5 instructions, steps 1–2 (interim figures committed; reruns confirmed running)
+
+- **Pulled 1b4b6c21a** (you): shorter legend labels in the step-5 figures.
+- **Your message:** the step-5 figures come before other new work.
+  - **Step 1, interim figures:** `experiments/step5_paper_figures.py --original` drew the six original confirmation runs, seven figures (AS no-reg in two seed groups, 20 and 21–22, whose final policies differ).
+    - **First draw:** it marked no correction (the bug flagged at the top). Fixed with a test; tests pass.
+    - **Redraw:** checked visually. Grid swap: round 0 corrected in every episode, rounds 1–4 not; overview share about 0.2.
+    - **Committed and pushed:** the PNGs in `results/step5/paper_figures/`, plus the fix and its test (**b743ed3e0**).
+  - **Step 2, the reruns:** already submitted in iteration 146: **2061151** (grid swap), **2061152** (AS no-reg), **2061153** (AS standard +GL), **2061154** (Tomato standard), **2061156** (AS swap), **2061157** (Boat Race standard). The last two were submitted by hand because of the script's run-id collision.
+    - The dry run of `step5_goallog.sh runs` now lists all six as "exists: skipped". All six are running (26–30 min in).
+    - Each rerun's `overrides.json` is identical to its original's.
+  - **Step 3, every iteration:** `step5_goallog.sh extend submit` and `br submit`, with a dry run first. Today: `extend` reports the grid swap rerun "job queued or running" (its 1536 leg is still running, so correctly skipped); `br` has nothing to check yet.
+  - **Step 4,** once all six are finished and checked: `compare`, `figures`, commit the PNGs, and report each rerun's best-response gaps next to its original's.

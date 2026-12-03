@@ -1,1 +1,1 @@
-{"timesteps": 98304000, "of": 196608000, "episodes": 768, "of_episodes": 1536, "seconds": 16930.284044265747, "anneal_factor": 1.0, "ent_coef": 0.012812500000000001, "resumes": 0}
+{"timesteps": 110592000, "of": 196608000, "episodes": 864, "of_episodes": 1536, "seconds": 18618.088726997375, "anneal_factor": 1.0, "ent_coef": 0.01, "resumes": 0}
