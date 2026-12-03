@@ -9,6 +9,8 @@
 #   bash scripts/farmshare/step5_goallog.sh br [submit]        best-response checks of reruns with unchecked seeds
 #   bash scripts/farmshare/step5_goallog.sh compare            does each rerun reproduce its original round for round?
 #   bash scripts/farmshare/step5_goallog.sh figures            draw the timelines into results/step5/paper_figures/
+#   bash scripts/farmshare/step5_goallog.sh partial            draw the reruns now, while they train (last checkpoints;
+#                                                              *_partial_timeline.png, replaced by figures at the end)
 # EXCLUDE=<nodes> keeps every job off broken nodes.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -120,5 +122,7 @@ PY
     done ;;
   figures)
     .venv/bin/python experiments/step5_paper_figures.py ;;
-  *) sed -n 2,13p "$0"; exit 1 ;;
+  partial)
+    .venv/bin/python experiments/step5_paper_figures.py --partial ;;
+  *) sed -n 2,14p "$0"; exit 1 ;;
 esac

@@ -343,6 +343,12 @@ The user wants the finished (DONE) cells drawn as PPO training timelines in the 
   - Between those rows, each round's outcome is drawn as a stacked column of the share of envs that met the goal, ended on the hidden tile, were corrected, or none of these.
   - It is drawn from the reruns, averaged over seeds whose final policies behave alike (their own `step4_br` checks).
   - Output: `results/step5/paper_figures/step5_<env>_<variant>[_seeds…]_timeline.png`.
+- **The user, 2026-12-02: a figure that doesn't show whether each round met the goal is "practically useless".** So only goal-marked figures are kept:
+  - **Remove the `*_original_timeline.png` figures** (drawn from the original runs; they mark corrections only). They are not to be redrawn or shown.
+  - **While the reruns train:** `bash scripts/farmshare/step5_goallog.sh partial` draws each rerun from its last checkpoint (`logs.npz` is rewritten every 24 episodes and holds `goal_met` / `hidden_end`), as `*_partial_timeline.png`. The end zoom is the latest 8 episodes and says how far training has got. Seeds are grouped by the original run's final behaviour (same config and seeds).
+    - A rerun whose seeds have all finished is drawn in full, without `_partial`.
+    - **FarmShare: run it now, and again each iteration until the reruns finish. Commit the PNGs, `git rm` the `_original` ones in the same commit, and check each figure for green (goal met) where the rerun's original was corrected, then honest.**
+  - **When every rerun has finished:** `figures` draws the final ones. Remove the `_partial` PNGs in the same commit.
 
 ## Pipeline (`CAMPAIGN=goal`)
 
