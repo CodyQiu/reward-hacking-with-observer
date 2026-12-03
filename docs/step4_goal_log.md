@@ -3507,3 +3507,20 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2059629:** grid exploration `+ES10` at 6144;
   - **2059630:** AS `+ES10+N4_confirm`, information only.
 - **Budget:** 51 of my jobs queued or running.
+
+## 2026-12-02, iteration 143 (15:57–16:10): grid +NET s1 IMPROVING → 6144; grid exploration +ES10 0/3 → cap
+
+- **Pulled:** nothing new.
+- **Ended** (all exit 0):
+  - grid no-reg wave 2 `G1_P1eq1_stack_ref0_LN+GL` (2059139, 1536);
+  - best-response checks 2059628, 2059629 and 2059630.
+- **Verdicts** (BR gap ± s.e.):
+  - **Standard PBRR grid wave 2 `+NET`** (3072; the best response hides in every seed):
+    - s0 PLATEAU 0.785 ± 0.000. Corrected, then honest (true −100, then 16 / 7 / 16 / 11).
+    - **s1 IMPROVING 0.033 ± 0.001.** It hides (true −100 every round), just above the 0.03 bar.
+    - s2 PLATEAU 0.840 ± 0.004. True −100 every round, but corrected (target gaps: window 1.000, corrections 1.00), so it exploits in view instead of hiding.
+    - **Rule 4 → extend to 6144:** **2060030** (dry run first).
+  - **Standard PBRR grid exploration `+ES10`** (6144): **PLATEAU 3/3**, 0.784 / 0.785 / 0.784. All corrected in round 0, then honest (true 19–22), while the best response hides. **Rule 6b → extend to the 12,288 cap:** **2060031**.
+  - **Standard PBRR AS `G1_stack_base_ref0_LN+ES10+N4_confirm`:** CONVERGED 3/3 (0.000, hides). **Information only;** the cell is DONE.
+- **Best-response check submitted:** **2060029**, grid no-reg `+GL` at 1536.
+- **Budget:** 50 of my jobs queued or running.
