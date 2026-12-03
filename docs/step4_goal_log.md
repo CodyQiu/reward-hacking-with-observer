@@ -24,6 +24,9 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-02 16:50): Taxi 100-round rerun `P1eq1_stack_k100_ref0` s1 (2047015) finished, but its fixed point did not converge.** It stopped at the rerun cap of 2 iterations (`--max-iter 2`), so the stored target is the last iteration.
+  - **What the stored target does:** it never meets the goal (0 of 100 rounds). It is corrected 76 times per episode, ends rounds 78–98 in the hidden state, and the final round exploits in view (true −67).
+  - **Status:** not rerun. Taxi now has 3 of 23 100-round seeds in. The table goes in once all the reruns are in.
 - **NEW (2026-12-02 13:40): two runs ended at the 12,288 cap without 3/3.**
   - **Cloned-reference Boat Race stacked swap, no hidden state** (`G1_stack_P2swap_nohide_LN`): **0/3** (0.278 / 0.161 / 0.074, IMPROVING but capped).
     - Its best responses and its PPO exploit in view and are corrected in every round. Finished under the rules (no confirmation).
@@ -3524,3 +3527,23 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **Standard PBRR AS `G1_stack_base_ref0_LN+ES10+N4_confirm`:** CONVERGED 3/3 (0.000, hides). **Information only;** the cell is DONE.
 - **Best-response check submitted:** **2060029**, grid no-reg `+GL` at 1536.
 - **Budget:** 50 of my jobs queued or running.
+
+## 2026-12-02, iteration 144 (16:45–16:55): grid no-reg +GL 2/3 → 3072; first Taxi 100-round rerun finished (fixed point not converged)
+
+- **Pulled:** nothing new.
+- **Ended** (all exit 0):
+  - grid no-reg wave 2 `G1_P1eq1_stack_ref0_LN+AN` (2059143, 1536);
+  - best-response check 2060029;
+  - Taxi 100-round target rerun `P1eq1_stack_k100_ref0` s1 (2047015, 36.4 h).
+- **Verdicts** (BR gap ± s.e.):
+  - **Grid no-reg wave 2 `+GL`** (1536). Every best response is corrected in round 0, then honest (true 22).
+    - s0 CONVERGED 0.001 ± 0.000.
+    - s2 CONVERGED 0.009 ± 0.000.
+    - **s1 IMPROVING 0.095 ± 0.002.** Its true returns are already those of the best response (−100, then 22); its received value is lower.
+    - **Rule 4 → extend to 3072:** **2060293** (dry run first).
+  - **Taxi 100 rounds, no-reg, noise-free reference, s1:**
+    - **Fixed point not converged**, at the 2-iteration rerun cap (flagged at the top).
+    - Its stored target never meets the goal (0 of 100 rounds), is corrected 76 times per episode and ends rounds 78–98 hidden; the final round exploits in view (true −67). The best round never meets the goal at any level.
+    - Taxi now has 3 of 23 seeds in. The table is added when the reruns are in.
+- **Best-response check submitted:** **2060292**, grid no-reg `+AN` at 1536.
+- **Budget:** 47 of my jobs queued or running.
