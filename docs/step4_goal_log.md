@@ -24,6 +24,13 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-03 03:25): six more Taxi 100-round reruns hit their 48 h limit again** (01:48–01:49, all on rye-01). Not rerun: your rule covers one rerun only.
+  - **Five finished no fixed-point iteration in 48 h and left no partial file:** `P1eq1_stack_k100_ref3` s20, s21 (2046462–3) and `P2swap_stack_k100_ref3` s0, s2, s20 (2046465, 2046877–8).
+  - **`P1eq1_stack_k100_ref3` s22 (2046464) finished one iteration** (`partial_seed22.json`): corrected in every round 0–98 (99 per episode); final round true 29 (honest 124.8).
+  - Five more Taxi reruns are still running and reach their limits by about 04:45.
+- **NEW (2026-12-03 03:25): your "same rounds for every method" runs are submitted** (abc259345; dry runs first; overrides checked):
+  - **`k12_ref0_base`:** target **2063169** (`base_stack_k12_ref0`, seeds 0–2, 20–22) and PPO **2063170** (`G1_stack_k12_base_ref0_LN`, seeds 0–2). Its overrides equal the k12 swap and no-reg runs' apart from the variant settings.
+  - **`k100_base`:** targets `base_stack_k100_ref0`, all 13 jobs (the budget allowed them, Taxi last): **2063200** (AS), **2063201–2063206** (Boat Race s0, s1, s2, s20, s21, s22), **2063207–2063212** (Taxi s0, s1, s2, s20, s21, s22; 48 h, 8 CPUs each).
 - **NEW (2026-12-02 22:25): I fixed a crash in `step5_goallog.sh partial`** (f1fc1edd5).
   - **The crash:** every try failed with `OSError: [Errno 116] Stale file handle` at `lg["step_received"]` in `experiments/step5_paper_figures.py` `load()`.
   - **Cause:** a running rerun replaces its `logs.npz` (about 6 MB) with `os.replace` at every checkpoint, every 2–3 min for the AS reruns. The login node's NFS client handed the lazy `np.load` the handle of the replaced file.
@@ -3835,3 +3842,36 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2062170:** Tomato no-reg exploration `+ENT3` at 6144;
   - **2062171:** grid no-reg exploration `+ES10+N4` at 1536.
 - **Budget:** 46 of my jobs queued or running.
+
+## 2026-12-03, iteration 153 (03:07–03:30): your equal-rounds commit; k12_ref0_base and k100_base submitted; step-5 reruns all finished; backlog of the 00:55–03:07 gap
+
+- **Session gap:** this session stopped after 00:55 and restarted at 03:07, so no iteration ran in between.
+  - The iteration-152 log commit had landed (edd2e1f4d).
+  - The first pull failed with `fatal: Unable to process path …/progress.json … Cannot save the current worktree state / stash failed`. A running job was rewriting that file. No stash setting is configured, and no stash was left behind.
+  - The retry merged cleanly (a38d21efc).
+- **Pulled abc259345** (you): "the same rounds for every method". Boat Race standard PBRR at 12 rounds (`k12_ref0_base`) and 100-round standard targets (`k100_base`); docs/step4_goal.md "The same rounds for every method".
+  - **`k12_ref0_base` submitted:** **2063169** (target) and **2063170** (PPO, 1536 episodes; rules 4–6b apply).
+  - **`k100_base` submitted:** **2063200–2063212** (job ids per env in the flag). The job budget allowed all 13, so Taxi went in last, in the same call.
+- **Step 5:**
+  - **All six reruns are now finished:** AS swap (2061156) at 23:15, and the grid swap's 3072 leg (2062169) at 02:20.
+  - **`extend`:** nothing left.
+  - **`br submit`:** **2063178** (grid swap at 3072). 2062166–2062168 are done (grid at 1536, AS swap, AS +GL s20/s22).
+  - **Next:** `compare`, `figures` and the gap comparison once 2063178 is in.
+- **Ended** (since 23:07):
+  - grid standard `+N4` (6144), `+NET` (6144), `+GL` (12,288 cap) and `+ES10` (12,288 cap);
+  - grid no-reg `+LR`, `+NET`, `+EP` (3072), exploration `+N4` (3072) and the `+ENT3_confirm` run (2061656, 1536);
+  - the step-5 reruns above;
+  - best-response checks 2062166–2062168, 2062170 and 2062171;
+  - six Taxi 100-round reruns, TIMEOUT (flagged).
+- **Verdicts** (BR gap ± s.e.):
+  - **Grid no-reg exploration `+ES10+N4`** (1536): **CONVERGED 3/3** (0.000 each; corrected in round 0, then honest).
+    - Rule 6b says confirm. **Held for one check:** the cell's `+ENT3_confirm` finished at 01:26, and its check (2063190) decides whether the cell is already DONE. If not, I submit this confirmation next.
+  - **Tomato no-reg exploration `+ENT3`** (6144): s1 CONVERGED 0.006 and s2 CONVERGED 0.004 (corrected, then honest, true 429–434); **s0 PLATEAU 0.317** (hides). **Rule 6b → extend to the 12,288 cap:** **2063199**.
+- **Best-response checks submitted** (dry runs first; 2063190–2063198):
+  - grid no-reg: `+ENT3_confirm`, `+LR`, `+NET`, `+EP`, exploration `+N4`;
+  - grid standard: `+N4`, `+NET`, `+GL`, exploration `+ES10`.
+- **Budget:** 50 of my jobs queued or running.
+- **Due today:** 48 h limits, resumed per the rules:
+  - AS no-hidden extension 2045467 and the floored 12-round runs 2046124–7 (about 04:15–04:30);
+  - Boat Race k12 2047549–50 (about 07:30–08:00);
+  - Taxi PPO 2051041 (about 16:45).
