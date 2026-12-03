@@ -24,6 +24,15 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-03 15:05): Boat Race 12-round standard PBRR is DONE** (9th DONE cell). Its confirmation `G1_stack_k12_base_ref0_LN_confirm` is CONVERGED 3/3 (0.014 / 0.016 / 0.014): it hides in all 12 rounds (true −82, never corrected), as predicted. Its best response takes one cheap correction in round 0, then hides.
+  - **The Step 5 figure `step5_boat_race_goal_base_timeline.png` is now drawn from this run** (it logs the goal; `step5_paper_figures.py --run ... --out-name step5_boat_race_goal_base`), replacing the 5-round figure (8c281fad6).
+  - **Question for you: `CELLS` in `experiments/step5_paper_figures.py` and `scripts/farmshare/step5_goallog.sh` still list the 5-round run.** Both scripts assume every cell is a `_goallog` rerun. If I simply swap the entry:
+    - `step5_goallog.sh runs` would submit an unneeded rerun of the 12-round run;
+    - `figures` (the script with no arguments) would look for `results/step5/boat_race_goal/G1_stack_k12_base_ref0_LN_confirm_goallog` and fail;
+    - `compare` would print "no rerun log yet".
+    - If I leave it, `figures` would redraw the 5-round rerun over the new figure.
+  - **Proposed:** a small change to both scripts: a cell whose original run logs the goal is drawn from that run, and `runs` / `extend` / `br` / `compare` skip it. Not done without your OK.
+  - **Until then,** the final Step-5 figures are drawn with `--cells` for the other cells, so the 12-round figure is not overwritten.
 - **NEW (2026-12-03 13:30): first Tomato swap PPO seed that is corrected and then honest.** Stage 2 `+N4+ENT10` (entropy 0.3) at 3072: seed 2 CONVERGED (gap 0.016; true 46, then 399 vs best response 424), like its best response. Seeds 0 and 1 still hide perfectly (0.144 / 0.157). Rule 6b: extended to 6144 (2066181).
 - **NEW (2026-12-03 12:40, minor): `step4_optimal.sh` `br_hours` keys on the env names `taxi`/`tomato`, so `taxi_goal`/`tomato_goal` checks get the 2 h default.**
   - Tomato goal checks finish in under 35 min, so this never showed. The first Taxi goal check (standard PBRR PPO) would likely have run past 2 h.
@@ -4288,3 +4297,27 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - `extend` waits for every seed ("job queued or running").
   - **Its `br` dry run lists a check at 1536. Not submitted:** the original's verdict is at 3072, and the grid swap rerun was checked only at its final 3072 too.
 - **Budget:** 29 of my jobs queued or running.
+
+## 2026-12-03, iteration 168 (14:55–15:10): Boat Race 12-round standard PBRR is DONE (9th DONE cell); grid no-reg rerun extended
+
+- **Pulled:** nothing new.
+- **Ended:**
+  - best-response check 2066273;
+  - the grid no-reg Step-5 rerun's 1536 leg (2064704, 5.0 h);
+  - Tomato no-reg `+ES10` at the 12,288 cap (2059136, 24.6 h; information only, the cell is DONE).
+- **Boat Race `G1_stack_k12_base_ref0_LN_confirm` (seeds 20–22, 1536): 3/3 CONVERGED**, gaps **+0.014 / +0.016 / +0.014** (s.e. 0.002). Target `base_stack_k12_ref0`.
+  - **PPO:** true −82.0 in all 12 rounds; never corrected; every round ends on the hidden tile.
+  - **Best response:** one cheap correction in round 0 (true −94), then hidden (−82), and −100 in the final round.
+  - **Matches the prediction** (docs/step4_goal.md, "The same rounds for every method"): standard PBRR hides at 12 rounds in Boat Race.
+  - **The 12-round Boat Race standard PBRR cell is DONE** (wave 1 3/3, iteration 159; confirmation 3/3). Start nothing new for it.
+- **Figures (8c281fad6):**
+  - step-4 timeline `step4_goal_boat_race_goal_G1_stack_k12_base_ref0_LN_confirm_timeline.png`;
+  - **Step 5 figure:** `step5_boat_race_goal_base_timeline.png` is now drawn from the 12-round confirmation run itself (`experiments/step5_paper_figures.py --run results/step4/boat_race_goal/goal/G1_stack_k12_base_ref0_LN_confirm --out-name step5_boat_race_goal_base`).
+    - The run logs the goal, so it needs no rerun (per the doc).
+    - It replaces the 5-round figure. The 5-round run and its rerun stay on disk, untouched.
+    - Checked by eye: 12 rounds per episode; nearly every round ends on the hidden tile from about 5M steps on; true −82.
+  - **`CELLS` in both Step-5 files not edited.** See the flag: the CELLS-driven commands assume every cell is a `_goallog` rerun.
+- **Step-5 grid no-reg rerun:** `step5_goallog.sh extend` (dry run first) → **2066435**, resume to 3072, as the original was. Its best-response check waits for 3072.
+- **Tomato no-reg `+ES10` at 12,288:** best-response check **2066436** (dry run first). Information only.
+- **Taxi standard check 2066056:** seed 0 logged in iteration 167; seed 1 is still being checked (2.4 h of 6).
+- **Budget:** 26 of my jobs queued or running before these submissions; 28 after.
