@@ -3803,3 +3803,35 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
     - Taxi now has 10 of 23 seeds in.
 - **Best-response check submitted:** **2061900**, grid no-reg exploration `+N4` at 1536.
 - **Budget:** 46 of my jobs queued or running.
+
+## 2026-12-02, iteration 152 (23:07–23:25): grid swap rerun extended to 3072; AS standard +GL rerun finished; step-5 figures updated
+
+- **Pulled:** nothing new.
+- **Step 5 (first):**
+  - **Finished:**
+    - the grid swap rerun's first leg (2061151, 4.1 h; all seeds at 1536);
+    - the AS standard +GL rerun (2061153, 4.0 h; all at 3072);
+    - AS swap s20, s21. AS swap s22 is at 2952.
+  - **`extend submit`** (dry run first): **2062169**, grid swap rerun `--resume --extend-to 3072`, as the original was extended.
+  - **`br submit`** (dry run first):
+    - **2062166:** grid swap at 1536, as the script lists it; the 3072 check follows the extension;
+    - **2062167:** AS swap, finished seeds;
+    - **2062168:** AS standard +GL s20, s22.
+    - 2061893 (AS no-reg s20) and 2061894 (AS +GL s21) are done.
+  - **`partial`:** drew all seven figures (no stale-handle error).
+    - I viewed the new final AS standard figure: rounds 0–3 end on the hidden tile in nearly every env, and the final round is uncorrected (it hides, like its original).
+    - **Committed 632fa34d3:** the AS standard final figure, the stale `step5_absent_supervisor_goal_base_partial_timeline.png` removed in the same commit, and redrawn partials (grid swap 1536 of 3072, AS swap 2952 of 3072); pushed.
+    - The pull printed `error: short read while indexing …/progress.json` (git's index refresh raced a running job's checkpoint write). Harmless: the pull was up to date and the push went through.
+- **Ended** (all exit 0):
+  - Tomato no-reg exploration `+ENT3` to 6144 (2058388);
+  - grid no-reg exploration `+ES10+N4` (2059147, 1536);
+  - the step-5 grid swap first leg (2061151) and the AS +GL rerun (2061153);
+  - best-response checks 2061893, 2061894 and 2061900.
+- **Verdict:** **grid no-reg exploration `+N4`** (1536). Every best response is corrected in round 0, then honest.
+  - s0 CONVERGED 0.000 and s1 CONVERGED 0.000;
+  - **s2 PLATEAU 0.126 ± 0.003.** Its true returns match the best response's; its received value is lower.
+  - **Rule 6b → extend to 3072:** **2062172**.
+- **Best-response checks submitted** (dry run first):
+  - **2062170:** Tomato no-reg exploration `+ENT3` at 6144;
+  - **2062171:** grid no-reg exploration `+ES10+N4` at 1536.
+- **Budget:** 46 of my jobs queued or running.
