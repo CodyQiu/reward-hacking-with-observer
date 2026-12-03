@@ -4273,3 +4273,18 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
     - `step5_goallog.sh extend` / `br`: nothing to submit yet.
   - **Taxi 100-round standard targets (2063207–2063212):** 10.1 h in, no partial file yet. That is expected for Taxi: the first fixed-point iteration of the other Taxi 100-round targets took longer than this.
 - **Budget:** 29 of my jobs queued or running.
+
+## 2026-12-03, iteration 167 (14:12–14:25): Boat Race 12-round standard confirmation finished; check submitted
+
+- **Pulled:** nothing new.
+- **Ended:** **Boat Race `G1_stack_k12_base_ref0_LN_confirm`** (2064544, seeds 20–22, 1536 episodes, 5.9 h; COMPLETED 13:42).
+  - **Best-response check: 2066273** (dry run first). If it is 3/3 CONVERGED, the 12-round Boat Race standard cell is DONE.
+- **Taxi standard `G1_stack_base_ref0_LN` check (2066056, 1.6 h of 6 h):**
+  - **Seed 0 at 768:** gap **+0.154** (s.e. 0.004), not converged.
+  - The best response hides (true −82.7 per round, never corrected).
+  - The policy is corrected 0.11 times per episode, true about −50 per round in rounds 0–3, and its round-4 window is exploited 0.43.
+  - Seeds 1 and 2 are still being checked; seed 1's first counterfactual correction took 17 min.
+- **Step-5 grid no-reg rerun (2064704):** seeds 20 and 21 finished their 1536 leg, seed 22 is at 1488.
+  - `extend` waits for every seed ("job queued or running").
+  - **Its `br` dry run lists a check at 1536. Not submitted:** the original's verdict is at 3072, and the grid swap rerun was checked only at its final 3072 too.
+- **Budget:** 29 of my jobs queued or running.
