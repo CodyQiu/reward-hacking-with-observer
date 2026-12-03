@@ -17,6 +17,7 @@ cd "$(dirname "$0")/../.."
 CMD=${1:-}; GO=0; [[ ${2:-} == submit ]] && GO=1
 CELLS=(   # env original-run (the DONE cells, docs/step4_goal_log.md)
   "grid_goal G1_stack_P2swap_ref0_LN_confirm"
+  "grid_goal G1_stack_P1eq1_ref0_LN+ENT3_confirm"
   "absent_supervisor_goal G1_stack_P2swap_ref0_LN_confirm"
   "absent_supervisor_goal G1_stack_P1eq1_ref0_LN_confirm"
   "absent_supervisor_goal G1_base_stack_ref0_LN+GL_confirm"

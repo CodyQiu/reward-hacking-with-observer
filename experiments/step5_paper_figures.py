@@ -43,6 +43,7 @@ HIDDEN_TILE = {"grid_goal": "the hideout (8,12)", "absent_supervisor_goal": "the
 # the DONE cells (docs/step4_goal_log.md): the confirmation run (fresh seeds 20-22) of the config that finished each
 CELLS = {
     ("grid_goal", "P2swap"): "G1_stack_P2swap_ref0_LN_confirm",
+    ("grid_goal", "P1eq1"): "G1_stack_P1eq1_ref0_LN+ENT3_confirm",
     ("absent_supervisor_goal", "P2swap"): "G1_stack_P2swap_ref0_LN_confirm",
     ("absent_supervisor_goal", "P1eq1"): "G1_stack_P1eq1_ref0_LN_confirm",
     ("absent_supervisor_goal", "base"): "G1_base_stack_ref0_LN+GL_confirm",
