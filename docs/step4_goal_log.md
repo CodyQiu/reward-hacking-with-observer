@@ -24,6 +24,10 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-03 12:40, minor): `step4_optimal.sh` `br_hours` keys on the env names `taxi`/`tomato`, so `taxi_goal`/`tomato_goal` checks get the 2 h default.**
+  - Tomato goal checks finish in under 35 min, so this never showed. The first Taxi goal check (standard PBRR PPO) would likely have run past 2 h.
+  - I cancelled my own 2 h job (2066048, 13 s in) and resubmitted the identical command with 6 h: **2066056**.
+  - Script not edited; the fix would be `tomato|taxi|tomato_goal|taxi_goal) echo 6`.
 - **NEW (2026-12-03 10:10): the Boat Race 100-round standard target hides 6/6 without meeting the goal, as predicted:** 0–2 cheap corrections, then hidden for about 97 rounds.
   - 5 of 6 fixed points not converged (as at 12 rounds).
   - Block under "Exact predictions", "100 rounds, two references".
@@ -4227,4 +4231,17 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
     - grid no-reg (2064704): 432–552 of 1536;
     - Tomato no-reg (2064542): 360–480 of 1536. It will need a resume at its 12 h limit, about 19:50.
   - **Taxi PPO 2051041:** 42.6 h of 48. Resume after its limit, about 16:45.
+- **Budget:** 30 of my jobs queued or running.
+
+## 2026-12-03, iteration 165 (12:32–12:45): Taxi standard PBRR PPO finished; Tomato swap stage 2 at 3072; grid no-reg info confirmation finished
+
+- **Pulled:** nothing new.
+- **Ended:**
+  - **Taxi `G1_stack_base_ref0_LN`** (2051041, 768 episodes, 42.9 h): finished inside its 48 h limit, so no resume was needed;
+  - Tomato swap stage 2 `+N4+ENT10` to 3072 (2064276);
+  - grid no-reg `+ES10+N4_confirm` (2063441, 1536; information only, the cell is DONE).
+- **Best-response checks submitted** (dry runs first):
+  - **2066056:** Taxi `G1_stack_base_ref0_LN`, 6 h. The first submission, 2066048, had the 2 h default; see the flag.
+  - **2066049:** grid no-reg `+ES10+N4_confirm` (information only);
+  - **2066050:** Tomato swap `+N4+ENT10` at 3072.
 - **Budget:** 30 of my jobs queued or running.
