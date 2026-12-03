@@ -4321,3 +4321,18 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Tomato no-reg `+ES10` at 12,288:** best-response check **2066436** (dry run first). Information only.
 - **Taxi standard check 2066056:** seed 0 logged in iteration 167; seed 1 is still being checked (2.4 h of 6).
 - **Budget:** 26 of my jobs queued or running before these submissions; 28 after.
+
+## 2026-12-03, iteration 169 (15:44–15:55): four grid no-reg information runs finished; Tomato no-reg `+ES10` 2/3 at the cap; Taxi standard check 2 of 3 seeds
+
+- **Pulled:** nothing new.
+- **Ended:** grid no-reg `+NET` (2063449), `+N4` exploration (2063451), `+RS` (2063729) and `+AN` (2063730), all COMPLETED at their planned lengths. Information only: the cell is DONE. Also ended: best-response check 2066436.
+- **Best-response checks submitted** (dry runs first; information only): **2066535** (`G1_P1eq1_stack_ref0_LN+NET`), **2066536** (`G1_stack_P1eq1_ref0_LN+N4`), **2066537** (`+RS`), **2066538** (`+AN`). Their timelines follow the checks.
+- **Tomato no-reg `G1_stack_P1eq1_ref0_LN+ES10` at 12,288 (the cap), information only:**
+  - **Seeds 1 and 2: CONVERGED** (+0.002 each); corrected in round 0, then honest (true 432 vs 434).
+  - **Seed 0: PLATEAU** at +0.317; it hides in the bucket (true 46 in every round).
+  - Finished for good; timeline committed (0ed277abd).
+- **Taxi standard `G1_stack_base_ref0_LN` check (2066056, 3.2 h of 6):**
+  - **Seed 1 at 768:** gap **+0.132** (s.e. 0.002), not converged.
+  - Its best response hides (true −82.7). The policy never exploits in view, with true about −60 per round in rounds 0–3 and −80 in round 4.
+  - Seed 2 is being checked; it should finish well before the 18:34 limit.
+- **Budget:** 23 of my jobs queued or running before these checks; 27 after.
