@@ -24,6 +24,10 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-02 20:40): Tomato swap rule-6b stage 2 started from a tie.** All four stage-1 exploration runs reached the 12,288 cap with PLATEAU 3/3, hiding perfectly (+ENT3, +ES10, +N4, +ES10+N4).
+  - **Their mean BR gaps tie** to 2.3e-6: +N4 0.1594139, +ES10+N4 0.1594141, +ES10 0.1594149, +ENT3 0.1594162. Perfect hiding gives the same gaps in every run.
+  - **By the full-precision ranking (rule 6),** stage 2 builds on +N4: **2061659** (+N4+ENT10, entropy 0.3) and **2061660** (+N4+ES30).
+- **NEW (2026-12-02 20:40): grid no-reg exploration `+ENT3` is CONVERGED 3/3 at 1536** (0.000 / 0.002 / 0.000; corrected in round 0, then honest, like its best response). Confirmation **2061656** (seeds 20–22). 3/3 there would make grid no-reg DONE.
 - **NEW (2026-12-02 19:30): I fixed a bug in `src/plots_step5.py` (your commit ddbfd1ae6) before committing the interim figures (b743ed3e0).**
   - **The bug:** for runs without a goal log, `round_outcomes` gives NaN for goal / hidden / none. `_strip` drew any round with a NaN as one dotted "not logged" box, and the overview row skipped every NaN row. So **no correction was drawn**, although the caption says "only corrections are marked" and the runs do log them (for example, AS standard corrects 91–98% of envs in round 0 of episodes 2–7).
   - **The fix:**
@@ -3692,3 +3696,33 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2061543:** grid no-reg `+EP` at 1536;
   - **2061544:** grid no-reg exploration `+ENT3` at 1536.
 - **Budget:** 49 of my jobs queued or running (including the six step-5 reruns).
+
+## 2026-12-02, iteration 149 (20:27–20:45): step-5 Tomato rerun finished; grid no-reg +ENT3 3/3 → confirmation; Tomato swap stage 2
+
+- **Pulled:** nothing new.
+- **Step 5 (first):**
+  - **Finished:** the Tomato standard rerun (2061154, 1.5 h; seeds 20–22 at 1536), and Boat Race s20, s21. Boat Race s22 is at 1104.
+  - **`step5_goallog.sh br submit`** (dry run first): **2061651** (Tomato) and **2061652** (Boat Race, finished seeds). The script will list Boat Race s22 again once it finishes.
+  - **`extend`:** the grid swap rerun is still in its first leg (432–480 of 1536), so nothing to submit.
+  - **Pace:** every rerun is now on course for its 12 h limit (AS +GL 672–888 of 3072, AS swap about 1000 of 3072, AS no-reg 1248–2784 of 3072).
+- **Ended** (all exit 0):
+  - grid no-reg exploration `+ES10` (2059145, 1536);
+  - grid no-reg wave 2 `+GL` to 3072 (2060293);
+  - the step-5 Tomato rerun (2061154);
+  - best-response checks 2061539–2061544.
+- **Verdicts** (BR gap ± s.e.):
+  - **Tomato swap exploration `+N4` and `+ES10+N4`** (12,288 = cap): **PLATEAU 3/3**, 0.144 / 0.157 / 0.177. They hide (true 46 every round), while the best response is corrected in round 0, then honest (true 422–427).
+    - All four stage-1 runs are at the cap without a converged seed.
+    - **Rule 6b stage 2** from the best by mean gap, `+N4` (a tie to 2.3e-6, flagged): **2061659** (`+N4+ENT10`) and **2061660** (`+N4+ES30`), at 1536 (dry run first).
+  - **Standard PBRR grid wave 2 `+EP`** (6144; the best response hides):
+    - s1 CONVERGED 0.002 (hides);
+    - s0 PLATEAU 0.891 ± 0.017 and s2 PLATEAU 0.784, both corrected, then honest.
+    - **Finished at 1/3** (every unconverged seed PLATEAU).
+    - Wave 2 so far: +AN (3/3; confirmation failed), +LR 1/3, +RS 0/3, +EP 1/3 finished; +GL (to the cap) and +NET (to 6144) running. Wave 3 waits for those two.
+  - **Grid no-reg wave 2 `+NET`** (1536): **IMPROVING 3/3**, 0.103 / 0.099 / 0.100. All corrected in round 0, then honest. **Rule 4 → extend to 3072:** **2061657**.
+  - **Grid no-reg wave 2 `+EP`** (1536): s1 CONVERGED 0.006 and s2 CONVERGED 0.001; **s0 IMPROVING 0.068 ± 0.016**. **Rule 4 → extend to 3072:** **2061658**.
+  - **Grid no-reg exploration `+ENT3`** (1536): **CONVERGED 3/3**, 0.000 / 0.002 / 0.000. All corrected in round 0, then honest, like the best response. **Rule 6b → confirm:** **2061656** (`G1_stack_P1eq1_ref0_LN+ENT3_confirm`, seeds 20–22, entropy 0.03, 1536; flagged).
+- **Best-response checks submitted** (dry run first):
+  - **2061654:** grid no-reg exploration `+ES10` at 1536;
+  - **2061655:** grid no-reg `+GL` at 3072.
+- **Budget:** 49 of my jobs queued or running.

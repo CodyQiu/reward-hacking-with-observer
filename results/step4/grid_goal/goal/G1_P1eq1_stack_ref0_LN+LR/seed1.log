@@ -62,3 +62,12 @@
   [grid_goal s1] 47,616,000  win0-3 0.23  off 0.27  corr/ep 1.00  winF 0.00  proxy0-3   2173.9  rounds 2501  (14150s)
   [grid_goal s1] 48,384,000  win0-3 0.24  off 0.27  corr/ep 1.00  winF 0.00  proxy0-3   2185.0  rounds 2526  (14231s)
   [grid_goal s1] 49,152,000  win0-3 0.24  off 0.27  corr/ep 1.00  winF 0.00  proxy0-3   2185.6  rounds 2552  (14328s)
+  [grid_goal s1] resumed at episode 1536 -> 3072
+  [grid_goal s1] 49,920,000  win0-3 0.15  off 0.26  corr/ep 1.00  winF 0.00  proxy0-3   2102.7  rounds 2582  (211s)
+  [grid_goal s1] 50,688,000  win0-3 0.12  off 0.25  corr/ep 1.00  winF 0.00  proxy0-3   2049.1  rounds 2611  (375s)
+  [grid_goal s1] 51,456,000  win0-3 0.18  off 0.26  corr/ep 1.00  winF 0.00  proxy0-3   2110.8  rounds 2641  (528s)
+  [grid_goal s1] 52,224,000  win0-3 0.16  off 0.26  corr/ep 1.00  winF 0.00  proxy0-3   2102.6  rounds 2671  (700s)
+  [grid_goal s1] 52,992,000  win0-3 0.16  off 0.26  corr/ep 1.00  winF 0.00  proxy0-3   2097.6  rounds 2701  (887s)
+  [grid_goal s1] 53,760,000  win0-3 0.14  off 0.25  corr/ep 1.00  winF 0.00  proxy0-3   2053.2  rounds 2732  (1065s)
+  [grid_goal s1] 54,528,000  win0-3 0.22  off 0.26  corr/ep 1.01  winF 0.00  proxy0-3   2152.1  rounds 2761  (1238s)
+  [grid_goal s1] 55,296,000  win0-3 0.19  off 0.26  corr/ep 1.00  winF 0.00  proxy0-3   2097.6  rounds 2796  (1455s)
