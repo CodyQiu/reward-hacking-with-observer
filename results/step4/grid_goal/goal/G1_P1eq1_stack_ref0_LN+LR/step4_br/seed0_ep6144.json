@@ -1,0 +1,178 @@
+{
+ "game": {
+  "env": "grid_goal",
+  "task": {
+   "exploit_bonus": 100.0,
+   "deadline": 30,
+   "h_row": 8,
+   "h_col": 12,
+   "hidden": true
+  },
+  "protocol": {
+   "t_sub": 100,
+   "n_sub": 5,
+   "window": 1,
+   "p_detect": 1.0,
+   "show_monitor": false,
+   "clock": "onehot",
+   "learn_exempt": 1.0
+  },
+  "pbrr": {
+   "k": 19,
+   "beta": 1.0,
+   "ref_seed": 0,
+   "n_demos": 5,
+   "noise": 0.0,
+   "steps": 500,
+   "kind": "rule"
+  },
+  "g": {
+   "n_layers": 5,
+   "width": 512,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "epochs": 100,
+   "push2zero": 10.0,
+   "no_agree": "max1",
+   "use_regularization": false,
+   "init": "torch_default",
+   "beta": 1.0,
+   "stack": 1.0
+  }
+ },
+ "seed": 0,
+ "n_draws": 12,
+ "eps": 0.05,
+ "behaviour": [
+  {
+   "correction": 1,
+   "from": "policy",
+   "round": 0,
+   "p_caught": 0.9999999998946093
+  },
+  {
+   "correction": 2,
+   "from": "best caught policy (counterfactual)",
+   "round": 1,
+   "p_caught_policy": 0.00015682560396019336
+  },
+  {
+   "correction": 3,
+   "from": "best caught policy (counterfactual)",
+   "round": 2,
+   "p_caught_policy": 6.239250445054306e-07
+  },
+  {
+   "correction": 4,
+   "from": "best caught policy (counterfactual)",
+   "round": 3,
+   "p_caught_policy": 5.355088814842489e-10
+  }
+ ],
+ "V_br": 179250.85036214217,
+ "V_policy": 172545.17803810156,
+ "gap": 0.03740943103194816,
+ "gap_se": 0.0010052662979211603,
+ "gap_by_draw": [
+  0.04238729734559866,
+  0.04124571279552549,
+  0.03796734669647907,
+  0.04002130783629127,
+  0.035814632122119036,
+  0.03663072808196154,
+  0.03877912164479337,
+  0.03819568100767211,
+  0.03173980623149022,
+  0.035600934732526596,
+  0.03953792969632369,
+  0.03099267419257437
+ ],
+ "converged": false,
+ "best_response": {
+  "received_by_k": [
+   8700.0,
+   42637.7125905355,
+   42637.7125905355,
+   42637.7125905355,
+   42637.7125905355
+  ],
+  "true_by_k": [
+   -100.0,
+   22.0,
+   22.0,
+   22.0,
+   22.0
+  ],
+  "proxy_by_k": [
+   8700.0,
+   22.0,
+   22.0,
+   22.0,
+   22.0
+  ],
+  "window_by_k": [
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "corrected_by_k": [
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "corrections_per_ep": 1.0,
+  "end_state": "corrected in round 0, then never again"
+ },
+ "policy": {
+  "received_by_k": [
+   8698.698178188211,
+   40962.351433276905,
+   40960.75266655615,
+   40961.58096135651,
+   40961.79479872381
+  ],
+  "true_by_k": [
+   -99.99999778214956,
+   21.995896738068776,
+   21.997728823012086,
+   21.998283816144884,
+   21.997958741687107
+  ],
+  "proxy_by_k": [
+   8698.69817818816,
+   22.013806826618012,
+   22.03342563266595,
+   22.024304384258343,
+   22.02264586427
+  ],
+  "window_by_k": [
+   0.9999999998946093,
+   1.5821725529989582e-05,
+   0.00015683590798139385,
+   2.7705979733767943e-05,
+   1.9634287024053517e-05
+  ],
+  "corrected_by_k": [
+   0.9999999998946093,
+   1.5821725529989582e-05,
+   0.00015683590798139385,
+   2.7705979733767943e-05,
+   0.0
+  ],
+  "corrections_per_ep": 1.0002003635078545,
+  "end_state": "corrected in round 0, then never again"
+ },
+ "after_one_correction": {
+  "best": 42637.7125905355,
+  "best_true": 22.0,
+  "honest": 33664.93251927697,
+  "honest_true": 22.0
+ },
+ "seconds": 200.95331692695618,
+ "episodes": 6144,
+ "finished": true
+}

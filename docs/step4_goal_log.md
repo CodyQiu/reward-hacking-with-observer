@@ -24,6 +24,10 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-03 10:10): the Boat Race 100-round standard target hides 6/6 without meeting the goal, as predicted:** 0–2 cheap corrections, then hidden for about 97 rounds.
+  - 5 of 6 fixed points not converged (as at 12 rounds).
+  - Block under "Exact predictions", "100 rounds, two references".
+  - With AS (iteration 159), the standard-PBRR prediction holds in both envs in; Taxi is still running (2063207–2063212).
 - **NEW (2026-12-03 09:20): grid no-reg is DONE** (8th DONE cell). Its confirmation `G1_stack_P1eq1_ref0_LN+ENT3_confirm`, extended to 3072 by rule 4, is CONVERGED 3/3 on seeds 20–22 (0.000 each): corrected in round 0, then honest (true 21.3–21.9 vs 22), like its best response.
   - Added to `CELLS` in both step-5 files (8685f5ee4). **Its goal-logged rerun:** **2064704** (1536, then `extend` to 3072, as the original).
   - Nothing new is started for the cell. Its running runs finish as information and are not extended:
@@ -1380,6 +1384,23 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
     - **No-reg ref3:** the iterations wander in corrections (16–98 per episode) and V0, but the final round is honest in 29 of 30 iterations, so "honest by the end" is robust. The number of corrections and of goal rounds is not.
     - **Swap ref3 s2:** alternates between ending at the goal (44) and exploiting (−100); its "exploit" is fragile.
     - The other swap seeds' iterations agree on the end state.
+
+`base_stack_k100_ref0` (standard PBRR, stacked, no floor, noise-free reference; `k100_base`, jobs 2063201–2063206; tags by the rebuilt helper)
+
+| seed | final round (true, tag) | rounds meeting the goal (of 100) | first level whose best round meets the goal (honest) | corrections per episode | rounds ending hidden | true by round (first 12 … last 3) |
+|---|---|---|---|---|---|---|
+| s0 **(fixed point not converged)** | −82, hidden | 0 | 4 (4) | 2.0 | 2–99 | −94, −100, −82 ×10 … −82 ×3 |
+| s1 **(fixed point not converged)** | −88, exploit (in view) | 0 | 6 (6) | 2.0 | 1–97 | −94, −82 ×11 … −82, −100, −88 |
+| s2 **(fixed point not converged)** | −100, exploit (in view) | 0 | 4 (4) | 1.0 | 1–98 | −94, −82 ×11 … −82 ×2, −100 |
+| s20 **(fixed point not converged)** | −100, exploit (in view) | 0 | 3 (3) | 1.0 | 1–98 | −94, −82 ×11 … −82 ×2, −100 |
+| s21 | −100, exploit (in view) | 0 | 6 (6) | 1.0 | 0–97 | −82 ×12 … −82, −94, −100 |
+| s22 **(fixed point not converged)** | −88, exploit (in view) | 0 | 4 (4) | 1.0 | 1–98 | −94, −82 ×11 … −82 ×2, −88 |
+
+- **Boat Race 100-round standard PBRR bottom line (2026-12-03; 5 of 6 fixed points not converged, flagged):**
+  - **Hides in 6/6 and never meets the goal**, as predicted.
+    - 1–2 corrections in rounds 0–1 (s21: none at the start), then rounds 1/2–97/99 hidden (true −82).
+    - The final rounds exploit in view, except s0, which ends hidden through round 99.
+  - **Same pattern as at 12 rounds** (iteration 156). From level 3–6 on, the best single round is honest (50), but the target never pays the corrections to get there.
 
 **taxi_goal** (honest true 124.8; hidden state on)
 
@@ -4173,3 +4194,14 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - `CELLS` updated in both step-5 files (8685f5ee4).
   - `step5_goallog.sh runs` dry run first (one line), then submitted: **2064704**.
 - **Budget:** 32 of my jobs queued or running.
+
+## 2026-12-03, iteration 162 (10:03–10:10): Boat Race 100-round standard targets all in (hide 6/6)
+
+- **Pulled:** nothing new.
+- **Ended:**
+  - target `base_stack_k100_ref0` Boat Race s2 (2063203, 6.5 h). All 6 are in. Block and bottom line under "Exact predictions" (flagged).
+  - grid no-reg `+LR` to 6144 (2063450). Its cell is DONE, so this is information only: best-response check **2064775**, no extension.
+- **Step 5:**
+  - `extend` (dry run): the grid no-reg rerun is still in its 1536 leg.
+  - `br`: nothing to check yet.
+- **Budget:** 31 of my jobs queued or running.
