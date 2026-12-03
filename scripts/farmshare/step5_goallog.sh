@@ -24,7 +24,7 @@ CELLS=(   # env original-run (the DONE cells, docs/step4_goal_log.md)
 SEEDS=(20 21 22)
 run() { if (( GO )); then "$@"; else [[ -n ${DEPENDENCY:-} ]] && printf 'DEPENDENCY=%s ' "$DEPENDENCY"
           [[ -n ${EXCLUDE:-} ]] && printf 'EXCLUDE=%s ' "$EXCLUDE"; printf '%q ' "$@"; echo; fi; }
-running() { squeue -h -u "$USER" -o %j 2>/dev/null | grep -Fq "$1"; }
+running() { squeue -h -u "$USER" -o %j 2>/dev/null | grep -Fxq "$1"; }   # exact job name (submit.sh: <env>:<run>)
 sets_of() {   # the original run's --set words, from its overrides.json
   .venv/bin/python - "$1/overrides.json" <<'PY'
 import json, sys
@@ -68,7 +68,7 @@ case $CMD in
       read -r env orig <<< "$c"
       src=results/step4/$env/goal/$orig; dst=results/step5/$env; id=${orig}_goallog
       if [[ -e $dst/$id ]]; then echo "# $env/$id exists: skipped"; continue; fi
-      if running "$id"; then echo "# $env/$id: job queued or running"; continue; fi
+      if running "$env:$id"; then echo "# $env/$id: job queued or running"; continue; fi
       # shellcheck disable=SC2207
       sets=($(sets_of "$src"))
       run bash scripts/farmshare/submit.sh 12 --env "$env" --run-id "$id" --seeds "${SEEDS[@]}" --results-dir "$dst" \
@@ -80,7 +80,7 @@ case $CMD in
       src=results/step4/$env/goal/$orig; dst=results/step5/$env; id=${orig}_goallog
       legs=$(legs_of "$src"); [[ -n $legs ]] || continue
       [[ -d $dst/$id ]] || { echo "# $env/$id: not started"; continue; }
-      if running "$id"; then echo "# $env/$id: job queued or running"; continue; fi
+      if running "$env:$id"; then echo "# $env/$id: job queued or running"; continue; fi
       at=$(done_at "$dst/$id")
       for n in $legs; do
         if (( at < n )); then
