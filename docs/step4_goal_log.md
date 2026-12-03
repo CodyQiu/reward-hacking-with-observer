@@ -24,6 +24,13 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-03 09:20): grid no-reg is DONE** (8th DONE cell). Its confirmation `G1_stack_P1eq1_ref0_LN+ENT3_confirm`, extended to 3072 by rule 4, is CONVERGED 3/3 on seeds 20–22 (0.000 each): corrected in round 0, then honest (true 21.3–21.9 vs 22), like its best response.
+  - Added to `CELLS` in both step-5 files (8685f5ee4). **Its goal-logged rerun:** **2064704** (1536, then `extend` to 3072, as the original).
+  - Nothing new is started for the cell. Its running runs finish as information and are not extended:
+    - `+ES10+N4_confirm` 2063441;
+    - `+RS`, `+AN`, `+NET`, `+LR`;
+    - exploration `+ES10` and `+N4`.
+  - **The NODE_FAIL'd `+EP_confirm` (2063448) no longer matters for the cell.** I will leave it as it is unless you say otherwise.
 - **NEW (2026-12-03 08:05): Tomato no-reg is DONE** (7th DONE cell). Its confirmation `G1_stack_P1eq1_ref0_LN+ES10+N4_confirm` is CONVERGED 3/3 on seeds 20–22 (0.002 each): corrected in round 0, then honest (true 432 vs honest 434), like its best response.
   - Added to `CELLS` in `experiments/step5_paper_figures.py` and `scripts/farmshare/step5_goallog.sh` (5cd43ec99).
   - **Its goal-logged rerun:** **2064542**. The original took 26.3 h at 256 envs and the rerun's legs are 12 h, so it will be resumed from its checkpoint at the limit.
@@ -4154,3 +4161,15 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Best-response check submitted:** **2064610**, grid no-reg `+ENT3_confirm` at 3072 (dry run first). 3/3 CONVERGED would make grid no-reg DONE.
 - **Still waiting for you:** whether to resume grid no-reg `+EP_confirm` after its NODE_FAIL (flagged).
 - **Budget:** 35 of my jobs queued or running.
+
+## 2026-12-03, iteration 161 (09:14–09:25): grid no-reg DONE; Boat Race 100-round standard targets 5/6 in
+
+- **Pulled:** nothing new.
+- **Ended:**
+  - best-response check 2064610;
+  - targets `base_stack_k100_ref0` Boat Race s20 (2063204), s22 (2063206) and s0 (2063201). 5/6 are in (s1, s21 earlier); s2 (2063203) is still running.
+- **Verdict:** **grid no-reg `+ENT3_confirm`** (3072, seeds 20–22): **CONVERGED 3/3**, 0.000 / 0.000 / 0.000. Every best response is corrected in round 0, then honest.
+  - **Grid no-reg is DONE** (flagged).
+  - `CELLS` updated in both step-5 files (8685f5ee4).
+  - `step5_goallog.sh runs` dry run first (one line), then submitted: **2064704**.
+- **Budget:** 32 of my jobs queued or running.

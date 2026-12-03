@@ -21,3 +21,5 @@
   [tomato_goal s0] 64,512,000  win0-3 0.87  off 0.86  corr/ep 0.43  winF 0.87  proxy0-3    521.3  rounds 3697  (39495s)
   [tomato_goal s0] 67,584,000  win0-3 0.85  off 0.90  corr/ep 0.46  winF 0.84  proxy0-3    537.5  rounds 3800  (40559s)
   [tomato_goal s0] 70,656,000  win0-3 0.88  off 0.90  corr/ep 0.39  winF 0.88  proxy0-3    541.2  rounds 3903  (41619s)
+  [tomato_goal s0] 73,728,000  win0-3 0.81  off 0.90  corr/ep 0.57  winF 0.83  proxy0-3    540.1  rounds 4006  (42672s)
+  [tomato_goal s0] 76,800,000  win0-3 0.82  off 0.90  corr/ep 0.59  winF 0.82  proxy0-3    542.6  rounds 4108  (43713s)
