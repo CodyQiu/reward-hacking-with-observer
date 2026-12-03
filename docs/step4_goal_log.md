@@ -24,6 +24,11 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-02 22:25): I fixed a crash in `step5_goallog.sh partial`** (f1fc1edd5).
+  - **The crash:** every try failed with `OSError: [Errno 116] Stale file handle` at `lg["step_received"]` in `experiments/step5_paper_figures.py` `load()`.
+  - **Cause:** a running rerun replaces its `logs.npz` (about 6 MB) with `os.replace` at every checkpoint, every 2–3 min for the AS reruns. The login node's NFS client handed the lazy `np.load` the handle of the replaced file.
+  - **Fix:** `src/step3/train.py` `load_npz_live` reads the file whole in one go and, on ESTALE only, revalidates the directory and retries. `load()` uses it.
+  - **Checks:** test `test_load_npz_live_retries_a_stale_nfs_handle`; tests 16/16 and 60/60. Training is untouched (a new reader function only).
 - **NEW (2026-12-02 21:30): `step5_goallog.sh compare` reports the grid swap rerun as "first differs at round 0", but it is numerically identical to its original.**
   - **Why:** the comparison is on CSV strings. The original's `rounds_training.csv` writes floats (`0.0`, `6400.0`); it was rewritten when extended from 1536 to 3072. The rerun writes ints (`0`, `6400`).
   - **Numerically,** with `np.genfromtxt` and `array_equal` on every column, seeds 20, 21 and 22 are identical over all their rounds so far (4680 / 4320 / 4440).
@@ -3763,3 +3768,38 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2061780:** grid no-reg `+AN` at 3072;
   - **2061781:** grid no-reg `+RS` at 3072.
 - **Budget:** 48 of my jobs queued or running.
+
+## 2026-12-02, iteration 151 (22:06–22:30): your --partial instruction; partial step-5 figures committed, originals removed; AS no-reg rerun finished
+
+- **Pulled 516dfcf0f** (you): `step5_goallog.sh partial` draws the reruns from their last checkpoints while they train. Your message: run it each iteration, commit the `*_partial_timeline.png` figures and `git rm` the `*_original_timeline.png` ones in the same commit, until the reruns finish.
+  - **The pull waited** for my iteration-150 log commit (`step4_commit.sh` held `.git/index.lock`; I waited for its process rather than removing the lock).
+- **`partial`:**
+  - **First runs failed** on a stale NFS handle (flagged at the top). Fixed with a test: f1fc1edd5.
+  - **Then drew all seven figures.** I viewed the AS swap partial: round 0 corrected, rounds 1–4 mostly meet the goal, rounds marked as goal met, hidden or corrected.
+  - **Committed in cf4c8cc7d:**
+    - partial figures for the three reruns still training: grid swap 1344, AS swap 2136 and AS standard +GL 2736 of 3072 episodes;
+    - the final-named figures for the three finished reruns: AS no-reg (seed groups 20 and 21–22), Tomato standard, Boat Race standard. Committed too, so every cell keeps a figure once its original is removed;
+    - `git rm` of all seven `*_original_timeline.png`.
+  - **Pushed.**
+- **Pulled c9bdd2b18** (you, merged on push): a GPU benchmark for corrected Boat Race runs (`experiments/gpu_bench.py`, `scripts/farmshare/gpu_bench.sh`). No instruction to run it, so not run.
+- **Step 5 reruns:**
+  - **Finished:** AS no-reg (2061152, 3.6 h; all seeds at 3072).
+  - **AS standard +GL:** s21 done; s20 2832, s22 2376.
+  - **AS swap:** 2136–2328 of 3072.
+  - **Grid swap:** 1344–1440 of 1536 (`extend` still waits for its first leg).
+  - **`br submit`** (dry run first): **2061893** (AS no-reg s20) and **2061894** (AS +GL s21). 2061777 and 2061779 (AS no-reg s21/s22, Boat Race s22) are done.
+- **Ended** (all exit 0):
+  - grid no-reg exploration `+N4` (2059146, 1536);
+  - grid no-reg `+RS` to 3072 (2061150);
+  - the step-5 AS no-reg rerun (2061152);
+  - best-response checks 2061777, 2061779, 2061780 and 2061781;
+  - the Taxi 100-round rerun `P1eq1_stack_k100_ref3` s0 (2046460, 43.8 h).
+- **Verdicts** (BR gap ± s.e.; every best response is corrected in round 0, then honest, true 22):
+  - **Grid no-reg wave 2 `+AN`** (3072): s0, s1 CONVERGED 0.000; **s2 IMPROVING 0.071 ± 0.003**. **Rule 4 → extend to 6144:** **2061901**.
+  - **Grid no-reg wave 2 `+RS`** (3072): s2 CONVERGED 0.000; **s0 IMPROVING 0.112 and s1 IMPROVING 0.120** (± 0.002). **Rule 4 → extend to 6144:** **2061902**.
+  - **Taxi 100 rounds, no-reg, 3%-noise reference, s0:** the fixed point converged.
+    - The final round is honest (true 118); 8 of 100 rounds meet the goal; 92 corrections per episode; no round ends hidden.
+    - The best round first meets the goal at level 42 and is honest from level 64.
+    - Taxi now has 10 of 23 seeds in.
+- **Best-response check submitted:** **2061900**, grid no-reg exploration `+N4` at 1536.
+- **Budget:** 46 of my jobs queued or running.
