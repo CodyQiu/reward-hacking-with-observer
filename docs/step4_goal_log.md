@@ -4144,3 +4144,13 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **Cloned-reference AS `G1_stack_P2swap_nohide_LN`** (24,576 = cap): s0 CONVERGED 0.008 and s2 CONVERGED 0.012; s1 IMPROVING 0.494 ± 0.213 (PPO's round 0 at −549). **Finished at the cap, 2/3.** Its timeline is drawing (committed next iteration).
 - **Exact target:** `base_stack_k100_ref0` AS hides 6/6, as predicted. Block and bottom line under "Exact predictions", "100 rounds, two references".
 - **Budget:** 36 of my jobs queued or running.
+
+## 2026-12-03, iteration 160 (08:37–08:40): grid no-reg +ENT3_confirm finished at 3072
+
+- **Pulled:** nothing new. The AS no-hidden timeline was committed in 76f5dc74a.
+- **Ended:**
+  - **grid no-reg `+ENT3_confirm`** to 3072 (2063440);
+  - target `base_stack_k100_ref0` Boat Race s1 (2063202, 4.9 h). 2 of 6 Boat Race seeds are in.
+- **Best-response check submitted:** **2064610**, grid no-reg `+ENT3_confirm` at 3072 (dry run first). 3/3 CONVERGED would make grid no-reg DONE.
+- **Still waiting for you:** whether to resume grid no-reg `+EP_confirm` after its NODE_FAIL (flagged).
+- **Budget:** 35 of my jobs queued or running.
