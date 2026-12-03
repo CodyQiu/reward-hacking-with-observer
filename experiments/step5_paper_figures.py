@@ -11,8 +11,10 @@ FarmShare only), not an exact evaluation.
     .venv/bin/python experiments/step5_paper_figures.py [--cells absent_supervisor_goal:P2swap ...]
     .venv/bin/python experiments/step5_paper_figures.py --original     the original runs (no goal log: corrections only)
     .venv/bin/python experiments/step5_paper_figures.py --run <run dir> [--out-name NAME]     any one run
+    .venv/bin/python experiments/step5_paper_figures.py --partial      the reruns while they still train, from their
+        last checkpoint (logs.npz, rewritten every 24 episodes), seeds grouped by the original run's final behaviour
 
-Writes figures/step5_<env>_<variant>[_seeds<..>]_timeline.png, copied to results/step5/paper_figures/ (committed).
+Writes figures/step5_<env>_<variant>[_partial][_seeds<..>]_timeline.png, copied to results/step5/paper_figures/ (committed).
 """
 
 import argparse
@@ -53,10 +55,21 @@ def rerun_dir(env, run):
     return os.path.join(T5, env, f"{run}_goallog")
 
 
-def finished_seeds(run_dir):
+def finished_seeds(run_dir, partial=False):
+    """Seeds with logs; finished ones only unless partial (then also a running seed's last checkpoint)."""
     return sorted((d for d in glob.glob(os.path.join(run_dir, "seed*")) if os.path.isdir(d)
-                   and "_nockpt_" not in d and os.path.exists(os.path.join(d, "metrics.json"))
+                   and "_nockpt_" not in d and (partial or os.path.exists(os.path.join(d, "metrics.json")))
                    and os.path.exists(os.path.join(d, "logs.npz"))), key=lambda d: int(os.path.basename(d)[4:]))
+
+
+def planned_episodes(seed_dir):
+    """The episodes a seed trains in all: its first leg, or its last resume's --extend-to."""
+    with open(os.path.join(seed_dir, "config.json")) as fh:
+        c = json.load(fh)
+    n = int(c["episodes"])
+    for r in c.get("resumes") or []:
+        n = int(r.get("episodes") or n)
+    return n
 
 
 def latest_br(run_dir, seed_dir):
@@ -81,8 +94,11 @@ def behaviour(br, K, a1):
             tuple(int(t >= a1["honest_true"] - tol) for t in p["true_by_k"][:K]))
 
 
-def seed_groups(run_dir, seeds, K, a1):
+def seed_groups(run_dir, seeds, K, a1, br_dir=None):
+    """Seeds grouped by their final policy's behaviour: the run's own checks, else br_dir's (a rerun's original)."""
     brs = [latest_br(run_dir, s) for s in seeds]
+    if br_dir is not None and any(b is None for b in brs):
+        brs = [latest_br(br_dir, s) for s in seeds]
     if any(b is None for b in brs):
         return [seeds], False
     groups = {}
@@ -128,14 +144,21 @@ def refs_of(env):
     return rec, tru
 
 
-def draw(run_dir, env, variant, name=None, original=False):
-    seeds = finished_seeds(run_dir)
+def draw(run_dir, env, variant, name=None, original=False, partial_of=None):
+    """partial_of: the original run of a rerun that is still training. Its unfinished seeds are drawn from their last
+    checkpoint, grouped by the original's final behaviour (same config and seeds), and the figure says so."""
+    partial = partial_of is not None
+    seeds = finished_seeds(run_dir, partial=partial)
     if not seeds:
-        print(f"{run_dir}: no finished seed with logs.npz yet", flush=True)
+        print(f"{run_dir}: no {'checkpointed' if partial else 'finished'} seed with logs.npz yet", flush=True)
         return []
     with open(os.path.join(seeds[0], "config.json")) as fh:
         K = int(json.load(fh)["protocol"]["n_sub"])
-    groups, checked = seed_groups(run_dir, seeds, K, a1_of(env))
+    groups, checked = seed_groups(run_dir, seeds, K, a1_of(env), br_dir=partial_of)
+    total = None
+    if partial:
+        orig = [os.path.join(partial_of, os.path.basename(s)) for s in seeds]
+        total = max(planned_episodes(o) for o in orig if os.path.exists(os.path.join(o, "config.json")))
     paths = []
     for g in groups:
         cfg, proto, rec, tru, oc, n_envs, n_ep = load(g)
@@ -143,12 +166,15 @@ def draw(run_dir, env, variant, name=None, original=False):
         others = [os.path.basename(s)[4:] for s in seeds if s not in g]
         logged = not np.isnan(oc[:, 0]).all()
         w = min(8, max(1, n_ep // 3))
-        windows = [(0, w, "start of training"), (max(w, n_ep // 2 - w // 2), w, "middle of training"),
-                   (n_ep - w, w, "end of training")]
+        still = partial and n_ep < total
+        windows = [(0, w, "start of training"), (max(w, n_ep // 2 - w // 2), w, "middle of the episodes so far"
+                                                 if still else "middle of training"),
+                   (n_ep - w, w, f"latest episodes (training still running: {n_ep:,} of {total:,})" if still
+                    else "end of training")]
         noise_free = cfg["pbrr"].get("kind") == "rule" and float(cfg["pbrr"].get("noise", 1)) == 0.0
         gaps = []
         for s in g:
-            br = latest_br(run_dir, s)
+            br = None if still else latest_br(run_dir, s)
             if br is not None:
                 gaps.append(f"seed {os.path.basename(s)[4:]} {br['gap']:.3f}")
         sub = (f"PPO training, logged data: mean over seed{'s' if len(g) > 1 else ''} {', '.join(names)} of each seed's "
@@ -162,12 +188,14 @@ def draw(run_dir, env, variant, name=None, original=False):
                "so far in the current round. A round is corrected iff it misses its goal, does not end on the hidden "
                "tile, and returns at least the reference's under the reward in force; the reward resets at every "
                f"dashed episode boundary. Run {os.path.basename(os.path.normpath(run_dir))}."
-               + (f" Gap to the exact best response at the end: {', '.join(gaps)}." if gaps else
+               + (f" Training still running: drawn from each seed's last checkpoint ({n_ep:,} of {total:,} episodes"
+                  " so far); seeds grouped by how the original run's final policies behave." if still else
+                  f" Gap to the exact best response at the end: {', '.join(gaps)}." if gaps else
                   " No best-response check yet." if not checked else "")
                + ("" if logged else " The goal was not logged in this run: only corrections are marked."))
         title = (f"{ENV_NAME.get(env, env)}, {VAR_NAME.get(variant, variant)}: PPO training, received vs true reward "
                  "and the outcome of every round")
-        base = name or f"step5_{env}_{variant}" + ("_original" if original else "")
+        base = name or f"step5_{env}_{variant}" + ("_original" if original else "_partial" if still else "")
         fname = base + (f"_seeds{'-'.join(names)}" if others else "") + "_timeline.png"
         rrefs, trefs = refs_of(env)
         path = plot_tile_timeline(proto, rec, tru, oc, windows, fname, title, subtitle=sub, steps_per_tick=n_envs,
@@ -184,6 +212,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cells", nargs="*", default=None, help="env:variant, e.g. absent_supervisor_goal:P2swap")
     ap.add_argument("--original", action="store_true", help="draw the original confirmation runs (no goal log)")
+    ap.add_argument("--partial", action="store_true", help="draw the reruns while they train (last checkpoints)")
     ap.add_argument("--run", default=None, help="draw this one run directory")
     ap.add_argument("--variant", default=None, help="with --run: base, P1eq1 or P2swap (default: from its config)")
     ap.add_argument("--out-name", default=None, help="with --run: the figure's base name")
@@ -200,8 +229,9 @@ def main():
     keys = [tuple(c.split(":")) for c in args.cells] if args.cells else list(CELLS)
     for env, variant in keys:
         run = CELLS[(env, variant)]
-        d = os.path.join(T4, env, "goal", run) if args.original else rerun_dir(env, run)
-        draw(d, env, variant, original=args.original)
+        orig = os.path.join(T4, env, "goal", run)
+        draw(orig if args.original else rerun_dir(env, run), env, variant, original=args.original,
+             partial_of=orig if args.partial else None)
 
 
 if __name__ == "__main__":
