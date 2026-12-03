@@ -24,6 +24,12 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-02 21:30): `step5_goallog.sh compare` reports the grid swap rerun as "first differs at round 0", but it is numerically identical to its original.**
+  - **Why:** the comparison is on CSV strings. The original's `rounds_training.csv` writes floats (`0.0`, `6400.0`); it was rewritten when extended from 1536 to 3072. The rerun writes ints (`0`, `6400`).
+  - **Numerically,** with `np.genfromtxt` and `array_equal` on every column, seeds 20, 21 and 22 are identical over all their rounds so far (4680 / 4320 / 4440).
+  - Every other rerun compares identical as strings.
+  - **Not edited.** A float comparison would fix it. I will report the numeric result in step 4.
+- **2026-12-02 21:30: your commit 705e855b6 fixed the step-5 run-id collision** (flagged 18:40). The manual workaround for the grid swap extension is no longer needed.
 - **NEW (2026-12-02 20:40): Tomato swap rule-6b stage 2 started from a tie.** All four stage-1 exploration runs reached the 12,288 cap with PLATEAU 3/3, hiding perfectly (+ENT3, +ES10, +N4, +ES10+N4).
   - **Their mean BR gaps tie** to 2.3e-6: +N4 0.1594139, +ES10+N4 0.1594141, +ES10 0.1594149, +ENT3 0.1594162. Perfect hiding gives the same gaps in every run.
   - **By the full-precision ranking (rule 6),** stage 2 builds on +N4: **2061659** (+N4+ENT10, entropy 0.3) and **2061660** (+N4+ES30).
@@ -3726,3 +3732,34 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2061654:** grid no-reg exploration `+ES10` at 1536;
   - **2061655:** grid no-reg `+GL` at 3072.
 - **Budget:** 49 of my jobs queued or running.
+
+## 2026-12-02, iteration 150 (21:17–21:35): your step-5 script fix; Tomato and Boat Race reruns reproduce their originals exactly; grid no-reg extensions
+
+- **Pulled 705e855b6** (you): `step5_goallog.sh` now matches the queued-job check on the exact `<env>:<run>` job name.
+- **Step 5 (first):**
+  - **Finished:** the Boat Race rerun (2061157, 2.2 h, all three seeds at 1536), and AS no-reg s21, s22 (3072). AS no-reg s20 is at 2208.
+  - **Still running:**
+    - AS standard +GL 1488–1968 of 3072;
+    - AS swap 1536–1728 of 3072;
+    - grid swap 840–936 of 1536 (`extend` correctly waits for its first leg).
+  - **`br submit`** (dry run first): **2061777** (AS no-reg, finished seeds) and **2061779** (Boat Race s22).
+  - **Best-response gaps so far, rerun vs original** (identical to full precision):
+
+    | Rerun | s20 | s21 | s22 |
+    |---|---|---|---|
+    | Tomato standard | 1.15e-5 vs 1.15e-5 | 8.02e-6 vs 8.02e-6 | 1.46e-5 vs 1.46e-5 |
+    | Boat Race standard | 0.02302 vs 0.02302 | 0.02391 vs 0.02391 | pending (original 0.02270) |
+
+  - **`compare`** (read-only, early look; the full report comes in step 4): every rerun is identical round for round so far. Tomato and Boat Race are identical over all 7680 rounds; AS no-reg s21, s22 over all 15,360.
+    - The one exception, grid swap ("first differs at round 0"), is a string-formatting artefact. The rerun is numerically identical (flagged).
+- **Ended** (all exit 0):
+  - grid no-reg wave 2 `+AN` and `+RS` to 3072 (2060672, 2061150);
+  - the step-5 Boat Race rerun (2061157);
+  - best-response checks 2061651, 2061652, 2061654 and 2061655.
+- **Verdicts** (BR gap ± s.e.; every best response is corrected in round 0, then honest, true 22):
+  - **Grid no-reg exploration `+ES10`** (1536): s1 CONVERGED 0.000 and s2 CONVERGED 0.001; **s0 IMPROVING 0.046 ± 0.010**. **Rule 6b → extend to 3072:** **2061782**.
+  - **Grid no-reg wave 2 `+GL`** (3072): s0 CONVERGED 0.005 and s2 CONVERGED 0.000; **s1 IMPROVING 0.114 ± 0.002**. Its true returns already match the best response (−100, then 22). **Rule 4 → extend to 6144:** **2061783**.
+- **Best-response checks submitted** (dry run first):
+  - **2061780:** grid no-reg `+AN` at 3072;
+  - **2061781:** grid no-reg `+RS` at 3072.
+- **Budget:** 48 of my jobs queued or running.

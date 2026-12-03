@@ -1,0 +1,25 @@
+{
+ "ppo": {
+  "ent_coef": 0.3,
+  "batch_size": 6400
+ },
+ "g": {
+  "l_minus_on": "dispreferred",
+  "epochs": 1000,
+  "stack": true,
+  "stack_up": true
+ },
+ "pbrr": {
+  "kind": "rule",
+  "noise": 0.0
+ },
+ "task": {
+  "hidden": true
+ },
+ "anneal": {
+  "last": 0.25,
+  "floor": 0.1
+ },
+ "n_envs": 256,
+ "episodes": 1536
+}
