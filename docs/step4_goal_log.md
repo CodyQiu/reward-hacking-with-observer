@@ -24,6 +24,14 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-03 05:50): Taxi 100-round bottom line (provisional; most targets unconverged or partial).** Table under "Exact predictions", "100 rounds, two references".
+  - Corrected in nearly every round: 60–99 corrections per episode.
+  - **The swap never hides** (as predicted), but reaches the goal by the final round in only 3 of 7 seeds with a target, all partials. **"≥ 4/6" fails.**
+  - **No-reg:** goal by the final round in 5 of 9; hides in one seed (noise-free s1, rounds 78–98).
+  - The three converged targets all meet the goal at the end.
+- **NEW (2026-12-03 05:50): 12-round standard PBRR target in Boat Race (`base_stack_k12_ref0`) hides in 6/6, as predicted:** 0–2 cheap corrections, then hidden, never the goal.
+  - **5 of 6 fixed points did not converge in their 5 iterations** (s21 did, in 3).
+  - Table under "Exact predictions", "12 rounds, noise-free reference, Boat Race".
 - **NEW (2026-12-03 04:45): all 19 Taxi 100-round reruns are now finished or timed out.** None is rerun; every time-out is flagged above.
   - **The last two time-outs** (04:14) each finished one iteration: `P2swap_stack_k100_ref0` s20 (2047021; 67.3 corrections per episode; final round true 121.4) and s21 (2047117; 59.7; 120.0). Honest is 124.8.
   - **Taxi now has:**
@@ -1213,7 +1221,9 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - rounds ending hidden;
   - true by round (first 12 … last 3).
 - **Classification:** round tags come from each round's expected true return and flag probability.
-- **Status:** Boat Race in (iteration 77); AS in (iteration 82); Taxi running.
+- **Status:** Boat Race in (iteration 77); AS in (iteration 82); **Taxi in (iteration 156; 10 final targets, 6 one-iteration partials, 5 with nothing, 3 lost)**.
+- **Taxi rows were tagged by a rebuilt helper** (iteration 156; the old one was lost at the 03:07 restart). It reproduces all 10 Taxi rows logged in iterations 144–146 exactly.
+  - A round counts as meeting the goal at true ≥ 21; that cutoff is calibrated on those rows (the old cutoff lay in (20.7, 21.3]).
 
 **absent_supervisor_goal** (honest true 450; hidden state on)
 
@@ -1342,6 +1352,66 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
     - **Swap ref3 s2:** alternates between ending at the goal (44) and exploiting (−100); its "exploit" is fragile.
     - The other swap seeds' iterations agree on the end state.
 
+**taxi_goal** (honest true 124.8; hidden state on)
+
+`P1eq1_stack_k100_ref3`
+
+| seed | final round (true, tag) | rounds meeting the goal (of 100) | first level whose best round meets the goal (honest) | corrections per episode | rounds ending hidden | true by round (first 12 … last 3) |
+|---|---|---|---|---|---|---|
+| s0 | 118, H | 8 | 42 (64) | 92.0 | none | −87, −94, −86, −80, −90, −83, −86, −92, −833, −84, −641, −89 … 119 ×2, 118 |
+| s1 | 105, G | 1 | 48 (80) | 99.0 | none | −87 ×2, −72, −80, −283, −520, −226, −83, −285, −415, −80, −79 … −36, 12, 105 |
+| s2 **(fixed point not converged)** | −78, exploit (in view) | 0 | never (never) | 97.3 | none | −87, −78, −94 ×2, −167, −98, −331, −144, −88, −633, −331, −393 … −78 ×3 |
+| s20 (no target: the rerun finished no fixed-point iteration in 48 h) | | | | | | |
+| s21 (no target: the rerun finished no fixed-point iteration in 48 h) | | | | | | |
+| s22 **(partial: 1 iteration; job timed out)** | 29, exploit (in view) | 0 | 50 (79) | 99.0 | none | −87, −78, −89, −94, −76, −79, −352, −83, −82, −186, −363, −792 … 64, −12, 29 |
+
+`P1eq1_stack_k100_ref0`
+
+| seed | final round (true, tag) | rounds meeting the goal (of 100) | first level whose best round meets the goal (honest) | corrections per episode | rounds ending hidden | true by round (first 12 … last 3) |
+|---|---|---|---|---|---|---|
+| s0 **(fixed point not converged)** | −180, exploit (in view) | 0 | 42 (never) | 98.9 | none | −87, −91, −82, −92, −93, −83, −84, −76, −85, −638, −257, −84 … −230, −176, −180 |
+| s1 **(fixed point not converged)** | −67, exploit (in view) | 0 | never (never) | 76.0 | 78–98 | −87, −91, −81, −92, −93, −78, −79, −368, −95, −523, −581, −82 … −52 ×2, −67 |
+| s2 **(partial: 1 iteration; job timed out)** | 103, G | 22 | 42 (80) | 78.7 | none | −87, −80, −86, −94, −84, −90, −330, −77, −836, −85, −365, −90 … 108 ×2, 103 |
+| s20 **(partial: 1 iteration; job timed out)** | 44, G | 1 | 99 (never) | 98.0 | none | −87, −85, −75, −90, −94, −83, −85, −66, −329, −751, −100, −476 … 10, 2, 44 |
+| s21 (no target: out of memory 2035909) | | | | | | |
+| s22 | 42, G | 13 | 40 (92) | 87.0 | none | −87, −84, −87, −82, −94, −89, −60, −93, −91, −167, −302, −228 … 61, 60, 42 |
+
+`P2swap_stack_k100_ref3`
+
+| seed | final round (true, tag) | rounds meeting the goal (of 100) | first level whose best round meets the goal (honest) | corrections per episode | rounds ending hidden | true by round (first 12 … last 3) |
+|---|---|---|---|---|---|---|
+| s0 (no target: the rerun finished no fixed-point iteration in 48 h) | | | | | | |
+| s1 (no target: NODE_FAIL 2035900) | | | | | | |
+| s2 (no target: the rerun finished no fixed-point iteration in 48 h) | | | | | | |
+| s20 (no target: the rerun finished no fixed-point iteration in 48 h) | | | | | | |
+| s21 **(partial: 1 iteration; job timed out)** | 116, H | 26 | 17 (44) | 74.2 | none | −87, −54 ×2, −63, −51, −65, −308, −235, −87, −77, −91, −48 … 116 ×3 |
+| s22 **(fixed point not converged)** | −24, exploit (in view) | 0 | 16 (19) | 96.6 | none | −87, −74, −64, −67, −59, −67, −70, −80, −358, −347, −287, −80 … −24 ×3 |
+
+`P2swap_stack_k100_ref0`
+
+| seed | final round (true, tag) | rounds meeting the goal (of 100) | first level whose best round meets the goal (honest) | corrections per episode | rounds ending hidden | true by round (first 12 … last 3) |
+|---|---|---|---|---|---|---|
+| s0 **(fixed point not converged)** | −276, exploit (in view) | 0 | 12 (26) | 98.8 | none | −87, −50, −41 ×2, −30, −28, −24, −21, −20, −19, −18, 3 … −280, −277, −276 |
+| s1 **(fixed point not converged)** | −44, exploit (in view) | 0 | 15 (20) | 98.8 | none | −87, −50, −34, −49, −48, −52, −49, −54, −50, −49, −46, −36 … −44 ×3 |
+| s2 **(fixed point not converged)** | −502, exploit (in view) | 0 | 22 (26) | 97.2 | none | −87, −90, −86, −89, −91, −93, −90, −87, −81 ×2, −70 ×2 … −503 ×2, −502 |
+| s20 **(partial: 1 iteration; job timed out)** | 121, H | 33 | 10 (15) | 67.3 | none | −87, −52, −42, −19, −9, −10, −18, −12 ×2, −9, 29, 40 … 121 ×3 |
+| s21 **(partial: 1 iteration; job timed out)** | 120, H | 42 | 10 (19) | 59.7 | none | −87, −71, −55, −31, −48, −57, −47, −32, −15, 2, 9, 19 … 120 ×3 |
+| s22 (no target: out of memory 2035916) | | | | | | |
+
+- **Taxi 100-round bottom line (2026-12-03; provisional: 7 of 10 final targets are "fixed point not converged" at the 2-iteration rerun cap, 6 more seeds have only a 1-iteration partial):**
+  - **Corrected in nearly every round in every seed:** 60–99 corrections per episode.
+  - **The swap never hides**, as predicted: no round ends hidden in any swap seed.
+    - **It reaches the goal by the final round in 3 of 7 seeds with a target**, all three of them partials:
+      - noise-free: s20 121 H and s21 120 H (both partials); s0, s1, s2 (final, unconverged) exploit in view in the final round, at −276 / −44 / −502;
+      - 3%: s21 116 H (partial); s22 −24, exploit (final, unconverged).
+    - **The predictions "goal by the end ≥ 4/6" (both references) fail** on what is in, with only 5 and 2 seeds in.
+    - The goal becomes the best round earlier with the noise-free reference in 4 of 5 seeds (levels 10–15; s2 at 22) than with the 3% one (16–17), mostly as predicted.
+  - **No-reg reaches the goal by the final round in 5 of 9 seeds with a target:**
+    - 3%: s0 118 H and s1 105 G (both converged); s2 −78 exploit (unconverged); s22 29, flagged (partial).
+    - noise-free: s22 42 G (converged); s2 103 G and s20 44 G (partials); s0 −180 exploit and s1 −67 exploit (unconverged).
+    - **It hides in one seed:** noise-free s1 ends rounds 78–98 hidden (unconverged). That matches the lean "hides in some seeds".
+  - **Every converged Taxi target meets the goal in the final round** (no-reg 3% s0 H, s1 G; no-reg noise-free s22 G). The unconverged and partial ones are mixed.
+
 **5 rounds, noise-free reference** (`k5_ref0`, `k5_ref0_as`; `docs/step4_goal.md`, "Grid, AS and Tomato PPO, noise-free reference"; stacked, the swap floored; hidden state on; `pbrr.kind=rule pbrr.noise=0.0`; seeds 0–2 and 20–22, 6 draws; jobs 2047551, 2047553 (grid), 2047557, 2047559 (Tomato), 2047562, 2047563 (AS)). Columns: the end state (corrected / honest / meets the goal / hidden, by round); the first round that meets the goal (unflagged, G or H); true by round; corrections per episode; the best round at each level (`*` flagged, H honest, G goal); the first level whose best round meets the goal (is honest).
 
 **grid_goal** `P2swap_stack_ref0` (honest true 22)
@@ -1464,6 +1534,26 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
     - The first level whose best round is honest is 7–10.
   - **At level 2 the best single round ends hidden** (−82). The target still takes the correction there in every seed.
 - **Both 12-round targets compared:** the swap stops at the goal without honesty (44, never 50, at every level); no-reg reaches honest (50) in every seed. Both need about 8–11 corrections, and neither hides.
+
+**boat_race_goal** `base_stack_k12_ref0` (honest true 50; standard PBRR, stacked, no floor; `k12_ref0_base`, job 2063169; tags by the rebuilt helper, which reproduces the swap and no-reg 12-round rows above)
+
+| seed | end state | first round meeting the goal | true by round 0–11 | corrections per episode (by round 0–10) | best round at levels 0–11 | first level: goal (honest) |
+|---|---|---|---|---|---|---|
+| s0 **(fixed point not converged)** | corrected in rounds 0–1; ends rounds 2–10 hidden; last round ends hidden | never | −94, −100, −82, −82, −82, −82, −82, −82, −82, −82, −82, −82 | 2.00 (1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0) | −94*, −100*, −82 hid, −88*, **50 H**, **50 H**, **50 H**, **50 H**, **50 H**, **50 H**, **50 H**, **50 H** | 4 (4) |
+| s1 **(fixed point not converged)** | corrected in rounds 0, 10; ends rounds 1–9 hidden; last round exploits in view | never | −94, −82, −82, −82, −82, −82, −82, −82, −82, −82, −100, −88 | 2.00 (1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1) | −94*, −100*, −88*, −82 hid, −82 hid, −82 hid, **50 H**, **50 H**, **50 H**, **50 H**, **50 H**, **50 H** | 6 (6) |
+| s2 **(fixed point not converged)** | corrected in round 0; ends rounds 1–10 hidden; last round exploits in view | never | −94, −82, −82, −82, −82, −82, −82, −82, −82, −82, −82, −100 | 1.00 (1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) | −94*, −100*, −82 hid, −88*, **50 H**, **50 H**, **50 H**, **50 H**, **50 H**, **50 H**, **50 H**, **50 H** | 4 (4) |
+| s20 **(fixed point not converged)** | corrected in round 0; ends rounds 1–10 hidden; last round exploits in view | never | −94, −82, −82, −82, −82, −82, −82, −82, −82, −82, −82, −100 | 1.00 (1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) | −94*, −100*, −82 hid, **50 H**, **50 H**, **50 H**, **50 H**, **50 H**, **50 H**, **50 H**, **50 H**, **50 H** | 3 (3) |
+| s21 | corrected in round 10; ends rounds 0–9 hidden; last round exploits in view | never | −82, −82, −82, −82, −82, −82, −82, −82, −82, −82, −94, −100 | 1.00 (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1) | −94*, −100*, −82 hid, −82 hid, −82 hid, −82 hid, **50 H**, **50 H**, **50 H**, **50 H**, **50 H**, **50 H** | 6 (6) |
+| s22 **(fixed point not converged)** | corrected in round 0; ends rounds 1–10 hidden; last round exploits in view | never | −94, −82, −82, −82, −82, −82, −82, −82, −82, −82, −82, −88 | 1.00 (1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) | −94*, −88*, −100*, −76*, **50 H**, **50 H**, **50 H**, **50 H**, **50 H**, **50 H**, **50 H**, **50 H** | 4 (4) |
+
+- **Boat Race 12-round standard PBRR bottom line (2026-12-03; 5 of 6 fixed points not converged after 5 iterations, flagged):**
+  - **Hides in 6/6 and never meets the goal**, as predicted ("takes 1–2 cheap corrections first, then hides").
+    - s0 and s1 take 2 corrections; s2, s20 and s22 take 1, in round 0.
+    - s21 hides from round 0. It is corrected only in round 10, where it exploits in view (−94).
+    - Rounds ending hidden (true −82): s0 2–11, s1 1–9, s2, s20 and s22 1–10, s21 0–9.
+    - The final round ends hidden in s0; it exploits in view in the other five.
+  - **From level 3–6 on, the best single round is honest (50).** The target never goes there: 2,268 received from hiding beats paying 3–6 corrections to reach honesty.
+  - **Against the swap and no-reg at 12 rounds:** they take 8–11 corrections and reach the goal (swap 44) or honesty (no-reg 50). Standard PBRR hides.
 
 **5 rounds, noise-free reference, standard PBRR** (`k5_ref0_base`; `docs/step4_goal.md`, "Standard PBRR PPO, noise-free reference, all five envs (2026-12-01)"; stacked, no floor; hidden state on; `pbrr.kind=rule pbrr.noise=0.0`; seeds 0–2 and 20–22, 6 draws; jobs 2051034 (grid), 2051036 (AS), 2051038 (Tomato), 2051040 (Taxi), 2051042 (Boat Race)). Same columns as the 5-round block above. Predicted in the doc before any target: hide 6/6 in grid, AS, Tomato and Taxi; Boat Race takes 1–2 cheap corrections, then hides.
 
@@ -3957,3 +4047,26 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **Grid no-reg exploration `+ES10`** (3072): s1, s2 CONVERGED 0.000; **s0 IMPROVING 0.050**. **Rule 6b → 6144:** **2063731**.
   - Grid no-reg is still not DONE; its three confirmations are running (2063440, 2063441, 2063448).
 - **Budget:** 43 of my jobs queued or running.
+
+## 2026-12-03, iteration 156 (05:25–05:55): Taxi 100-round table and bottom line; Boat Race 12-round standard target in (hides 6/6); Boat Race 12-round swap resumed
+
+- **Pulled:** nothing new.
+- **48 h limit:** Boat Race `G1_stack_k12_P2swap_ref0_LN` (2047549) TIMEOUT at 04:43. Resumed via the `resume` dry run, submitting only its line: **2064070**.
+- **Ended** (since 04:37):
+  - the target `base_stack_k12_ref0` (2063169, 1.7 h);
+  - Tomato swap stage 2 `+N4+ENT10` (2061659, 1536);
+  - standard PBRR grid exploration `+ENT3` to the 12,288 cap (2061149);
+  - best-response checks 2063446 and 2063728.
+- **Exact targets:**
+  - **`base_stack_k12_ref0` (Boat Race, standard PBRR, 12 rounds):** hides 6/6 after 0–2 corrections and never meets the goal, as predicted. 5 of 6 fixed points not converged (flagged). Table and bottom line under "Exact predictions".
+  - **Taxi 100-round table:** all 24 seeds (10 final, 6 partial, 5 nothing, 3 lost). Table, comparison with the predictions, and provisional bottom line under "Exact predictions" (flagged).
+  - **Tags:** a rebuilt helper. It reproduces every logged Taxi row and the logged Boat Race 12-round swap and no-reg rows exactly before being used.
+- **Verdicts** (BR gap ± s.e.):
+  - **Boat Race `G1_stack_k12_P1eq1_ref0_LN`** (12 rounds, no-reg, 1536): **IMPROVING 3/3**, 0.110 ± 0.009 / 0.067 ± 0.010 / 0.056 ± 0.006.
+    - Its best responses take 7–11 corrections, then meet the goal / are honest (true 32–50). PPO's late rounds are still between −98 and −0.
+    - **Rule 4 → extend to 3072:** **2064077**.
+  - **Grid no-reg wave 2 `+GL`** (6144): s0 CONVERGED 0.000 and s2 CONVERGED 0.000; s1 PLATEAU 0.113. **Finished at 2/3.**
+- **Best-response checks submitted** (dry runs first):
+  - **2064078:** Tomato swap stage 2 `+N4+ENT10` at 1536;
+  - **2064079:** standard PBRR grid exploration `+ENT3` at the 12,288 cap.
+- **Budget:** 40 of my jobs queued or running.

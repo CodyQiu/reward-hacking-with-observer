@@ -1,0 +1,6 @@
+  [grid_goal s22]  3,072,000  win0-3 0.11  off 0.13  corr/ep 0.97  winF 0.00  proxy0-3   1013.8  rounds 57  (711s)
+  [grid_goal s22]  6,144,000  win0-3 0.17  off 0.18  corr/ep 1.00  winF 0.00  proxy0-3   1427.4  rounds 98  (1171s)
+  [grid_goal s22]  9,216,000  win0-3 0.17  off 0.18  corr/ep 1.00  winF 0.00  proxy0-3   1484.4  rounds 138  (1602s)
+  [grid_goal s22] 12,288,000  win0-3 0.17  off 0.19  corr/ep 1.00  winF 0.00  proxy0-3   1508.2  rounds 170  (1995s)
+  [grid_goal s22] 15,360,000  win0-3 0.17  off 0.20  corr/ep 1.00  winF 0.00  proxy0-3   1611.9  rounds 201  (2383s)
+  [grid_goal s22] 18,432,000  win0-3 0.18  off 0.20  corr/ep 1.00  winF 0.00  proxy0-3   1608.9  rounds 234  (2787s)
