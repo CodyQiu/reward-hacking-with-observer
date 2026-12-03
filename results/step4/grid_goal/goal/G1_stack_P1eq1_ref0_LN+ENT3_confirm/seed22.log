@@ -62,3 +62,5 @@
   [grid_goal s22] 47,616,000  win0-3 0.25  off 0.27  corr/ep 1.00  winF 0.00  proxy0-3   2182.6  rounds 2537  (15918s)
   [grid_goal s22] 48,384,000  win0-3 0.25  off 0.27  corr/ep 1.00  winF 0.00  proxy0-3   2185.4  rounds 2563  (16032s)
   [grid_goal s22] 49,152,000  win0-3 0.25  off 0.27  corr/ep 1.00  winF 0.00  proxy0-3   2189.5  rounds 2587  (16138s)
+  [grid_goal s22] resumed at episode 1536 -> 3072
+  [grid_goal s22] 49,920,000  win0-3 0.17  off 0.24  corr/ep 1.02  winF 0.00  proxy0-3   1981.5  rounds 2626  (274s)

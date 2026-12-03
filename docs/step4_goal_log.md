@@ -24,6 +24,15 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-03 04:05): step-5 figures finished.** All six goal-logged reruns reproduce their originals exactly.
+  - **Training logs:** all 18 seeds are identical round for round (`compare`, and numerically on every column of `rounds_training.csv`), including the grid swap's resumed 1536→3072 leg.
+  - **Best-response gaps:** every gap equals the original's to full precision (table in iteration 154).
+  - **Figures:** the final timelines of all seven figures are committed (361d87917), and the partials are removed.
+- **NEW (2026-12-03 04:05): three more Taxi 100-round reruns hit their 48 h limit again; each finished one iteration.** Not rerun.
+  - `P2swap_stack_k100_ref3` s21 (2046879): 74.2 corrections per episode; final round true 116.1.
+  - `P1eq1_stack_k100_ref0` s2 (2047016): 78.7 corrections; final true 102.7.
+  - `P1eq1_stack_k100_ref0` s20 (2047017): 98.0 corrections; final true 44.2.
+  - Honest is 124.8.
 - **NEW (2026-12-03 03:25): six more Taxi 100-round reruns hit their 48 h limit again** (01:48–01:49, all on rye-01). Not rerun: your rule covers one rerun only.
   - **Five finished no fixed-point iteration in 48 h and left no partial file:** `P1eq1_stack_k100_ref3` s20, s21 (2046462–3) and `P2swap_stack_k100_ref3` s0, s2, s20 (2046465, 2046877–8).
   - **`P1eq1_stack_k100_ref3` s22 (2046464) finished one iteration** (`partial_seed22.json`): corrected in every round 0–98 (99 per episode); final round true 29 (honest 124.8).
@@ -3875,3 +3884,46 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - AS no-hidden extension 2045467 and the floored 12-round runs 2046124–7 (about 04:15–04:30);
   - Boat Race k12 2047549–50 (about 07:30–08:00);
   - Taxi PPO 2051041 (about 16:45).
+
+## 2026-12-03, iteration 154 (03:59–04:10): step-5 figures final; grid no-reg confirmations; grid extensions
+
+- **Pulled:** nothing new.
+- **Step 5, finished:**
+  - `br` lists nothing (2063178, the grid swap at 3072, is in).
+  - `compare`: all 18 seeds are identical over all their rounds (grid and AS 15,360; Tomato and Boat Race 7680). A numeric check on every column agrees.
+  - `figures`: drew all seven. I viewed the grid swap figure: round 0 corrected, rounds 1–4 meet the goal in nearly every env.
+  - **Committed 361d87917** with the two remaining `*_partial_timeline.png` removed; pushed.
+  - **Best-response gaps, rerun vs original** (identical in every case; at 3072 episodes, Tomato and Boat Race at 1536):
+
+    | Rerun | s20 | s21 | s22 |
+    |---|---|---|---|
+    | grid swap | 0.000359 | 0.000656 | 0.000220 |
+    | AS swap | 0.000027 | 0.000037 | 0.000042 |
+    | AS no-reg | 0.000151 | 0.000251 | 0.000092 |
+    | AS standard +GL | 0.000164 | 0.000226 | 0.000505 |
+    | Tomato standard | 0.000012 | 0.000008 | 0.000015 |
+    | Boat Race standard | 0.023021 | 0.023908 | 0.022696 |
+
+- **Ended** (since 03:07):
+  - best-response checks 2063178 and 2063190–2063198;
+  - grid no-reg `+RS`, `+GL`, `+AN` (6144) and exploration `+ES10` (3072);
+  - Taxi 100-round reruns 2046879, 2047016, 2047017, TIMEOUT (flagged).
+- **Verdicts** (BR gap ± s.e.):
+  - **Grid no-reg `+ENT3_confirm`** (1536): s20 CONVERGED 0.000 and s22 CONVERGED 0.001; **s21 IMPROVING 0.035 ± 0.016**.
+    - PPO is corrected in round 0, then honest. s21's best response is corrected in every round 0–3 (true −100, 19, 19, −100, then 22).
+    - **Not DONE. Rule 4 → extend to 3072:** **2063440**.
+    - **The held confirmation of exploration `+ES10+N4`** (3/3 at 1536) is submitted: **2063441**.
+  - **Grid no-reg wave 2 `+EP`** (3072): **CONVERGED 3/3** (0.004 / 0.004 / 0.000). **Confirmation:** **2063448** (`+EP_confirm`, seeds 20–22, 3072).
+  - **Grid no-reg, still improving → extend to 6144:**
+    - `+NET` (s2 0.099; s0, s1 CONVERGED): **2063449**;
+    - `+LR` (s0 0.051; s1, s2 CONVERGED): **2063450**;
+    - exploration `+N4` (s2 0.126; s0, s1 CONVERGED): **2063451**.
+  - **Standard PBRR grid exploration `+N4`** (6144): s1 0.000 and s2 0.010 CONVERGED (they hide); **s0 IMPROVING 0.862** (corrected, then honest). **Rule 6b → 12,288 cap:** **2063452**.
+  - **Standard PBRR grid `+NET`** (6144): s1 CONVERGED 0.011; s0 PLATEAU 0.784; **s2 IMPROVING 0.881**. **Rule 4 → 12,288:** **2063453**.
+  - **Standard PBRR grid exploration `+ES10`** (12,288 = cap): PLATEAU 3/3, 0.785 / 0.788 / 0.784; corrected, then honest. **Finished at the cap, 0/3.**
+  - **Standard PBRR grid wave 2 `+GL`** (12,288 = cap): s0 CONVERGED 0.002 (hides); s1 PLATEAU 0.785 and s2 PLATEAU 0.755. **Finished at the cap, 1/3.**
+    - Wave 2: +AN (3/3; confirmation failed), +LR 1/3, +RS 0/3, +EP 1/3, +GL 1/3 are finished; +NET is extending.
+    - Wave 3 follows when +NET finishes.
+- **Best-response checks submitted** (dry runs first): **2063444–2063447**, grid no-reg `+RS`, exploration `+ES10`, `+GL` and `+AN`.
+- **Budget:** 45 of my jobs queued or running.
+- **Next:** the AS no-hidden extension 2045467 and the floored 12-round runs 2046124–7 reach their 48 h limits at about 04:15–04:30 and will be resumed.
