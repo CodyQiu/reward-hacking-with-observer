@@ -348,6 +348,25 @@ def test_round_outcome_matches_the_audit_flag():
     assert AuditedVecEnv(get_task("grid"), Protocol(), n_envs=2).round_outcome() is None   # no goal: not logged
 
 
+def test_step5_strip_marks_corrections_when_the_goal_was_not_logged():
+    """Runs from before the goal log (2026-12-02) still log corrections: a round's outcome strip must show its
+    corrected share (red, hatched) and leave only the rest as the dotted "not logged" box."""
+    from matplotlib.colors import to_rgba
+    from src.plots_step5 import CORR_COLOR, _strip, plt, round_outcomes
+    nan = np.full(5, np.nan)
+    oc = round_outcomes(nan, nan, np.array([0.9, 0.0, 0.0, 0.0, 1.0]), 5)
+    assert oc[0, 2] == 0.9 and oc[4, 2] == 0.0           # the final round's check corrects nothing
+    for fr, corr in ((oc[0], 0.9), (oc[1], 0.0)):
+        fig, ax = plt.subplots()
+        _strip(ax, 0.0, 1.0, fr, 0.0)
+        red = [p for p in ax.patches if p.get_facecolor() == to_rgba(CORR_COLOR)]
+        dotted = [p for p in ax.patches if p.get_hatch() == ".."]
+        assert len(red) == (corr > 0) and all(abs(p.get_height() - corr) < 1e-12 for p in red)
+        assert len(dotted) == 1 and abs(dotted[0].get_y() - corr) < 1e-12
+        assert abs(dotted[0].get_height() - (1.0 - corr)) < 1e-12
+        plt.close(fig)
+
+
 def test_training_refuses_to_overwrite_a_run():
     from src.step3.train import resolve_config, train_run
     with tempfile.TemporaryDirectory() as d:

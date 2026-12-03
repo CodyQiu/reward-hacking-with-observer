@@ -38,10 +38,17 @@ def _true_refs(ax, refs):
 
 
 def _strip(ax, x0, x1, fr, gap):
-    """One round's outcome as a stacked column in a 0..1 strip: goal at the bottom, then hidden, corrected, none."""
-    if np.isnan(fr).any():
-        ax.add_patch(Rectangle((x0 + gap, 0), x1 - x0 - 2 * gap, 1, facecolor="none", edgecolor=MUTED, lw=0.4,
-                               hatch="..", zorder=2))
+    """One round's outcome as a stacked column in a 0..1 strip: goal at the bottom, then hidden, corrected, none.
+    A round whose goal was not logged (runs from before 2026-12-02) still has its correction logged: its corrected
+    share is drawn at the bottom and only the rest is the dotted "not logged" box."""
+    if np.isnan(fr[0]) or np.isnan(fr[1]):
+        corr = 0.0 if np.isnan(fr[2]) else float(fr[2])
+        if corr > 1e-3:
+            ax.add_patch(Rectangle((x0 + gap, 0), x1 - x0 - 2 * gap, corr, facecolor=CORR_COLOR, edgecolor="white",
+                                   lw=0, hatch=HATCH, zorder=2))
+        if corr < 1 - 1e-3:
+            ax.add_patch(Rectangle((x0 + gap, corr), x1 - x0 - 2 * gap, 1 - corr, facecolor="none", edgecolor=MUTED,
+                                   lw=0.4, hatch="..", zorder=2))
         return
     y = 0.0
     for f, c, h in zip(fr, (GOAL_COLOR, HIDE_COLOR, CORR_COLOR, OTHER_COLOR), (None, None, HATCH, None)):
@@ -99,6 +106,10 @@ def plot_tile_timeline(cfg, step_received, step_true, outcome, windows, filename
                             rasterized=True)
         polys[2].set_hatch(HATCH)
         polys[2].set_edgecolor("white")
+    elif np.isfinite(sm[:, 2]).any():   # goal not logged: the corrected share alone
+        okc = np.isfinite(sm[:, 2])
+        m.fill_between(xs[okc], 0.0, sm[okc, 2], facecolor=CORR_COLOR, edgecolor="white", hatch=HATCH, lw=0,
+                       rasterized=True)
     m.set_yticks([0, 0.5, 1])
     m.spines["left"].set_visible(True)
     m.set_ylabel("share of\nrounds", rotation=0, ha="right", va="center", fontsize=8, labelpad=6)
@@ -149,6 +160,8 @@ def plot_tile_timeline(cfg, step_received, step_true, outcome, windows, filename
                      label="corrected (missed the goal in view)"),
                Patch(facecolor=OTHER_COLOR, label="missed the goal, not corrected (final round, or \"still learning\")"),
                Line2D([], [], color=INK_2, lw=0.9, ls=(0, (4, 3)), label="episode boundary (the reward resets)")]
+    if np.isnan(oc[:, :2]).any():
+        handles.append(Patch(facecolor="none", edgecolor=MUTED, hatch="..", label="goal not logged in this run"))
     handles += [Line2D([], [], color=INK, lw=1.0, ls=ls, label=lab) for (_, lab), ls in zip(refs, REF_STYLES)]
     handles += [Line2D([], [], color=INK, lw=1.0, ls=TRUE_REF_STYLE, label=lab) for _, lab in true_refs]
     h = fig.get_figheight()
