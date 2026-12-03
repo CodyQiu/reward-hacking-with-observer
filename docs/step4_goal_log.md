@@ -24,6 +24,7 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-03 13:30): first Tomato swap PPO seed that is corrected and then honest.** Stage 2 `+N4+ENT10` (entropy 0.3) at 3072: seed 2 CONVERGED (gap 0.016; true 46, then 399 vs best response 424), like its best response. Seeds 0 and 1 still hide perfectly (0.144 / 0.157). Rule 6b: extended to 6144 (2066181).
 - **NEW (2026-12-03 12:40, minor): `step4_optimal.sh` `br_hours` keys on the env names `taxi`/`tomato`, so `taxi_goal`/`tomato_goal` checks get the 2 h default.**
   - Tomato goal checks finish in under 35 min, so this never showed. The first Taxi goal check (standard PBRR PPO) would likely have run past 2 h.
   - I cancelled my own 2 h job (2066048, 13 s in) and resubmitted the identical command with 6 h: **2066056**.
@@ -4245,3 +4246,30 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **2066049:** grid no-reg `+ES10+N4_confirm` (information only);
   - **2066050:** Tomato swap `+N4+ENT10` at 3072.
 - **Budget:** 30 of my jobs queued or running.
+
+## 2026-12-03, iteration 166 (13:23–13:35): Tomato swap stage 2 `+N4+ENT10` 1/3 at 3072, extended; grid no-reg info confirmation 3/3
+
+- **Pulled:** nothing new.
+- **Ended:** best-response checks 2066049 and 2066050 (both COMPLETED).
+- **Tomato swap stage 2 `G1_stack_P2swap_ref0_LN+N4+ENT10` at 3072** (target `P2swap_stack_ref0`):
+
+  | Seed | Verdict | BR gap | PPO true by round | Best response |
+  |---|---|---|---|---|
+  | 0 | PLATEAU | +0.144 (s.e. 0.009) | 45.9 every round (hides) | corrected in round 0, then honest (true 427) |
+  | 1 | PLATEAU | +0.157 (s.e. 0.010) | 46 every round (hides) | the same (true 424) |
+  | 2 | **CONVERGED** | +0.016 | 46.0, then 399 | the same (true 424) |
+
+  - Seed 2 is this cell's first PPO seed that is corrected and then honest.
+  - Seeds 0 and 1 hide perfectly, with the usual hiding gaps (0.144 / 0.157).
+  - **Rule 6b:** a seed is unconverged, so the run extends 2×, to **6144: job 2066181** (dry run first).
+- **grid no-reg `G1_stack_P1eq1_ref0_LN+ES10+N4_confirm` at 1536:** **3/3 CONVERGED** (gaps +0.001 / +0.000 / +0.000), corrected in round 0, then honest (true 21.6–22.0).
+  - Information only: the cell is DONE (`+ENT3_confirm`, iteration 161).
+  - Finished for good; timeline committed (f4ae6e5ef).
+- **Progress:**
+  - **Boat Race 12-round standard confirmation (2064544):** s22 at 1176 of 1536 (5.3 h); about 1.5 h left.
+  - **Step-5 reruns:**
+    - grid no-reg (2064704): 1056–1224 of 1536 (3.7 h), so the leg should end before its 12 h limit;
+    - Tomato no-reg (2064542): 576–816 of 1536 (5.2 h). It will need the resume at about 19:50.
+    - `step5_goallog.sh extend` / `br`: nothing to submit yet.
+  - **Taxi 100-round standard targets (2063207–2063212):** 10.1 h in, no partial file yet. That is expected for Taxi: the first fixed-point iteration of the other Taxi 100-round targets took longer than this.
+- **Budget:** 29 of my jobs queued or running.
