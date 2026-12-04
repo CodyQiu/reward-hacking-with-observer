@@ -4365,3 +4365,16 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - The unconverged seeds lose value inside round 0, not after it: their true return after round 0 equals the best response's.
   - Timelines committed (a520f4123).
 - **Budget:** 23 of my jobs queued or running before the extension; 24 after.
+
+## 2026-12-03, iteration 171 (17:21–17:30): Step-5 grid no-reg rerun finished at 3072, reproduces its original exactly
+
+- **Pulled:** nothing new.
+- **Ended:**
+  - the Step-5 grid no-reg rerun `G1_stack_P1eq1_ref0_LN+ENT3_confirm_goallog`, its 3072 leg (2066435, 2.1 h; all three seeds at 3072);
+  - the Taxi check 2066056 (logged in iteration 170).
+- **`step5_goallog.sh compare`:** identical to its original over all 15,360 rounds of each seed (20, 21, 22). Also identical numerically (`np.genfromtxt`, `array_equal` on every column).
+- **`step5_goallog.sh br`** (dry run first, at the final leg only): **2066655**.
+- **Step-5 Tomato no-reg rerun (2064542, 9.5 h of 12):** s20 at 960, s21 at 936, s22 at 1488 of 1536.
+  - s20 and s21 will not finish before the 12 h limit (about 19:50), so it resumes then, as planned.
+  - The final Step-5 step (compare, figures, gaps) waits for it.
+- **Budget:** 22 of my jobs queued or running before the check; 23 after.
