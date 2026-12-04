@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-04 11:55, iteration 186; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-04 13:05, iteration 187; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -23,7 +23,7 @@ This log is append-only below the three summary sections.
     - grid standard PBRR (`+NET` 3/3; its confirmation 2069300 is running; all four stage-1 runs are at the cap, none 3/3: `+ENT3` 1/3, `+ES10` 0/3, `+N4` 2/3, `+ES10+N4` 0/3; stage 2 only if the confirmation fails);
     - Tomato swap (stage 2 `+N4+ES30` 3/3; its confirmation 2069299 is running; `+N4+ENT10` extending to 12,288, 2070704 running);
     - Taxi standard PBRR (wave 1 at 1536: s0 and s1 IMPROVING, s2 PLATEAU; extending to 3072, 2071297 running);
-    - Boat Race 12-round swap (wave 1 at 1536: s0 CONVERGED without meeting the goal (flag), s1 and s2 IMPROVING; extending to 3072, 2073636) and no-reg (wave 1, extending to 3072);
+    - Boat Race 12-round swap (wave 1 at 1536: s0 within 0.03 but never meets the goal, so not CONVERGED under the new goal rule; s1 and s2 IMPROVING; extending to 3072, 2073636) and no-reg (wave 1, extending to 3072);
     - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off (resumed legs).
   - **Targets pending:** Taxi `base_stack_k100_ref0` (2063207–2063212, 48 h limits about 2026-12-05 03:20).
   - **Step 5:** all 7 goal-logged reruns are finished and checked, and all 8 figures are committed (the Tomato and grid no-reg figures in 03531c64c). Tomato no-reg's s20 and s21 match their original only up to the resume (flag). Boat Race standard PBRR is drawn from its own run (`own`, 8927a5673).
@@ -40,7 +40,18 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
-- **NEW (2026-12-04 07:05): Boat Race 12-round swap (noise-free) s0 is CONVERGED (gap 0.012 at 1536) with a policy that never meets the goal.**
+- **NEW (2026-12-04 12:55): your rule "reach the goal no matter what" (2f41ba264) is applied from iteration 187.** For swap and no-reg seeds, CONVERGED now needs a gap ≤ 0.03 and the final round meeting the goal in ≥ 0.8 of the logged rounds over the last 10% of episodes.
+  - **Open cells:**
+    - The Tomato swap stage-2 `+N4+ES30` 3/3 still holds: its final round meets the goal in 0.99 of rounds in each seed. So its confirmation 2069299 stands.
+    - Boat Race 12-round swap s0 is no longer CONVERGED at 1536 (see the answered flag below). Rule 4 had already extended the run (2073636).
+  - **DONE cells under the rule (information; none reopened, as your commit says).** Final-round goal share, measured on their goal-logged runs (the Step 5 reruns):
+    - AS swap: 0.99 / 0.98 / 0.99.
+    - grid swap: 0.99 / 0.97 / 0.95.
+    - grid no-reg: 0.99 / 1.00 / 1.00.
+    - Tomato no-reg: 0.99 / 0.98 / 0.99.
+    - **AS no-reg: s20 0.98, s21 0.00, s22 0.00.** These are the seeds of your open question. They hide like their best response (gap 0.000), so under the rule this cell would need tuning until PPO meets the goal below its own optimum. It stays DONE until you answer.
+    - The cloned-reference grid swap (`G1_stack_P2swap_LN_confirm`, trained before 2026-12-02) has no goal log: GOAL UNKNOWN. Its final rounds are honest (true 22, the goal-reaching honest return), so it most likely meets the goal.
+- **ANSWERED (2026-12-04, 2f41ba264: "yes, i want it to reach the goal no matter what"). Was: Boat Race 12-round swap (noise-free) s0 is CONVERGED (gap 0.012 at 1536) with a policy that never meets the goal.**
   - PPO: corrected in all 11 audited rounds, true −100, −94, then about −82 in every later round.
   - Its best response is also corrected in every audited round, but meets the goal from round 7 (true 38 in rounds 7–11).
   - The two differ by only 1.2% in received value, because under the swap's stacked raises the goal-meeting rounds pay little more than the farming ones. The 3% criterion counts this seed as converged.
@@ -4768,3 +4779,27 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - Taxi standard (2071297): 2040 / 2160 / 1920 of 3072.
   - Tomato swap `+N4+ENT10` (2070704): 9864 / 9864 / 7032 of 12,288.
 - **Budget:** 16 of my jobs queued or running.
+
+## 2026-12-04, iteration 187 (12:51–13:20): your goal rule (2f41ba264) applied; Boat Race 12-round no-reg s2 at 3072 (check 2076726)
+
+- **Pulled:** 2f41ba264, your rule "reach the goal no matter what".
+  - For the swap and no-reg cells, a seed is CONVERGED only if its gap is ≤ 0.03 and its final round meets the goal in ≥ 0.8 of the logged rounds over the last 10% of episodes.
+  - Otherwise it is IMPROVING or PLATEAU by the curve (GOAL UNKNOWN if not logged), and rules 4–6b keep tuning it. Standard PBRR keeps the gap alone.
+  - **Tests:** `tests/test_step4.py` 61 tests, 0 failed (including your `test_swap_and_noreg_must_reach_the_goal_to_converge`).
+- **Ended:** no job. Boat Race 12-round no-reg s2 reached 3072 inside its job (2064077, still running for s0 and s1). **Step 5:** `runs / extend / br` dry runs are no-ops.
+- **Re-checked against the rule** (`experiments/step4_convergence.py`):
+  - **Tomato swap `+N4+ES30` at 1536:** still CONVERGED 3/3 (gaps 0.004 / 0.005 / 0.005; final round meets the goal 0.99 in each seed). The stage-2 3/3 stands, and so does its confirmation 2069299.
+  - **Boat Race 12-round swap at 1536:** s0 (gap 0.012, final-round goal 0.00) is no longer CONVERGED. The decision is unchanged: s1 and s2 were IMPROVING, so the run is already extending to 3072 (2073636). At 3072 its seeds converge only by meeting the goal.
+  - **Tomato swap `+N4+ENT10` (running, information):** final-round goal 0.00 / 0.00 / 0.81 at 10,392 / 10,416 / 7176 episodes. Its s2 CONVERGED at 6144 also meets the goal.
+  - **DONE swap and no-reg cells (information; not reopened, per your commit):** all meet the goal in ≥ 0.95 of final rounds, except AS no-reg s21 and s22 (0.00), the seeds of your open question. Numbers are under "Flags for the user".
+- **Boat Race 12-round no-reg `G1_stack_k12_P1eq1_ref0_LN`, s2 at 3072:**
+  - `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh br boat_race_goal G1_stack_k12_P1eq1_ref0_LN` (dry run: one 2 h job, `--finished-only`, so only s2's 3072 is new), then `submit`: **2076726**.
+  - s2 PPO, last 10% of episodes: corrected in rounds 0–7 (8.0 per episode), then no correction. True by round: −94, −100, −82, −88, −99, −81, −16, −38, −10, −56, −0.4, 13.
+  - Its final round meets the goal in only 0.06 of rounds. Under your rule it can be CONVERGED only once that reaches 0.8.
+  - Its target: the same 8 corrections, then honest from round 8 (true 50). Prediction (best responses honest by the final round in ≥ 2 of 3 seeds, true 50): judged once the checks are in.
+- **Progress (episodes):**
+  - Boat Race 12-round no-reg (2064077): 2496 / 2568 of 3072 for s0 / s1; s2 finished.
+  - Boat Race 12-round swap (2073636): 1608 / 1608 / 1584 of 3072.
+  - Taxi standard (2071297): 2328 / 2232 / 2016 of 3072.
+  - Tomato swap `+N4+ENT10` (2070704): 10,392 / 10,416 / 7176 of 12,288.
+- **Budget:** 17 of my jobs queued or running.

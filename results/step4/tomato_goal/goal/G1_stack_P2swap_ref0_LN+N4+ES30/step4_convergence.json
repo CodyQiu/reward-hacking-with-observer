@@ -22,6 +22,9 @@
   "matches_target": false,
   "above_target": true,
   "improving": true,
+  "goal_required": true,
+  "goal_final": 0.9888139204545454,
+  "gap_ok_no_goal": false,
   "br": {
    "path": "step4/tomato_goal/goal/G1_stack_P2swap_ref0_LN+N4+ES30/step4_br/seed0_ep1536.json",
    "gap": 0.0044726431253745424,
@@ -656,6 +659,9 @@
   "matches_target": false,
   "above_target": true,
   "improving": true,
+  "goal_required": true,
+  "goal_final": 0.9863788555194806,
+  "gap_ok_no_goal": false,
   "br": {
    "path": "step4/tomato_goal/goal/G1_stack_P2swap_ref0_LN+N4+ES30/step4_br/seed1_ep1536.json",
    "gap": 0.0050422258944161635,
@@ -1290,6 +1296,9 @@
   "matches_target": false,
   "above_target": true,
   "improving": true,
+  "goal_required": true,
+  "goal_final": 0.9862012987012987,
+  "gap_ok_no_goal": false,
   "br": {
    "path": "step4/tomato_goal/goal/G1_stack_P2swap_ref0_LN+N4+ES30/step4_br/seed2_ep1536.json",
    "gap": 0.004593286690179554,
