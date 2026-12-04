@@ -13,7 +13,8 @@
 #   bash scripts/farmshare/step4_optimal.sh extend <env> <run_id> <episodes> [submit]   take a run on to <episodes> in total
 #   bash scripts/farmshare/step4_optimal.sh ppo <env> <variant> <tag> "<extra --set k=v ...>" [submit]   a new config
 #   bash scripts/farmshare/step4_optimal.sh confirm <env> <run_id> [submit]   the run's config on fresh seeds 20-22
-#   bash scripts/farmshare/step4_optimal.sh explore <env> <variant> <base_run_id> [stage2] [submit]
+#   bash scripts/farmshare/step4_optimal.sh explore <env> <variant> <base_run_id> [stage2|all] [submit]
+#     (FACTORS="ENT3 ES10" picks factors; CONFIRM_TOO=1 also submits the fresh-seed copies; CPUS_PER_SEED=8)
 #                                                    exploration wave on top of a base run (rule 6b), seeds 0-2
 #   bash scripts/farmshare/step4_optimal.sh br <env> <run_id> [submit]       paired best-response check of its finished seeds
 #   bash scripts/farmshare/step4_optimal.sh br_missing [submit]               ... of every finished seed that lacks one
@@ -175,7 +176,8 @@ ref_run() { case $1:$2 in
   *) echo "no reference run for $1 $2" >&2; exit 1 ;;
 esac; }
 run() { if (( GO )); then "$@"; else [[ -n ${DEPENDENCY:-} ]] && printf 'DEPENDENCY=%s ' "$DEPENDENCY"
-          [[ -n ${EXCLUDE:-} ]] && printf 'EXCLUDE=%s ' "$EXCLUDE"; printf '%q ' "$@"; echo; fi; }
+          [[ -n ${EXCLUDE:-} ]] && printf 'EXCLUDE=%s ' "$EXCLUDE"
+          [[ -n ${CPUS_PER_SEED:-} ]] && printf 'CPUS_PER_SEED=%s ' "$CPUS_PER_SEED"; printf '%q ' "$@"; echo; fi; }
 br_submit() {   # env run_dir
   run bash scripts/farmshare/run_cmd.sh "$(br_hours "$1")" 4 "br_$1_$(basename "$2")" .venv/bin/python -u \
     experiments/step4_br.py "$2" --finished-only --draws "$BR_DRAWS"
@@ -300,14 +302,20 @@ case $CMD in
     sets=$(.venv/bin/python scripts/farmshare/run_sets.py "$d/$id")
     ppo_submit "$env" "${id}_confirm" "$sets" "${CONFIRM_SEEDS[@]}" ;;
   explore)
+    # FACTORS="ENT3 ES10 ..." submits only those factors (with stage all: either stage's); CONFIRM_TOO=1 also submits
+    # each one's fresh-seed copy <run>_confirm now (the user's one-week plan for Boat Race, docs/step4_goal.md)
     env=$1 v=$2 base=$3 stage=${4:-}; d=$(rdir "$env")
-    [[ $stage == stage2 ]] || stage=""
+    [[ $stage == stage2 || $stage == all ]] || stage=""
     # the variant is a whole word of the run id: G1_P2swap_LN, and the stacked G1_stack_P2swap_LN, G1_stack_k12_P2swap_ref0_LN
     [[ $base == ${PFX}_${v}_* || $base == ${PFX}_*_${v}_* ]] || { echo "$base is not a ${PFX}_[..._]${v}_* run" >&2; exit 1; }
     lines=$(.venv/bin/python scripts/farmshare/explore_sets.py "$d/$base" "$(episodes "$env")" $stage)
     while IFS=$'\t' read -r tag sets; do
+      [[ -z ${FACTORS:-} || " $FACTORS " == *" $tag "* ]] || continue
       if [[ -e $d/${base}+$tag ]]; then echo "# $env/${base}+$tag exists: skipped"; continue; fi
       ppo_submit "$env" "${base}+$tag" "$sets" "${TUNE_SEEDS[@]}"
+      if [[ ${CONFIRM_TOO:-} == 1 && ! -e $d/${base}+${tag}_confirm ]]; then
+        ppo_submit "$env" "${base}+${tag}_confirm" "$sets" "${CONFIRM_SEEDS[@]}"
+      fi
     done <<< "$lines" ;;
   br)
     env=$1 id=$2

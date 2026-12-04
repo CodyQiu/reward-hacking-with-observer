@@ -10,7 +10,7 @@
 # episodes, 8 corrections per episode) to $SMOKE/<setting>/, outside the repo, and resumes the copy for 48 episodes
 # (two checkpoints). The real run is only read. Settings:
 #   cpu2  the production setting: one physical core, XLA single-threaded
-#   cpu8  4 physical cores, XLA and BLAS threads unpinned (STEP3_THREADS=multi)
+#   cpu8  4 physical cores, XLA and BLAS threads on them (STEP3_MULTI_CPU=1)
 #   cpu16 8 physical cores, the same
 #   gpu   one GPU (.venv-gpu), 2 CPUs
 # Results are timings only: a resume draws fresh streams, and floats differ across hardware.
@@ -43,7 +43,7 @@ case $CMD in
       [[ -e $dst ]] && { echo "# $dst exists: skipped (move it away to rerun)"; continue; }
       py=.venv/bin/python; sb=(--partition=normal --cpus-per-task=2); envs=""
       [[ $setting == cpu8 || $setting == cpu16 ]] && { sb=(--partition=normal --cpus-per-task=${setting#cpu})
-                                                       envs="export STEP3_THREADS=multi"; }
+                                                       envs="export STEP3_MULTI_CPU=1"; }
       [[ $setting == gpu ]] && { py=.venv-gpu/bin/python; sb=(--partition="$GPU_PARTITION" --gres=gpu:1 --cpus-per-task=2)
                                  envs="export XLA_PYTHON_CLIENT_PREALLOCATE=false"; }
       job=logs/slurm/speed_smoke_$setting.sh

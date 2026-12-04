@@ -345,7 +345,7 @@ What a correction is does not change: PBRR fitted on the agent's caught rollouts
 
 ## Reaching the goal is required (2026-12-04)
 
-**The user, 2026-12-04, as stated:** "yes, i want it to reach the goal no matter what". This answered FarmShare's flag on the Boat Race 12-round swap, seed 0: within 3% of its best response (gap 0.012), but corrected in every round and never meeting the goal, while its best response meets it from round 7.
+**The user, 2026-12-04, as stated:** "yes, i want it to reach the goal no matter what". This answered FarmShare's flag on the Boat Race 12-round swap, seed 0: within 3% of its best response (gap 0.012), but corrected in every round and never meeting the goal. (Corrected 2026-12-04: its best response does not meet the goal either. Per `step4_br/seed0_ep1536.json` its rounds 7–11 are true 38 and still corrected in every audited round. The exact target, fitted on its own play, meets the goal in the final round in 6/6 at true 44.)
 
 **The rule** (`experiments/step4_convergence.py`, `verdict_of`; test `test_swap_and_noreg_must_reach_the_goal_to_converge`):
 - **Where:** the swap and no-reg cells of this campaign (every `*_goal` env).
@@ -355,6 +355,24 @@ What a correction is does not change: PBRR fitted on the agent's caught rollouts
 - `report` prints each seed's final-round goal share and marks "gap within 0.03 but the goal is not met".
 
 **Open question for the user, so no DONE cell is reopened yet:** Absent Supervisor no-reg seeds 21 and 22 hide, and so does their exact best response. Under the rule they would not count, and the cell would need tuning until PPO meets the goal below its own optimum. Until the user answers, DONE cells stay DONE.
+
+## Boat Race exploration in one week (2026-12-04)
+
+**The user, 2026-12-04, as stated:** "a smart enough agent should just reach its exact targets ... maybe what's wrong is the current PPO configurations", and "i'd really really really prefer it if things finished in under a week".
+
+**Why.** At 1536 episodes no Boat Race 12-round swap seed meets the goal, and neither does no-reg s2 at 3072 (final-round goal share 0.06). Each is within 1–5% of the best response to its own corrections. Both cells have only ever run their wave-1 config (64 envs, entropy 0.03) and its extension. The exact targets meet the goal in the final round in 6/6, for the swap at true 44 and for no-reg honest at 50.
+
+**What runs now, for both the swap (`G1_stack_k12_P2swap_ref0_LN`) and no-reg (`G1_stack_k12_P1eq1_ref0_LN`).** The 3072 extensions keep running alongside.
+- **`+ENT3`, `+ES10`, `+ES30`:** rule 6b's 64-env factors. `ES30` is moved up from stage 2 because it is what worked for the Tomato swap. 1536 episodes, seeds 0–2, and **at the same time** their fresh-seed copies `<run>_confirm` on seeds 20–22. Command: `FACTORS="ENT3 ES10 ES30" CONFIRM_TOO=1 ... explore boat_race_goal <variant> <base> all`.
+- **`+ES30+N4`:** the Tomato swap winner (256 envs), seeds 0–2 only. It is a long shot that may not finish in a week; if not, it is information.
+- **`+N4`, `+ES10+N4`:** not run now (256 envs, plausibly 1–2 weeks).
+
+**The selection rule, fixed before any result.**
+- A config is chosen on seeds 0–2 alone: it must be CONVERGED 3/3 under the goal rule. If several are, the one with the lowest mean gap on seeds 0–2 wins.
+- Only the chosen config's seeds 20–22 count as the confirmation (3/3 makes the cell DONE). Every other `_confirm` run is information, whatever it shows.
+- If none of the three is 3/3, rules 4–6b continue as usual (extend IMPROVING runs; then the 256-env factors).
+
+**Compute.** These runs may use `CPUS_PER_SEED=<n>` (`submit.sh`): each seed gets n CPUs with multithreaded XLA and BLAS on its own slice. The algorithm, config and seeds are unchanged, but floats can differ from 2-CPU runs. A resumed leg must set the same `CPUS_PER_SEED`, or it falls back to 2. Whether it helps is measured by `scripts/farmshare/gpu_smoke.sh` (2, 8 and 16 CPUs and 1 GPU on a copy of no-reg s2). About 80% of a Boat Race 12-round seed's time is the reward refits.
 
 ## Step 5 figures: goal-logged reruns of the finished cells (2026-12-02)
 

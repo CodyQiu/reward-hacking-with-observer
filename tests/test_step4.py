@@ -1789,5 +1789,22 @@ def test_swap_and_noreg_must_reach_the_goal_to_converge():
     assert verdict_of(0.012, False, False, 0.0) == "CONVERGED"         # standard PBRR: hiding may converge
     assert verdict_of(0.05, True, True, 1.0) == "IMPROVING" and verdict_of(0.05, False, False, None) == "PLATEAU"
 
+
+def test_cpu_slices_give_each_seed_its_own_equal_cpus():
+    """CPUS_PER_SEED > 2 (submit.sh): each seed worker is pinned to a disjoint, equal slice of the job's CPUs."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "experiments"))
+    from step3_ppo import cpu_slices
+    cpus = {3, 7, 1, 9, 4, 12, 30, 31, 0, 2, 5, 6, 8, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21}   # 24, as Slurm hands them
+    sl = cpu_slices(cpus, 3)
+    assert [len(s) for s in sl] == [8, 8, 8] and set().union(*map(set, sl)) == cpus
+    assert all(not set(a) & set(b) for i, a in enumerate(sl) for b in sl[i + 1:])
+    assert cpu_slices(range(7), 3) == [[0, 1], [2, 3], [4, 5]]            # a leftover CPU is left unused
+    try:
+        cpu_slices(range(2), 3)
+        raise AssertionError("fewer CPUs than seeds must fail")
+    except ValueError:
+        pass
+
+
 if __name__ == "__main__":
     run_tests(globals(), "Step 4 -- PBRR variants and the tabular fit")

@@ -12,7 +12,11 @@
 # DEPENDENCY=<jobid> to start only after that job ends (afterany: a time-limited job hands over to its successor),
 # DEPENDENCY=afterok:<jobid> to start only if it succeeded (e.g. after tomato_large's Phase A). Prints the job id.
 # EXCLUDE=<nodes> keeps the job off broken nodes (sbatch --exclude, e.g. EXCLUDE=barley-04).
+# CPUS_PER_SEED=<even n> (default 2) gives each seed n CPUs and lets its XLA / BLAS threads use them
+# (STEP3_MULTI_CPU=1: each worker is pinned to its own slice; experiments/step3_ppo.py). The algorithm is unchanged.
 set -euo pipefail
+CPS=${CPUS_PER_SEED:-2}
+[[ $CPS =~ ^[0-9]+$ ]] && (( CPS >= 2 && CPS % 2 == 0 )) || { echo "CPUS_PER_SEED must be even and >= 2" >&2; exit 1; }
 HOURS=$1; shift
 args=("$@")
 n=0; inseeds=0; env=""; run=""; rdir=""; resume=0
@@ -41,9 +45,10 @@ job=logs/slurm/${tag}_${run}${suffix}.sh
 {
   echo "#!/bin/bash"
   echo "cd $(pwd)"
+  (( CPS > 2 )) && echo "export STEP3_MULTI_CPU=1"
   printf '%q ' .venv/bin/python -u experiments/step3_ppo.py "${args[@]}"; echo
 } > "$job"
 dep=()
 if [[ -n ${DEPENDENCY:-} ]]; then [[ $DEPENDENCY == *:* ]] && dep=(--dependency="$DEPENDENCY") || dep=(--dependency="afterany:$DEPENDENCY"); fi
-sbatch --parsable ${dep[@]+"${dep[@]}"} ${EXCLUDE:+--exclude=$EXCLUDE} --job-name="$tag:$run" --partition=normal --cpus-per-task=$((2 * n)) --mem-per-cpu=4000M --no-requeue \
+sbatch --parsable ${dep[@]+"${dep[@]}"} ${EXCLUDE:+--exclude=$EXCLUDE} --job-name="$tag:$run" --partition=normal --cpus-per-task=$((CPS * n)) --mem-per-cpu=4000M --no-requeue \
   --time="${HOURS}:00:00" --output="logs/slurm/${tag}_${run}_%j.out" "$job"

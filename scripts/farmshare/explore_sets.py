@@ -6,7 +6,8 @@ reset to the wave length, plus the factor; the factor's values are read from the
 
 Stage 1: ENT3 (entropy 3x), ES10 (entropy starts at 10x and falls to 1x by episode 768), N4 (4x the envs
 and the batch, same 4 minibatches; at most 256 envs), ES10+N4. Stage 2, for the best stage-1 run if stage 1
-plateaus: ENT10, ES30 (30x, falling to 1x by episode 1536), ES30+N4.
+plateaus: ENT10, ES30 (30x, falling to 1x by episode 1536), ES30+N4. "all": both stages' factors (the driver's
+FACTORS picks among them; Boat Race 12 rounds, the user's one-week plan, docs/step4_goal.md).
 """
 import glob
 import json
@@ -17,7 +18,7 @@ import sys
 MAX_ENVS = 256
 
 run, episodes = sys.argv[1], int(sys.argv[2])
-stage2 = len(sys.argv) > 3 and sys.argv[3] == "stage2"
+stage = sys.argv[3] if len(sys.argv) > 3 else ""
 here = os.path.dirname(os.path.abspath(__file__))
 words = subprocess.check_output([sys.executable, os.path.join(here, "run_sets.py"), run], text=True).split()
 words = [w for w in words if not w.startswith("episodes=")] + [f"episodes={episodes}"]
@@ -35,10 +36,11 @@ def es(start, until):
     return [f"anneal.ent_start={start}", f"anneal.ent_episodes={until}"]
 
 
-factors = ({"ENT10": [f"ppo.ent_coef={10 * ent:g}"], "ES30": es(30, 1536),
-            "ES30+N4": es(30, 1536) + N4 if N4 else None} if stage2 else
-           {"ENT3": [f"ppo.ent_coef={3 * ent:g}"], "ES10": es(10, 768), "N4": N4,
-            "ES10+N4": es(10, 768) + N4 if N4 else None})
+stage1 = {"ENT3": [f"ppo.ent_coef={3 * ent:g}"], "ES10": es(10, 768), "N4": N4,
+          "ES10+N4": es(10, 768) + N4 if N4 else None}
+stage2 = {"ENT10": [f"ppo.ent_coef={10 * ent:g}"], "ES30": es(30, 1536),
+          "ES30+N4": es(30, 1536) + N4 if N4 else None}
+factors = {"stage2": stage2, "all": {**stage1, **stage2}}.get(stage, stage1)
 for tag, extra in factors.items():
     if extra is not None:                      # an N4 factor is skipped when the base already has MAX_ENVS
         merged = dict(w.split("=", 1) for w in words + extra)     # the factor's value replaces the base's

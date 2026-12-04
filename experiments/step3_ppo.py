@@ -61,6 +61,15 @@ def _run_overrides(run_root):
     raise SystemExit(f"{run_root}: no overrides.json (runs started before 2026-11-04): restart that seed by hand")
 
 
+def cpu_slices(cpus, n):
+    """Split a job's CPUs into n equal, contiguous, disjoint slices, one per seed worker (leftovers unused)."""
+    cpus = sorted(cpus)
+    per = len(cpus) // n
+    if per < 1:
+        raise ValueError(f"{len(cpus)} CPUs for {n} seeds")
+    return [cpus[i * per:(i + 1) * per] for i in range(n)]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--env", required=True)
@@ -128,16 +137,26 @@ def main():
     env = {**os.environ, "XLA_FLAGS": "--xla_cpu_multi_thread_eigen=false",
            "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "VECLIB_MAXIMUM_THREADS": "1",
            "MKL_NUM_THREADS": "1"}
-    if os.environ.get("STEP3_THREADS") == "multi":       # speed smoke only (scripts/farmshare/gpu_smoke.sh)
-        env = dict(os.environ)
+    # STEP3_MULTI_CPU=1 (submit.sh CPUS_PER_SEED > 2, the speed smoke): each seed worker gets its own equal slice
+    # of the job's CPUs (its affinity mask, from which JAX sizes its pools) and multithreaded XLA / BLAS on it
+    slices = None
+    if os.environ.get("STEP3_MULTI_CPU") == "1" and hasattr(os, "sched_getaffinity"):
+        slices = cpu_slices(os.sched_getaffinity(0), len(args.seeds))
     procs = []
-    for s in args.seeds:
+    for i, s in enumerate(args.seeds):
         log = open(os.path.join(run_root, f"seed{s}.log"), "a" if args.resume else "w")
         cmd = [sys.executable, os.path.abspath(__file__), "--env", args.env, "--run-id", args.run_id,
                "--worker-seed", str(s), "--results-dir", tuning, "--set", *args.set]
         if args.resume:
             cmd += ["--resume"] + (["--extend-to", str(args.extend_to)] if args.extend_to else [])
-        procs.append((s, subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, env=env), log))
+        wenv, pre = env, None
+        if slices is not None:
+            mine = slices[i]
+            wenv = {k: v for k, v in os.environ.items() if k != "XLA_FLAGS"}
+            wenv.update({k: str(len(mine)) for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")})
+            pre = (lambda m=mine: os.sched_setaffinity(0, m))
+            print(f"  seed {s}: CPUs {mine}")
+        procs.append((s, subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, env=wenv, preexec_fn=pre), log))
     for s, p, log in procs:
         p.wait()
         # FarmShare's NFS can revoke an open log (docs/step4_optimal_log.md, iteration 91). The seed's results
