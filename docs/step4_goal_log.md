@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-04 09:45, iteration 184; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-04 10:50, iteration 185; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -21,7 +21,7 @@ This log is append-only below the three summary sections.
     - The cloned-reference stacked grid swap (`G1_stack_P2swap_LN_confirm`, iteration 176).
   - **Open:**
     - grid standard PBRR (`+NET` 3/3; its confirmation 2069300 is running; all four stage-1 runs are at the cap, none 3/3: `+ENT3` 1/3, `+ES10` 0/3, `+N4` 2/3, `+ES10+N4` 0/3; stage 2 only if the confirmation fails);
-    - Tomato swap (stage 2 `+N4+ES30` 3/3; its confirmation 2069299 is running; `+N4+ENT10` extends to 12,288 after its last check, 2070704 after 2070687);
+    - Tomato swap (stage 2 `+N4+ES30` 3/3; its confirmation 2069299 is running; `+N4+ENT10` extending to 12,288, 2070704 running);
     - Taxi standard PBRR (wave 1 at 1536: s0 and s1 IMPROVING, s2 PLATEAU; extending to 3072, 2071297 running);
     - Boat Race 12-round swap (wave 1 at 1536: s0 CONVERGED without meeting the goal (flag), s1 and s2 IMPROVING; extending to 3072, 2073636) and no-reg (wave 1, extending to 3072);
     - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off (resumed legs).
@@ -4734,4 +4734,27 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Tomato no-reg `G1_stack_P1eq1_ref0_LN+ENT3` at 12,288 (information; the cell is DONE):**
   - s0 PLATEAU 0.317 (corrected in round 0, then hidden in the bucket, true 46); s1 CONVERGED 0.005, s2 CONVERGED 0.003 (corrected in round 0, then honest, true 430; best responses 434).
   - Finished for good. Timeline drawn and checked (the seed mean shows round 0 corrected and rounds 1–4 at true about 300, the mix of two honest seeds and one hidden one; mean gap 0.108): 4ecde05ac.
+- **Budget:** 16 of my jobs queued or running.
+
+## 2026-12-04, iteration 185 (10:44–10:50): quiet; progress
+
+- **Pulled:** nothing new. **Ended:** nothing since 09:40.
+- **Step 5:** `runs / extend / br` dry runs are no-ops.
+- **Best-response checks:** the `br_missing` dry run lists only the old 2026-11-25 G1 runs (not submitted, as before). Stacked runs get their checks through `br <env> <run>` when their seeds finish.
+- **Progress (episodes):**
+
+  | Run (job) | s0 | s1 | s2 | Of |
+  |---|---|---|---|---|
+  | Boat Race 12-round no-reg `G1_stack_k12_P1eq1_ref0_LN` (2064077) | 2400 | 2496 | 2952 | 3072 |
+  | Boat Race 12-round swap `G1_stack_k12_P2swap_ref0_LN` (2073636) | 1560 | 1560 | 1560 | 3072 |
+  | Taxi standard `G1_stack_base_ref0_LN` (2071297) | 1680 | 1944 | 1776 | 3072 |
+  | Tomato swap `+N4+ENT10` (2070704) | 9216 | 9216 | 6912 | 12,288 |
+  | Tomato swap `+N4+ES30_confirm` (2069299; s20–s22) | 192 | 192 | 240 | 1536 |
+  | grid standard `+NET_confirm` (2069300; s20–s22) | 1632 | 1632 | 2016 | 12,288 |
+  | AS 12-round floored cloned swap (2063722) | 2592 | 2544 | 2352 | 3072 |
+  | AS 12-round floored cloned swap, no hidden state (2063723) | 2136 | 2688 | 2088 | 3072 |
+  | Boat Race 12-round floored cloned swap (2063724) | 1176 | 1440 | 1536 | 1536 |
+  | Boat Race 12-round floored cloned swap, no hidden state (2063725) | 1296 | 1536 | 1536 | 1536 |
+
+- **Next:** Boat Race no-reg s2 should reach 3072 in about 2.5 h, then gets its check. The two confirmations are too slow to finish within 48 h and will be resumed at their limits (about 2026-12-06 02:30).
 - **Budget:** 16 of my jobs queued or running.

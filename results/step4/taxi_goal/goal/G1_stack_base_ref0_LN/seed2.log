@@ -71,3 +71,7 @@
   [taxi_goal s2] 52,992,000  win0-3 0.54  off 0.91  corr/ep 0.01  winF 0.97  proxy0-3    336.5  rounds 1976  (5891s)
   [taxi_goal s2] 53,760,000  win0-3 0.54  off 0.91  corr/ep 0.00  winF 0.99  proxy0-3    336.9  rounds 1981  (6644s)
   [taxi_goal s2] 54,528,000  win0-3 0.54  off 0.90  corr/ep 0.01  winF 0.98  proxy0-3    334.6  rounds 1989  (7752s)
+  [taxi_goal s2] 55,296,000  win0-3 0.55  off 0.91  corr/ep 0.00  winF 0.99  proxy0-3    338.2  rounds 1995  (8586s)
+  [taxi_goal s2] 56,064,000  win0-3 0.54  off 0.90  corr/ep 0.01  winF 0.97  proxy0-3    335.5  rounds 2000  (9349s)
+  [taxi_goal s2] 56,832,000  win0-3 0.54  off 0.91  corr/ep 0.01  winF 0.98  proxy0-3    336.4  rounds 2007  (10346s)
+  [taxi_goal s2] 57,600,000  win0-3 0.53  off 0.91  corr/ep 0.02  winF 0.97  proxy0-3    336.6  rounds 2015  (11458s)
