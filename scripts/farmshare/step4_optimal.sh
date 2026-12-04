@@ -123,7 +123,7 @@ ANNEAL="anneal.last=0.25 anneal.floor=0.1"
 # after a resume renamed it (see step4_commit.sh)
 finished() { local f; for f in "${1%/}"/*; do [[ ${f##*/} == metrics.json ]] && return 0; done; return 1; }
 BR_DRAWS=12                                                       # overseer draws of the best-response check
-br_hours() { case $1 in tomato_large) echo 12 ;; tomato|taxi) echo 6 ;; *) echo 2 ;; esac; }
+br_hours() { case $(base_env "$1") in tomato_large) echo 12 ;; tomato|taxi) echo 6 ;; *) echo 2 ;; esac; }
 TARGET_DRAWS=6                                                    # overseer draws per correction of a target
 target_hours() { if [[ $CAMPAIGN == goal ]]; then
                    case $1 in taxi_goal) echo 12 ;; tomato_goal) echo 8 ;; *) echo 4 ;; esac

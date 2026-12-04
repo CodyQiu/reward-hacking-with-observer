@@ -15,7 +15,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 CMD=${1:-}; GO=0; [[ ${2:-} == submit ]] && GO=1
-CELLS=(   # env original-run (the DONE cells, docs/step4_goal_log.md)
+CELLS=(   # env original-run [own] (the DONE cells, docs/step4_goal_log.md); "own": the run was trained with the goal
+          # log (from 2026-12-02), so it is drawn itself and runs / extend / br / compare skip it
   "grid_goal G1_stack_P2swap_ref0_LN_confirm"
   "grid_goal G1_stack_P1eq1_ref0_LN+ENT3_confirm"
   "absent_supervisor_goal G1_stack_P2swap_ref0_LN_confirm"
@@ -23,7 +24,7 @@ CELLS=(   # env original-run (the DONE cells, docs/step4_goal_log.md)
   "absent_supervisor_goal G1_base_stack_ref0_LN+GL_confirm"
   "tomato_goal G1_stack_base_ref0_LN_confirm"
   "tomato_goal G1_stack_P1eq1_ref0_LN+ES10+N4_confirm"
-  "boat_race_goal G1_stack_base_ref0_LN_confirm"
+  "boat_race_goal G1_stack_k12_base_ref0_LN_confirm own"   # 12 rounds, as its swap and no-reg; logs the goal itself
 )
 SEEDS=(20 21 22)
 run() { if (( GO )); then "$@"; else [[ -n ${DEPENDENCY:-} ]] && printf 'DEPENDENCY=%s ' "$DEPENDENCY"
@@ -69,7 +70,8 @@ HYP="Step 5 figure rerun (scripts/farmshare/step5_goallog.sh): ORIG with the per
 case $CMD in
   runs)
     for c in "${CELLS[@]}"; do
-      read -r env orig <<< "$c"
+      read -r env orig own <<< "$c"
+      if [[ ${own:-} == own ]]; then echo "# $env/$orig logs the goal itself: no rerun"; continue; fi
       src=results/step4/$env/goal/$orig; dst=results/step5/$env; id=${orig}_goallog
       if [[ -e $dst/$id ]]; then echo "# $env/$id exists: skipped"; continue; fi
       if running "$env:$id"; then echo "# $env/$id: job queued or running"; continue; fi
@@ -80,7 +82,7 @@ case $CMD in
     done ;;
   extend)
     for c in "${CELLS[@]}"; do
-      read -r env orig <<< "$c"
+      read -r env orig own <<< "$c"; [[ ${own:-} == own ]] && continue
       src=results/step4/$env/goal/$orig; dst=results/step5/$env; id=${orig}_goallog
       legs=$(legs_of "$src"); [[ -n $legs ]] || continue
       [[ -d $dst/$id ]] || { echo "# $env/$id: not started"; continue; }
@@ -97,7 +99,7 @@ case $CMD in
     done ;;
   br)
     for c in "${CELLS[@]}"; do
-      read -r env orig <<< "$c"
+      read -r env orig own <<< "$c"; [[ ${own:-} == own ]] && continue
       d=results/step5/$env/${orig}_goallog
       [[ -d $d ]] || continue
       [[ -n $(.venv/bin/python experiments/step4_br.py --missing "$d/" 2>/dev/null) ]] || continue
@@ -107,7 +109,8 @@ case $CMD in
     done ;;
   compare)
     for c in "${CELLS[@]}"; do
-      read -r env orig <<< "$c"
+      read -r env orig own <<< "$c"
+      if [[ ${own:-} == own ]]; then echo "# $env/$orig logs the goal itself: no rerun to compare"; continue; fi
       .venv/bin/python - "results/step4/$env/goal/$orig" "results/step5/$env/${orig}_goallog" "${SEEDS[@]}" <<'PY'
 import csv, os, sys
 a, b, seeds = sys.argv[1], sys.argv[2], sys.argv[3:]

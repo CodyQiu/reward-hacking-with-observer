@@ -370,6 +370,7 @@ The user wants the finished (DONE) cells drawn as PPO training timelines in the 
     - A rerun whose seeds have all finished is drawn in full, without `_partial`.
     - **FarmShare: run it now, and again each iteration until the reruns finish. Commit the PNGs, `git rm` the `_original` ones in the same commit, and check each figure for green (goal met) where the rerun's original was corrected, then honest.**
   - **When every rerun has finished:** `figures` draws the final ones. Remove the `_partial` PNGs in the same commit.
+- **A DONE cell whose run was itself trained with the goal log** (started 2026-12-02 or later) needs no rerun. It is listed in `OWN_LOG` (`experiments/step5_paper_figures.py`) and marked `own` in `step5_goallog.sh`'s `CELLS`, so `figures` / `partial` draw it from the run itself and `runs` / `extend` / `br` / `compare` skip it (2026-12-03, answering FarmShare's question). **Boat Race standard PBRR is now its 12-round run** `G1_stack_k12_base_ref0_LN_confirm`; the 5-round run and its rerun stay on disk, no longer drawn.
 
 ## Pipeline (`CAMPAIGN=goal`)
 

@@ -4,7 +4,8 @@ outcome marked: goal met, ended on the hidden tile, corrected, or none of these.
 
 The DONE cells' confirmation runs predate the per-round goal log (logs.npz ``goal_met`` / ``hidden_end``, from
 2026-12-02), so scripts/farmshare/step5_goallog.sh reruns each with the same config, seeds and resume schedule into
-results/step5/<env>/<run>_goallog. This draws those reruns. Seeds whose final policies behave differently (the
+results/step5/<env>/<run>_goallog. This draws those reruns; a cell whose run already logs the goal (OWN_LOG) is
+drawn from that run itself. Seeds whose final policies behave differently (the
 rerun's own step4_br checks) are drawn in separate figures, never averaged. Logged training data (logs.npz, on
 FarmShare only), not an exact evaluation.
 
@@ -49,8 +50,13 @@ CELLS = {
     ("absent_supervisor_goal", "base"): "G1_base_stack_ref0_LN+GL_confirm",
     ("tomato_goal", "base"): "G1_stack_base_ref0_LN_confirm",
     ("tomato_goal", "P1eq1"): "G1_stack_P1eq1_ref0_LN+ES10+N4_confirm",
-    ("boat_race_goal", "base"): "G1_stack_base_ref0_LN_confirm",
+    # 12 rounds, as the swap and no-reg in Boat Race (the user, 2026-12-03: "relatively equal for every method"); the
+    # 5-round G1_stack_base_ref0_LN_confirm and its _goallog rerun stay on disk, no longer drawn
+    ("boat_race_goal", "base"): "G1_stack_k12_base_ref0_LN_confirm",
 }
+# cells whose confirmation run was itself trained with the goal log (started 2026-12-02 or later): drawn from that run
+# and never rerun (step5_goallog.sh marks them "own" and skips them in runs / extend / br / compare)
+OWN_LOG = {("boat_race_goal", "base")}
 
 
 def rerun_dir(env, run):
@@ -232,7 +238,8 @@ def main():
     for env, variant in keys:
         run = CELLS[(env, variant)]
         orig = os.path.join(T4, env, "goal", run)
-        draw(orig if args.original else rerun_dir(env, run), env, variant, original=args.original,
+        own = (env, variant) in OWN_LOG
+        draw(orig if args.original or own else rerun_dir(env, run), env, variant, original=args.original and not own,
              partial_of=orig if args.partial else None)
 
 
