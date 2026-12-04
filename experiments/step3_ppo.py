@@ -128,6 +128,8 @@ def main():
     env = {**os.environ, "XLA_FLAGS": "--xla_cpu_multi_thread_eigen=false",
            "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "VECLIB_MAXIMUM_THREADS": "1",
            "MKL_NUM_THREADS": "1"}
+    if os.environ.get("STEP3_THREADS") == "multi":       # speed smoke only (scripts/farmshare/gpu_smoke.sh)
+        env = dict(os.environ)
     procs = []
     for s in args.seeds:
         log = open(os.path.join(run_root, f"seed{s}.log"), "a" if args.resume else "w")
