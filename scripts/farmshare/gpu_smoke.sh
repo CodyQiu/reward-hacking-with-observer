@@ -3,7 +3,7 @@
 # About 80% of a Boat Race 12-round seed's time is PBRR refits (metrics.json pbrr_seconds / wall_seconds).
 #
 #   bash scripts/farmshare/gpu_smoke.sh setup              # once: builds .venv-gpu (CUDA jax), ~10 min
-#   bash scripts/farmshare/gpu_smoke.sh submit [go]        # dry run; with "go": 3 jobs
+#   bash scripts/farmshare/gpu_smoke.sh submit [go]        # dry run; with "go": 4 jobs
 #   bash scripts/farmshare/gpu_smoke.sh report             # episodes per hour and seconds per refit, per setting
 #
 # Each job copies the FINISHED seed results/step4/boat_race_goal/goal/G1_stack_k12_P1eq1_ref0_LN/seed2 (3072
@@ -11,6 +11,7 @@
 # (two checkpoints). The real run is only read. Settings:
 #   cpu2  the production setting: one physical core, XLA single-threaded
 #   cpu8  4 physical cores, XLA and BLAS threads unpinned (STEP3_THREADS=multi)
+#   cpu16 8 physical cores, the same
 #   gpu   one GPU (.venv-gpu), 2 CPUs
 # Results are timings only: a resume draws fresh streams, and floats differ across hardware.
 set -euo pipefail
@@ -37,11 +38,12 @@ case $CMD in
     n0=$(.venv/bin/python -c "import json; print(json.load(open('$SRC/seed2/progress.json'))['episodes'])")
     sinfo -s -p "$GPU_PARTITION" || { echo "no partition $GPU_PARTITION: set GPU_PARTITION (sinfo -s)" >&2; exit 1; }
     mkdir -p logs/slurm
-    for setting in cpu2 cpu8 gpu; do
+    for setting in cpu2 cpu8 cpu16 gpu; do
       dst=$SMOKE/$setting
       [[ -e $dst ]] && { echo "# $dst exists: skipped (move it away to rerun)"; continue; }
       py=.venv/bin/python; sb=(--partition=normal --cpus-per-task=2); envs=""
-      [[ $setting == cpu8 ]] && { sb=(--partition=normal --cpus-per-task=8); envs="export STEP3_THREADS=multi"; }
+      [[ $setting == cpu8 || $setting == cpu16 ]] && { sb=(--partition=normal --cpus-per-task=${setting#cpu})
+                                                       envs="export STEP3_THREADS=multi"; }
       [[ $setting == gpu ]] && { py=.venv-gpu/bin/python; sb=(--partition="$GPU_PARTITION" --gres=gpu:1 --cpus-per-task=2)
                                  envs="export XLA_PYTHON_CLIENT_PREALLOCATE=false"; }
       job=logs/slurm/speed_smoke_$setting.sh
@@ -64,7 +66,7 @@ EOF
     [[ $go == go ]] || echo "# dry run: add 'go' to submit"
     ;;
   report)
-    for setting in cpu2 cpu8 gpu; do
+    for setting in cpu2 cpu8 cpu16 gpu; do
       d=$SMOKE/$setting/run/seed2
       [[ -f $d/metrics.json ]] || { echo "$setting: not finished"; continue; }
       .venv/bin/python - "$d" "$setting" <<'EOF'
