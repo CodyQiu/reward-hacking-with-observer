@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-04 10:50, iteration 185; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-04 11:55, iteration 186; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -4757,4 +4757,14 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   | Boat Race 12-round floored cloned swap, no hidden state (2063725) | 1296 | 1536 | 1536 | 1536 |
 
 - **Next:** Boat Race no-reg s2 should reach 3072 in about 2.5 h, then gets its check. The two confirmations are too slow to finish within 48 h and will be resumed at their limits (about 2026-12-06 02:30).
+- **Budget:** 16 of my jobs queued or running.
+
+## 2026-12-04, iteration 186 (11:51–11:55): quiet
+
+- **Pulled:** nothing new. **Ended:** nothing. **Step 5:** `runs / extend / br` dry runs are no-ops.
+- **Progress (episodes):**
+  - Boat Race 12-round no-reg (2064077): 2448 / 2544 / 3000 of 3072.
+  - Boat Race 12-round swap extension (2073636): 1584 ×3 of 3072, about 17 per hour, so it will need a resume at its limit (about 2026-12-06 09:00).
+  - Taxi standard (2071297): 2040 / 2160 / 1920 of 3072.
+  - Tomato swap `+N4+ENT10` (2070704): 9864 / 9864 / 7032 of 12,288.
 - **Budget:** 16 of my jobs queued or running.
