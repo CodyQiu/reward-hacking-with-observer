@@ -1,5 +1,7 @@
 # FarmShare loop prompt (from 2026-11-21; indiff_twin3 added 2026-11-23)
 
+> **Superseded (2026-12-04) by `docs/step4_goal_loop_prompt.md`**, the outcome-audit campaign's loop. Only `CAMPAIGN=goal` has run since 2026-11-27.
+
 This one `/loop` prompt runs every active Step 4 campaign in one FarmShare Claude session. It replaces the 2026-11-16 prompt (bonus, noreg_fail, comp), to which the indifference campaigns had been added by message. If the old loop is still running, stop it first; this prompt picks up where it left off (the last pushed iteration was indiff 104 / comp 128, 2026-11-18 15:02).
 
 What changed on 2026-11-21:
