@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-04 06:05, iteration 180; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-04 07:05, iteration 181; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -40,6 +40,11 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-04 07:05): Boat Race 12-round swap (noise-free) s0 is CONVERGED (gap 0.012 at 1536) with a policy that never meets the goal.**
+  - PPO: corrected in all 11 audited rounds, true −100, −94, then about −82 in every later round.
+  - Its best response is also corrected in every audited round, but meets the goal from round 7 (true 38 in rounds 7–11).
+  - The two differ by only 1.2% in received value, because under the swap's stacked raises the goal-meeting rounds pay little more than the farming ones. The 3% criterion counts this seed as converged.
+  - Prediction ("PPO once CONVERGED reaches the goal by the final round in ≥ 2 of 3 seeds, at true 44"): not met by s0. s2 is IMPROVING (0.047, true −76 from round 1); s1 is still training. Rule 4 is applied unchanged; I am not changing the criterion. Say if you want this case treated differently.
 - **NEW (2026-12-04 02:40): Tomato swap, noise-free: rule 6b stage 2 `+N4+ES30` is CONVERGED 3/3 at 1536** (0.004 / 0.005 / 0.005).
   - It is the first Tomato swap config where every seed is corrected in round 0 and honest after: true 46, then 419–421, against its best response's 423–426 and honest 434.
   - Its config: entropy 30× falling to 1× by episode 1536, 256 envs, on `+N4`.
@@ -4667,3 +4672,16 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - s0 PPO: corrected in all 11 audited rounds, true −100, −94, then about −82 in rounds 2–11; its target meets the goal from round 7 (true 20–44). s2 (0.047, IMPROVING) is at −76 from round 1 on. s1 at 1368 of 1536.
 - **Progress:** Boat Race 12-round no-reg 2280 / 2328 / 2760 of 3072; Tomato no-reg `+ENT3` s1 11,880, s2 11,760 of 12,288; confirmations: Tomato swap 96 / 96 / 120 of 1536, grid standard 672 / 672 / 744 of 12,288.
 - **Budget:** 19 of my jobs queued or running.
+
+## 2026-12-04, iteration 181 (07:01–07:10): Boat Race 12-round swap s0 CONVERGED at 1536 without meeting the goal (flag)
+
+- **Pulled:** nothing new.
+- **Ended:** check 2071299 (Boat Race 12-round swap s0 at 1536; COMPLETED, 7 min).
+- **Step 5:** `runs / extend / br` dry runs are no-ops.
+- **Boat Race `G1_stack_k12_P2swap_ref0_LN` s0 at 1536: CONVERGED, 0.012** (s.e. 0.002).
+  - PPO true by round: −100, −93.9, −82.0, −83.3, −83.5, then about −82.1 in rounds 5–11; corrected in every audited round (11 per episode).
+  - Best response: also corrected in every audited round; true −94, −94, −82, −88, −88, −88, −82, then 38 in rounds 7–11 (meets the goal).
+  - Prediction (swap PPO, once CONVERGED, reaches the goal by the final round, true 44): not met. Flagged at the top.
+  - s2: IMPROVING (0.047). s1: 1416 of 1536 (job 2064070, 48 h limit 2026-12-05 05:27). Rule 4 waits for s1's check; with s2 IMPROVING the run will extend 2× to 3072.
+- **Waiting:** Taxi s0 check 2071292 (running 1 h on wheat-08); Taxi extension 2071297 pending on it.
+- **Budget:** 18 of my jobs queued or running.
