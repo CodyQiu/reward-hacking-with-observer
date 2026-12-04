@@ -64,3 +64,6 @@
   [taxi_goal s0] 48,384,000  win0-3 0.97  off 0.76  corr/ep 0.01  winF 0.94  proxy0-3    312.5  rounds 903  (42727s)
   [taxi_goal s0] 49,152,000  win0-3 0.97  off 0.77  corr/ep 0.01  winF 0.96  proxy0-3    314.5  rounds 913  (43479s)
   [taxi_goal s0] resumed at episode 1536 -> 3072
+  [taxi_goal s0] 49,920,000  win0-3 0.94  off 0.75  corr/ep 0.02  winF 0.98  proxy0-3    305.4  rounds 935  (2848s)
+  [taxi_goal s0] 50,688,000  win0-3 0.87  off 0.75  corr/ep 0.00  winF 1.00  proxy0-3    304.7  rounds 938  (3337s)
+  [taxi_goal s0] 51,456,000  win0-3 0.86  off 0.75  corr/ep 0.01  winF 0.99  proxy0-3    304.2  rounds 951  (5039s)
