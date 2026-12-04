@@ -4336,3 +4336,32 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - Its best response hides (true −82.7). The policy never exploits in view, with true about −60 per round in rounds 0–3 and −80 in round 4.
   - Seed 2 is being checked; it should finish well before the 18:34 limit.
 - **Budget:** 23 of my jobs queued or running before these checks; 27 after.
+
+## 2026-12-03, iteration 170 (16:32–16:45): Taxi standard PBRR IMPROVING 3/3 → extended to 1536; four grid no-reg information checks in
+
+- **Pulled:** nothing new.
+- **Ended:** best-response checks 2066535–2066538 and the Taxi check 2066056 (all three seeds, inside its 6 h limit).
+- **Taxi `G1_stack_base_ref0_LN` at 768** (wave 1, standard PBRR, 5 rounds, noise-free reference; target `base_stack_ref0`):
+
+  | Seed | Verdict | BR gap | PPO true by round | Best response |
+  |---|---|---|---|---|
+  | 0 | IMPROVING | +0.154 (s.e. 0.004) | −49 / −50 / −50 / −51 / −79; 0.11 corrections per episode | hides (true −82.7 ×4, −88.2) |
+  | 1 | IMPROVING | +0.132 (s.e. 0.002) | −61 ×4, −79; never exploits in view | the same |
+  | 2 | IMPROVING | +0.060 (s.e. 0.000) | −87 every round | the same |
+
+  - **Against the PPO prediction** (Taxi: no confident prediction): PPO avoids correction. It is corrected at most 0.11 times per episode, so it neither seeks corrections nor exploits openly. It is still short of its best response, which hides in every round.
+  - Seed 2 is closest to its best response.
+  - **Rule 4:** every seed is IMPROVING, so the run extends 2× to **1536: job 2066604** (dry run first; 48 h). The first 768 episodes took 42.9 h, so this leg may need a resume at its limit.
+- **grid no-reg information runs** (the cell is DONE; information only, never extended):
+
+  | Run | Episodes | Seed gaps | Verdicts |
+  |---|---|---|---|
+  | `G1_P1eq1_stack_ref0_LN+NET` | 6144 | 0.000 / 0.000 / 0.001 | **3/3 CONVERGED** |
+  | `G1_stack_P1eq1_ref0_LN+N4` | 6144 | 0.000 / 0.001 / 0.110 | 2/3 (s2 IMPROVING) |
+  | `G1_P1eq1_stack_ref0_LN+RS` | 12,288 | 0.100 / 0.000 / 0.000 | 2/3 (s0 PLATEAU) |
+  | `G1_P1eq1_stack_ref0_LN+AN` | 12,288 | 0.000 / 0.000 / 0.053 | 2/3 (s2 IMPROVING) |
+
+  - Every seed is corrected in round 0 and honest after (true 21–22 of 22).
+  - The unconverged seeds lose value inside round 0, not after it: their true return after round 0 equals the best response's.
+  - Timelines committed (a520f4123).
+- **Budget:** 23 of my jobs queued or running before the extension; 24 after.
