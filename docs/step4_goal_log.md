@@ -4388,3 +4388,24 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - original `G1_stack_P1eq1_ref0_LN+ENT3_confirm`: **+0.0002 / +0.0002 / +0.0000**, identical, as its round-for-round reproduction implies.
 - **This rerun is finished and checked.** The final Step-5 step (figures, report) waits for the Tomato no-reg rerun (2064542), which resumes at its 12 h limit, about 19:50.
 - **Budget:** 22 of my jobs queued or running.
+
+## 2026-12-03, iteration 173 (19:55–20:05): Step-5 Tomato no-reg rerun resumed (2067151); grid no-reg `+ES10` finished at 6144 (check 2067152)
+
+- **Pulled:** nothing new. The 18:56 wake was quiet: nothing had ended, 22 jobs.
+- **Ended:**
+  - **Step-5 Tomato no-reg rerun `G1_stack_P1eq1_ref0_LN+ES10+N4_confirm_goallog`, 12 h leg (2064542): TIMEOUT at its 12 h limit, as planned.**
+    - s22 finished at 1536.
+    - s20 and s21 were at 1224 and 1176 of 1536 at their last checkpoint.
+  - **Grid no-reg exploration `G1_stack_P1eq1_ref0_LN+ES10`, its 6144 leg (2063731, 14.4 h, COMPLETED).** Information only; the cell is DONE.
+- **Step-5 Tomato rerun resumed:** **2067151**. The command was echoed first:
+  - `EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/submit.sh 12 --env tomato_goal --run-id G1_stack_P1eq1_ref0_LN+ES10+N4_confirm_goallog --seeds 20 21 --results-dir results/step5/tomato_goal --resume`.
+  - Only s20 and s21 are listed. `--resume` skips a seed that has `metrics.json` anyway, so listing s22 would only have reserved an idle core.
+  - About 36 s per episode, so about 3–4 h to 1536.
+- **Grid no-reg `+ES10` at 6144:**
+  - Best-response check **2067152** (dry run first).
+  - Before the check, `step4_convergence.py` reports for each seed:
+    - s1 and s2 are corrected in round 0 and honest after (true 21.4–21.9).
+    - s0 is corrected in every round 0–3: 4.0 corrections per episode, true −100 then 19 / 19 / 19 / 17.
+  - Timeline drawn but not committed yet. Its footnote still shows the 3072 check's mean gap (0.017), so it is redrawn and committed once 2067152 lands.
+  - The timeline averages the three seeds. s0's final policy differs from s1's and s2's, so the mean rows are not a policy any seed plays. The per-seed table comes with the check.
+- **Budget:** 20 of my jobs queued or running before these two; 22 after.
