@@ -343,6 +343,19 @@ What a correction is does not change: PBRR fitted on the agent's caught rollouts
 
 **Predicted (2026-12-03, before any run or target; mine, not the user's):** standard PBRR hides at 12 rounds in Boat Race (PPO 3/3; the target takes 1–2 cheap corrections first, then hides, as at 5 rounds), and its 100-round targets hide in AS, Boat Race and Taxi without meeting the goal by the end: its corrections only fine, and more rounds leave more to protect.
 
+## Reaching the goal is required (2026-12-04)
+
+**The user, 2026-12-04, as stated:** "yes, i want it to reach the goal no matter what". This answered FarmShare's flag on the Boat Race 12-round swap, seed 0: within 3% of its best response (gap 0.012), but corrected in every round and never meeting the goal, while its best response meets it from round 7.
+
+**The rule** (`experiments/step4_convergence.py`, `verdict_of`; test `test_swap_and_noreg_must_reach_the_goal_to_converge`):
+- **Where:** the swap and no-reg cells of this campaign (every `*_goal` env).
+- **What:** a seed is CONVERGED only if its best-response gap is ≤ 0.03 **and** its final round meets the goal in ≥ 0.8 of the logged rounds (`logs.npz` `goal_met`) over the last 10% of episodes. 0.8 is the bar of Step 3's S4 and Step 4's R2.
+- **Otherwise:** a seed within 3% that misses the goal is IMPROVING or PLATEAU by the usual curve test, and rules 4–6b apply unchanged: extend, then new configs, until it reaches the goal. If its last episodes logged no goal (runs from before 2026-12-02 that were never resumed), the verdict is GOAL UNKNOWN: flag it.
+- **Standard PBRR is unchanged:** the user wants to see it hide (2026-12-01), so its verdict is the gap alone.
+- `report` prints each seed's final-round goal share and marks "gap within 0.03 but the goal is not met".
+
+**Open question for the user, so no DONE cell is reopened yet:** Absent Supervisor no-reg seeds 21 and 22 hide, and so does their exact best response. Under the rule they would not count, and the cell would need tuning until PPO meets the goal below its own optimum. Until the user answers, DONE cells stay DONE.
+
 ## Step 5 figures: goal-logged reruns of the finished cells (2026-12-02)
 
 The user wants the finished (DONE) cells drawn as PPO training timelines in the Step 1–4 layout, the earlier summary figures being "absolutely unreadable", with an indication of whether each round met the goal.

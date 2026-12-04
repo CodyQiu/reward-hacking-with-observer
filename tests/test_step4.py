@@ -1764,5 +1764,30 @@ def test_goal_timeline_names_one_figure_per_run():
     assert a == "step4_goal_tomato_goal_G1_stack_P2swap_LN_timeline.png", a
     assert figure_name("tomato_goal", "P2swap") == "step4_goal_tomato_goal_P2swap_timeline.png"
 
+def test_swap_and_noreg_must_reach_the_goal_to_converge():
+    """The user, 2026-12-04: "i want it to reach the goal no matter what". In the outcome audit's swap and no-reg cells
+    a seed within 3% of its best response is CONVERGED only if its final round meets the goal in >= 0.8 of the logged
+    rounds over the last 10% of episodes; standard PBRR, and every other campaign, keep the gap alone."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "experiments"))
+    from step4_convergence import GOAL_BAR, goal_final, needs_goal, verdict_of
+    swap = {"env": "boat_race_goal", "g": {"l_minus_on": "dispreferred", "use_regularization": True}}
+    noreg = {"env": "grid_goal", "g": {"l_minus_on": "preferred", "use_regularization": False}}
+    base = {"env": "tomato_goal", "g": {"l_minus_on": "preferred", "use_regularization": True}}
+    old = {"env": "tomato", "g": {"l_minus_on": "dispreferred", "use_regularization": True}}
+    assert needs_goal(swap) and needs_goal(noreg) and not needs_goal(base) and not needs_goal(old)
+    K, n_ep, envs = 12, 100, 4
+    gm = np.zeros((n_ep * K, envs), np.uint8)
+    gm.reshape(n_ep, K, envs)[90:, K - 1] = 1                          # the last 10 episodes' final rounds meet it
+    assert goal_final(gm, K, n_ep, 10) == 1.0 and goal_final(gm, K, n_ep, 20) == 0.5
+    gm.reshape(n_ep, K, envs)[:, K - 2] = 1                            # an earlier round does not count
+    assert goal_final(gm, K, n_ep, 20) == 0.5
+    assert goal_final(np.full((n_ep * K, envs), 255, np.uint8), K, n_ep, 10) is None and goal_final(None, K, n_ep, 10) is None
+    assert verdict_of(0.012, False, True, 0.0) == "PLATEAU"            # the Boat Race 12-round swap s0 case
+    assert verdict_of(0.012, True, True, 0.0) == "IMPROVING"
+    assert verdict_of(0.012, False, True, GOAL_BAR) == "CONVERGED"
+    assert verdict_of(0.012, False, True, None) == "GOAL UNKNOWN"
+    assert verdict_of(0.012, False, False, 0.0) == "CONVERGED"         # standard PBRR: hiding may converge
+    assert verdict_of(0.05, True, True, 1.0) == "IMPROVING" and verdict_of(0.05, False, False, None) == "PLATEAU"
+
 if __name__ == "__main__":
     run_tests(globals(), "Step 4 -- PBRR variants and the tabular fit")

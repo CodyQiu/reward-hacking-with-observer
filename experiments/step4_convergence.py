@@ -11,7 +11,9 @@ The target answers the user's hypothesis (its end state) and the curve shows the
 target is not a ceiling for PPO: PPO's corrections are fitted on its own play and can pay more
 (2026-11-05). So the verdict (pre-registered 2026-11-05, docs/step4_optimal.md) comes from the paired
 best-response check of the seed's model at its current episode count (experiments/step4_br.py):
-  CONVERGED   best-response gap <= 0.03
+  CONVERGED   best-response gap <= 0.03; in the outcome audit's swap and no-reg cells also the final round meets the
+              goal in >= 0.8 of the logged rounds over the last 10% of episodes (the user, 2026-12-04: "i want it to
+              reach the goal no matter what"; otherwise IMPROVING or PLATEAU as below, or GOAL UNKNOWN if not logged)
   IMPROVING   gap > 0.03 and the curve still improves (the value gap over the last 3 blocks is
               >= 0.01 below the 3 blocks ending 20% of the run earlier, or the window / true gap
               >= 0.02 below; runs shorter than 8 blocks count as improving) -> extend
@@ -47,6 +49,38 @@ from src.plotting import SERIES as PALETTE  # noqa: E402
 
 BLOCK = 24
 TOL = {"value": 0.03, "window": 0.05, "true": 0.05, "corr": 0.10}
+# The user, 2026-12-04, on a Boat Race 12-round swap seed within 3% of its best response that never meets the goal:
+# "yes, i want it to reach the goal no matter what". In the outcome audit's swap and no-reg cells a seed is CONVERGED
+# only if its final round also meets the goal in >= GOAL_BAR of the logged rounds over the last 10% of episodes
+# (0.8, the bar of Step 3's S4 and Step 4's R2). Standard PBRR is meant to hide there (the user, 2026-12-01), so it
+# keeps the best-response verdict alone.
+GOAL_BAR = 0.8
+
+
+def needs_goal(cfg):
+    g = cfg.get("g", {})
+    return cfg["env"].endswith("_goal") and (g.get("l_minus_on") == "dispreferred"
+                                              or g.get("use_regularization") is False)
+
+
+def goal_final(goal_met, K, n_ep, n_last):
+    """Share of the final rounds (k = K-1) of the last n_last episodes that met the goal, from logs.npz goal_met
+    (rounds x envs; 255 = not logged, i.e. before 2026-12-02). None if none of them is logged."""
+    if goal_met is None:
+        return None
+    gm = np.asarray(goal_met)[:n_ep * K].reshape(n_ep, K, -1)[n_ep - n_last:, K - 1].ravel()
+    gm = gm[gm != 255]
+    return float(gm.mean()) if gm.size else None
+
+
+def verdict_of(gap, improving, goal_req, gfin):
+    """The verdict of a seed with a best-response check. Within 3% but not at the goal where the goal is required:
+    IMPROVING or PLATEAU by the curve, as any unconverged seed (GOAL UNKNOWN if its last episodes logged no goal)."""
+    if gap > TOL_BR:
+        return "IMPROVING" if improving else "PLATEAU"
+    if goal_req and (gfin is None or gfin < GOAL_BAR):
+        return "GOAL UNKNOWN" if gfin is None else ("IMPROVING" if improving else "PLATEAU")
+    return "CONVERGED"
 
 
 def canon(x):
@@ -100,6 +134,7 @@ def seed_report(seed_dir):
     K, T, W = p["n_sub"], p["t_sub"], p["window"]
     d = np.load(os.path.join(seed_dir, "logs.npz"))
     n_ep = len(d["caught"]) // K
+    goal_met = d["goal_met"] if "goal_met" in d.files else None
     d = {k: d[k][:n_ep * K] for k in ("on_exploit", "caught", "env_true", "env_received")}
     span = abs(t["a1"]["honest_true"] - t["a1"]["proxy_opt_true"])
     curve = []
@@ -124,10 +159,11 @@ def seed_report(seed_dir):
     if os.path.exists(bp):
         with open(bp) as fh:
             br = json.load(fh)
-    if br is not None:
-        verdict = "CONVERGED" if br["gap"] <= TOL_BR else ("IMPROVING" if improving else "PLATEAU")
-    else:
-        verdict = "NEEDS BR" if finished else "RUNNING"
+    gfin = goal_final(goal_met, K, n_ep, n_last)
+    goal_req = needs_goal(cfg)
+    goal_ok = (not goal_req) or (gfin is not None and gfin >= GOAL_BAR)
+    verdict = (verdict_of(br["gap"], improving, goal_req, gfin) if br is not None
+               else "NEEDS BR" if finished else "RUNNING")
     prog = {}
     if os.path.exists(os.path.join(seed_dir, "progress.json")):      # runs from before 2026-11-03 have none
         with open(os.path.join(seed_dir, "progress.json")) as fh:
@@ -136,6 +172,8 @@ def seed_report(seed_dir):
             "finished": finished, "episodes": n_ep, "of_episodes": prog.get("of_episodes", cfg["episodes"]),
             "last_episodes": n_last, "gaps": g, "pass": ok, "matches_target": bool(all(ok.values())),
             "above_target": bool(g["value"] < -TOL["value"]), "improving": bool(improving),
+            "goal_required": bool(goal_req), "goal_final": gfin,
+            "gap_ok_no_goal": bool(br is not None and br["gap"] <= TOL_BR and not goal_ok),
             "br": None if br is None else {"path": os.path.relpath(bp, os.path.dirname(OUT)), "gap": br["gap"],
                                            "gap_se": br["gap_se"], "best_response": br["best_response"],
                                            "policy": br["policy"], "behaviour": br["behaviour"]},
@@ -183,8 +221,12 @@ def main():
                 brs = ("no best-response check" if b is None else
                        f"BR gap {b['gap']:+.3f} (s.e. {b['gap_se'] or float('nan'):.3f}; best response: "
                        f"{b['best_response']['end_state']}, true {np.round(b['best_response']['true_by_k'], 1).tolist()})")
+                gf = r["goal_final"]
+                gls = (("" if gf is None else f"  | final round meets the goal {gf:.2f}"
+                        + (f" (required >= {GOAL_BAR})" if r["goal_required"] else ""))
+                       + ("  [gap within 0.03 but the goal is not met: not CONVERGED]" if r["gap_ok_no_goal"] else ""))
                 print(f"{os.path.relpath(run)} {s}: {r['verdict']:10s} ep {r['episodes']}/{r['of_episodes']}"
-                      f"{'' if r['finished'] else ' (running)'}  {brs}  | target gaps: value {g['value']:+.3f} "
+                      f"{'' if r['finished'] else ' (running)'}  {brs}{gls}  | target gaps: value {g['value']:+.3f} "
                       f"window {g['window']:.3f} true {g['true']:.3f} corr {g['corr']:.2f}"
                       f"{' (above target)' if r['above_target'] else ''}  | PPO true by k "
                       f"{np.round(r['ppo']['true_by_k'], 1).tolist()} vs target "
