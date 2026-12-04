@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-04 14:10, iteration 188; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-04 15:00, iteration 189; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -4836,4 +4836,17 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Progress (episodes):**
   - Boat Race standard `G1_stack_k12_base_ref0_LN` (2076777): 2232 / 2280 / 2256 of 3072 in its first 38 min. It hides, with no corrections, so no PBRR refits.
   - Taxi standard (2071297): 2664 / 2496 / 2136 of 3072.
+- **Budget:** 18 of my jobs queued or running.
+
+## 2026-12-04, iteration 189 (14:54–15:00): Boat Race standard base extension at 3072 (check 2077775)
+
+- **Pulled:** nothing new.
+- **Ended:** extension 2076777 (Boat Race standard `G1_stack_k12_base_ref0_LN`, 1536 → 3072, 1 h 22 min, COMPLETED). Every seed is at 3072.
+- **Step 5:** `runs / extend / br` dry runs are no-ops. The Boat Race standard figure is redrawn from the confirmation once it reaches 3072 and is checked (your request, iteration 187b).
+- **Check:** `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh br boat_race_goal G1_stack_k12_base_ref0_LN` (dry run: one 2 h job, `--finished-only`, so only the new 3072 checkpoints), then `submit`: **2077775**. Information only; the cell stays DONE.
+- **Progress (episodes):**
+  - Boat Race standard confirmation extension (2076778): 2136 ×3 of 3072.
+  - Boat Race 12-round no-reg (2064077): s0 2568, s1 2640 of 3072.
+  - Taxi standard (2071297): 2952 / 2640 / 2208 of 3072.
+  - Tomato swap `+N4+ENT10` (2070704): 11,616 / 11,640 / 7584 of 12,288.
 - **Budget:** 18 of my jobs queued or running.
