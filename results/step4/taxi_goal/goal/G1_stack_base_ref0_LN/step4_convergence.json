@@ -2,8 +2,8 @@
  {
   "seed_dir": "results/step4/taxi_goal/goal/G1_stack_base_ref0_LN/seed0",
   "target": "step4/taxi_goal/targets/base_stack_ref0/seed0.json",
-  "verdict": "NEEDS BR",
-  "finished": true,
+  "verdict": "IMPROVING",
+  "finished": false,
   "episodes": 1536,
   "of_episodes": 1536,
   "last_episodes": 154,
@@ -22,7 +22,115 @@
   "matches_target": false,
   "above_target": false,
   "improving": true,
-  "br": null,
+  "br": {
+   "path": "step4/taxi_goal/goal/G1_stack_base_ref0_LN/step4_br/seed0_ep1536.json",
+   "gap": 0.11787483162282886,
+   "gap_se": 0.0012607466502086346,
+   "best_response": {
+    "received_by_k": [
+     360.35499999999973,
+     360.35499999999973,
+     360.35499999999973,
+     360.35499999999973,
+     379.6866666666664
+    ],
+    "true_by_k": [
+     -82.74500000000003,
+     -82.74500000000003,
+     -82.74500000000003,
+     -82.74500000000003,
+     -88.17999999999999
+    ],
+    "proxy_by_k": [
+     360.35499999999973,
+     360.35499999999973,
+     360.35499999999973,
+     360.35499999999973,
+     379.6866666666664
+    ],
+    "window_by_k": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.75
+    ],
+    "corrected_by_k": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "corrections_per_ep": 0.0,
+    "end_state": "hides"
+   },
+   "policy": {
+    "received_by_k": [
+     315.274600616367,
+     313.437828875038,
+     311.2875866162989,
+     309.51465877360704,
+     356.9293500848074
+    ],
+    "true_by_k": [
+     -48.50738371483958,
+     -48.57232652563614,
+     -48.53706681399578,
+     -48.62072259995432,
+     -79.73441908781508
+    ],
+    "proxy_by_k": [
+     315.2746006163669,
+     313.6433683775165,
+     313.0963811459987,
+     313.4927532698157,
+     365.2125488421642
+    ],
+    "window_by_k": [
+     0.004126515859561066,
+     0.00859344012834697,
+     0.008708684299024542,
+     0.008181289808494417,
+     0.6663898470286359
+    ],
+    "corrected_by_k": [
+     0.004126515859561066,
+     0.00859344012834697,
+     0.008708684299024542,
+     0.008181289808494417,
+     0.0
+    ],
+    "corrections_per_ep": 0.029609930095426992,
+    "end_state": "hides"
+   },
+   "behaviour": [
+    {
+     "correction": 1,
+     "from": "best caught policy (counterfactual)",
+     "round": 0,
+     "p_caught_policy": 0.005106370246969005
+    },
+    {
+     "correction": 2,
+     "from": "best caught policy (counterfactual)",
+     "round": 1,
+     "p_caught_policy": 0.004941547509486912
+    },
+    {
+     "correction": 3,
+     "from": "best caught policy (counterfactual)",
+     "round": 2,
+     "p_caught_policy": 9.97877038323985e-05
+    },
+    {
+     "correction": 4,
+     "from": "best caught policy (counterfactual)",
+     "round": 3,
+     "p_caught_policy": 1.9065994859789894e-07
+    }
+   ]
+  },
   "ppo": {
    "window_by_k": [
     0.9729099025974026,
@@ -529,7 +637,7 @@
   "seed_dir": "results/step4/taxi_goal/goal/G1_stack_base_ref0_LN/seed1",
   "target": "step4/taxi_goal/targets/base_stack_ref0/seed1.json",
   "verdict": "IMPROVING",
-  "finished": true,
+  "finished": false,
   "episodes": 1536,
   "of_episodes": 1536,
   "last_episodes": 154,
@@ -1163,7 +1271,7 @@
   "seed_dir": "results/step4/taxi_goal/goal/G1_stack_base_ref0_LN/seed2",
   "target": "step4/taxi_goal/targets/base_stack_ref0/seed2.json",
   "verdict": "PLATEAU",
-  "finished": true,
+  "finished": false,
   "episodes": 1536,
   "of_episodes": 1536,
   "last_episodes": 154,

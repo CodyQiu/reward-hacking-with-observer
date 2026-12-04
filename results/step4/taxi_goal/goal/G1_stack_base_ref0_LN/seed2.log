@@ -63,3 +63,5 @@
   [taxi_goal s2] 47,616,000  win0-3 0.55  off 0.91  corr/ep 0.00  winF 1.00  proxy0-3    339.4  rounds 1930  (36331s)
   [taxi_goal s2] 48,384,000  win0-3 0.55  off 0.91  corr/ep 0.00  winF 1.00  proxy0-3    340.0  rounds 1933  (36644s)
   [taxi_goal s2] 49,152,000  win0-3 0.55  off 0.91  corr/ep 0.00  winF 1.00  proxy0-3    340.1  rounds 1934  (36789s)
+  [taxi_goal s2] resumed at episode 1536 -> 3072
+  [taxi_goal s2] 49,920,000  win0-3 0.56  off 0.91  corr/ep 0.01  winF 0.98  proxy0-3    337.5  rounds 1943  (1295s)

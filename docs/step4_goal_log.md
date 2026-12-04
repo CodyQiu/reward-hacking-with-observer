@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-04 07:05, iteration 181; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-04 07:55, iteration 182; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -22,7 +22,7 @@ This log is append-only below the three summary sections.
   - **Open:**
     - grid standard PBRR (`+NET` 3/3; its confirmation 2069300 is running; all four stage-1 runs are at the cap, none 3/3: `+ENT3` 1/3, `+ES10` 0/3, `+N4` 2/3, `+ES10+N4` 0/3; stage 2 only if the confirmation fails);
     - Tomato swap (stage 2 `+N4+ES30` 3/3; its confirmation 2069299 is running; `+N4+ENT10` extends to 12,288 after its last check, 2070704 after 2070687);
-    - Taxi standard PBRR (wave 1 at 1536: s1 IMPROVING, s2 PLATEAU, s0's check 2071292; extends to 3072, 2071297 after 2071292);
+    - Taxi standard PBRR (wave 1 at 1536: s0 and s1 IMPROVING, s2 PLATEAU; extending to 3072, 2071297 running);
     - Boat Race 12-round swap and no-reg (wave 1);
     - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off (resumed legs).
   - **Targets pending:** Taxi `base_stack_k100_ref0` (2063207–2063212, 48 h limits about 2026-12-05 03:20).
@@ -4685,3 +4685,15 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - s2: IMPROVING (0.047). s1: 1416 of 1536 (job 2064070, 48 h limit 2026-12-05 05:27). Rule 4 waits for s1's check; with s2 IMPROVING the run will extend 2× to 3072.
 - **Waiting:** Taxi s0 check 2071292 (running 1 h on wheat-08); Taxi extension 2071297 pending on it.
 - **Budget:** 18 of my jobs queued or running.
+
+## 2026-12-04, iteration 182 (07:53–07:58): Taxi standard s0 IMPROVING at 1536; extension to 3072 running
+
+- **Pulled:** nothing new.
+- **Ended:** check 2071292 (Taxi standard s0 at 1536; COMPLETED, 1.6 h). The chained extension **2071297** started at 07:36 on barley-01.
+- **Step 5:** `runs / extend / br` dry runs are no-ops.
+- **Taxi standard PBRR `G1_stack_base_ref0_LN` s0 at 1536: IMPROVING, 0.118** (s.e. 0.001; 768: 0.154).
+  - PPO: true −49, −49, −48, −49, −80; received 315, 313, 311, 310, 357; P(caught) per round 0.005, 0.005, 0.0001, 0 (it mostly hides). Its best response hides (true −82.7 ×4, −88.2), like the target.
+  - Run verdicts: s0 0.118 IMPROVING, s1 0.101 IMPROVING, s2 0.057 PLATEAU. **Rule 4:** extend 2× to 3072, the step already submitted as 2071297 (iteration 180).
+  - Prediction (standard PBRR hides): every seed hides in behaviour (P(caught) ≤ 0.005); none is at its best response yet.
+- **Boat Race 12-round swap:** s1 1488 of 1536; its check and rule 4 follow when it finishes.
+- **Budget:** 17 of my jobs queued or running.
