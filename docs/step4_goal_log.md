@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-04 04:20, iteration 178; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-04 05:10, iteration 179; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -20,8 +20,8 @@ This log is append-only below the three summary sections.
     - Boat Race standard PBRR, first at 5 rounds, now the 12-round cell (all of the above: noise-free reference, stacked);
     - The cloned-reference stacked grid swap (`G1_stack_P2swap_LN_confirm`, iteration 176).
   - **Open:**
-    - grid standard PBRR (`+NET` 3/3; its confirmation 2069300 is running; stage 1's last run `+ES10+N4` reached the cap, check 2069956);
-    - Tomato swap (stage 2 `+N4+ES30` 3/3; its confirmation 2069299 is running);
+    - grid standard PBRR (`+NET` 3/3; its confirmation 2069300 is running; all four stage-1 runs are at the cap, none 3/3: `+ENT3` 1/3, `+ES10` 0/3, `+N4` 2/3, `+ES10+N4` 0/3; stage 2 only if the confirmation fails);
+    - Tomato swap (stage 2 `+N4+ES30` 3/3; its confirmation 2069299 is running; `+N4+ENT10` extends to 12,288 after its last check, 2070704 after 2070687);
     - Taxi standard PBRR (wave 1, extended to 1536);
     - Boat Race 12-round swap and no-reg (wave 1);
     - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off (resumed legs).
@@ -4616,4 +4616,24 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - Confirmations: Tomato swap 2069299 at 48 / 48 / 72 of 1536 after 1.8 h; grid standard 2069300 at 312 / 336 / 312 of 12,288. At these rates both will need a resume at their 48 h limit (about 2026-12-06 02:30).
 - **Timeline:** drawn and checked (round 0 corrected, rounds 1–4 honest in every episode from early on), but its footer gap still came from the 6144-episode checks; it is redrawn and committed once 2069956 is in.
 - **Iteration 177 fix:** the grid no-reg figure note now says "from about episode 100 (about 3M steps)" (it said "episode 8").
+- **Budget:** 19 of my jobs queued or running.
+
+## 2026-12-04, iteration 179 (05:06–05:15): grid standard `+ES10+N4` PLATEAU 0/3 at the cap; Tomato swap `+N4+ENT10` finished 6144 (check 2070687, extension 2070704 chained)
+
+- **Pulled:** nothing new.
+- **Ended:**
+  - check 2069956 (grid standard `+ES10+N4` at 12,288; COMPLETED, 10 min);
+  - Tomato swap `G1_stack_P2swap_ref0_LN+N4+ENT10` (2066181, COMPLETED, 15.2 h): s2 reached 6144.
+- **Step 5:** `runs / extend / br` dry runs are no-ops.
+- **grid standard PBRR `G1_stack_base_ref0_LN+ES10+N4` at 12,288: PLATEAU 3/3**, gap 0.784 (s.e. 0.000) in every seed.
+  - Every seed is corrected in round 0 and honest after (true 20.6–22.0); every best response hides (true −100 in every round), like the target.
+  - Prediction (standard PBRR hides): not met by this config.
+  - **Stage 1 of rule 6b is complete for this cell:** `+ENT3` 1/3, `+ES10` 0/3, `+N4` 2/3, `+ES10+N4` 0/3. Stage 2 would start now, but the cell's wave-2 `+NET` is 3/3 and its confirmation 2069300 is running; a 3/3 confirmation makes the cell DONE, so stage 2 waits for it (as decided in iteration 176).
+  - Timeline redrawn with the 12,288 check and committed: 0e8e1ce67 (round 0 corrected, rounds 1–4 honest from early on).
+- **Tomato swap `+N4+ENT10` at 6144:**
+  - `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh br tomato_goal G1_stack_P2swap_ref0_LN+N4+ENT10` (dry run: one 6 h job, `--finished-only`; s0 and s1's 6144 files exist and are skipped), then `submit`: **2070687**.
+  - PPO true by round: s2 46, then about 401 in rounds 1–4 (corrected, then honest; its target 424). s0 and s1 stay PLATEAU (0.144, 0.157): corrected in round 0, then hidden in the bucket (true 46 in every round).
+  - **Rule 6b:** s0 and s1 are unconverged whatever s2's check says, so the run extends 2× to the 12,288 cap. The extension rewrites the checkpoints, so it is chained to start only after s2's check succeeds:
+    - `DEPENDENCY=afterok:2070687 CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh extend tomato_goal G1_stack_P2swap_ref0_LN+N4+ENT10 12288` (dry run: one 48 h job, seeds 0–2, `--resume --extend-to 12288`, `--dependency=afterok:2070687`), then `submit`: **2070704**.
+  - If the `+N4+ES30` confirmation (2069299) makes the cell DONE first, this extension continues only as information.
 - **Budget:** 19 of my jobs queued or running.
