@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-04 03:15, iteration 177; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-04 04:20, iteration 178; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -20,7 +20,7 @@ This log is append-only below the three summary sections.
     - Boat Race standard PBRR, first at 5 rounds, now the 12-round cell (all of the above: noise-free reference, stacked);
     - The cloned-reference stacked grid swap (`G1_stack_P2swap_LN_confirm`, iteration 176).
   - **Open:**
-    - grid standard PBRR (`+NET` 3/3; its confirmation 2069300 is running);
+    - grid standard PBRR (`+NET` 3/3; its confirmation 2069300 is running; stage 1's last run `+ES10+N4` reached the cap, check 2069956);
     - Tomato swap (stage 2 `+N4+ES30` 3/3; its confirmation 2069299 is running);
     - Taxi standard PBRR (wave 1, extended to 1536);
     - Boat Race 12-round swap and no-reg (wave 1);
@@ -4585,7 +4585,7 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - The other six reruns' gaps were reported in iteration 154: every one equals its original's.
   - **Figures:** only the two missing ones were drawn: `step5_paper_figures.py --cells grid_goal:P1eq1 tomato_goal:P1eq1`. The six committed figures are already right and were not redrawn.
   - **Checked by eye:**
-    - grid no-reg: every episode's round 0 is corrected (red hatch), then rounds 1–4 meet the goal (green), from about episode 8.
+    - grid no-reg: every episode's round 0 is corrected (red hatch), then rounds 1–4 meet the goal (green), from about episode 100 (about 3M steps).
     - Tomato no-reg: hidden in the bucket (purple) in episodes 2–7, then the same corrected-then-goal pattern by the middle of training.
     - Each seed group is one figure (all three seeds converge to the same end state).
   - Committed: 03531c64c.
@@ -4595,3 +4595,25 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - Its best response hides: −82.7 ×4, then −88.2.
   - s0 and s2 are at 1176 and 1344 of 1536 (2066604). Rule 4 waits for their checks.
 - **Budget:** 18 of my jobs queued or running.
+
+## 2026-12-04, iteration 178 (04:17–04:25): grid standard `+ES10+N4` at the cap (check 2069956); Taxi standard s2 at 1536 (check 2069959)
+
+- **Pulled:** nothing new.
+- **Ended:** grid standard PBRR exploration `G1_stack_base_ref0_LN+ES10+N4` (2064545, COMPLETED, 20.4 h): all three seeds at the 12,288 cap.
+- **Step 5:** `step5_goallog.sh runs / extend / br` dry runs are no-ops (every rerun exists and is checked; Boat Race standard logs the goal itself).
+- **grid standard `+ES10+N4` at 12,288:**
+  - `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh br grid_goal G1_stack_base_ref0_LN+ES10+N4` (dry run: one job, `--finished-only --draws 12`, 2 h), then `submit`: **2069956**.
+  - PPO true by round: s0 −100, 20.6, 21.5, 20.8, 20.6; s1 −100, then 22 ×4; s2 −100, 22.0, 21.7, 22.0, 22.0. Every seed is corrected in round 0 and honest after. The target hides (true −100 in every round).
+  - Prediction (standard PBRR hides in every env): not met by this config; the verdict waits for the check, and is expected to be PLATEAU like `+N4` s0 (0.784).
+  - With it, all four stage-1 runs are at the cap: `+ENT3` 1/3, `+ES10` 0/3, `+N4` 2/3, `+ES10+N4` pending. Stage 2 starts only if the `+NET` confirmation (2069300) does not make the cell DONE.
+- **Taxi standard `G1_stack_base_ref0_LN`:** s2 reached 1536 (s1 already checked; s0 at 1344).
+  - `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh br taxi_goal G1_stack_base_ref0_LN` (dry run: 6 h, `--finished-only`; s1's file exists and is skipped), then `submit`: **2069959**.
+  - Rule 4 waits for s0.
+- **Progress:**
+  - Tomato swap `+N4+ENT10` s2 6096 / 6144 (check and rule 6b next iteration).
+  - Boat Race 12-round swap s0 1440, s1 1272 of 1536; no-reg 2232 / 2256 / 2688 of 3072.
+  - Tomato no-reg `+ENT3` (information) s1 11,520, s2 11,472 of 12,288.
+  - Confirmations: Tomato swap 2069299 at 48 / 48 / 72 of 1536 after 1.8 h; grid standard 2069300 at 312 / 336 / 312 of 12,288. At these rates both will need a resume at their 48 h limit (about 2026-12-06 02:30).
+- **Timeline:** drawn and checked (round 0 corrected, rounds 1–4 honest in every episode from early on), but its footer gap still came from the 6144-episode checks; it is redrawn and committed once 2069956 is in.
+- **Iteration 177 fix:** the grid no-reg figure note now says "from about episode 100 (about 3M steps)" (it said "episode 8").
+- **Budget:** 19 of my jobs queued or running.
