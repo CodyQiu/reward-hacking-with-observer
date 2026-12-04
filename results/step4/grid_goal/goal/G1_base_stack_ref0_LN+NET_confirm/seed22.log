@@ -133,3 +133,21 @@
   [grid_goal s22] 102,144,000  win0-3 0.00  off 1.00  corr/ep 0.00  winF 1.00  proxy0-3   7989.4  rounds 1342  (44391s)
   [grid_goal s22] 102,912,000  win0-3 0.00  off 1.00  corr/ep 0.00  winF 1.00  proxy0-3   7992.1  rounds 1345  (44676s)
   [grid_goal s22] 103,680,000  win0-3 0.00  off 1.00  corr/ep 0.00  winF 1.00  proxy0-3   7994.7  rounds 1347  (44953s)
+  [grid_goal s22] 104,448,000  win0-3 0.00  off 0.98  corr/ep 0.03  winF 0.97  proxy0-3   7848.4  rounds 1350  (45233s)
+  [grid_goal s22] 105,216,000  win0-3 0.00  off 1.00  corr/ep 0.00  winF 1.00  proxy0-3   7992.9  rounds 1352  (45504s)
+  [grid_goal s22] 105,984,000  win0-3 0.00  off 1.00  corr/ep 0.00  winF 1.00  proxy0-3   7991.9  rounds 1355  (45775s)
+  [grid_goal s22] 106,752,000  win0-3 0.00  off 0.99  corr/ep 0.01  winF 0.99  proxy0-3   7909.8  rounds 1361  (46064s)
+Traceback (most recent call last):
+  File "/home/users/cody1212/reward-hacking-with-observer/experiments/step3_ppo.py", line 189, in <module>
+    summaries = []
+    ^^^^^^
+  File "/home/users/cody1212/reward-hacking-with-observer/experiments/step3_ppo.py", line 100, in main
+    train_run(sdir, cfg, resume=True)
+    ^^^^^^^^^^^^^^^^^^^^
+  File "/home/users/cody1212/reward-hacking-with-observer/src/step3/train.py", line 347, in train_run
+    on, ca, px = _save_logs(run_dir, overseer, model)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/users/cody1212/reward-hacking-with-observer/src/step3/train.py", line 140, in _save_logs
+    with open(os.path.join(run_dir, name + ".tmp"), "w", newline="") as fh:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 122] Disk quota exceeded

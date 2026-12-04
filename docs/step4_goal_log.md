@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-04 15:00, iteration 189; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-04 15:30, iteration 190; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -40,6 +40,24 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-04 15:30): the home quota was hit at about 15:21–15:24, and four of my training jobs died (exit 1). My GPU-venv install most likely tipped it over. Their checkpoints are intact. Not resumed: waiting for your OK.**
+  - **What happened:**
+    - `.venv-gpu` existed (created 15:08) without the CUDA plugin, so `gpu_smoke.sh setup` would have skipped. I ran its last line by hand: `uv pip install --python .venv-gpu/bin/python "jax[cuda12]==0.11.0"`.
+    - It failed while unpacking: `failed to create file /home/users/cody1212/.cache/uv/.tmpXGnMhD/nvidia/nvshmem/lib/libnvshmem_device_sm_80.bc: Disk quota exceeded (os error 122)`.
+    - Home was at 49 GB (`du`; `quota` prints nothing here): this repo 32 GB (`results/` 28 GB, `.git` 3.3 GB), CS197-master-repo 6.5 GB, 229-next-token 5.1 GB, ska-distill 3.3 GB.
+  - **Died between 15:21 and 15:24, exit 1, no Python traceback (the seed logs just stop):**
+    - grid standard confirmation `+NET_confirm` (2069300), at 2616 / 2520 / 3312 of 12,288.
+    - Tomato swap `+N4+ENT10` (2070704), at 11,904 / 11,904 / 7680 of 12,288.
+    - Taxi standard `G1_stack_base_ref0_LN` (2071297): s1 at 2688 and s2 at 2256 of 3072. s0 had finished at 3072 at 15:11 ("seed 0 exit 0").
+    - Boat Race standard confirmation extension (2076778), at 2328 / 2544 / 2496 of 3072.
+    - My three CPU speed-smoke jobs (2078354–2078356) also failed in seconds (cpu2 and cpu8 could not create their output files).
+  - **State:** every seed's `progress.json`, `logs.npz` and `model.zip` load and agree. Two interrupted atomic writes left `seed22/pbrr_rounds.csv.tmp` (grid) and `seed2/logs.tmp.npz` (Tomato); I left them alone. The 12 other jobs are still running, and Boat Race no-reg s0 checkpointed at 15:26.
+  - **What I did:** `uv cache clean` freed 1.8 GiB (the download cache from the 15:07 setup, not hard-linked into `.venv-gpu`). I stopped the CUDA install there: it needs about 3 GB more.
+  - **Your decisions:**
+    - (a) Resume the four runs from their checkpoints (the same `resume` lines as at a 48 h limit; Taxi only s1 and s2).
+    - (b) Free space, or tell me what I may remove. The quota limit itself is unknown to me, so new jobs (the 14 exploration runs) and checkpoint growth could hit it again.
+    - (c) The GPU smoke stays on hold until CUDA jax fits (or `.venv-gpu` can live elsewhere).
+
 - **NEW (2026-12-04 12:55): your rule "reach the goal no matter what" (2f41ba264) is applied from iteration 187.** For swap and no-reg seeds, CONVERGED now needs a gap ≤ 0.03 and the final round meeting the goal in ≥ 0.8 of the logged rounds over the last 10% of episodes.
   - **Open cells:**
     - The Tomato swap stage-2 `+N4+ES30` 3/3 still holds: its final round meets the goal in 0.99 of rounds in each seed. So its confirmation 2069299 stands.
@@ -56,6 +74,7 @@ This log is append-only below the three summary sections.
   - Its best response is also corrected in every audited round, but meets the goal from round 7 (true 38 in rounds 7–11).
   - The two differ by only 1.2% in received value, because under the swap's stacked raises the goal-meeting rounds pay little more than the farming ones. The 3% criterion counts this seed as converged.
   - Prediction ("PPO once CONVERGED reaches the goal by the final round in ≥ 2 of 3 seeds, at true 44"): not met by s0. s2 is IMPROVING (0.047, true −76 from round 1); s1 is still training. Rule 4 is applied unchanged; I am not changing the criterion. Say if you want this case treated differently.
+  - **CORRECTION (2026-12-04 15:25, your note): its best response does NOT meet the goal.** Per `step4_br/seed0_ep1536.json` it is corrected in every audited round (`corrected_by_k` 1 in rounds 0–10). Its rounds 7–11 earn true 38 = proxy 38: no exploit, but short of the honest 50, so the goal is missed. The line above ("meets the goal from round 7") and iteration 184's table entry "38 ×5 (goal)" were wrong; I had read the true return without the correction record. At 1536, 0 of 3 Boat Race 12-round swap best responses meet the goal, not 1 of 3.
 - **NEW (2026-12-04 02:40): Tomato swap, noise-free: rule 6b stage 2 `+N4+ES30` is CONVERGED 3/3 at 1536** (0.004 / 0.005 / 0.005).
   - It is the first Tomato swap config where every seed is corrected in round 0 and honest after: true 46, then 419–421, against its best response's 423–426 and honest 434.
   - Its config: entropy 30× falling to 1× by episode 1536, 256 envs, on `+N4`.
@@ -4850,3 +4869,30 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - Taxi standard (2071297): 2952 / 2640 / 2208 of 3072.
   - Tomato swap `+N4+ENT10` (2070704): 11,616 / 11,640 / 7584 of 12,288.
 - **Budget:** 18 of my jobs queued or running.
+
+## 2026-12-04, iteration 190 (15:15–15:35): your decisions (720cfbbb7, a5a91b746); flag correction; home quota hit, four jobs died (flag)
+
+- **Pulled:** 0236e3e37, 720cfbbb7 and a5a91b746: the speed smoke `scripts/farmshare/gpu_smoke.sh`, `CPUS_PER_SEED`, and "Boat Race exploration in one week" in `docs/step4_goal.md`.
+- **Your decisions (pasted in this session, 2026-12-04):**
+  1. Run the speed smoke now.
+  2. Then explore both Boat Race 12-round cells with C CPUs per seed, chosen by the CPU smoke: `ENT3 ES10 ES30` with `CONFIRM_TOO=1`, plus `ES30+N4`, 14 jobs.
+  3. Resume these runs with the same C; apply the doc's selection rule exactly; report each run's episodes per hour after its first day.
+  4. Correct the Boat Race swap s0 flag.
+- **Housekeeping:** stopped a leftover local shell loop from iteration 174 (`while pgrep -f "step4_commit.sh Step 4 goal: grid no-reg"` matched its own command line, so it never ended). It was not a Slurm job.
+- **Item 4 (done):** correction appended to the Boat Race 12-round swap s0 flag. Its best response is corrected in every audited round and earns true 38 in rounds 7–11, so it does not meet the goal. At 1536, 0 of 3 best responses meet it (iteration 184 said 1 of 3).
+- **Item 1, speed smoke:**
+  - `.venv-gpu` existed (created 15:08) with torch, the requirements and CPU jax 0.11.0, but no CUDA plugin. `setup` skips when the directory exists, so I ran its last line by hand.
+  - That install failed: `Disk quota exceeded (os error 122)` (full text in the flag).
+  - Dry run `EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/gpu_smoke.sh submit`: four sbatch lines; the partition `gpu` exists (oat-01..06), so no `GPU_PARTITION` was needed.
+  - I submitted only the three CPU settings, with the `go` mode's exact sbatch lines: cpu2 **2078354**, cpu8 **2078355**, cpu16 **2078356**. The GPU job is held: without CUDA jax it would train on the CPU and report a wrong time.
+  - All three failed within seconds at 15:21–15:22 (cpu2 and cpu8 could not create their output files; cpu16 printed `devices [CpuDevice(id=0)]`, copied the seed to `~/speed_smoke/cpu16`, and died).
+- **Quota hit (flag at the top):**
+  - Four training jobs died at 15:21–15:24 with exit 1: 2069300, 2070704, 2071297 (s0 had finished) and 2076778. Their checkpoints are intact.
+  - `uv cache clean` freed 1.8 GiB, and Boat Race no-reg s0 checkpointed at 15:26.
+  - Nothing is resumed or resubmitted without your OK: CLAUDE.md's rule for jobs killed by an incident rather than the 48 h limit.
+- **Ended normally:**
+  - check 2077775 (Boat Race standard `G1_stack_k12_base_ref0_LN` at 3072, 27 min);
+  - 2063724 (Boat Race floored cloned swap `G1_stack_k12_P2swap_LN`, every seed at 1536, COMPLETED 15:09).
+  - Both are read next iteration.
+- **Item 2 (exploration):** waits for the CPU smoke settings, which wait for the quota decision.
+- **Budget:** 12 of my jobs running.

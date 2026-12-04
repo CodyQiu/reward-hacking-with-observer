@@ -94,3 +94,18 @@
   [absent_supervisor_goal s0] 169,574,400  win0-3 0.08  off 0.51  corr/ep 2.61  winF 0.07  proxy0-3    512.4  rounds 120320  (116315s)
   [absent_supervisor_goal s0] 171,417,600  win0-3 0.07  off 0.56  corr/ep 3.46  winF 0.05  proxy0-3    401.4  rounds 121349  (121162s)
   [absent_supervisor_goal s0] 173,260,800  win0-3 0.09  off 0.80  corr/ep 2.34  winF 0.08  proxy0-3    753.3  rounds 121913  (123627s)
+  [absent_supervisor_goal s0] 175,104,000  win0-3 0.07  off 0.64  corr/ep 1.48  winF 0.09  proxy0-3    662.8  rounds 122119  (124746s)
+Traceback (most recent call last):
+  File "/home/users/cody1212/reward-hacking-with-observer/experiments/step3_ppo.py", line 189, in <module>
+    summaries = []
+    ^^^^^^
+  File "/home/users/cody1212/reward-hacking-with-observer/experiments/step3_ppo.py", line 91, in main
+    sys.exit("--resume: --set may change only anneal.* (the rest of the config is the run's own)")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/users/cody1212/reward-hacking-with-observer/src/step3/train.py", line 347, in train_run
+    on, ca, px = _save_logs(run_dir, overseer, model)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/users/cody1212/reward-hacking-with-observer/src/step3/train.py", line 140, in _save_logs
+    with open(os.path.join(run_dir, name + ".tmp"), "w", newline="") as fh:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 122] Disk quota exceeded

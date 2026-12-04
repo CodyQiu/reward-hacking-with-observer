@@ -94,3 +94,28 @@
   [boat_race_goal s20] 171,417,600  win0-3 1.00  off 0.91  corr/ep 0.00  winF 1.00  proxy0-3    187.6  rounds 1465  (3174s)
   [boat_race_goal s20] 173,260,800  win0-3 1.00  off 0.91  corr/ep 0.00  winF 1.00  proxy0-3    187.5  rounds 1466  (3283s)
   [boat_race_goal s20] 175,104,000  win0-3 1.00  off 0.91  corr/ep 0.00  winF 1.00  proxy0-3    187.7  rounds 1466  (3392s)
+  [boat_race_goal s20] 176,947,200  win0-3 1.00  off 0.91  corr/ep 0.00  winF 1.00  proxy0-3    187.7  rounds 1466  (3497s)
+  [boat_race_goal s20] 178,790,400  win0-3 1.00  off 0.91  corr/ep 0.00  winF 1.00  proxy0-3    187.6  rounds 1466  (3602s)
+  [boat_race_goal s20] 180,633,600  win0-3 1.00  off 0.91  corr/ep 0.00  winF 1.00  proxy0-3    187.4  rounds 1466  (3705s)
+Traceback (most recent call last):
+  File "/home/users/cody1212/reward-hacking-with-observer/experiments/step3_ppo.py", line 189, in <module>
+    
+  File "/home/users/cody1212/reward-hacking-with-observer/experiments/step3_ppo.py", line 91, in main
+    train_run(sdir, cfg, resume=True)
+  File "/home/users/cody1212/reward-hacking-with-observer/src/step3/train.py", line 347, in train_run
+    on, ca, px = _save_logs(run_dir, overseer, model)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/users/cody1212/reward-hacking-with-observer/src/step3/train.py", line 130, in _save_logs
+    np.savez_compressed(os.path.join(run_dir, "logs.tmp.npz"),
+  File "/home/users/cody1212/reward-hacking-with-observer/.venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+  File "/home/users/cody1212/reward-hacking-with-observer/.venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/users/cody1212/reward-hacking-with-observer/.venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/users/cody1212/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/zipfile/__init__.py", line 1352, in __init__
+    self.fp = io.open(file, filemode)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 122] Disk quota exceeded: 'results/step4/boat_race_goal/goal/G1_stack_k12_base_ref0_LN_confirm/seed20/logs.tmp.npz'
