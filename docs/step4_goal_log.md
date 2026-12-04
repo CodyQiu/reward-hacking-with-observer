@@ -12,12 +12,12 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-04 13:05, iteration 187; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-04 13:30, iteration 187b; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
     - Tomato: standard PBRR, no-reg;
-    - Boat Race standard PBRR, first at 5 rounds, now the 12-round cell (all of the above: noise-free reference, stacked);
+    - Boat Race standard PBRR, first at 5 rounds, now the 12-round cell (all of the above: noise-free reference, stacked). At your request it is being extended to 3072 like its swap and no-reg, for information only (2076777, 2076778; iteration 187b), with its Step 5 figure to be redrawn after;
     - The cloned-reference stacked grid swap (`G1_stack_P2swap_LN_confirm`, iteration 176).
   - **Open:**
     - grid standard PBRR (`+NET` 3/3; its confirmation 2069300 is running; all four stage-1 runs are at the cap, none 3/3: `+ENT3` 1/3, `+ES10` 0/3, `+N4` 2/3, `+ES10+N4` 0/3; stage 2 only if the confirmation fails);
@@ -4803,3 +4803,16 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - Taxi standard (2071297): 2328 / 2232 / 2016 of 3072.
   - Tomato swap `+N4+ENT10` (2070704): 10,392 / 10,416 / 7176 of 12,288.
 - **Budget:** 17 of my jobs queued or running.
+
+## 2026-12-04, iteration 187b (13:20–13:30): your request, Boat Race standard PBRR extended to 3072 like its swap and no-reg (information; the cell stays DONE)
+
+- **Your request (in this session, 2026-12-04):** equal training in Boat Race. Extend standard PBRR to 3072 episodes like the swap and no-reg, as information only, so the cell stays DONE. Then run its best-response checks at 3072 and redraw its Step 5 figure from the extended confirmation run.
+- **Checked first:** both runs are finished at 1536 in every seed, with no running job and no `STOPPED` file. The original confirmation leg took 5.9 h (2064544), so each extension should take about 6 h.
+- **Dry runs** (each: one 48 h job, `submit.sh 48 --env boat_race_goal --run-id <run> --seeds … --results-dir results/step4/boat_race_goal/goal --resume --extend-to 3072`), then `submit`:
+  - `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_base_ref0_LN 3072 submit` (seeds 0–2): **2076777**.
+  - `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_base_ref0_LN_confirm 3072 submit` (seeds 20–22): **2076778**.
+- **Next, when they finish:**
+  - `br boat_race_goal <run>` for each run at 3072 (dry run first).
+  - Then redraw the Step 5 figure from the extended confirmation, with `.venv/bin/python experiments/step5_paper_figures.py --cells boat_race_goal:base`. The cell is `own` in `CELLS`, so it is drawn from the run itself.
+  - Standard PBRR keeps the gap-alone verdict. The prediction for it (hides at 12 rounds, PPO 3/3) is compared again at 3072, for information.
+- **Budget:** 19 of my jobs queued or running.
