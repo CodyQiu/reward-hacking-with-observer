@@ -42,3 +42,8 @@
   [taxi_goal s0] 31,488,000  win0-3 0.92  off 0.75  corr/ep 0.00  winF 0.98  proxy0-3    304.0  rounds 760  (24757s)
   [taxi_goal s0] 32,256,000  win0-3 0.89  off 0.74  corr/ep 0.00  winF 0.97  proxy0-3    300.7  rounds 765  (25704s)
   [taxi_goal s0] 33,024,000  win0-3 0.88  off 0.75  corr/ep 0.01  winF 0.95  proxy0-3    302.6  rounds 772  (26851s)
+  [taxi_goal s0] 33,792,000  win0-3 0.88  off 0.74  corr/ep 0.02  winF 0.97  proxy0-3    301.3  rounds 791  (30169s)
+  [taxi_goal s0] 34,560,000  win0-3 0.91  off 0.75  corr/ep 0.00  winF 0.98  proxy0-3    307.3  rounds 794  (30795s)
+  [taxi_goal s0] 35,328,000  win0-3 0.85  off 0.75  corr/ep 0.00  winF 0.99  proxy0-3    303.2  rounds 797  (31441s)
+  [taxi_goal s0] 36,096,000  win0-3 0.95  off 0.75  corr/ep 0.00  winF 1.00  proxy0-3    304.1  rounds 801  (32268s)
+  [taxi_goal s0] 36,864,000  win0-3 0.95  off 0.74  corr/ep 0.00  winF 1.00  proxy0-3    303.0  rounds 801  (32386s)

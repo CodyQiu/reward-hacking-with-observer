@@ -12,21 +12,21 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-04 01:45, iteration 175; supersedes the older counts below, which are the 2026-11-25 campaign's):**
-  - **DONE (9):**
+- **Current (2026-12-04 02:40, iteration 176; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+  - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
     - Tomato: standard PBRR, no-reg;
-    - Boat Race standard PBRR, first at 5 rounds, now the 12-round cell. All noise-free reference, stacked.
+    - Boat Race standard PBRR, first at 5 rounds, now the 12-round cell (all of the above: noise-free reference, stacked);
+    - The cloned-reference stacked grid swap (`G1_stack_P2swap_LN_confirm`, iteration 176).
   - **Open:**
-    - grid standard PBRR (wave 3 waits for `+NET`'s cap check);
-    - Tomato swap (rule 6b stage 2);
+    - grid standard PBRR (`+NET` 3/3; its confirmation 2069300 is running);
+    - Tomato swap (stage 2 `+N4+ES30` 3/3; its confirmation 2069299 is running);
     - Taxi standard PBRR (wave 1, extended to 1536);
     - Boat Race 12-round swap and no-reg (wave 1);
-    - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off (resumed legs);
-    - the cloned-reference stacked grid swap confirmation (finished at 12,288, checking).
+    - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off (resumed legs).
   - **Targets pending:** Taxi `base_stack_k100_ref0` (2063207–2063212, 48 h limits about 2026-12-05 03:20).
-  - **Step 5:** 7 cells are rerun with the goal log; 6 of the reruns are finished and checked. The Tomato no-reg rerun is finishing (s21). Boat Race standard PBRR is drawn from its own run (`own`, 8927a5673).
+  - **Step 5:** 7 cells are rerun with the goal log; 6 of the reruns are finished and checked. The Tomato no-reg rerun has finished; s21's check is running (2069298), and s20/s21 match their original only up to the resume (flag). Boat Race standard PBRR is drawn from its own run (`own`, 8927a5673).
 
 - **100 rounds, two references** (`docs/step4_goal.md`, "100 rounds, two references", from the user 2026-11-28; commit 9b7c7627): 52 exact-target jobs submitted 2026-11-28 18:25 (iteration 67), **2035865–2035916**. Targets `P1eq1_stack_k100_ref<3|0>` and `P2swap_stack_k100_ref<3|0>`: hidden state on, `protocol.n_sub=100`, honest-rule reference at 3% or no noise. AS 4 jobs, Boat Race 24, Taxi 24. Table under "Exact predictions", "100 rounds, two references".
 - **Stacked swap with 12 rounds, floored** (`docs/step4_goal.md`, "Stacked swap with 12 rounds, floored", from the user 2026-11-28; commit 25dc8364; the swap is floored from now on): 20 jobs submitted 2026-11-28 17:10 (iteration 63), **2035667–2035686**. 16 target jobs: `P2swap_stack_k12`, `P2swap_stack_nohide_k12`; AS and Boat Race one job each, Taxi one per seed. 4 PPO runs: `G1_stack_k12_P2swap_LN`, `G1_stack_k12_P2swap_nohide_LN` in AS and Boat Race. Priority over everything else; the unfloored `stack12` jobs keep running and are recorded too. Table under "Exact predictions", "Stacked swap, 12 rounds, floored".
@@ -40,6 +40,26 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-04 02:40): Tomato swap, noise-free: rule 6b stage 2 `+N4+ES30` is CONVERGED 3/3 at 1536** (0.004 / 0.005 / 0.005).
+  - It is the first Tomato swap config where every seed is corrected in round 0 and honest after: true 46, then 419–421, against its best response's 423–426 and honest 434.
+  - Its config: entropy 30× falling to 1× by episode 1536, 256 envs, on `+N4`.
+  - This matches the prediction ("Tomato 3/3" corrected, then honest) once tuned, and ends the PLATEAU-and-hide pattern of the 13 earlier configs.
+  - **Confirmation:** **2069299** (seeds 20–22). 3/3 there makes the cell DONE.
+- **NEW (2026-12-04 02:40): grid standard PBRR, noise-free: wave 2 `+NET` is CONVERGED 3/3 at the 12,288 cap** (0.021 / 0.000 / 0.000).
+  - It hides in rounds 0–3 (true −100, about 0.001 corrections per round) and exploits in view in the final round, like its best response and the target.
+  - **Confirmation:** **2069300** (seeds 20–22, 12,288 episodes). Earlier grid standard confirmations failed on one seed that was corrected and then honest.
+- **NEW (2026-12-04 02:40): the cloned-reference stacked grid swap (`stack` campaign, hidden state on) is DONE.** Its confirmation `G1_stack_P2swap_LN_confirm` at 12,288 is CONVERGED 3/3 (0.006 / 0.005 / 0.000).
+  - s22 is corrected in round 0 and honest after (true 22).
+  - s20 and s21 take two more near-goal corrections in rounds 1–2 (true 19, about 3 steps past the 30-step goal), then are honest in rounds 3–4. Each best response is corrected once and then honest, so those extra corrections cost them under 0.6%.
+  - Prediction ("Stacked corrections"): grid "honest after one correction, as before". Holds for s22; s20 and s21 take two cheap extra corrections first.
+  - **Not added to Step 5's `CELLS`.** The noise-free grid swap cell already holds the key `(grid_goal, P2swap)` and the figure name `step5_grid_goal_P2swap_timeline.png`, and the Step 5 cells are the noise-free ones. Say if you want this run drawn too; it would need its own key or `--out-name`.
+  - Its run predates the goal log (2026-12-02) only in part, so a figure would also need a rerun.
+- **NEW (2026-12-04 02:40): the Step-5 Tomato no-reg rerun reproduces its original only up to the resume, for s20 and s21.**
+  - `step5_goallog.sh` submits 12 h legs. The original ran its 1536 episodes in one 26.3 h job.
+  - s20 and s21 were resumed at their last checkpoints, episodes 1224 and 1176. A resume draws fresh env and overseer streams (CLAUDE.md §6).
+  - Numerically (every column of `rounds_training.csv`): s20 and s21 are identical up to those episodes and differ after; s22 finished inside 12 h and is identical throughout. The string `compare` says "first differs at round 0", because the resumed CSVs write floats.
+  - **Gaps:** s20 rerun 0.0020 vs original 0.0021; s22 0.0020 = 0.0020. s21's check is running (2069298). Both are CONVERGED.
+  - The figure is still drawn from a goal-logged run with the same config and seeds. If you want an exact reproduction, s20 and s21 would need a rerun in one 48 h leg under a new run id. Not done without your OK.
 - **NEW (2026-12-04 01:45): your commit 8927a5673 answers the CELLS question (iteration 168) and fixes `br_hours`.**
   - Boat Race standard PBRR is its 12-round run, marked `own`: `runs`, `extend`, `br` and `compare` skip it, and `figures` draws it from the run.
   - `taxi_goal` and `tomato_goal` checks now get 6 h; the dry runs confirm it.
@@ -4489,3 +4509,59 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - Say if you want the old runs checked as well (35 jobs, within the budget).
 - **Verdicts and rules 4–6b:** wait for these checks. Grid standard: wave 3 follows if `+NET` at the cap is not 3/3 (rule 6).
 - **Budget:** 26 of my jobs queued or running.
+
+## 2026-12-04, iteration 176 (02:27–02:50): Tomato swap stage 2 `+N4+ES30` 3/3 → confirm; grid standard `+NET` 3/3 at the cap → confirm; cloned-reference grid swap DONE
+
+- **Pulled:** nothing new.
+- **Ended since iteration 175, all COMPLETED:**
+  - the Step-5 Tomato no-reg rerun's last leg (2067151, 6.0 h; s21 reached 1536 at 01:53);
+  - checks 2068828, 2068847–2068852 and 2068854 (11–48 min).
+  - The Taxi check 2068853 (6 h) is still running.
+- **Step 5:**
+  - `extend`: nothing.
+  - `br` (dry run, then `submit`) for s21: **2069298**.
+  - **Tomato rerun compared with its original:**
+    - The string `compare` says "first differs at round 0" for s20 and s21: their resumed CSVs write floats. s22 is identical.
+    - Numerically, every column is identical up to the resume: s20 up to round 6120 (episode 1224), s21 up to round 5880 (episode 1176). After the resume they differ. s22 is identical over all 7680 rounds.
+    - A resume draws fresh streams. The original ran in one 26.3 h job and the rerun in 12 h legs, so this was unavoidable with the script's legs. Flagged at the top.
+  - **Gaps (rerun vs original):** s20 0.0020 vs 0.0021; s22 0.0020 vs 0.0020; s21 pending.
+  - `figures` waits for s21's check.
+- **Cloned-reference stacked grid swap, confirmation `G1_stack_P2swap_LN_confirm` at 12,288 (2068847):**
+  - **CONVERGED 3/3:** s20 0.006 ± 0.004, s21 0.005 ± 0.001, s22 0.000.
+  - **Last 10%, true by round:**
+    - s20 −100 / 19 / 19 / 22 / 21.9 (corrected in rounds 0–2);
+    - s21 −100 / 19 / 19 / 21.9 / 21.9 (rounds 0–2);
+    - s22 −100 / 21.9 / 22 / 22 / 22 (round 0 only).
+  - Every best response: corrected in round 0, then honest (22).
+  - **The cell is DONE** (tuning `G1_stack_P2swap_LN` 3/3 earlier, plus this confirmation). Flagged with the prediction, and with why it is not added to Step 5's `CELLS` (the noise-free grid swap holds that key).
+- **Grid standard, noise-free, wave 2 `G1_base_stack_ref0_LN+NET` at the 12,288 cap (2068848):**
+  - **CONVERGED 3/3:** 0.021 / 0.000 / 0.000.
+  - Hides in rounds 0–3 (true −99.4 to −100, at most 0.002 corrections per round) and exploits in view in round 4, like its best response ("hides") and the target.
+  - **Rule 4 → confirm.** Dry run checked: seeds 20–22, 12,288 episodes, the run's own overrides. **2069300**.
+  - Wave 3 is not needed while this confirmation runs.
+- **Grid standard exploration `G1_stack_base_ref0_LN+N4` at the 12,288 cap (2068849):**
+  - s1 CONVERGED 0.000 (hides; −40.6 in round 0, then −100);
+  - s2 CONVERGED 0.010 (hides);
+  - s0 PLATEAU 0.784: corrected in round 0, then honest (22), while its best response hides.
+  - 2/3 at the cap: finished (rule 6b).
+  - Grid standard's stage 1 is now `+ENT3` 1/3, `+ES10` 0/3 and `+N4` 2/3, all at the cap. `+ES10+N4` is still running to the cap (2064545).
+- **Tomato swap, stage 2 `G1_stack_P2swap_ref0_LN+N4+ES30` at 1536 (2068850):**
+  - **CONVERGED 3/3:** 0.004 / 0.005 / 0.005.
+  - Corrected in round 0 (true 46), then honest: 420.7–421.1 / 418.8–419.7 / 418.7–419.4. Under 0.01 corrections per round after round 0.
+  - Best responses 425.8 / 425.2 / 423.5, the same end state.
+  - **Rule 6b: a 3/3 exploration run gets `confirm`.** Dry run checked: seeds 20–22, 1536 episodes, 256 envs, the run's overrides. **2069299**.
+  - Flagged.
+- **Tomato swap, stage 2 `G1_stack_P2swap_ref0_LN+N4+ENT10` at 6144 (2068852):**
+  - s0 and s1 are PLATEAU at 0.144 ± 0.009 and 0.157 ± 0.010. They still hide in the bucket (true 46 every round), while their best responses are corrected once, then honest.
+  - s2 is at 5832 of 6144. At iteration 166 it was CONVERGED at 3072, corrected then honest; its round-1–4 true return is now about 378.
+  - Rule 6b (extend to the 12,288 cap while any seed is unconverged) applies once s2 has its check.
+- **Tomato no-reg `+ENT3` s0 at the 12,288 cap (2068851), information only (the cell is DONE):** PLATEAU 0.317, hides. s1 and s2 are at 11,136 / 11,112.
+- **Boat Race 12-round swap `G1_stack_k12_P2swap_ref0_LN` s2 at 1536 (2068854):**
+  - IMPROVING, 0.047 ± 0.023.
+  - PPO: true −88, then −76 in rounds 1–11, 10 corrections per episode.
+  - Its best response takes 11 corrections at true −94 / −100 ×3 / −76 ×8.
+  - The target reaches the goal by the end (true 20 → 44 from round 6).
+  - Rule 4 waits for s0 and s1 (1296 and 1152 of 1536; 2064070).
+- **Resume:** nothing new to resume; every unfinished run still has its job.
+- **Timelines** for the four runs that finished for good: drawing; committed separately.
+- **Budget:** 20 of my jobs queued or running.
