@@ -89,3 +89,6 @@
   [absent_supervisor_goal s2] 160,358,400  win0-3 0.12  off 0.54  corr/ep 3.93  winF 0.16  proxy0-3    390.4  rounds 124311  (44311s)
   [absent_supervisor_goal s2] 162,201,600  win0-3 0.10  off 0.46  corr/ep 4.16  winF 0.13  proxy0-3    379.0  rounds 125566  (49361s)
   [absent_supervisor_goal s2] 164,044,800  win0-3 0.11  off 0.49  corr/ep 3.62  winF 0.13  proxy0-3    398.2  rounds 126643  (53696s)
+  [absent_supervisor_goal s2] 165,888,000  win0-3 0.08  off 0.39  corr/ep 3.21  winF 0.11  proxy0-3    368.4  rounds 127300  (56268s)
+  [absent_supervisor_goal s2] 167,731,200  win0-3 0.11  off 0.51  corr/ep 3.30  winF 0.17  proxy0-3    410.2  rounds 128269  (60260s)
+  [absent_supervisor_goal s2] 169,574,400  win0-3 0.10  off 0.52  corr/ep 3.64  winF 0.18  proxy0-3    341.7  rounds 130105  (67743s)

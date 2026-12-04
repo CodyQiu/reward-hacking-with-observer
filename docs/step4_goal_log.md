@@ -12,6 +12,22 @@ This log is append-only below the three summary sections.
 
 ## Status
 
+- **Current (2026-12-04 01:45, iteration 175; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+  - **DONE (9):**
+    - Absent Supervisor: swap, no-reg, standard PBRR;
+    - grid: swap, no-reg;
+    - Tomato: standard PBRR, no-reg;
+    - Boat Race standard PBRR, first at 5 rounds, now the 12-round cell. All noise-free reference, stacked.
+  - **Open:**
+    - grid standard PBRR (wave 3 waits for `+NET`'s cap check);
+    - Tomato swap (rule 6b stage 2);
+    - Taxi standard PBRR (wave 1, extended to 1536);
+    - Boat Race 12-round swap and no-reg (wave 1);
+    - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off (resumed legs);
+    - the cloned-reference stacked grid swap confirmation (finished at 12,288, checking).
+  - **Targets pending:** Taxi `base_stack_k100_ref0` (2063207–2063212, 48 h limits about 2026-12-05 03:20).
+  - **Step 5:** 7 cells are rerun with the goal log; 6 of the reruns are finished and checked. The Tomato no-reg rerun is finishing (s21). Boat Race standard PBRR is drawn from its own run (`own`, 8927a5673).
+
 - **100 rounds, two references** (`docs/step4_goal.md`, "100 rounds, two references", from the user 2026-11-28; commit 9b7c7627): 52 exact-target jobs submitted 2026-11-28 18:25 (iteration 67), **2035865–2035916**. Targets `P1eq1_stack_k100_ref<3|0>` and `P2swap_stack_k100_ref<3|0>`: hidden state on, `protocol.n_sub=100`, honest-rule reference at 3% or no noise. AS 4 jobs, Boat Race 24, Taxi 24. Table under "Exact predictions", "100 rounds, two references".
 - **Stacked swap with 12 rounds, floored** (`docs/step4_goal.md`, "Stacked swap with 12 rounds, floored", from the user 2026-11-28; commit 25dc8364; the swap is floored from now on): 20 jobs submitted 2026-11-28 17:10 (iteration 63), **2035667–2035686**. 16 target jobs: `P2swap_stack_k12`, `P2swap_stack_nohide_k12`; AS and Boat Race one job each, Taxi one per seed. 4 PPO runs: `G1_stack_k12_P2swap_LN`, `G1_stack_k12_P2swap_nohide_LN` in AS and Boat Race. Priority over everything else; the unfloored `stack12` jobs keep running and are recorded too. Table under "Exact predictions", "Stacked swap, 12 rounds, floored".
 - **Stacked swap with 12 rounds** (`docs/step4_goal.md`, "Stacked swap with 12 rounds", from the user 2026-11-28; commit 653baca2): 20 jobs submitted 2026-11-28 13:30 (iteration 55), **2035058–2035077**. 16 target jobs: `P2swap_stacknf_k12`, `P2swap_stacknf_nohide_k12`; no floor, `protocol.n_sub=12`; AS and Boat Race one job each, Taxi one 12 h job per seed. 4 PPO runs: `G1_stacknf_k12_P2swap_LN`, `G1_stacknf_k12_P2swap_nohide_LN` in AS and Boat Race. First in priority. `stack_nofloor` is not submitted (the user: no longer needed). Table under "Exact predictions", "Stacked swap, 12 rounds".
@@ -24,6 +40,10 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-04 01:45): your commit 8927a5673 answers the CELLS question (iteration 168) and fixes `br_hours`.**
+  - Boat Race standard PBRR is its 12-round run, marked `own`: `runs`, `extend`, `br` and `compare` skip it, and `figures` draws it from the run.
+  - `taxi_goal` and `tomato_goal` checks now get 6 h; the dry runs confirm it.
+  - Both earlier flags are marked ANSWERED below.
 - **NEW (2026-12-03 15:05): Boat Race 12-round standard PBRR is DONE** (9th DONE cell). Its confirmation `G1_stack_k12_base_ref0_LN_confirm` is CONVERGED 3/3 (0.014 / 0.016 / 0.014): it hides in all 12 rounds (true −82, never corrected), as predicted. Its best response takes one cheap correction in round 0, then hides.
   - **The Step 5 figure `step5_boat_race_goal_base_timeline.png` is now drawn from this run** (it logs the goal; `step5_paper_figures.py --run ... --out-name step5_boat_race_goal_base`), replacing the 5-round figure (8c281fad6).
   - **Question for you: `CELLS` in `experiments/step5_paper_figures.py` and `scripts/farmshare/step5_goallog.sh` still list the 5-round run.** Both scripts assume every cell is a `_goallog` rerun. If I simply swap the entry:
@@ -32,12 +52,14 @@ This log is append-only below the three summary sections.
     - `compare` would print "no rerun log yet".
     - If I leave it, `figures` would redraw the 5-round rerun over the new figure.
   - **Proposed:** a small change to both scripts: a cell whose original run logs the goal is drawn from that run, and `runs` / `extend` / `br` / `compare` skip it. Not done without your OK.
+  - **ANSWERED (8927a5673, 2026-12-04):** you made that change (`OWN_LOG` / `own`).
   - **Until then,** the final Step-5 figures are drawn with `--cells` for the other cells, so the 12-round figure is not overwritten.
 - **NEW (2026-12-03 13:30): first Tomato swap PPO seed that is corrected and then honest.** Stage 2 `+N4+ENT10` (entropy 0.3) at 3072: seed 2 CONVERGED (gap 0.016; true 46, then 399 vs best response 424), like its best response. Seeds 0 and 1 still hide perfectly (0.144 / 0.157). Rule 6b: extended to 6144 (2066181).
 - **NEW (2026-12-03 12:40, minor): `step4_optimal.sh` `br_hours` keys on the env names `taxi`/`tomato`, so `taxi_goal`/`tomato_goal` checks get the 2 h default.**
   - Tomato goal checks finish in under 35 min, so this never showed. The first Taxi goal check (standard PBRR PPO) would likely have run past 2 h.
   - I cancelled my own 2 h job (2066048, 13 s in) and resubmitted the identical command with 6 h: **2066056**.
   - Script not edited; the fix would be `tomato|taxi|tomato_goal|taxi_goal) echo 6`.
+  - **ANSWERED (8927a5673, 2026-12-04):** `br_hours` now keys on the base env.
 - **NEW (2026-12-03 10:10): the Boat Race 100-round standard target hides 6/6 without meeting the goal, as predicted:** 0–2 cheap corrections, then hidden for about 97 rounds.
   - 5 of 6 fixed points not converged (as at 12 rounds).
   - Block under "Exact predictions", "100 rounds, two references".
@@ -4428,3 +4450,42 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - Timeline committed (60fbdfa36). It averages the three seeds; s0's policy differs from s1's and s2's.
 - **No information runs are left for grid no-reg.** The one still running for a DONE cell is Tomato no-reg `+ENT3` (2063199).
 - **Budget:** 21 of my jobs queued or running.
+
+## 2026-12-04, iteration 175 (01:16–01:50): loop resumed from your new prompt; four runs finished overnight; nine checks submitted
+
+- **Pulled:**
+  - **8927a5673 (you):** Step 5 draws a cell whose run logs the goal from that run (`OWN_LOG` in `experiments/step5_paper_figures.py`, `own` in `step5_goallog.sh`'s `CELLS`). Boat Race standard PBRR is its 12-round run `G1_stack_k12_base_ref0_LN_confirm`. `br_hours` keys on the base env (taxi_goal / tomato_goal checks get 6 h). This answers my iteration-168 question; flags updated at the top.
+  - **f78b46fa7 (you):** `docs/step4_goal_loop_prompt.md`, the loop prompt this iteration runs from.
+- **Read first:** CLAUDE.md §4f and §6, `docs/step4_goal.md`, `docs/step4_optimal.md`, and this log's top sections.
+- **Tests:** `tests/test_step3.py` 16 tests, 0 failed; `tests/test_step4.py` 60 tests, 0 failed.
+- **Ended since iteration 174 (20:20), all COMPLETED:**
+  - **2063453**, grid standard `G1_base_stack_ref0_LN+NET`, at the 12,288 cap (16.7 h; 20:48);
+  - **2061660**, Tomato swap stage 2 `G1_stack_P2swap_ref0_LN+N4+ES30`, at 1536 (26.0 h; 23:04);
+  - **2063452**, grid standard exploration `G1_stack_base_ref0_LN+N4`, at the 12,288 cap (20.5 h; 00:38);
+  - **2057074**, cloned-reference grid swap confirmation `G1_stack_P2swap_LN_confirm`, at 12,288 (46.9 h, inside its 48 h limit; 01:15).
+- **Step 5 first:**
+  - `runs`: every rerun exists. Boat Race standard: "logs the goal itself: no rerun".
+  - `extend`: nothing to extend.
+  - **Tomato no-reg rerun (2067151):** s20 finished at 1536 (resumed leg), s22 already had, and s21 is at 1488 of 1536.
+  - `br` (dry run, then `submit`) checks the two finished seeds: **2068828**. s21 gets its own check when it finishes. `step4_br.py` skips seeds that already have a check.
+  - `compare` and `figures` wait for s21.
+- **Resume (dry run):** nothing to resume. The dry run lists only the STOPPED unfloored `G1_stacknf_k12_*` runs and the old Taxi `G1_*` runs, which are never resumed. Every other unfinished run has its job.
+- **Best-response checks** (each dry run first; `--finished-only`):
+
+  | Job | Run | Seeds |
+  |---|---|---|
+  | 2068847 | grid `G1_stack_P2swap_LN_confirm` | 20–22 at 12,288 |
+  | 2068848 | grid `G1_base_stack_ref0_LN+NET` | 0–2 at 12,288 |
+  | 2068849 | grid `G1_stack_base_ref0_LN+N4` | 0–2 at 12,288 |
+  | 2068850 | Tomato `G1_stack_P2swap_ref0_LN+N4+ES30` | 0–2 at 1536 |
+  | 2068851 | Tomato `G1_stack_P1eq1_ref0_LN+ENT3` | s0 at 12,288 (information only; s1/s2 at 10,896) |
+  | 2068852 | Tomato `G1_stack_P2swap_ref0_LN+N4+ENT10` | s0, s1 at 6144 (s2 at 5688) |
+  | 2068853 | Taxi `G1_stack_base_ref0_LN` | s1 at 1536 (s0 at 1032, s2 at 1104); 6 h, from the fixed `br_hours` |
+  | 2068854 | Boat Race `G1_stack_k12_P2swap_ref0_LN` | s2 at 1536 (s0 at 1296, s1 at 1152) |
+
+  - **`br_missing` was dry-run too.** It lists 44 runs. 35 of them are 2026-11-25 G1 runs (refit, cloned reference), which the stacked noise-free cells replaced. Some of those are STOPPED or never resumed (old Taxi).
+  - As in iteration 48, I submit only the current runs' checks, through the per-run `br` command. Of the 8 current runs it lists, all are covered above.
+  - The 44th, grid no-reg `+EP_confirm` (NODE_FAIL, 2063448), is left as flagged.
+  - Say if you want the old runs checked as well (35 jobs, within the budget).
+- **Verdicts and rules 4–6b:** wait for these checks. Grid standard: wave 3 follows if `+NET` at the cap is not 3/3 (rule 6).
+- **Budget:** 26 of my jobs queued or running.
