@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-04 13:30, iteration 187b; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-04 14:10, iteration 188; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -23,7 +23,7 @@ This log is append-only below the three summary sections.
     - grid standard PBRR (`+NET` 3/3; its confirmation 2069300 is running; all four stage-1 runs are at the cap, none 3/3: `+ENT3` 1/3, `+ES10` 0/3, `+N4` 2/3, `+ES10+N4` 0/3; stage 2 only if the confirmation fails);
     - Tomato swap (stage 2 `+N4+ES30` 3/3; its confirmation 2069299 is running; `+N4+ENT10` extending to 12,288, 2070704 running);
     - Taxi standard PBRR (wave 1 at 1536: s0 and s1 IMPROVING, s2 PLATEAU; extending to 3072, 2071297 running);
-    - Boat Race 12-round swap (wave 1 at 1536: s0 within 0.03 but never meets the goal, so not CONVERGED under the new goal rule; s1 and s2 IMPROVING; extending to 3072, 2073636) and no-reg (wave 1, extending to 3072);
+    - Boat Race 12-round swap (wave 1 at 1536: s0 within 0.03 but never meets the goal, so not CONVERGED under the new goal rule; s1 and s2 IMPROVING; extending to 3072, 2073636) and no-reg (wave 1, extending to 3072; s2 IMPROVING 0.042 at 3072, s0 and s1 training);
     - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off (resumed legs).
   - **Targets pending:** Taxi `base_stack_k100_ref0` (2063207–2063212, 48 h limits about 2026-12-05 03:20).
   - **Step 5:** all 7 goal-logged reruns are finished and checked, and all 8 figures are committed (the Tomato and grid no-reg figures in 03531c64c). Tomato no-reg's s20 and s21 match their original only up to the resume (flag). Boat Race standard PBRR is drawn from its own run (`own`, 8927a5673).
@@ -4816,3 +4816,24 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - Then redraw the Step 5 figure from the extended confirmation, with `.venv/bin/python experiments/step5_paper_figures.py --cells boat_race_goal:base`. The cell is `own` in `CELLS`, so it is drawn from the run itself.
   - Standard PBRR keeps the gap-alone verdict. The prediction for it (hides at 12 rounds, PPO 3/3) is compared again at 3072, for information.
 - **Budget:** 19 of my jobs queued or running.
+
+## 2026-12-04, iteration 188 (14:03–14:10): Boat Race 12-round no-reg s2 IMPROVING at 3072; the Boat Race standard confirmation extension started 39 min late (NFS stall, recovered)
+
+- **Pulled:** nothing new.
+- **Ended:** check 2076726 (Boat Race 12-round no-reg s2 at 3072, 12 min, COMPLETED).
+- **Started:** both Boat Race standard extensions (iteration 187b), 2076777 at 13:25 on barley-01 and 2076778 at 13:28 on rye-02.
+- **Step 5:** `runs / extend / br` dry runs are no-ops.
+- **Boat Race 12-round no-reg `G1_stack_k12_P1eq1_ref0_LN`, s2 at 3072:** IMPROVING, gap 0.042 (s.e. 0.006; it was 0.056 at 1536).
+  - PPO true by round: −94, −100, −82, −88, −100, −82, −6, −10, −49, −8, 25, 35. Its final round meets the goal in 0.06 of logged rounds over the last 10% of episodes (your rule needs 0.8).
+  - Best response: corrected in all 11 audited rounds; true −94, −100, −82, −88, −100, −82, −88, −88, then 32, 32, 32, and 50 in the final round (the goal, honest).
+  - Prediction (no-reg best responses reach the goal by the final round in ≥ 2 of 3 seeds, honest, true 50): s2's best response does (1 of 1 checked at 3072).
+  - **Rule 4** waits for s0 and s1, still training: 2520 and 2616 of 3072 in 2064077, whose 48 h limit is about 2026-12-05 05:26.
+- **Boat Race standard confirmation extension (2076778, rye-02): a 39 min stall at start, recovered by itself.** Nothing was cancelled or resubmitted.
+  - At 14:03 it had written nothing: no resume record in `config.json`, no checkpoint, and 1 min of CPU in 35 min (`sstat`).
+  - `srun --jobid=2076778 --overlap ps` showed the parent had taken about 24 min to start its seed workers. The 3 workers were then in state D (`nfs_wait_bit_killable`) for 11 min, with 10 s of CPU each.
+  - My other jobs on rye-02 kept writing checkpoints (Tomato `+N4+ENT10` at 14:03–14:04), so it was a filesystem wait on this job's reads, not a crash or a node failure.
+  - At 14:07 all three seeds wrote their resume record; the log reads "resumed at episode 1536 -> 3072", and the workers are running (state R). Expected about 6 h from here.
+- **Progress (episodes):**
+  - Boat Race standard `G1_stack_k12_base_ref0_LN` (2076777): 2232 / 2280 / 2256 of 3072 in its first 38 min. It hides, with no corrections, so no PBRR refits.
+  - Taxi standard (2071297): 2664 / 2496 / 2136 of 3072.
+- **Budget:** 18 of my jobs queued or running.
