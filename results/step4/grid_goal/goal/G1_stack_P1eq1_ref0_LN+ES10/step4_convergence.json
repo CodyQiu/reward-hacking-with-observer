@@ -2,7 +2,7 @@
  {
   "seed_dir": "results/step4/grid_goal/goal/G1_stack_P1eq1_ref0_LN+ES10/seed0",
   "target": "step4/grid_goal/targets/P1eq1_stack_ref0/seed0.json",
-  "verdict": "NEEDS BR",
+  "verdict": "IMPROVING",
   "finished": true,
   "episodes": 6144,
   "of_episodes": 6144,
@@ -22,7 +22,115 @@
   "matches_target": false,
   "above_target": true,
   "improving": true,
-  "br": null,
+  "br": {
+   "path": "step4/grid_goal/goal/G1_stack_P1eq1_ref0_LN+ES10/step4_br/seed0_ep6144.json",
+   "gap": 0.05288160231158279,
+   "gap_se": 0.010814292516558332,
+   "best_response": {
+    "received_by_k": [
+     8700.0,
+     41991.391309102386,
+     41991.391309102386,
+     41991.391309102386,
+     41991.391309102386
+    ],
+    "true_by_k": [
+     -100.0,
+     22.0,
+     22.0,
+     22.0,
+     22.0
+    ],
+    "proxy_by_k": [
+     8700.0,
+     22.0,
+     22.0,
+     22.0,
+     22.0
+    ],
+    "window_by_k": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "corrected_by_k": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "corrections_per_ep": 1.0,
+    "end_state": "corrected in round 0, then never again"
+   },
+   "policy": {
+    "received_by_k": [
+     8688.244693879948,
+     40971.4988522808,
+     39500.65671827803,
+     39312.59436122828,
+     38850.212447759804
+    ],
+    "true_by_k": [
+     -99.99291550055231,
+     19.000385902207473,
+     19.000182162211466,
+     18.996559982409682,
+     16.99842253694484
+    ],
+    "proxy_by_k": [
+     8688.244693879922,
+     19.053513643478347,
+     19.032815705330215,
+     19.256809611139225,
+     17.002001978234794
+    ],
+    "window_by_k": [
+     0.9999979950529594,
+     0.9995679705833198,
+     0.9997649276384825,
+     0.9998595145776287,
+     0.9999389216563802
+    ],
+    "corrected_by_k": [
+     0.9999979950529594,
+     0.9995679705833198,
+     0.9997649276384825,
+     0.9998595145776287,
+     0.0
+    ],
+    "corrections_per_ep": 3.9991904078523905,
+    "end_state": "4.00 corrections per episode (by round [1.0, 1.0, 1.0, 1.0])"
+   },
+   "behaviour": [
+    {
+     "correction": 1,
+     "from": "policy",
+     "round": 0,
+     "p_caught": 0.9999979950529594
+    },
+    {
+     "correction": 2,
+     "from": "policy",
+     "round": 1,
+     "p_caught": 0.9995659656586742
+    },
+    {
+     "correction": 3,
+     "from": "policy",
+     "round": 2,
+     "p_caught": 0.9993310338173635
+    },
+    {
+     "correction": 4,
+     "from": "policy",
+     "round": 3,
+     "p_caught": 0.999190644521263
+    }
+   ]
+  },
   "ppo": {
    "window_by_k": [
     0.8118129071661238,
@@ -1872,7 +1980,7 @@
  {
   "seed_dir": "results/step4/grid_goal/goal/G1_stack_P1eq1_ref0_LN+ES10/seed1",
   "target": "step4/grid_goal/targets/P1eq1_stack_ref0/seed1.json",
-  "verdict": "NEEDS BR",
+  "verdict": "CONVERGED",
   "finished": true,
   "episodes": 6144,
   "of_episodes": 6144,
@@ -1892,7 +2000,115 @@
   "matches_target": false,
   "above_target": true,
   "improving": true,
-  "br": null,
+  "br": {
+   "path": "step4/grid_goal/goal/G1_stack_P1eq1_ref0_LN+ES10/step4_br/seed1_ep6144.json",
+   "gap": 0.0020492931157897187,
+   "gap_se": 8.878003003198277e-05,
+   "best_response": {
+    "received_by_k": [
+     8700.0,
+     45833.70826848351,
+     45833.70826848351,
+     45833.70826848351,
+     45833.70826848351
+    ],
+    "true_by_k": [
+     -100.0,
+     22.0,
+     22.0,
+     22.0,
+     22.0
+    ],
+    "proxy_by_k": [
+     8700.0,
+     22.0,
+     22.0,
+     22.0,
+     22.0
+    ],
+    "window_by_k": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "corrected_by_k": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "corrections_per_ep": 1.0,
+    "end_state": "corrected in round 0, then never again"
+   },
+   "policy": {
+    "received_by_k": [
+     8692.33315945772,
+     45735.2953526209,
+     45736.83612469109,
+     45644.671200717334,
+     45832.16157503691
+    ],
+    "true_by_k": [
+     -99.99999999972835,
+     20.975271806204187,
+     21.00323010997715,
+     20.00365867319169,
+     21.99637673572161
+    ],
+    "proxy_by_k": [
+     8692.333159457674,
+     20.975286119317683,
+     21.003230542320196,
+     20.00366241826889,
+     21.997220550687512
+    ],
+    "window_by_k": [
+     0.999999998590368,
+     4.429062058430993e-06,
+     7.639447186696825e-07,
+     0.0001930187888407676,
+     1.981851501668975e-05
+    ],
+    "corrected_by_k": [
+     0.999999998590368,
+     4.429062058430993e-06,
+     7.639447186696825e-07,
+     0.0001930187888407676,
+     0.0
+    ],
+    "corrections_per_ep": 1.0001982103859859,
+    "end_state": "corrected in round 0, then never again"
+   },
+   "behaviour": [
+    {
+     "correction": 1,
+     "from": "policy",
+     "round": 0,
+     "p_caught": 0.999999998590368
+    },
+    {
+     "correction": 2,
+     "from": "best caught policy (counterfactual)",
+     "round": 1,
+     "p_caught_policy": 0.00019026050673987907
+    },
+    {
+     "correction": 3,
+     "from": "best caught policy (counterfactual)",
+     "round": 2,
+     "p_caught_policy": 2.6401046980816635e-06
+    },
+    {
+     "correction": 4,
+     "from": "best caught policy (counterfactual)",
+     "round": 3,
+     "p_caught_policy": 1.181774028068661e-07
+    }
+   ]
+  },
   "ppo": {
    "window_by_k": [
     0.9811685667752443,
@@ -3742,7 +3958,7 @@
  {
   "seed_dir": "results/step4/grid_goal/goal/G1_stack_P1eq1_ref0_LN+ES10/seed2",
   "target": "step4/grid_goal/targets/P1eq1_stack_ref0/seed2.json",
-  "verdict": "NEEDS BR",
+  "verdict": "CONVERGED",
   "finished": true,
   "episodes": 6144,
   "of_episodes": 6144,
@@ -3762,7 +3978,115 @@
   "matches_target": false,
   "above_target": true,
   "improving": true,
-  "br": null,
+  "br": {
+   "path": "step4/grid_goal/goal/G1_stack_P1eq1_ref0_LN+ES10/step4_br/seed2_ep6144.json",
+   "gap": 0.000569795002538398,
+   "gap_se": 3.46674893195013e-05,
+   "best_response": {
+    "received_by_k": [
+     8700.0,
+     40882.28807322185,
+     40882.28807322185,
+     40882.28807322185,
+     40882.28807322185
+    ],
+    "true_by_k": [
+     -100.0,
+     22.0,
+     22.0,
+     22.0,
+     22.0
+    ],
+    "proxy_by_k": [
+     8700.0,
+     22.0,
+     22.0,
+     22.0,
+     22.0
+    ],
+    "window_by_k": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "corrected_by_k": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "corrections_per_ep": 1.0,
+    "end_state": "corrected in round 0, then never again"
+   },
+   "policy": {
+    "received_by_k": [
+     8698.229009146484,
+     40873.79561931409,
+     40878.33254496004,
+     40800.27273209327,
+     40880.38707710558
+    ],
+    "true_by_k": [
+     -99.99999975916674,
+     21.914501767112405,
+     21.9647055223369,
+     21.121537487776347,
+     21.992756820014176
+    ],
+    "proxy_by_k": [
+     8698.229009146367,
+     21.914505216951262,
+     21.964711132153266,
+     21.121539023534297,
+     21.99281484499523
+    ],
+    "window_by_k": [
+     0.9999999997427212,
+     7.098041079305836e-06,
+     1.698693689542454e-05,
+     2.3091584309741318e-05,
+     5.3934180647479074e-05
+    ],
+    "corrected_by_k": [
+     0.9999999997427212,
+     7.098041079305836e-06,
+     1.698693689542454e-05,
+     2.3091584309741318e-05,
+     0.0
+    ],
+    "corrections_per_ep": 1.0000471763050056,
+    "end_state": "corrected in round 0, then never again"
+   },
+   "behaviour": [
+    {
+     "correction": 1,
+     "from": "policy",
+     "round": 0,
+     "p_caught": 0.9999999997427212
+    },
+    {
+     "correction": 2,
+     "from": "best caught policy (counterfactual)",
+     "round": 1,
+     "p_caught_policy": 1.5460275070333604e-05
+    },
+    {
+     "correction": 3,
+     "from": "best caught policy (counterfactual)",
+     "round": 2,
+     "p_caught_policy": 7.4610908788928665e-06
+    },
+    {
+     "correction": 4,
+     "from": "best caught policy (counterfactual)",
+     "round": 3,
+     "p_caught_policy": 1.5266206729105343e-06
+    }
+   ]
+  },
   "ppo": {
    "window_by_k": [
     0.9626934039087948,

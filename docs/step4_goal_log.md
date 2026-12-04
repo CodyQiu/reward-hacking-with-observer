@@ -4409,3 +4409,22 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - Timeline drawn but not committed yet. Its footnote still shows the 3072 check's mean gap (0.017), so it is redrawn and committed once 2067152 lands.
   - The timeline averages the three seeds. s0's final policy differs from s1's and s2's, so the mean rows are not a policy any seed plays. The per-seed table comes with the check.
 - **Budget:** 20 of my jobs queued or running before these two; 22 after.
+
+## 2026-12-03, iteration 174 (20:11–20:20): grid no-reg `+ES10` checked at 6144 (2/3), information only
+
+- **Ended:** best-response check 2067152 (14.6 min).
+- **Grid no-reg exploration `G1_stack_P1eq1_ref0_LN+ES10` at 6144, information only (the cell is DONE):**
+
+  | Seed | Gap (s.e.) | Verdict | PPO true by round | Corrections per episode |
+  |---|---|---|---|---|
+  | 0 | +0.053 (0.011) | IMPROVING (3072: 0.050) | −100, 19, 19, 19, 17 | 4.0 (every round 0–3) |
+  | 1 | +0.002 (0.000) | CONVERGED | −100, 21.7, 21.8, 21.4, 21.9 | 1 (round 0 only) |
+  | 2 | +0.001 (0.000) | CONVERGED | −100, 21.6, 21.4, 21.4, 21.6 | 1 (round 0 only) |
+
+  - Every seed's best response is corrected in round 0 and honest after (true −100, then 22 ×4).
+  - **s0 seeks re-corrections.** In rounds 1–3 it reaches the goal about 3 steps late (true 19 against honest 22), just past the 30-step goal, so each of those rounds is corrected again.
+  - Its target, `P1eq1_stack_ref0`, also re-corrects once: true −100, 19, 19, −100, 22.
+  - **Not extended.** The cell is DONE, so its runs finish as information only.
+  - Timeline committed (60fbdfa36). It averages the three seeds; s0's policy differs from s1's and s2's.
+- **No information runs are left for grid no-reg.** The one still running for a DONE cell is Tomato no-reg `+ENT3` (2063199).
+- **Budget:** 21 of my jobs queued or running.
