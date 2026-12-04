@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-04 08:55, iteration 183; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-04 09:45, iteration 184; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -23,7 +23,7 @@ This log is append-only below the three summary sections.
     - grid standard PBRR (`+NET` 3/3; its confirmation 2069300 is running; all four stage-1 runs are at the cap, none 3/3: `+ENT3` 1/3, `+ES10` 0/3, `+N4` 2/3, `+ES10+N4` 0/3; stage 2 only if the confirmation fails);
     - Tomato swap (stage 2 `+N4+ES30` 3/3; its confirmation 2069299 is running; `+N4+ENT10` extends to 12,288 after its last check, 2070704 after 2070687);
     - Taxi standard PBRR (wave 1 at 1536: s0 and s1 IMPROVING, s2 PLATEAU; extending to 3072, 2071297 running);
-    - Boat Race 12-round swap and no-reg (wave 1);
+    - Boat Race 12-round swap (wave 1 at 1536: s0 CONVERGED without meeting the goal (flag), s1 and s2 IMPROVING; extending to 3072, 2073636) and no-reg (wave 1, extending to 3072);
     - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off (resumed legs).
   - **Targets pending:** Taxi `base_stack_k100_ref0` (2063207–2063212, 48 h limits about 2026-12-05 03:20).
   - **Step 5:** all 7 goal-logged reruns are finished and checked, and all 8 figures are committed (the Tomato and grid no-reg figures in 03531c64c). Tomato no-reg's s20 and s21 match their original only up to the resume (flag). Boat Race standard PBRR is drawn from its own run (`own`, 8927a5673).
@@ -4714,3 +4714,24 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh br tomato_goal G1_stack_P1eq1_ref0_LN+ENT3` (dry run: one 6 h job; s0's 12,288 file exists), then `submit`: **2073633** (s1, s2).
   - s0: PLATEAU 0.317 (corrected, then hidden in the bucket, true 46). s1 and s2: corrected in round 0, then honest (true 430; their target 434). Timeline once the check is in.
 - **Budget:** 18 of my jobs queued or running.
+
+## 2026-12-04, iteration 184 (09:42–09:50): Boat Race 12-round swap s1 IMPROVING (extension 2073636 running); Tomato no-reg `+ENT3` 2/3 at the cap (information)
+
+- **Pulled:** nothing new.
+- **Ended (both COMPLETED):** check 2073632 (Boat Race 12-round swap s1, 11 min), so the chained extension 2073636 started at 09:03; check 2073633 (Tomato no-reg `+ENT3` s1 and s2, 26 min).
+- **Step 5:** `runs / extend / br` dry runs are no-ops.
+- **Boat Race `G1_stack_k12_P2swap_ref0_LN` at 1536:**
+
+  | Seed | Gap | Verdict | PPO true (rounds 2–11) | Best response true by round |
+  |---|---|---|---|---|
+  | s0 | 0.012 | CONVERGED | about −82 | −94, −94, −82, −88 ×3, −82, then 38 ×5 (goal) |
+  | s1 | 0.034 (s.e. 0.005) | IMPROVING | about −82 | −94, −94, −82, −88 ×8, −82 (no goal) |
+  | s2 | 0.047 | IMPROVING | −76 | −94, −100 ×3, −76 ×8 (no goal) |
+
+  - Every seed and every best response is corrected in all 11 audited rounds; only s0's best response meets the goal (from round 7).
+  - **Rule 4:** s1 and s2 IMPROVING → extend 2× to 3072: the step already submitted as 2073636 (iteration 183), now running.
+  - Prediction (best responses and converged PPO reach the goal by the final round in ≥ 2 of 3 seeds, true 44): not met at 1536 (1 of 3 best responses, 0 of 3 PPO seeds).
+- **Tomato no-reg `G1_stack_P1eq1_ref0_LN+ENT3` at 12,288 (information; the cell is DONE):**
+  - s0 PLATEAU 0.317 (corrected in round 0, then hidden in the bucket, true 46); s1 CONVERGED 0.005, s2 CONVERGED 0.003 (corrected in round 0, then honest, true 430; best responses 434).
+  - Finished for good. Timeline drawn and checked (the seed mean shows round 0 corrected and rounds 1–4 at true about 300, the mix of two honest seeds and one hidden one; mean gap 0.108): 4ecde05ac.
+- **Budget:** 16 of my jobs queued or running.
