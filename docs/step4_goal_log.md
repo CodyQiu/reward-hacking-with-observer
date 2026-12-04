@@ -4378,3 +4378,13 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - s20 and s21 will not finish before the 12 h limit (about 19:50), so it resumes then, as planned.
   - The final Step-5 step (compare, figures, gaps) waits for it.
 - **Budget:** 22 of my jobs queued or running before the check; 23 after.
+
+## 2026-12-03, iteration 172 (18:09–18:15): Step-5 grid no-reg rerun checked; gaps identical to the original's
+
+- **Pulled:** nothing new.
+- **Ended:** best-response check 2066655 of the Step-5 grid no-reg rerun (6 min).
+- **Gaps at 3072, seeds 20 / 21 / 22:**
+  - rerun `G1_stack_P1eq1_ref0_LN+ENT3_confirm_goallog`: **+0.0002 / +0.0002 / +0.0000**;
+  - original `G1_stack_P1eq1_ref0_LN+ENT3_confirm`: **+0.0002 / +0.0002 / +0.0000**, identical, as its round-for-round reproduction implies.
+- **This rerun is finished and checked.** The final Step-5 step (figures, report) waits for the Tomato no-reg rerun (2064542), which resumes at its 12 h limit, about 19:50.
+- **Budget:** 22 of my jobs queued or running.
