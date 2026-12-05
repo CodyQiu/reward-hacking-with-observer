@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-04 22:40, iteration 195; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-04 23:30, iteration 196; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5064,3 +5064,22 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - The iteration 194 commit spent about 15 min in `git add`.
   - Being watched; not a failure yet.
 - **Budget:** 23 of my jobs queued or running.
+
+## 2026-12-04, iteration 196 (23:22–23:30): exploration starting; the 16-CPU runs train; check for the floored cloned swap
+
+- **Pulled:** nothing new. **Ended:** nothing.
+- **`du -s ~`:** 23,153 MB (allocated), well below 46 GB.
+- **Exploration:** 4 of 14 running.
+  - `+ENT3` 2082838 (rye-02, since 22:24), `+ENT3_confirm` 2082839 (rye-01), `+ES10` 2082840 (barley-03), `+ES10_confirm` 2082841 (barley-01).
+  - The other 10 are pending (Priority / Resources). No QOS or Assoc hold, and none has waited 12 h, so all stay at 16 CPUs.
+  - None has reached its first 24-episode checkpoint yet.
+- **The 16-CPU runs are computing:** `sstat` 4.8–8.5 CPU-h per job, and `ps` shows each worker in state R or futex, using 2.2–3.7 CPU-h in its first 48–60 min.
+  - Swap extension `G1_stack_k12_P2swap_ref0_LN`: 1800 / 1848 / 1728.
+  - Cloned swap s0: 1224 of 1536.
+  - These include about 9 min of NFS wait at startup (iteration 195), so episodes per hour are reported after each run's first day, as the doc says.
+- **Best-response checks:** `br_missing` (dry run) lists the old 2026-11-25 G1 runs (not submitted, as before) and three stacked Boat Race runs:
+  - `G1_stack_k12_P1eq1_ref0_LN`: finished seeds already checked; s0 and s1 are still training.
+  - `G1_stack_k12_P2swap_nohide_LN`: checked by 2081295.
+  - `G1_stack_k12_P2swap_LN`: s1 and s2 finished at 1536 at 15:09 (job 2063724) but were **never checked**, an omission since iteration 190. `br boat_race_goal G1_stack_k12_P2swap_LN` (dry run, then `submit`): **2083245**. s0 gets its check when its resume (2082769) reaches 1536.
+- **Step 5:** `runs / extend / br` dry runs are no-ops.
+- **Budget:** 24 of my jobs queued or running.

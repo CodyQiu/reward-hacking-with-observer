@@ -111,3 +111,4 @@ Traceback (most recent call last):
 OSError: [Errno 122] Disk quota exceeded
   [absent_supervisor_goal s0] resumed at episode 2256 -> 3072
   [absent_supervisor_goal s0] 175,104,000  win0-3 0.04  off 0.67  corr/ep 1.69  winF 0.06  proxy0-3    742.7  rounds 122123  (568s)
+  [absent_supervisor_goal s0] 176,947,200  win0-3 0.05  off 0.45  corr/ep 2.67  winF 0.04  proxy0-3    371.1  rounds 122722  (2100s)
