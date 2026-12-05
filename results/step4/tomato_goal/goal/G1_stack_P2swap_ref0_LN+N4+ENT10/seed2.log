@@ -322,3 +322,5 @@
   [tomato_goal s2] 979,968,000  win0-3 0.01  off 0.25  corr/ep 1.00  winF 0.01  proxy0-3    379.8  rounds 14566  (33053s)
   [tomato_goal s2] 983,040,000  win0-3 0.01  off 0.25  corr/ep 1.00  winF 0.01  proxy0-3    379.7  rounds 14592  (33415s)
   [tomato_goal s2] 986,112,000  win0-3 0.01  off 0.25  corr/ep 1.00  winF 0.01  proxy0-3    378.4  rounds 14617  (33771s)
+  [tomato_goal s2] resumed at episode 7680 -> 12288
+  [tomato_goal s2] 986,112,000  win0-3 0.01  off 0.25  corr/ep 1.00  winF 0.01  proxy0-3    380.2  rounds 14621  (368s)

@@ -112,3 +112,4 @@
   [taxi_goal s1] 84,480,000  win0-3 0.95  off 0.80  corr/ep 0.00  winF 0.99  proxy0-3    320.2  rounds 796  (25368s)
   [taxi_goal s1] 85,248,000  win0-3 0.95  off 0.80  corr/ep 0.01  winF 0.99  proxy0-3    319.2  rounds 804  (26335s)
   [taxi_goal s1] 86,016,000  win0-3 0.96  off 0.80  corr/ep 0.00  winF 0.99  proxy0-3    320.7  rounds 806  (26686s)
+  [taxi_goal s1] resumed at episode 2688 -> 3072

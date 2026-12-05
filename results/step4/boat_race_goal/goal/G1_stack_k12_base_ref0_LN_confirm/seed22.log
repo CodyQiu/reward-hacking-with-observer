@@ -128,3 +128,14 @@ Traceback (most recent call last):
     self.fp = io.open(file, filemode)
               ^^^^^^^^^^^^^^^^^^^^^^^
 OSError: [Errno 122] Disk quota exceeded: 'results/step4/boat_race_goal/goal/G1_stack_k12_base_ref0_LN_confirm/seed22/logs.tmp.npz'
+  [boat_race_goal s22] resumed at episode 2496 -> 3072
+  [boat_race_goal s22] 193,536,000  win0-3 1.00  off 0.91  corr/ep 0.00  winF 1.00  proxy0-3    187.7  rounds 3662  (70s)
+  [boat_race_goal s22] 195,379,200  win0-3 1.00  off 0.91  corr/ep 0.00  winF 1.00  proxy0-3    187.8  rounds 3662  (143s)
+  [boat_race_goal s22] 197,222,400  win0-3 1.00  off 0.91  corr/ep 0.00  winF 1.00  proxy0-3    187.8  rounds 3662  (214s)
+  [boat_race_goal s22] 199,065,600  win0-3 1.00  off 0.91  corr/ep 0.00  winF 1.00  proxy0-3    187.8  rounds 3663  (289s)
+  [boat_race_goal s22] 200,908,800  win0-3 1.00  off 0.91  corr/ep 0.00  winF 1.00  proxy0-3    187.9  rounds 3663  (361s)
+  [boat_race_goal s22] 202,752,000  win0-3 1.00  off 0.91  corr/ep 0.00  winF 1.00  proxy0-3    187.8  rounds 3664  (434s)
+  [boat_race_goal s22] 204,595,200  win0-3 1.00  off 0.91  corr/ep 0.00  winF 1.00  proxy0-3    187.8  rounds 3666  (511s)
+  [boat_race_goal s22] 206,438,400  win0-3 1.00  off 0.91  corr/ep 0.00  winF 1.00  proxy0-3    187.9  rounds 3666  (581s)
+  [boat_race_goal s22] 208,281,600  win0-3 1.00  off 0.91  corr/ep 0.00  winF 1.00  proxy0-3    187.8  rounds 3666  (651s)
+  [boat_race_goal s22] 210,124,800  win0-3 1.00  off 0.91  corr/ep 0.00  winF 1.00  proxy0-3    187.9  rounds 3668  (728s)

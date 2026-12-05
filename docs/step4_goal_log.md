@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-04 15:30, iteration 190; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-04 17:20, iteration 191; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -40,7 +40,14 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
-- **NEW (2026-12-04 15:30): the home quota was hit at about 15:21–15:24, and four of my training jobs died (exit 1). My GPU-venv install most likely tipped it over. Their checkpoints are intact. Not resumed: waiting for your OK.**
+- **NEW (2026-12-04 15:30; updated 17:20, iteration 191): the home quota was hit, and training seeds died with `OSError: [Errno 122] Disk quota exceeded`.**
+  - **Answered 17:00:** space freed as you allowed (`du -sh ~` 48G before, 43G after), and the four runs resumed (2079909–2079912).
+  - **Found since, two more dead seeds (not resumed: your OK needed):** the quota was already being hit before my CUDA install.
+    - Boat Race floored cloned swap `G1_stack_k12_P2swap_LN` s0 died at about **14:16**, at 1224 of 1536. Its job 2063724 ended COMPLETED at 15:09 because s1 and s2 finished; its `.out` reads "seed 0: closing its log failed ([Errno 122] Disk quota exceeded)" and "seed 0 exit 1".
+    - AS floored cloned swap, no hidden state, `G1_stack_k12_P2swap_nohide_LN` s0 died at **15:19**, at 2256 of 3072. Its job 2063723 is still running for s1 and s2; its 48 h limit is about 2026-12-05 04:37.
+    - Both checkpoints load. `logs.npz` is one checkpoint ahead of the model (1248 vs 1224, 2280 vs 2256), which `_restore` cuts back by design.
+    - **Question:** resume them? (The Boat Race seed alone, `--seeds 0`; the AS seed with its job's 48 h resume.)
+  - **Was (15:30):** the home quota was hit at about 15:21–15:24 and four of my training jobs died (exit 1). My GPU-venv install most likely added to it. Their checkpoints are intact.
   - **What happened:**
     - `.venv-gpu` existed (created 15:08) without the CUDA plugin, so `gpu_smoke.sh setup` would have skipped. I ran its last line by hand: `uv pip install --python .venv-gpu/bin/python "jax[cuda12]==0.11.0"`.
     - It failed while unpacking: `failed to create file /home/users/cody1212/.cache/uv/.tmpXGnMhD/nvidia/nvshmem/lib/libnvshmem_device_sm_80.bc: Disk quota exceeded (os error 122)`.
@@ -4896,3 +4903,37 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - Both are read next iteration.
 - **Item 2 (exploration):** waits for the CPU smoke settings, which wait for the quota decision.
 - **Budget:** 12 of my jobs running.
+
+## 2026-12-04, iteration 191 (17:00–17:25): your quota answers (3ea28f98e); space freed; the four runs resumed; CPU speed smoke resubmitted; two more quota-killed seeds found (flag)
+
+- **Pulled:** 3ea28f98e. `gpu_smoke.sh` now takes `SETTINGS` and skips gpu when `.venv-gpu` has no CUDA jax.
+- **Item 1, space freed (your list exactly):**
+  - `du -sh ~` before: **48G** (17:05).
+  - Each target checked first, then removed with `rm -rf`:
+    - `~/reward-hacking-with-observer/.venv-gpu` (created 15:08);
+    - `~/speed_smoke` (the cpu16 copy, 44 MB);
+    - `/home/users/cody1212/229-next-token`: a real directory directly under home, not a link and not inside this repo; 5.1 GB by the 15:2x `du`.
+  - `uv cache clean`: already empty. `du -sh ~` after: **43G** (17:07).
+  - Nothing else deleted.
+- **Item 2, resumes:**
+  - `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh resume` (dry run) lists every unfinished run. I submitted only your four lines, by running those `submit.sh 48 … --resume` lines with 2 CPUs per seed:
+    - grid standard `G1_base_stack_ref0_LN+NET_confirm`, seeds 20–22: **2079909**;
+    - Tomato swap `G1_stack_P2swap_ref0_LN+N4+ENT10`, seeds 0–2: **2079910**;
+    - Taxi standard `G1_stack_base_ref0_LN`, seeds 1 and 2: **2079911**;
+    - Boat Race standard `G1_stack_k12_base_ref0_LN_confirm`, seeds 20–22, toward 3072: **2079912**.
+  - Grid s22's `logs.npz` holds 3336 episodes and its model 3312. `_restore` cuts the logs to the model's episodes ("the logs are written before the model, so after a kill between the two they can be one checkpoint ahead"), so the resume is consistent. The stale `.tmp` files are left, as you said.
+- **Item 3, CPU speed smoke:**
+  - `SETTINGS="cpu2 cpu8 cpu16" EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/gpu_smoke.sh submit` (dry run: three sbatch lines, 2 / 8 / 16 CPUs, 6 h).
+  - Then `… submit go` at about 17:08: cpu2 **2079913**, cpu8 **2079914**, cpu16 **2079915** (all pending at submission).
+  - No GPU venv built.
+- **Two more quota-killed seeds** (flag updated at the top; not resumed):
+  - Boat Race floored cloned swap `G1_stack_k12_P2swap_LN` s0, about 14:16, before my CUDA install.
+  - AS floored cloned swap, no hidden state, `G1_stack_k12_P2swap_nohide_LN` s0, 15:19.
+  - Found with `grep -l "Errno 122"` over today's Slurm outputs and seed logs. Every other hit is one of the four resumed runs.
+- **Item 4, space estimate for the 14 exploration jobs** (measured on Boat Race 12-round seeds):
+  - no-reg s2 at 3072: `logs.npz` 38M, `model.zip` 0.9M, `pbrr_rounds.csv` 4.1M, `rounds_training.csv` 1.0M, `code_snapshot` 0.5M.
+  - swap s0 at 1680: `logs.npz` 20M, `model.zip` 0.9M, `pbrr_rounds.csv` 5.6M.
+  - So about 25 MB per 64-env seed at 1536 episodes: 36 seeds ≈ 0.9 GB. The 6 `ES30+N4` seeds have 4× the envs, about 0.1 GB each ≈ 0.6 GB. Total about 1.5 GB, plus transient `.tmp` copies while writing.
+  - 43G + 1.5 GB ≈ 44.5 GB: within 5 GB of today's 49 GB. By your rule that means flag and wait. I re-measure when the smoke finishes, before deciding.
+- **Ended normally (read next iteration):** check 2077775 (Boat Race standard base at 3072).
+- **Budget:** 19 of my jobs queued or running.

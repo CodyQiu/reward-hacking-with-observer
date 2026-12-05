@@ -151,3 +151,6 @@ Traceback (most recent call last):
     with open(os.path.join(run_dir, name + ".tmp"), "w", newline="") as fh:
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 OSError: [Errno 122] Disk quota exceeded
+  [grid_goal s22] resumed at episode 3312 -> 12288
+  [grid_goal s22] 106,752,000  win0-3 0.00  off 0.97  corr/ep 0.04  winF 0.96  proxy0-3   7766.6  rounds 1363  (263s)
+  [grid_goal s22] 107,520,000  win0-3 0.00  off 1.00  corr/ep 0.00  winF 1.00  proxy0-3   7989.5  rounds 1363  (481s)
