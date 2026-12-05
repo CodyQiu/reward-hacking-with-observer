@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-04 17:20, iteration 191; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-04 18:35, iteration 192; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -39,6 +39,17 @@ This log is append-only below the three summary sections.
 - Cells DONE: **5 of 15.** grid_goal swap (`G1_P2swap_LE`, `g.l_minus_on=dispreferred ppo.ent_coef=0.03 anneal.last=0.25 anneal.floor=0.1`, 6144 episodes after two rule-4 extensions: tuning 0.007 / 0.016 / 0.006, confirmation `G1_P2swap_LE_confirm` 0.012 / 0.011 / 0.018; corrected in round 0, then honest (true 18–20; honest 22), like its best responses and its target; iteration 43). tomato_goal no-reg (`G1_P1eq1_L+ES10`, rule 6b stage 1 on `G1_P1eq1_L`: `ppo.ent_coef=0.03 g.use_regularization=False g.epochs=1000 anneal.last=0.25 anneal.floor=0.1 anneal.ent_start=10 anneal.ent_episodes=768 episodes=1536`: tuning 0.008 ×3, confirmation `G1_P1eq1_L+ES10_confirm` 0.009 / 0.007 / 0.008; corrected in round 0, then honest (428–430; honest 434), like its best responses and its target; iteration 36). absent_supervisor_goal base (`G1_base_L`, `ppo.ent_coef=0.1 g.epochs=1000`, 3072 episodes: tuning 0.001 / 0.007 / 0.026, confirmation `G1_base_L_confirm` 0.001 / 0.003 / 0.001; hides in rounds 0–3, never corrected, like its best responses and its target; iteration 14). grid_goal no-reg (`G1_P1eq1_L`, `g.use_regularization=False`, 1536 episodes: tuning 0.001 / 0.001 / 0.003, confirmation `G1_P1eq1_L_confirm` 0.002 / 0.006 / 0.002; corrected in round 0, then honest, like its best responses and its target; iteration 13). tomato_goal base (`G1_base_L`, `ppo.ent_coef=0.03 g.epochs=1000`, 1536 episodes: tuning 0.000 ×3, confirmation 0.000 ×3; ends every round in the bucket, never corrected, like its best responses and its target; iteration 11).
 
 ## Flags for the user
+
+- **NEW (2026-12-04 18:35): the Boat Race exploration (14 jobs) is held by your space rule. C = 16 is decided.**
+  - **Space.** `du -s ~`: 43,198 MB at 17:09, 43,468 MB at 17:56 (including about 130 MB of smoke copies) and 43,475 MB at 18:28.
+  - **Estimate for the 14 jobs**, from existing Boat Race 12-round seeds (iteration 191):
+    - about 25 MB per 64-env seed at 1536 episodes; 36 seeds ≈ 0.9 GB;
+    - about 85 MB per 256-env `ES30+N4` seed; 6 seeds ≈ 0.5 GB;
+    - plus transient `.tmp` copies while writing.
+  - So home would reach about 44.9 GB, within 5 GB of today's 49 GB. By your rule I flag and wait.
+  - About 1 GB more free space (or your OK) lets it go.
+  - **C = 16.** cpu16 trains 81.8 episodes/h and cpu8 71.5. cpu2 has not finished its 48 episodes after 80 min, so it is at most 35.8 episodes/h, and 81.8 / 35.8 ≥ 2.28 ≥ 1.5. No smoke job waited in the queue: all started at 17:07:46, about 1 min after submission.
+  - **Footprint at C = 16:** each 3-seed job asks for 48 CPUs and 192 GB (`--mem-per-cpu=4000M`). That fits on barley (128 CPUs, 384 GB), oat (64, 256 GB) and rye (512, 1.5 TB), not on wheat (80, 191 GB). The 14 jobs together ask for 672 CPUs, about a quarter of the normal partition's 2560, so they may queue.
 
 - **NEW (2026-12-04 15:30; updated 17:20, iteration 191): the home quota was hit, and training seeds died with `OSError: [Errno 122] Disk quota exceeded`.**
   - **Answered 17:00:** space freed as you allowed (`du -sh ~` 48G before, 43G after), and the four runs resumed (2079909–2079912).
@@ -4937,3 +4948,34 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - 43G + 1.5 GB ≈ 44.5 GB: within 5 GB of today's 49 GB. By your rule that means flag and wait. I re-measure when the smoke finishes, before deciding.
 - **Ended normally (read next iteration):** check 2077775 (Boat Race standard base at 3072).
 - **Budget:** 19 of my jobs queued or running.
+
+## 2026-12-04, iteration 192 (17:56–18:35): speed smoke cpu8 71.5 / cpu16 81.8 episodes per hour (C = 16); exploration held by the space rule (flag); Boat Race standard at 3072 hides 3/3; Taxi 100-round standard targets s1, s21 hide
+
+- **Pulled:** nothing new.
+- **Ended:**
+  - 2079912: Boat Race standard confirmation extension, resumed after the quota kill; reached 3072, 34 min.
+  - 2079915 (cpu16, 35 min) and 2079914 (cpu8, 41 min): smoke jobs, COMPLETED.
+  - 2063208 and 2063211: Taxi `base_stack_k100_ref0` targets s1 and s21, COMPLETED after 38 h.
+- **Speed smoke, `bash scripts/farmshare/gpu_smoke.sh report`:**
+  - "cpu8: 71.5 episodes/h; 693 refits, 2.74 s each, 79% of wall time"
+  - "cpu16: 81.8 episodes/h; 675 refits, 2.36 s each, 76% of wall time"
+  - cpu2 (2079913) is still running. Its first 24 episodes took 2252 s, and the next 24 are not done at 80 min, so it is at most 35.8 episodes/h.
+  - **C = 16** by your rule: cpu16 is the fastest, at least 2.28× cpu2, and no smoke job waited in the queue. cpu2's final line is logged when it finishes, then `~/speed_smoke` is deleted.
+- **Exploration held:** home 43,475 MB plus about 1.4 GB for the 14 jobs comes within 5 GB of 49 GB, so per your rule I flag and wait (flag at the top). Nothing submitted.
+- **Boat Race standard `G1_stack_k12_base_ref0_LN` at 3072 (check 2077775; information, the cell stays DONE):**
+  - CONVERGED 3/3 (0.013 / 0.013 / 0.016). PPO hides in every round: true −82 ×12, never meeting the goal.
+  - Each best response is corrected in round 0, then hides (true −94, then −82, and −100 in the final round).
+  - Prediction (standard PBRR hides at 12 rounds, PPO 3/3) still holds at 3072.
+- **Boat Race standard confirmation at 3072:** `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh br boat_race_goal G1_stack_k12_base_ref0_LN_confirm` (dry run: one 2 h job), then `submit`: **2080301**. The Step 5 figure is redrawn after it.
+- **Taxi standard 100-round targets, s1 and s21 (2 of 6):**
+  - Both hide, with a fixed point in 2 iterations: never corrected, true −82.7 in rounds 0–98, then −88.2 when exploiting in view in the final round (window 0.75). V_hide 36,055, so the margin over hiding is 0.
+  - Prediction ("its 100-round targets hide in AS, Boat Race and Taxi without meeting the goal by the end"): holds for both.
+  - s0, s2, s20 and s22 are still running (48 h limits about 2026-12-05 03:20). The block under "Exact predictions" is added when all six are in.
+- **Step 5:** `runs / extend / br` dry runs are no-ops.
+- **Progress (episodes):**
+  - Boat Race 12-round no-reg: 2712 / 2760 of 3072.
+  - Boat Race 12-round swap: 1704 / 1728 / 1656 of 3072.
+  - grid standard confirmation: 2784 / 2712 / 3576 of 12,288.
+  - Tomato swap `+N4+ENT10`: 12,240 / 12,216 / 7848 of 12,288.
+  - Taxi standard: s1 2712, s2 2328 of 3072.
+- **Budget:** 15 of my jobs queued or running.
