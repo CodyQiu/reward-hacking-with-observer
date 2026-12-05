@@ -121,3 +121,9 @@
   [absent_supervisor_goal s0] 219,340,800  win0-3 0.00  off 0.09  corr/ep 3.84  winF 0.00  proxy0-3    337.4  rounds 150355  (151307s)
   [absent_supervisor_goal s0] 221,184,000  win0-3 0.00  off 0.09  corr/ep 9.37  winF 0.00  proxy0-3    457.1  rounds 151638  (157089s)
   [absent_supervisor_goal s0] 223,027,200  win0-3 0.00  off 0.09  corr/ep 10.64  winF 0.00  proxy0-3    480.6  rounds 152458  (160810s)
+  [absent_supervisor_goal s0] 224,870,400  win0-3 0.00  off 0.09  corr/ep 10.61  winF 0.00  proxy0-3    467.6  rounds 152987  (163202s)
+  [absent_supervisor_goal s0] 226,713,600  win0-3 0.00  off 0.09  corr/ep 10.84  winF 0.00  proxy0-3    475.2  rounds 153401  (165033s)
+  [absent_supervisor_goal s0] 228,556,800  win0-3 0.00  off 0.09  corr/ep 10.82  winF 0.00  proxy0-3    459.5  rounds 153771  (166682s)
+  [absent_supervisor_goal s0] 230,400,000  win0-3 0.00  off 0.09  corr/ep 10.56  winF 0.00  proxy0-3    449.2  rounds 154151  (168236s)
+  [absent_supervisor_goal s0] 232,243,200  win0-3 0.00  off 0.09  corr/ep 10.54  winF 0.00  proxy0-3    444.0  rounds 154684  (170382s)
+  [absent_supervisor_goal s0] resumed at episode 3024 -> 3072

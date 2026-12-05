@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-05 01:55, iteration 199; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-05 04:58, iteration 200; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -24,8 +24,8 @@ This log is append-only below the three summary sections.
     - Tomato swap (stage 2 `+N4+ES30` 3/3; its confirmation 2069299 is running; `+N4+ENT10` extending to 12,288, 2070704 running);
     - Taxi standard PBRR (wave 1 at 1536: s0 and s1 IMPROVING, s2 PLATEAU; extending to 3072, 2071297 running);
     - Boat Race 12-round swap (wave 1 at 1536: s0 within 0.03 but never meets the goal, so not CONVERGED under the new goal rule; s1 and s2 IMPROVING; extending to 3072, 2073636) and no-reg (wave 1, extending to 3072; s2 IMPROVING 0.042 at 3072, s0 and s1 training);
-    - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off (resumed legs).
-  - **Targets pending:** Taxi `base_stack_k100_ref0` (2063207–2063212, 48 h limits about 2026-12-05 03:20).
+    - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off. AS: s1 finished at 3072 in both (checks 2085660, 2085661); the other seeds resumed at 2 CPUs (2085651: hidden s0, s2; 2085652: no-hidden s2; no-hidden s0 runs in 2082770). Boat Race hidden s0 waits for your OK (flag).
+  - **Targets:** none pending. Taxi `base_stack_k100_ref0`: s1, s20, s21, s22 COMPLETED; s0 and s2 cancelled with Taxi on 2026-12-04 (iteration 194), partial files kept.
   - **Step 5:** all 7 goal-logged reruns are finished and checked, and all 8 figures are committed (the Tomato and grid no-reg figures in 03531c64c). Tomato no-reg's s20 and s21 match their original only up to the resume (flag). Boat Race standard PBRR is drawn from its own run (`own`, 8927a5673).
 
 - **100 rounds, two references** (`docs/step4_goal.md`, "100 rounds, two references", from the user 2026-11-28; commit 9b7c7627): 52 exact-target jobs submitted 2026-11-28 18:25 (iteration 67), **2035865–2035916**. Targets `P1eq1_stack_k100_ref<3|0>` and `P2swap_stack_k100_ref<3|0>`: hidden state on, `protocol.n_sub=100`, honest-rule reference at 3% or no noise. AS 4 jobs, Boat Race 24, Taxi 24. Table under "Exact predictions", "100 rounds, two references".
@@ -5148,3 +5148,28 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Swap extension:** 1848 / 1896 / 1776 of 3072.
 - **Step 5:** no-op.
 - **Budget:** 23 of my jobs queued or running.
+
+## 2026-12-05, iteration 200 (04:46–04:58): AS floored cloned swap runs at their 48 h limit, resumed (no-hidden: s2 only); s1 of both finished, checks submitted
+
+- **Pulled:** nothing new. **`du -s ~`:** 23,296 MB (03:49: 23,278 MB).
+- **Ended:** AS `G1_stack_k12_P2swap_LN` 2063722 (TIMEOUT 04:38:30, 48 h) and `G1_stack_k12_P2swap_nohide_LN` 2063723 (TIMEOUT 04:40:00, 48 h). Both are 48 h limits, not cluster incidents.
+  - Hidden state on: s0 at 3024, **s1 finished at 3072** (`metrics.json`), s2 at 2568.
+  - No hidden state: s0 at 2472 (running in 2082770, not in this job), **s1 finished at 3072**, s2 at 2472.
+- **Resume:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh resume` (dry run). It printed the AS hidden-state line (`--seeds 0 2`), "job still queued/running" for the no-hidden run (2082770 holds its s0), the four unfloored `G1_stacknf_k12_*` lines (not resumed: stopped by you on 2026-11-30, flag), the Boat Race floored cloned swap `--seeds 0` (not resumed: waits for your OK, flag) and STOPPED for every Taxi run. Submitted, at 2 CPUs per seed (AS stays at 2):
+  - `EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/submit.sh 48 --env absent_supervisor_goal --run-id G1_stack_k12_P2swap_LN --seeds 0 2 --results-dir results/step4/absent_supervisor_goal/goal --resume` → **2085651** (4 CPUs).
+  - `EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/submit.sh 48 --env absent_supervisor_goal --run-id G1_stack_k12_P2swap_nohide_LN --seeds 2 --results-dir results/step4/absent_supervisor_goal/goal --resume` → **2085652** (2 CPUs). Your instruction was "resume only s1 and s2, never s0 twice"; s1 has finished, so only s2. s0 is not resumed twice.
+- **Checks:** `br_missing` (dry run) lists the old 2026-11-25 G1 runs (not submitted, as before), plus the two AS runs. Each was submitted through `br`:
+  - `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br absent_supervisor_goal G1_stack_k12_P2swap_LN` (dry run: one 2 h job, `--finished-only`, so s1 at 3072 only), then `submit`: **2085660**.
+  - the same for `G1_stack_k12_P2swap_nohide_LN`: **2085661**.
+  - Rule 4 for these runs waits until every seed has a check at 3072.
+- **Exploration:** 6 of 14 running (`+ES30_confirm` 2082843 started 03:05, rye-01). Pending since 22:24: `+ES30+N4` (2082844, Resources) and the 7 no-reg jobs (Priority). The 12 h Resources rule falls due at about 10:24.
+  - Checkpoints: `+ENT3` 72 / 96 / 96, `+ENT3_confirm` 72 / 48 / 72, `+ES10` 96 / 120 / 120, `+ES10_confirm` 120 / 96 / 96, `+ES30` 624 / 648 / 648 (3.5 h in), `+ES30_confirm` 336 / 336 / 312 (1.7 h in).
+  - The `+ES30` runs move about 10× faster than `+ENT3` and `+ES10`. A guess, not checked: with entropy at 30× early on, the copies stay below the reference's return, so the "still learning" exemption means few PBRR fits. This is noted for reference only and changes nothing.
+- **Progress:**
+  - swap extension 1944 / 1968 / 1848 of 3072;
+  - AS no-hidden s0 2472;
+  - grid `+NET_confirm` 5472 / 5400 / 7464 of 12,288;
+  - Tomato `+N4+ENT10` 12,288 / 12,288 / 11,016;
+  - Tomato `+N4+ES30_confirm` 624 / 552 / 624 of 1536.
+- **Step 5:** no-op (every rerun finished and checked; figures committed).
+- **Budget:** 25 of my jobs queued or running.
