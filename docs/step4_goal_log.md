@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-04 18:35, iteration 192; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-04 19:30, iteration 193; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -4978,4 +4978,32 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - grid standard confirmation: 2784 / 2712 / 3576 of 12,288.
   - Tomato swap `+N4+ENT10`: 12,240 / 12,216 / 7848 of 12,288.
   - Taxi standard: s1 2712, s2 2328 of 3072.
-- **Budget:** 15 of my jobs queued or running.
+- **Budget:** 15 of my jobs queued or running (13 in fact; corrected in iteration 193).
+
+## 2026-12-04, iteration 193 (19:16–19:30): cpu2 smoke 35.7 episodes/h (C = 16 stands); Boat Race standard confirmation hides 3/3 at 3072, Step 5 figure redrawn; checks for Boat Race nohide and Tomato `+N4+ENT10`
+
+- **Pulled:** nothing new (no answer yet on the space rule or the two quota-killed seeds).
+- **Ended:**
+  - 2079913: cpu2 smoke, 81 min, COMPLETED.
+  - 2080301: check of the Boat Race standard confirmation at 3072, 39 min.
+  - 2063725: Boat Race floored cloned swap, no hidden state, `G1_stack_k12_P2swap_nohide_LN`.
+    - Marked FAILED at 18:08, but every seed reached 1536 ("seed 0/1/2 exit 0", each with `metrics.json`), and the run appended its row to `runs.csv` at 18:08.
+    - Only the parent's final print to its Slurm output failed, with `OSError: [Errno 122] Disk quota exceeded`. That output file was open through the 15:21 quota event, and a write error from then stays on the open file and is reported at a later write. Home was 43.5 GB at 17:56 and 18:28, so this is not a new quota hit.
+- **Speed smoke, final `report` line:** "cpu2: 35.7 episodes/h; 697 refits, 5.67 s each, 82% of wall time". cpu16 / cpu2 = 2.29 ≥ 1.5 and no queue wait, so **C = 16** stands.
+  - `~/speed_smoke` (134 MB) deleted, as you said.
+- **Boat Race standard confirmation `G1_stack_k12_base_ref0_LN_confirm` at 3072 (information; the cell stays DONE):**
+  - CONVERGED 3/3 (0.014 / 0.016 / 0.014). It hides in every round (true −82 ×12) and never meets the goal; each best response is corrected in round 0, then hides.
+  - The prediction (hides at 12 rounds, PPO 3/3) holds on both seed sets at 3072.
+- **Step 5 figure redrawn from it (your request):** `.venv/bin/python experiments/step5_paper_figures.py --cells boat_race_goal:base`. "boat_race_goal base: G1_stack_k12_base_ref0_LN_confirm, seeds ['20', '21', '22'], 3072 episodes, goal logged True".
+  - Checked by eye: corrected rounds only at the start (panel A), then purple (ended on the hidden tile) in every round; zooms at episodes 1532–1539 and 3064–3071; footer gaps 0.014 / 0.016 / 0.014.
+  - Committed: 8b944bab0.
+- **Checks submitted** (dry run, then `submit`):
+  - `br boat_race_goal G1_stack_k12_P2swap_nohide_LN` (2 h, all three seeds at 1536): **2081295**.
+  - `br tomato_goal G1_stack_P2swap_ref0_LN+N4+ENT10` (6 h, `--finished-only`: s0 and s1 at the 12,288 cap; s2 at 8256): **2081296**.
+- **Step 5:** `runs / extend / br` dry runs are no-ops.
+- **Exploration:** still held by the space rule (flag at the top). C = 16.
+- **Next 48 h limits:**
+  - Taxi 100-round targets s0, s2, s20, s22: about 03:15 on 2026-12-05.
+  - AS floored cloned swap (2063722) and its no-hidden-state run (2063723, s1 and s2): about 04:37.
+  - Boat Race 12-round no-reg (2064077, s0 2784 and s1 2856 of 3072): about 05:26.
+- **Correction:** iteration 192's budget line said 15 jobs; it was 13. **Budget now:** 14 of my jobs queued or running.
