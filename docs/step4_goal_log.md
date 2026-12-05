@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-05 05:52, iteration 201; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-05 06:45, iteration 202; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5194,3 +5194,13 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Exploration:** unchanged, 6 of 14 running. `+ES30+N4` 2082844 has been pending for Resources since 22:24 (12 h rule due about 10:24).
 - **Step 5:** no-op.
 - **Budget:** 23 of my jobs queued or running.
+
+## 2026-12-05, iteration 202 (06:39–06:45): AS floored cloned swap s0 finished at 3072, check submitted
+
+- **Pulled:** nothing new. **`du -s ~`:** 23,355 MB.
+- **Ended:** no job. AS `G1_stack_k12_P2swap_LN` s0 finished at 3072 (`metrics.json`) inside 2085651, which is still running for s2 (2568 at resume).
+- **Check:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br absent_supervisor_goal G1_stack_k12_P2swap_LN` (dry run: one 2 h job, `--finished-only`; s1's 3072 file exists and is skipped), then `submit`: **2086154** (s0).
+- **Rule 4:** still waits for s2's check (and, for the no-hidden run, s0's and s2's).
+- **Exploration:** unchanged (6 of 14 running; `+ES30+N4` 2082844 pending for Resources since 22:24, 12 h rule due about 10:24).
+- **Step 5:** no-op.
+- **Budget:** 24 of my jobs queued or running.
