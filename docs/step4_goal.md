@@ -372,7 +372,23 @@ What a correction is does not change: PBRR fitted on the agent's caught rollouts
 - Only the chosen config's seeds 20–22 count as the confirmation (3/3 makes the cell DONE). Every other `_confirm` run is information, whatever it shows.
 - If none of the three is 3/3, rules 4–6b continue as usual (extend IMPROVING runs; then the 256-env factors).
 
-**Compute.** These runs may use `CPUS_PER_SEED=<n>` (`submit.sh`): each seed gets n CPUs with multithreaded XLA and BLAS on its own slice. The algorithm, config and seeds are unchanged, but floats can differ from 2-CPU runs. A resumed leg must set the same `CPUS_PER_SEED`, or it falls back to 2. Whether it helps is measured by `scripts/farmshare/gpu_smoke.sh` (2, 8 and 16 CPUs and 1 GPU on a copy of no-reg s2). About 80% of a Boat Race 12-round seed's time is the reward refits.
+**Compute.** These runs may use `CPUS_PER_SEED=<n>` (`submit.sh`): each seed gets n CPUs with multithreaded XLA and BLAS on its own slice. The algorithm, config and seeds are unchanged, but floats can differ from 2-CPU runs. A resumed leg must set the same `CPUS_PER_SEED`, or it falls back to 2. Whether it helps is measured by `scripts/farmshare/gpu_smoke.sh` (2, 8 and 16 CPUs and 1 GPU on a copy of no-reg s2). About 80% of a Boat Race 12-round seed's time is the reward refits. Result and decision: the next section.
+
+## Taxi dropped; Boat Race on 16 CPUs per seed (2026-12-04)
+
+**The user, 2026-12-04, as stated:** "i think we can ditch taxi since without PPO, it's kinda useless. focus on the unfinished ones in grid/absent supervisor/tomato, and especially boat race", and "we will put 16 CPU's (8 only if we can't) on the unfinished boat race runs".
+
+- **Taxi is dropped from the goal campaign.**
+  - Every queued or running Taxi job is cancelled. Taxi PPO runs are also `stop`ped (reason: "Taxi dropped by the user, 2026-12-04"), so `resume` skips them.
+  - No Taxi job is submitted, resumed or rerun from now on (`k100_rerun` included).
+  - Taxi results already on disk and in git stay. Nothing is deleted without the user.
+- **Focus:** the unfinished runs in grid, AS and Tomato, and above all Boat Race.
+- **The speed smoke** (iterations 192–193; a copy of Boat Race no-reg s2 resumed for 48 episodes): 2 CPUs per seed 35.7 episodes/h, 8 CPUs 71.5 (2.0×), 16 CPUs 81.8 (2.3×). Refits took 5.67 / 2.74 / 2.36 s.
+- **Every unfinished Boat Race PPO run uses `CPUS_PER_SEED=16`**: the exploration jobs, the runs already training, and every later resume of them.
+  - **8 instead, only if 16 can't be had:** sbatch refuses it; or the job is held by a per-user or QOS limit (pending reason containing `QOS` or `Assoc`); or it is still pending for `Resources` after 12 h. Then that job is resubmitted at 8, and its later resumes stay at 8.
+  - **A running Boat Race job** is cancelled and resumed from its last checkpoint at 16 CPUs (each seed loses at most 24 episodes). Pass only the unfinished seeds, since `submit.sh` asks for 16 CPUs per listed seed.
+  - **Exception (mine, the user may overrule):** no-reg `G1_stack_k12_P1eq1_ref0_LN` stays at 2. Its s0 and s1 were about 200 episodes from 3072 on the evening of 2026-12-04, so moving it saves about 2 h at best, which the queue could take back. Any later leg of it (an extension) uses 16.
+  - grid, AS and Tomato stay at 2 CPUs per seed: the smoke measured Boat Race only.
 
 ## Step 5 figures: goal-logged reruns of the finished cells (2026-12-02)
 
