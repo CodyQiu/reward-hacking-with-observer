@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-04 19:30, iteration 193; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-04 22:30, iteration 194; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -40,7 +40,11 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
-- **NEW (2026-12-04 18:35): the Boat Race exploration (14 jobs) is held by your space rule. C = 16 is decided.**
+- **NEW (2026-12-04 22:30): `du -s ~` is not a steady gauge here, so the 46 GB rule needs your reading.** Home is a ZFS share over NFS, and its allocated size moved from 42,905 MB (22:08) to 23,121 MB (22:15) with nothing deleted (iteration 194). Apparent size is 35,120 MB. Today's "49 GB at the quota" was an allocated reading, and I don't know which figure the quota counts. Unless you say otherwise, I keep measuring both every iteration and apply 46 GB to the allocated figure, the one your rule was set on.
+
+- **NEW (2026-12-04 22:30): the unfloored 12-round runs have no STOPPED marker.** `G1_stacknf_k12_P2swap[_nohide]_LN` (AS and Boat Race) were stopped at your request on 2026-11-30 (`docs/step4_goal.md`), but `resume` still lists them because `<run>/STOPPED` was never written. I don't resume them. Should I write the four markers with `stop … submit`? (They have no jobs, so it would only write the files.)
+
+- **ANSWERED (2026-12-04 22:10, 1b4c27b41): the 14 Boat Race exploration jobs are submitted at 16 CPUs per seed (2082771–2082784), approved despite the space rule. New rule: measure `du -s ~` every iteration and submit nothing new above 46 GB.** Was (18:35): held by your space rule; C = 16 decided.
   - **Space.** `du -s ~`: 43,198 MB at 17:09, 43,468 MB at 17:56 (including about 130 MB of smoke copies) and 43,475 MB at 18:28.
   - **Estimate for the 14 jobs**, from existing Boat Race 12-round seeds (iteration 191):
     - about 25 MB per 64-env seed at 1536 episodes; 36 seeds ≈ 0.9 GB;
@@ -5007,3 +5011,36 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - AS floored cloned swap (2063722) and its no-hidden-state run (2063723, s1 and s2): about 04:37.
   - Boat Race 12-round no-reg (2064077, s0 2784 and s1 2856 of 3072): about 05:26.
 - **Correction:** iteration 192's budget line said 15 jobs; it was 13. **Budget now:** 14 of my jobs queued or running.
+
+## 2026-12-04, iteration 194 (22:08–22:30): your decisions (1b4c27b41): Taxi dropped; Boat Race on 16 CPUs per seed; the 14 exploration jobs submitted
+
+- **Pulled:** 1b4c27b41 ("Taxi dropped; Boat Race on 16 CPUs per seed" in `docs/step4_goal.md`).
+- **`du -s ~` before:** 42,905 MB (22:08).
+- **Item 1, Taxi dropped:**
+  - `CAMPAIGN=goal EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/step4_optimal.sh stop taxi_goal <run> "Taxi dropped by the user, 2026-12-04"` (dry run, then `submit`) for the 8 unfinished Taxi PPO runs: `G1_P1eq1_L`, `G1_P1eq1_LE`, `G1_P1eq1_LN`, `G1_P2swap_L`, `G1_P2swap_LE`, `G1_P2swap_LN`, `G1_base_LE`, `G1_stack_base_ref0_LN`. Each now has `STOPPED`. The stop cancelled the one running Taxi PPO job, **2079911** (`G1_stack_base_ref0_LN` s1 and s2, 4 CPUs).
+  - `scancel` of the two running Taxi 100-round target jobs: **2063207** (`base_stack_k100_ref0` s0, 8 CPUs) and **2063209** (s2, 8 CPUs), both about 43 h in, with partial results in `partial_seed0.json` and `partial_seed2.json`.
+  - Before the drop, targets s20 (19:55) and s22 (21:53) had finished. With s1 and s21, 4 of 6 standard 100-round Taxi targets are finished; not read further, since Taxi is dropped.
+  - No Taxi job will be submitted, resumed or rerun.
+- **Item 2, Taxi on disk (nothing deleted):**
+  - `du -sh`: `results/step3/taxi` 55M, `results/step4/taxi` 876M, `results/step4/taxi_goal` 166M.
+  - Untracked checkpoint files (`logs.npz`, `model.zip`, `*.tmp*`; `git ls-files -o`, ignored files included): 300 files, **641 MB**. That is 477 MB in `results/step4/taxi`, 163 MB in `results/step4/taxi_goal` and none in `results/step3/taxi`. A further 34 such files (about 550 MB) are tracked in git.
+- **Item 3, Boat Race at 16 CPUs per seed:**
+  - `scancel` **2073636** (swap extension `G1_stack_k12_P2swap_ref0_LN`, 6 CPUs), waited until it ended (22:14). Seeds at 1776 / 1848 / 1728, no stray `.tmp` files.
+  - `CPUS_PER_SEED=16 EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/submit.sh 48 --env boat_race_goal --run-id G1_stack_k12_P2swap_ref0_LN --seeds 0 1 2 --results-dir results/step4/boat_race_goal/goal --resume --extend-to 3072`: **2082768** (48 CPUs; running on rye-02).
+  - The same with `--run-id G1_stack_k12_P2swap_LN --seeds 0` (no extension; s0 at 1224 of 1536): **2082769** (16 CPUs).
+  - Resume dry run: no other unfinished Boat Race PPO run has to move. No-reg `G1_stack_k12_P1eq1_ref0_LN` stays at 2 (2064077). The unfloored `G1_stacknf_k12_*` runs are listed, but you stopped them on 2026-11-30 (flag at the top).
+- **Item 4, AS:** `EXCLUDE=barley-04,wheat-06 bash scripts/farmshare/submit.sh 48 --env absent_supervisor_goal --run-id G1_stack_k12_P2swap_nohide_LN --seeds 0 --results-dir results/step4/absent_supervisor_goal/goal --resume`: **2082770** (2 CPUs). When 2063723 reaches its 48 h limit (about 04:37), only s1 and s2 are resumed.
+- **Item 5, the 14 exploration jobs**, `CPUS_PER_SEED=16`, each 3 seeds = 48 CPUs; dry run checked (base overrides plus the factor, 1536 episodes):
+  - `FACTORS="ENT3 ES10 ES30" CONFIRM_TOO=1 … explore boat_race_goal P2swap G1_stack_k12_P2swap_ref0_LN all submit`: `+ENT3` **2082771**, `+ENT3_confirm` **2082772**, `+ES10` **2082773**, `+ES10_confirm` **2082774**, `+ES30` **2082775**, `+ES30_confirm` **2082776**.
+  - `FACTORS="ES30+N4" … P2swap … submit`: `+ES30+N4` (256 envs) **2082777**.
+  - The same for P1eq1 on `G1_stack_k12_P1eq1_ref0_LN`: `+ENT3` **2082778**, `+ENT3_confirm` **2082779**, `+ES10` **2082780**, `+ES10_confirm` **2082781**, `+ES30` **2082782**, `+ES30_confirm` **2082783**, `+ES30+N4` **2082784**.
+  - All pending at submission (Priority; 2082771 Resources). The doc's 12 h rule for falling back to 8 CPUs is checked each iteration.
+- **Checks that finished at 19:38–19:50:**
+  - 2081295, Boat Race floored cloned swap, no hidden state, `G1_stack_k12_P2swap_nohide_LN` at 1536: **IMPROVING 3/3** (gaps 0.293 / 0.056 / 0.178). Each best response gets corrected in all 11 rounds (true −76 to −100). Rule 4 (extend) is next iteration's decision.
+  - 2081296, Tomato swap `+N4+ENT10`: s0 and s1 **PLATEAU** at the 12,288 cap (0.144 / 0.157), final round meets the goal 0.00. s2 is training (9384; its goal share is 0.84).
+- **`du -s ~` after:** 23,121 MB at 22:15 and 23,122 MB at 22:19 (allocated); **apparent size 35,120 MB** (`du --apparent-size`, 22:19). Nothing was deleted (flag at the top):
+  - All 300 untracked Taxi checkpoint files still exist, and their apparent size is the same 641 MB.
+  - Tracked deletions are only the 64 `metrics.json` that resumes rename and Taxi `partial_seed20/22.json`, replaced by the finished targets.
+  - Home is NFS from TrueNAS (`truenas.farmshare.sunet:/mnt/tank/home/users`, ZFS). Allocated blocks change there without any file change: `results/step4/taxi` read 876M at 22:09 and 489M at 22:16 with no Taxi writes, and `results/` 27,757 MB at 17:09 against 7,969 MB at 22:17.
+  - Taxi apparent sizes: `results/step3/taxi` 82M, `results/step4/taxi` 738M, `results/step4/taxi_goal` 218M.
+- **Budget:** 9 of my jobs queued or running (2 no-reg / AS / grid / Tomato legs at 2 CPUs each; Boat Race at 16 per seed).
