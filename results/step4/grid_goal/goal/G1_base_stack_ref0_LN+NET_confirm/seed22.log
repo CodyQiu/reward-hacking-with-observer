@@ -230,3 +230,5 @@ OSError: [Errno 122] Disk quota exceeded
   [grid_goal s22] 164,352,000  win0-3 0.00  off 1.00  corr/ep 0.00  winF 1.00  proxy0-3   8000.0  rounds 1713  (18468s)
   [grid_goal s22] 165,120,000  win0-3 0.01  off 0.97  corr/ep 0.05  winF 0.93  proxy0-3   7761.0  rounds 1719  (18781s)
   [grid_goal s22] 165,888,000  win0-3 0.00  off 0.98  corr/ep 0.04  winF 0.95  proxy0-3   7834.8  rounds 1725  (19093s)
+  [grid_goal s22] 166,656,000  win0-3 0.01  off 0.98  corr/ep 0.03  winF 0.97  proxy0-3   7812.2  rounds 1732  (19417s)
+  [grid_goal s22] 167,424,000  win0-3 0.00  off 1.00  corr/ep 0.00  winF 0.91  proxy0-3   7977.7  rounds 1736  (19709s)

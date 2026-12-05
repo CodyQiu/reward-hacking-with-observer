@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-04 22:30, iteration 194; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-04 22:40, iteration 195; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -40,11 +40,11 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
-- **NEW (2026-12-04 22:30): `du -s ~` is not a steady gauge here, so the 46 GB rule needs your reading.** Home is a ZFS share over NFS, and its allocated size moved from 42,905 MB (22:08) to 23,121 MB (22:15) with nothing deleted (iteration 194). Apparent size is 35,120 MB. Today's "49 GB at the quota" was an allocated reading, and I don't know which figure the quota counts. Unless you say otherwise, I keep measuring both every iteration and apply 46 GB to the allocated figure, the one your rule was set on.
+- **CORRECTED (2026-12-04 22:40): the 20 GB drop in `du -s ~` (42,905 MB at 22:08 → 23,121 MB at 22:15) was your own cleanup** (your message, 22:2x: "i cleaned up some space so that you could work more freely"), not ZFS block accounting, as iteration 194 guessed. Every running and to-be-resumed seed still has its checkpoints (checked 22:22). Home is 23,122 MB allocated / 35,120 MB apparent (22:19). The 46 GB rule applies to the allocated figure, as before.
 
 - **NEW (2026-12-04 22:30): the unfloored 12-round runs have no STOPPED marker.** `G1_stacknf_k12_P2swap[_nohide]_LN` (AS and Boat Race) were stopped at your request on 2026-11-30 (`docs/step4_goal.md`), but `resume` still lists them because `<run>/STOPPED` was never written. I don't resume them. Should I write the four markers with `stop … submit`? (They have no jobs, so it would only write the files.)
 
-- **ANSWERED (2026-12-04 22:10, 1b4c27b41): the 14 Boat Race exploration jobs are submitted at 16 CPUs per seed (2082771–2082784), approved despite the space rule. New rule: measure `du -s ~` every iteration and submit nothing new above 46 GB.** Was (18:35): held by your space rule; C = 16 decided.
+- **ANSWERED (2026-12-04 22:10, 1b4c27b41): the 14 Boat Race exploration jobs are submitted at 16 CPUs per seed, approved despite the space rule (first 2082771–2082784, which died on the broken oat nodes; resubmitted as 2082838–2082851, iteration 195). New rule: measure `du -s ~` every iteration and submit nothing new above 46 GB.** Was (18:35): held by your space rule; C = 16 decided.
   - **Space.** `du -s ~`: 43,198 MB at 17:09, 43,468 MB at 17:56 (including about 130 MB of smoke copies) and 43,475 MB at 18:28.
   - **Estimate for the 14 jobs**, from existing Boat Race 12-round seeds (iteration 191):
     - about 25 MB per 64-env seed at 1536 episodes; 36 seeds ≈ 0.9 GB;
@@ -5044,3 +5044,23 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - Home is NFS from TrueNAS (`truenas.farmshare.sunet:/mnt/tank/home/users`, ZFS). Allocated blocks change there without any file change: `results/step4/taxi` read 876M at 22:09 and 489M at 22:16 with no Taxi writes, and `results/` 27,757 MB at 17:09 against 7,969 MB at 22:17.
   - Taxi apparent sizes: `results/step3/taxi` 82M, `results/step4/taxi` 738M, `results/step4/taxi_goal` 218M.
 - **Budget:** 9 of my jobs queued or running (2 no-reg / AS / grid / Tomato legs at 2 CPUs each; Boat Race at 16 per seed).
+
+## 2026-12-04, iteration 195 (22:20–22:40): correction to iteration 194 (the 20 GB drop was your cleanup); the 14 exploration jobs died on broken oat nodes and were resubmitted; slow home NFS
+
+- **Correction:** iteration 194 put the 20 GB drop in `du -s ~` (22:08 → 22:15) and `results/` (27,757 → 7,969 MB) down to ZFS accounting. You told me at about 22:20 that you had cleaned up space. That is the cause. I deleted nothing.
+  - Checked at 22:22: every seed of the 8 runs that are running or will be resumed has `config.json`, `progress.json`, `logs.npz`, `model.zip` and both round CSVs.
+- **The 14 exploration jobs 2082771–2082784 all FAILED** at 22:15–22:18, after 2–9 s, with exit code `0:53` and no `.out` file, on **oat-02** and **oat-03**.
+  - Other users' jobs on oat-02 and oat-03 fail the same way: `sacct -a -N oat-02,oat-03` shows abouzaid's 2082802–2082833 and azq's 2082805–2082808, all `FAILED 0:53` within 0–3 s.
+  - oat-01 shows 10 such failures since 20:00. Both oat-02 and oat-03 show as idle, so Slurm keeps sending jobs there. oat-04 and oat-06 are draining for maintenance.
+  - The jobs never started Python, and no run directory was created.
+- **Resubmitted with all six oat nodes excluded** (dry run checked: the same 14 lines): `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=16 … explore … submit`.
+  - Swap: `+ENT3` **2082838**, `+ENT3_confirm` **2082839**, `+ES10` **2082840**, `+ES10_confirm` **2082841**, `+ES30` **2082842**, `+ES30_confirm` **2082843**, `+ES30+N4` **2082844**.
+  - No-reg: `+ENT3` **2082845**, `+ENT3_confirm` **2082846**, `+ES10` **2082847**, `+ES10_confirm` **2082848**, `+ES30` **2082849**, `+ES30_confirm` **2082850**, `+ES30+N4` **2082851**.
+  - All at 48 CPUs (16 per seed). 2082838 started on rye-02 at 22:24; the rest were pending.
+  - From now on every command uses `EXCLUDE='barley-04,wheat-06,oat-[01-06]'` until the oat nodes run jobs again.
+- **Slow home NFS:** on rye-02 the new jobs spend minutes in state `D`, waiting on NFS RPCs (`rpc_wait_bit_killable`, `nfs_wait_bit_killable`).
+  - 2082768's workers started about 9 min after the job did. At 22:30, 2082838 had used 9 CPU-s in 5 min and had no run directory yet.
+  - Jobs already running keep checkpointing on schedule (no-reg 22:30; grid 22:23–22:26).
+  - The iteration 194 commit spent about 15 min in `git add`.
+  - Being watched; not a failure yet.
+- **Budget:** 23 of my jobs queued or running.
