@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-04 23:30, iteration 196; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-05 00:20, iteration 197; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5083,3 +5083,23 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - `G1_stack_k12_P2swap_LN`: s1 and s2 finished at 1536 at 15:09 (job 2063724) but were **never checked**, an omission since iteration 190. `br boat_race_goal G1_stack_k12_P2swap_LN` (dry run, then `submit`): **2083245**. s0 gets its check when its resume (2082769) reaches 1536.
 - **Step 5:** `runs / extend / br` dry runs are no-ops.
 - **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-05, iteration 197 (00:11–00:20): Boat Race floored cloned swap s1, s2 IMPROVING at 1536; nohide run extended to 3072 at 16 CPUs; no-reg s1 at 3072
+
+- **Pulled:** nothing new. **`du -s ~`:** 23,172 MB.
+- **Ended:** check 2083245 (24 min).
+- **Boat Race floored cloned swap `G1_stack_k12_P2swap_LN` at 1536:**
+  - s1 **IMPROVING** (gap 0.328), s2 **IMPROVING** (0.147). Final-round goal share 0.00 in both.
+  - Their best responses get corrected in all 11 rounds (true −82 to −94).
+  - s0 is training (resume 2082769, 1224–1248 of 1536). By rule 4, the run is extended only when s0 also has its check.
+  - Prediction (`docs/step4_goal.md`, 12 rounds: "most seeds honest by the end"): not met so far by s1 or s2 at 1536.
+- **Boat Race floored cloned swap, no hidden state, `G1_stack_k12_P2swap_nohide_LN`:** all 3 seeds checked and IMPROVING (2081295: 0.293 / 0.056 / 0.178). **Rule 4: extend to 2×.**
+  - `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=16 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_nohide_LN 3072` (dry run: seeds 0–2, `--resume --extend-to 3072`), then `submit`: **2083920** (48 CPUs, 16 per seed, as the doc says for every unfinished Boat Race run).
+- **Boat Race no-reg `G1_stack_k12_P1eq1_ref0_LN`:** s1 reached 3072, and s0 is at 3048 (2064077, 2 CPUs). Its `br` is submitted when s0 finishes (one more checkpoint), so one check covers both.
+- **16-CPU speed so far:**
+  - Swap extension: 24 episodes per seed between 23:22 and 00:11 (1800 → 1824 / 1848 → 1872 / 1728 → 1752), about 29 episodes/h against about 17.5 at 2 CPUs (its last 2-CPU checkpoint took 4929 s).
+  - `+ENT3`: its first 24 episodes after about 95 min (fresh run).
+  - Reported properly after the first day.
+- **Exploration:** still 4 of 14 running; 10 pending (Priority / Resources).
+- **Step 5:** no-op.
+- **Budget:** 23 of my jobs queued or running.
