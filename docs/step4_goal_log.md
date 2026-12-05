@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-05 11:30, iteration 205; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-05 12:25, iteration 206; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -40,11 +40,10 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
-- **NEW (2026-12-05 10:50, updated 11:30): the 8-CPU fallback was applied to 4 Boat Race no-reg exploration jobs; more will follow under the same rule.** `docs/step4_goal.md`: a job "still pending for `Resources` after 12 h" is resubmitted at 8 CPUs per seed.
-  - `+ENT3` 2082845 → **2087253** (running from 11:19), `+ENT3_confirm` 2082846 → **2087263**, `+ES10` 2082847 → **2087267**, `+ES10_confirm` 2082848 → **2087575** (iteration 205; 24 CPUs each). Each had been pending since 22:24:23 and showed `Resources` at 10:29–10:48. I cancelled each before resubmitting it with the same overrides, seeds and run id. None had started, so no run directory existed.
-  - **How I read the rule:** the 12 h counts from submission. These jobs spent most of that time as `Priority`, waiting behind my own older 48-CPU jobs. They turned to `Resources` only once they reached the head of my queue. Slurm's start estimates for 48 CPUs were 13:00 (`+ENT3`), 15:06, 18:50, 23:37 and 2026-12-06 22:54 for the later ones. 8 CPUs runs 13% slower than 16 (smoke), so a wait of more than about 2.5 h costs more than the speed difference.
-  - **What follows:** `+ES10_confirm`, `+ES30`, `+ES30_confirm`, `+ES30+N4` (2082848–2082851) will each meet the same test when they reach the head. So will the nohide extension 2083920 (12 h at 12:13) and the no-reg extension 2084799 (at 13:46); their later resumes then stay at 8. I'll keep applying the rule unless you say otherwise. **Question:** keep the remaining ones at 16 instead?
-
+- **NEW (2026-12-05 10:50, updated 12:25): every Boat Race job still queued is now at 8 CPUs per seed; the per-user CPU cap (512) is binding.** Rule in `docs/step4_goal.md`: a job goes to 8 if it is "still pending for `Resources` after 12 h", or if it is held by a QOS or per-user limit.
+  - Resources after 12 h (iterations 204–205; my reading: the 12 h counts from submission, though these jobs were `Priority` behind my own older jobs most of that time): `+ENT3` 2082845 → **2087253**, `+ENT3_confirm` 2082846 → **2087263**, `+ES10` 2082847 → **2087267**, `+ES10_confirm` 2082848 → **2087575**. All four were running by 12:04.
+  - QOS hold `QOSMaxCpuPerUserLimit` (iteration 206): the `normal` QOS allows 512 CPUs per user and I use 506. Moved: `+ES30` 2082849 → **2087851**, `+ES30_confirm` 2082850 → **2087852**, `+ES30+N4` 2082851 → **2087853**, nohide extension 2083920 → **2087855**, no-reg extension 2084799 → **2087856**. The two extensions' later resumes stay at 8.
+  - **Question:** under a binding 512-CPU cap, 8 CPUs per seed gives 1.75× the episodes per CPU (smoke: 71.5 vs 81.8 episodes/h per seed). The 8 running 16-CPU Boat Race jobs (2082768, 2082838–2082844; 384 CPUs) could be moved to 8 from their last checkpoints (at most 24 episodes lost per seed). That would let the 5 waiting jobs (120 CPUs) start now. The doc has no rule for moving a running job down, so I have not. Move them?
 - **NEW (2026-12-05 01:05): the resumed Boat Race floored cloned swap s0 died again, with no error text. Not resumed: your OK needed.** `G1_stack_k12_P2swap_LN` s0, job 2082769 (16 CPUs, resumed at 1224 on 2026-12-04 22:32).
   - At its first checkpoint (00:11:54) it wrote `logs.npz` (1248 episodes) and `rounds_training.csv`. It then stopped while writing `pbrr_rounds.csv.tmp` (1.0 MB; the real file is 12.8 MB), before the model and `progress.json`.
   - Job output: "seed 0 exit 1"; the job is COMPLETED 0:0 because the parent finished. No traceback in the seed log or the Slurm output. After a failed log write, `_say` sends stdout and stderr to /dev/null, which would hide one.
@@ -5253,3 +5252,23 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Still `Priority`:** 2082849–2082851, 2083920, 2084799 (rule not met).
 - **Step 5:** no-op.
 - **Budget:** 23 of my jobs queued or running.
+
+## 2026-12-05, iteration 206 (12:08–12:25): all four 8-CPU no-reg exploration jobs running; the per-user 512-CPU cap now holds the rest, so they move to 8 too
+
+- **Pulled:** nothing new. **`du -s ~`:** 23,467 MB.
+- **Ended:** no job.
+- **Started (8 CPUs per seed):** `+ENT3` 2087253 (11:19, wheat-07), `+ENT3_confirm` 2087263 (11:24, wheat-08), `+ES10` 2087267 (11:29, wheat-03), `+ES10_confirm` 2087575 (12:04, wheat-04).
+- **New hold:** the five remaining 48-CPU Boat Race jobs show `QOSMaxCpuPerUserLimit`. These are 2082849–2082851, the nohide extension 2083920 and the no-reg extension 2084799.
+  - `sacctmgr show qos`: `normal` has `MaxTRESPerUser cpu=512`. My running jobs hold 506 CPUs: 8 Boat Race jobs at 48, four at 24, AS 2 + 4 + 2, and grid and Tomato 6 + 6 + 6.
+  - `docs/step4_goal.md`: a job "held by a per-user or QOS limit (pending reason containing `QOS` or `Assoc`)" is resubmitted at 8. There is no 12 h wait for this trigger.
+- **Exploration jobs:** the helper `to8.sh` now also accepts a `QOS`/`Assoc` reason at any age; it still requires `Resources` to be ≥ 12 h old.
+  - Dry runs: each job's arguments came from its Slurm script. `+ES30+N4` keeps `n_envs=256 ppo.batch_size=6400`.
+  - Then `submit`, each a `scancel` of a never-started job of mine with no run directory: `+ES30` 2082849 → **2087851**, `+ES30_confirm` 2082850 → **2087852**, `+ES30+N4` 2082851 → **2087853** (24 CPUs each).
+- **Extensions** (resume legs, so done by hand):
+  - Dry runs `CPUS_PER_SEED=8 CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_nohide_LN 3072` and `… extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN 6144`. Each printed the same `submit.sh … --seeds 0 1 2 --resume --extend-to N` as its pending job's script.
+  - Every seed of both runs is at its last target (1536 and 3072), and neither run has another job.
+  - `scancel 2083920 2084799`, waited for CANCELLED, then `submit`: nohide → **2087855**, no-reg → **2087856** (24 CPUs each). Their later resumes stay at 8.
+- **Now queued:** 5 jobs at 24 CPUs, waiting for the cap. No Boat Race job is queued at 16.
+- **Question (flag at the top):** move the 8 running 16-CPU Boat Race jobs to 8 so the waiting ones can start? There is no rule for it, so I have not.
+- **Step 5:** no-op.
+- **Budget:** 25 of my jobs queued or running.
