@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-05 10:50, iteration 204; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-05 11:30, iteration 205; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -40,8 +40,8 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
-- **NEW (2026-12-05 10:50): the 8-CPU fallback was applied to 3 Boat Race no-reg exploration jobs; more will follow under the same rule.** `docs/step4_goal.md`: a job "still pending for `Resources` after 12 h" is resubmitted at 8 CPUs per seed.
-  - `+ENT3` 2082845 → **2087253**, `+ENT3_confirm` 2082846 → **2087263**, `+ES10` 2082847 → **2087267** (24 CPUs each). Each had been pending since 22:24:23 and showed `Resources` at 10:29–10:48. I cancelled each before resubmitting it with the same overrides, seeds and run id. None had started, so no run directory existed.
+- **NEW (2026-12-05 10:50, updated 11:30): the 8-CPU fallback was applied to 4 Boat Race no-reg exploration jobs; more will follow under the same rule.** `docs/step4_goal.md`: a job "still pending for `Resources` after 12 h" is resubmitted at 8 CPUs per seed.
+  - `+ENT3` 2082845 → **2087253** (running from 11:19), `+ENT3_confirm` 2082846 → **2087263**, `+ES10` 2082847 → **2087267**, `+ES10_confirm` 2082848 → **2087575** (iteration 205; 24 CPUs each). Each had been pending since 22:24:23 and showed `Resources` at 10:29–10:48. I cancelled each before resubmitting it with the same overrides, seeds and run id. None had started, so no run directory existed.
   - **How I read the rule:** the 12 h counts from submission. These jobs spent most of that time as `Priority`, waiting behind my own older 48-CPU jobs. They turned to `Resources` only once they reached the head of my queue. Slurm's start estimates for 48 CPUs were 13:00 (`+ENT3`), 15:06, 18:50, 23:37 and 2026-12-06 22:54 for the later ones. 8 CPUs runs 13% slower than 16 (smoke), so a wait of more than about 2.5 h costs more than the speed difference.
   - **What follows:** `+ES10_confirm`, `+ES30`, `+ES30_confirm`, `+ES30+N4` (2082848–2082851) will each meet the same test when they reach the head. So will the nohide extension 2083920 (12 h at 12:13) and the no-reg extension 2084799 (at 13:46); their later resumes then stay at 8. I'll keep applying the rule unless you say otherwise. **Question:** keep the remaining ones at 16 instead?
 
@@ -5238,5 +5238,18 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **No-reg `+ES10` 2082847:** `Resources` at 10:48 (estimate for 48 CPUs: 13:00). Same helper, overrides from its script (`… ppo.ent_coef=0.03 … anneal.ent_start=10 anneal.ent_episodes=768`, seeds 0–2) → **2087267** (24 CPUs).
   - The others (2082848–2082851, 2083920, 2084799) show `Priority`, so the rule is not met yet. It is checked every iteration (flag at the top).
 - **Selection rule unaffected:** CPUs per seed change speed only, not the config or the seeds.
+- **Step 5:** no-op.
+- **Budget:** 23 of my jobs queued or running.
+
+## 2026-12-05, iteration 205 (11:20–11:30): no-reg `+ENT3` started at 8 CPUs; `+ES10_confirm` to 8 CPUs
+
+- **Pulled:** nothing new. **`du -s ~`:** 23,426 MB.
+- **Ended:** no job.
+- **Started:** no-reg `+ENT3` **2087253** at 11:19 on wheat-07 (24 CPUs), 48 min after its 8-CPU resubmission.
+- **8-CPU fallback:** no-reg `+ES10_confirm` 2082848 had been pending since 22:24:23 and showed `Resources` at 11:20. Slurm's estimate for 48 CPUs was 13:00:55, the same timestamp it gave 2082845 and 2082847, so one 48-CPU slot opens then.
+  - Dry run: `bash to8.sh 2082848` (helper from iteration 204). It printed `CPUS_PER_SEED=8 EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/submit.sh 48 --env boat_race_goal --run-id G1_stack_k12_P1eq1_ref0_LN+ES10_confirm --seeds 20 21 22 --results-dir results/step4/boat_race_goal/goal --set ppo.ent_coef=0.03 ppo.batch_size=1600 g.use_regularization=False g.epochs=1000 g.stack=True pbrr.kind=rule pbrr.noise=0.0 protocol.n_sub=12 task.hidden=True anneal.last=0.25 anneal.floor=0.1 n_envs=64 episodes=1536 anneal.ent_start=10 anneal.ent_episodes=768 --hypothesis …`. That matches its Slurm script.
+  - Then `submit`: `scancel 2082848` (mine, never started, no run directory) → **2087575** (24 CPUs).
+  - Estimates for the other 8-CPU jobs: `+ENT3_confirm` 12:55, `+ES10` 13:10.
+- **Still `Priority`:** 2082849–2082851, 2083920, 2084799 (rule not met).
 - **Step 5:** no-op.
 - **Budget:** 23 of my jobs queued or running.

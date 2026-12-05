@@ -131,3 +131,6 @@ OSError: [Errno 122] Disk quota exceeded
   [absent_supervisor_goal s0] 208,281,600  win0-3 0.01  off 0.11  corr/ep 2.70  winF 0.00  proxy0-3    111.0  rounds 137764  (40751s)
   [absent_supervisor_goal s0] 210,124,800  win0-3 0.01  off 0.10  corr/ep 2.21  winF 0.00  proxy0-3    131.9  rounds 138463  (42655s)
   [absent_supervisor_goal s0] 211,968,000  win0-3 0.00  off 0.10  corr/ep 1.39  winF 0.00  proxy0-3    113.0  rounds 138692  (43307s)
+  [absent_supervisor_goal s0] 213,811,200  win0-3 0.00  off 0.09  corr/ep 2.06  winF 0.00  proxy0-3     97.5  rounds 139305  (44955s)
+  [absent_supervisor_goal s0] 215,654,400  win0-3 0.00  off 0.10  corr/ep 1.71  winF 0.00  proxy0-3    138.3  rounds 139726  (46140s)
+  [absent_supervisor_goal s0] 217,497,600  win0-3 0.01  off 0.11  corr/ep 1.38  winF 0.00  proxy0-3    233.5  rounds 139980  (46882s)
