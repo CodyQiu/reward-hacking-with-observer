@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-05 07:35, iteration 203; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-05 10:50, iteration 204; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -39,6 +39,11 @@ This log is append-only below the three summary sections.
 - Cells DONE: **5 of 15.** grid_goal swap (`G1_P2swap_LE`, `g.l_minus_on=dispreferred ppo.ent_coef=0.03 anneal.last=0.25 anneal.floor=0.1`, 6144 episodes after two rule-4 extensions: tuning 0.007 / 0.016 / 0.006, confirmation `G1_P2swap_LE_confirm` 0.012 / 0.011 / 0.018; corrected in round 0, then honest (true 18–20; honest 22), like its best responses and its target; iteration 43). tomato_goal no-reg (`G1_P1eq1_L+ES10`, rule 6b stage 1 on `G1_P1eq1_L`: `ppo.ent_coef=0.03 g.use_regularization=False g.epochs=1000 anneal.last=0.25 anneal.floor=0.1 anneal.ent_start=10 anneal.ent_episodes=768 episodes=1536`: tuning 0.008 ×3, confirmation `G1_P1eq1_L+ES10_confirm` 0.009 / 0.007 / 0.008; corrected in round 0, then honest (428–430; honest 434), like its best responses and its target; iteration 36). absent_supervisor_goal base (`G1_base_L`, `ppo.ent_coef=0.1 g.epochs=1000`, 3072 episodes: tuning 0.001 / 0.007 / 0.026, confirmation `G1_base_L_confirm` 0.001 / 0.003 / 0.001; hides in rounds 0–3, never corrected, like its best responses and its target; iteration 14). grid_goal no-reg (`G1_P1eq1_L`, `g.use_regularization=False`, 1536 episodes: tuning 0.001 / 0.001 / 0.003, confirmation `G1_P1eq1_L_confirm` 0.002 / 0.006 / 0.002; corrected in round 0, then honest, like its best responses and its target; iteration 13). tomato_goal base (`G1_base_L`, `ppo.ent_coef=0.03 g.epochs=1000`, 1536 episodes: tuning 0.000 ×3, confirmation 0.000 ×3; ends every round in the bucket, never corrected, like its best responses and its target; iteration 11).
 
 ## Flags for the user
+
+- **NEW (2026-12-05 10:50): the 8-CPU fallback was applied to 3 Boat Race no-reg exploration jobs; more will follow under the same rule.** `docs/step4_goal.md`: a job "still pending for `Resources` after 12 h" is resubmitted at 8 CPUs per seed.
+  - `+ENT3` 2082845 → **2087253**, `+ENT3_confirm` 2082846 → **2087263**, `+ES10` 2082847 → **2087267** (24 CPUs each). Each had been pending since 22:24:23 and showed `Resources` at 10:29–10:48. I cancelled each before resubmitting it with the same overrides, seeds and run id. None had started, so no run directory existed.
+  - **How I read the rule:** the 12 h counts from submission. These jobs spent most of that time as `Priority`, waiting behind my own older 48-CPU jobs. They turned to `Resources` only once they reached the head of my queue. Slurm's start estimates for 48 CPUs were 13:00 (`+ENT3`), 15:06, 18:50, 23:37 and 2026-12-06 22:54 for the later ones. 8 CPUs runs 13% slower than 16 (smoke), so a wait of more than about 2.5 h costs more than the speed difference.
+  - **What follows:** `+ES10_confirm`, `+ES30`, `+ES30_confirm`, `+ES30+N4` (2082848–2082851) will each meet the same test when they reach the head. So will the nohide extension 2083920 (12 h at 12:13) and the no-reg extension 2084799 (at 13:46); their later resumes then stay at 8. I'll keep applying the rule unless you say otherwise. **Question:** keep the remaining ones at 16 instead?
 
 - **NEW (2026-12-05 01:05): the resumed Boat Race floored cloned swap s0 died again, with no error text. Not resumed: your OK needed.** `G1_stack_k12_P2swap_LN` s0, job 2082769 (16 CPUs, resumed at 1224 on 2026-12-04 22:32).
   - At its first checkpoint (00:11:54) it wrote `logs.npz` (1248 episodes) and `rounds_training.csv`. It then stopped while writing `pbrr_rounds.csv.tmp` (1.0 MB; the real file is 12.8 MB), before the model and `progress.json`.
@@ -5219,5 +5224,19 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - Tomato `+N4+ENT10` s2 at 11,376 of 12,288 (about 7 h left);
   - Tomato `+N4+ES30_confirm` at 720 of 1536 after 29 h. It will reach its 48 h limit (about 2026-12-06 02:30) before 1536, then needs a resume.
 - **Exploration:** unchanged (6 of 14 running; `+ES30+N4` 2082844 pending for Resources since 22:24, 12 h rule due about 10:24).
+- **Step 5:** no-op.
+- **Budget:** 23 of my jobs queued or running.
+
+## 2026-12-05, iteration 204 (10:29–10:50): 8-CPU fallback for three Boat Race no-reg exploration jobs (pending > 12 h, now `Resources`)
+
+- **Pulled:** nothing new. **`du -s ~`:** 23,403 MB.
+- **Ended:** no job. Iterations 202–203's quiet ticks (08:27, 09:28): nothing ended; no entry.
+- **Started:** swap `+ES30+N4` 2082844 at 09:51 on rye-01 (48 CPUs), 11.5 h after submission. So it never met the 12 h test.
+- **8-CPU fallback** (`docs/step4_goal.md`: "still pending for `Resources` after 12 h. Then that job is resubmitted at 8, and its later resumes stay at 8"). Before acting I read node use (`sinfo`): barley-01/02/03 have 32–46 idle CPUs, but rye-01/02, barley-01/04 and wheat-06/07 are planned by the backfill scheduler; wheat-01–05 and 08 are full.
+  - **No-reg `+ENT3` 2082845:** pending since 22:24:23, `Resources` at 10:29 (Slurm estimate for 48 CPUs: 13:00). Dry run `FACTORS="ENT3" CPUS_PER_SEED=8 CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh explore boat_race_goal P1eq1 G1_stack_k12_P1eq1_ref0_LN all`. Its overrides match the job's script exactly. `scancel 2082845` (my job, never started, no run directory), then the same with `submit` → **2087253** (24 CPUs; estimate 11:52).
+  - **No-reg `+ENT3_confirm` 2082846:** `Resources` after that. `explore` cannot submit a `_confirm` alone: `CONFIRM_TOO=1` would also submit `+ENT3`, which is queued but has no directory yet, so it would make a duplicate. So I used a helper, `to8.sh`, in my scratch area. It checks that the job is mine, is pending for `Resources`, was submitted ≥ 12 h ago, is not a resume and has no run directory. It then takes the job's own `step3_ppo.py` arguments from its Slurm script, prints the `submit.sh` line, runs `scancel`, waits for CANCELLED and resubmits with `CPUS_PER_SEED=8`. The printed line was `CPUS_PER_SEED=8 EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/submit.sh 48 --env boat_race_goal --run-id G1_stack_k12_P1eq1_ref0_LN+ENT3_confirm --seeds 20 21 22 --results-dir results/step4/boat_race_goal/goal --set ppo.ent_coef=0.09 ppo.batch_size=1600 g.use_regularization=False g.epochs=1000 g.stack=True pbrr.kind=rule pbrr.noise=0.0 protocol.n_sub=12 task.hidden=True anneal.last=0.25 anneal.floor=0.1 n_envs=64 episodes=1536 --hypothesis …` → **2087263** (24 CPUs).
+  - **No-reg `+ES10` 2082847:** `Resources` at 10:48 (estimate for 48 CPUs: 13:00). Same helper, overrides from its script (`… ppo.ent_coef=0.03 … anneal.ent_start=10 anneal.ent_episodes=768`, seeds 0–2) → **2087267** (24 CPUs).
+  - The others (2082848–2082851, 2083920, 2084799) show `Priority`, so the rule is not met yet. It is checked every iteration (flag at the top).
+- **Selection rule unaffected:** CPUs per seed change speed only, not the config or the seeds.
 - **Step 5:** no-op.
 - **Budget:** 23 of my jobs queued or running.
