@@ -2,8 +2,10 @@
 # Speed smoke (the user, 2026-12-04): how much faster is Boat Race training on a GPU, or with more CPU threads?
 # About 80% of a Boat Race 12-round seed's time is PBRR refits (metrics.json pbrr_seconds / wall_seconds).
 #
-#   bash scripts/farmshare/gpu_smoke.sh setup              # once: builds .venv-gpu (CUDA jax), ~10 min
-#   bash scripts/farmshare/gpu_smoke.sh submit [go]        # dry run; with "go": 4 jobs
+#   bash scripts/farmshare/gpu_smoke.sh setup              # once: builds .venv-gpu (CUDA jax). It needs ~6 GB: on
+#                                                          # 2026-12-04 it filled the home quota and killed 4 jobs.
+#                                                          # Check free space first; put it outside home if you can.
+#   bash scripts/farmshare/gpu_smoke.sh submit [go]        # dry run; with "go": 4 jobs (SETTINGS="cpu2 cpu8" picks)
 #   bash scripts/farmshare/gpu_smoke.sh report             # episodes per hour and seconds per refit, per setting
 #
 # Each job copies the FINISHED seed results/step4/boat_race_goal/goal/G1_stack_k12_P1eq1_ref0_LN/seed2 (3072
@@ -38,8 +40,11 @@ case $CMD in
     n0=$(.venv/bin/python -c "import json; print(json.load(open('$SRC/seed2/progress.json'))['episodes'])")
     sinfo -s -p "$GPU_PARTITION" || { echo "no partition $GPU_PARTITION: set GPU_PARTITION (sinfo -s)" >&2; exit 1; }
     mkdir -p logs/slurm
-    for setting in cpu2 cpu8 cpu16 gpu; do
+    for setting in ${SETTINGS:-cpu2 cpu8 cpu16 gpu}; do
       dst=$SMOKE/$setting
+      if [[ $setting == gpu ]] && ! .venv-gpu/bin/python -c "import importlib.metadata as m; m.version('jax-cuda12-plugin')" 2>/dev/null; then
+        echo "# gpu: skipped, .venv-gpu has no CUDA jax (a CPU-jax run would time the CPU)"; continue
+      fi
       [[ -e $dst ]] && { echo "# $dst exists: skipped (move it away to rerun)"; continue; }
       py=.venv/bin/python; sb=(--partition=normal --cpus-per-task=2); envs=""
       [[ $setting == cpu8 || $setting == cpu16 ]] && { sb=(--partition=normal --cpus-per-task=${setting#cpu})
