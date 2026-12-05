@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-05 12:25, iteration 206; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-05 14:05, iteration 207; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5272,3 +5272,13 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Question (flag at the top):** move the 8 running 16-CPU Boat Race jobs to 8 so the waiting ones can start? There is no rule for it, so I have not.
 - **Step 5:** no-op.
 - **Budget:** 25 of my jobs queued or running.
+
+## 2026-12-05, iteration 207 (13:57–14:05): Tomato swap `+N4+ENT10` s2 finished at the 12,288 cap, check submitted
+
+- **Pulled:** nothing new. **`du -s ~`:** 23,520 MB. 13:10 tick: nothing ended, no entry.
+- **Ended:** Tomato swap `G1_stack_P2swap_ref0_LN+N4+ENT10` 2079910 COMPLETED at 13:47 (20.7 h). s2 is now at 12,288, the cap (`metrics.json`). s0 and s1 finished earlier (PLATEAU at 12,288, iteration 194).
+- **Check:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br tomato_goal G1_stack_P2swap_ref0_LN+N4+ENT10` (dry run: one 6 h, 4-CPU job, `--finished-only`; s0 and s1's 12,288 files exist, so only s2 is new), then `submit`: **2088328**. It fits under the 512-CPU cap: 500 + 4.
+- **Tomato swap cell:** still decided by stage 2's `+N4+ES30` confirmation, 2069299 (3/3 at tuning; confirmation at about 720 of 1536, 48 h limit about 02:30 tomorrow). `+N4+ENT10` is information for the selection rule (only configs CONVERGED 3/3 on seeds 0–2 qualify).
+- **Queue:** the five 8-CPU Boat Race jobs still wait for the per-user cap (`QOSMaxCpuPerUserLimit`). The 6 CPUs freed here are not enough for 24.
+- **Step 5:** no-op.
+- **Budget:** 23 of my jobs queued or running.
