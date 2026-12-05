@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-05 01:05, iteration 198; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-05 01:55, iteration 199; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5127,4 +5127,24 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - Tomato `+N4+ENT10` s2 at 00:57.
 - **Exploration:** 4 of 14 running, 11 jobs pending in total (the 10 exploration jobs and the nohide extension 2083920).
 - **Next:** AS floored cloned swap 2063722 and nohide 2063723 reach their 48 h limit about 04:37. Then: resume dry run, and submit only their lines (2063723: s1 and s2 only).
+- **Budget:** 23 of my jobs queued or running.
+
+## 2026-12-05, iteration 199 (01:46–01:55): Boat Race no-reg IMPROVING 3/3 at 3072, extended to 6144 at 16 CPUs
+
+- **Pulled:** nothing new. **`du -s ~`:** 23,223 MB.
+- **Ended:** check 2084535 (17 min).
+- **Boat Race no-reg `G1_stack_k12_P1eq1_ref0_LN` at 3072:** **IMPROVING 3/3.**
+  - s0: gap 0.052, final-round goal share 0.27.
+  - s1: gap 0.021, goal share 0.27 (within 0.03, but the goal rule fails: not CONVERGED).
+  - s2: gap 0.042, goal share 0.06.
+  - PPO's true reward by round rises late in the episode: s0 [−88 … −67, 9.6, 23, 15, 27, 26, 25]; s1 rises to about 27; s2 to 13.
+  - The best responses are corrected in rounds 0–7, then honest at 50 in rounds 8–11 (s0, s1); s2's is corrected in all 11 rounds, then 32 / 32 / 32 / 50.
+  - Prediction (12-round no-reg: corrected, then honest at 50 with the goal met): moving towards it, not met.
+- **Rule 4:** extend to 2× (6144, under the 12,288 cap), at 16 CPUs (the doc: "Any later leg of it (an extension) uses 16").
+  - `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=16 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN 6144` (dry run: seeds 0–2, `--resume --extend-to 6144`), then `submit`: **2084799** (48 CPUs).
+  - The selection rule for the no-reg exploration (`+ENT3/+ES10/+ES30`, seeds 0–2) is unchanged: this extension is wave 1, not a candidate config.
+- **Exploration:** 5 of 14 running (`+ES30` 2082842 started 01:18, barley-03).
+  - First checkpoints: `+ENT3` 24 / 48 / 48, `+ENT3_confirm` 24 / 24 / 24, `+ES10` 24 / 24 / 48, `+ES10_confirm` 24 / 24 / 24.
+- **Swap extension:** 1848 / 1896 / 1776 of 3072.
+- **Step 5:** no-op.
 - **Budget:** 23 of my jobs queued or running.
