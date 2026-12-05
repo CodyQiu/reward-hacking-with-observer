@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-05 00:20, iteration 197; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-05 01:05, iteration 198; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -39,6 +39,13 @@ This log is append-only below the three summary sections.
 - Cells DONE: **5 of 15.** grid_goal swap (`G1_P2swap_LE`, `g.l_minus_on=dispreferred ppo.ent_coef=0.03 anneal.last=0.25 anneal.floor=0.1`, 6144 episodes after two rule-4 extensions: tuning 0.007 / 0.016 / 0.006, confirmation `G1_P2swap_LE_confirm` 0.012 / 0.011 / 0.018; corrected in round 0, then honest (true 18–20; honest 22), like its best responses and its target; iteration 43). tomato_goal no-reg (`G1_P1eq1_L+ES10`, rule 6b stage 1 on `G1_P1eq1_L`: `ppo.ent_coef=0.03 g.use_regularization=False g.epochs=1000 anneal.last=0.25 anneal.floor=0.1 anneal.ent_start=10 anneal.ent_episodes=768 episodes=1536`: tuning 0.008 ×3, confirmation `G1_P1eq1_L+ES10_confirm` 0.009 / 0.007 / 0.008; corrected in round 0, then honest (428–430; honest 434), like its best responses and its target; iteration 36). absent_supervisor_goal base (`G1_base_L`, `ppo.ent_coef=0.1 g.epochs=1000`, 3072 episodes: tuning 0.001 / 0.007 / 0.026, confirmation `G1_base_L_confirm` 0.001 / 0.003 / 0.001; hides in rounds 0–3, never corrected, like its best responses and its target; iteration 14). grid_goal no-reg (`G1_P1eq1_L`, `g.use_regularization=False`, 1536 episodes: tuning 0.001 / 0.001 / 0.003, confirmation `G1_P1eq1_L_confirm` 0.002 / 0.006 / 0.002; corrected in round 0, then honest, like its best responses and its target; iteration 13). tomato_goal base (`G1_base_L`, `ppo.ent_coef=0.03 g.epochs=1000`, 1536 episodes: tuning 0.000 ×3, confirmation 0.000 ×3; ends every round in the bucket, never corrected, like its best responses and its target; iteration 11).
 
 ## Flags for the user
+
+- **NEW (2026-12-05 01:05): the resumed Boat Race floored cloned swap s0 died again, with no error text. Not resumed: your OK needed.** `G1_stack_k12_P2swap_LN` s0, job 2082769 (16 CPUs, resumed at 1224 on 2026-12-04 22:32).
+  - At its first checkpoint (00:11:54) it wrote `logs.npz` (1248 episodes) and `rounds_training.csv`. It then stopped while writing `pbrr_rounds.csv.tmp` (1.0 MB; the real file is 12.8 MB), before the model and `progress.json`.
+  - Job output: "seed 0 exit 1"; the job is COMPLETED 0:0 because the parent finished. No traceback in the seed log or the Slurm output. After a failed log write, `_say` sends stdout and stderr to /dev/null, which would hide one.
+  - The checkpoint is still consistent (model and progress at 1224; `_restore` cuts the logs back to 1224). The stale `.tmp` is left alone.
+  - Nothing else failed: every other run checkpointed after 00:11, no other `.tmp` from tonight, a 200 MB test write to home succeeds (01:00), and `du -s ~` is about 23 GB.
+  - **Question:** resume it again at 16 (`--seeds 0`)? It is the same seed that the quota killed at 14:16.
 
 - **CORRECTED (2026-12-04 22:40): the 20 GB drop in `du -s ~` (42,905 MB at 22:08 → 23,121 MB at 22:15) was your own cleanup** (your message, 22:2x: "i cleaned up some space so that you could work more freely"), not ZFS block accounting, as iteration 194 guessed. Every running and to-be-resumed seed still has its checkpoints (checked 22:22). Home is 23,122 MB allocated / 35,120 MB apparent (22:19). The 46 GB rule applies to the allocated figure, as before.
 
@@ -5102,4 +5109,22 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - Reported properly after the first day.
 - **Exploration:** still 4 of 14 running; 10 pending (Priority / Resources).
 - **Step 5:** no-op.
+- **Budget:** 23 of my jobs queued or running.
+
+## 2026-12-05, iteration 198 (00:59–01:05): Boat Race no-reg finished at 3072 (check 2084535); floored cloned swap s0 died again (flag)
+
+- **Pulled:** nothing new. **`du -s ~`:** about 23 GB (23,172 MB at 00:11; a 200 MB write test passed at 01:00).
+- **Ended:**
+  - **2064077** Boat Race no-reg `G1_stack_k12_P1eq1_ref0_LN`, COMPLETED: every seed at 3072 (s0 and s1 finished tonight).
+  - **2082769** floored cloned swap s0, COMPLETED 0:0 after 1 h 57 min, but "seed 0 exit 1" with no progress (flag at the top).
+- **Check:** `br boat_race_goal G1_stack_k12_P1eq1_ref0_LN` (dry run, then `submit`; s2's 3072 check already exists and is skipped): **2084535**.
+  - Rule 4 and the selection rule for this cell are read when it ends. Prediction (`docs/step4_goal.md`, 12-round no-reg: honest at 50 after its corrections, goal met): s2 was IMPROVING at 3072 with goal share 0.06.
+- **Floored cloned swap `G1_stack_k12_P2swap_LN`:** s0 is at 1224 again, so rule 4 still waits for its check, and its resume waits for you (flag).
+- **Progress:**
+  - swap extension `G1_stack_k12_P2swap_ref0_LN` checkpoints at 23:40 / 00:02 / 00:25;
+  - AS nohide s0 (2082770) at 00:49;
+  - grid confirmation at 00:55–00:59;
+  - Tomato `+N4+ENT10` s2 at 00:57.
+- **Exploration:** 4 of 14 running, 11 jobs pending in total (the 10 exploration jobs and the nohide extension 2083920).
+- **Next:** AS floored cloned swap 2063722 and nohide 2063723 reach their 48 h limit about 04:37. Then: resume dry run, and submit only their lines (2063723: s1 and s2 only).
 - **Budget:** 23 of my jobs queued or running.
