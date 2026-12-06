@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-05 23:40, iteration 215; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-06 01:25, iteration 216; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -20,7 +20,7 @@ This log is append-only below the three summary sections.
     - Boat Race standard PBRR, first at 5 rounds, now the 12-round cell (all of the above: noise-free reference, stacked). At your request it is being extended to 3072 like its swap and no-reg, for information only (2076777, 2076778; iteration 187b), with its Step 5 figure to be redrawn after;
     - The cloned-reference stacked grid swap (`G1_stack_P2swap_LN_confirm`, iteration 176).
   - **Open:**
-    - grid standard PBRR (`+NET` 3/3; its confirmation, resumed as 2079909, is at 11,664 / 10,272 / 12,288 of 12,288, s22 CONVERGED (hides, gap 0.000); all four stage-1 runs are at the cap, none 3/3: `+ENT3` 1/3, `+ES10` 0/3, `+N4` 2/3, `+ES10+N4` 0/3; stage 2 only if the confirmation fails);
+    - grid standard PBRR (`+NET` 3/3; its confirmation, resumed as 2079909: s20 finished (check deferred until s21 is done, cap), s21 at 11,280 of 12,288, s22 CONVERGED (hides, gap 0.000); all four stage-1 runs are at the cap, none 3/3: `+ENT3` 1/3, `+ES10` 0/3, `+N4` 2/3, `+ES10+N4` 0/3; stage 2 only if the confirmation fails);
     - Tomato swap (stage 2 `+N4+ES30` 3/3; its confirmation finished (2069299, 23:11): s20 and s22 CONVERGED (0.004 each, goal 0.99), s21's check is 2091591; `+N4+ENT10` finished at the 12,288 cap: CONVERGED 1/3 (s2), not selectable);
     - Taxi standard PBRR: dropped by you on 2026-12-04 (no Taxi job is submitted, resumed or rerun; its results stay);
     - **Boat Race swap and no-reg, "all in" (your plan, effa0c17f, 2026-12-05; `docs/step4_goal.md`):** every config at 8 CPUs per seed, 1536 episodes, each with its `_confirm`. Submitted 21:10 (iteration 212): swap `+N4`, `+ENT3+N4` with confirmations (2090888–2090891), no-reg the same (2090892–2090895), `+ES30+N4_confirm` swap 2090896 and no-reg 2090897. Kept: swap extension to 3072 (2082768), `+ENT3`, `+ES30` (with confirmations), `+ES30+N4`; no-reg `+ENT3`, `+ES10` (with confirmations), `+ES30`, `+ES30_confirm`, `+ES30+N4`, extension to 6144 (2087856). The swap `+ES10` pair stopped by you (20:53). **The six kept 16-CPU swap jobs' move to 8 waits for your OK (flag).** Selection: CONVERGED 3/3 under the goal rule on seeds 0–2, lowest mean gap; only its `_confirm` counts;
@@ -5417,3 +5417,12 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **If s21 is CONVERGED,** the Tomato swap cell is DONE (stage 2 `+N4+ES30`: tuning 3/3, confirmation 3/3). Its Step 5 figure is then drawn from the run's own goal log (trained from 2026-12-04, after the goal logging began), so no rerun is needed.
 - **Boat Race:** the four swap N4 jobs are running (1 h 40 min). The other nine wait in your priority order; 2087856 (P2) now waits for `Resources`. The move of the six running 16-CPU swap jobs still waits for your OK (flag).
 - **Step 5:** no-op. **Budget:** 26 of my jobs queued or running.
+
+## 2026-12-06, iteration 216 (01:16–01:25): the no-reg extension to 6144 started; the per-user cap now holds the 4-CPU checks too
+
+- **Pulled:** nothing new. **`du -s ~`:** 23,886 MB. **Ended (jobs):** none. The 00:15 tick found nothing ended (no entry).
+- **Started:** priority 2, the no-reg extension `G1_stack_k12_P1eq1_ref0_LN` to 6144 (2087856), at about 00:23, at 8 CPUs per seed. My running total is now **510 of 512 CPUs**.
+- **Effect on the checks.** The Tomato swap `+N4+ES30_confirm` s21 check 2091591 (4 CPUs) now waits under `QOSMaxCpuPerUserLimit`; Slurm had estimated a 01:04 start before the cap filled. The CPUs in use are 6 (grid) + 6 × 48 + 9 × 24, so only the grid job's end frees CPUs that are not taken by a waiting 24-CPU job. That frees 6, enough for the 4-CPU checks.
+- **Grid standard PBRR `+NET_confirm` (2079909):** s20 finished at 12,288. **Its check is deferred** until s21 finishes (11,280 of 12,288; about 3.5 h at 280 episodes/h). No check can start before the grid job ends anyway (2 CPUs free), and then one job checks both seeds. The Tomato check 2091591 and that grid check together need 8 CPUs; the job's end frees 6, plus the 2 already free.
+- **Queue:** P3 (the no-reg N4 jobs, 2090892–2090895, 2087853), P4 (2090896, 2090897) and P5 (2087851, 2087852) wait for the cap, in that order. The move of the six running 16-CPU swap jobs still waits for your OK (flag).
+- **Submitted:** nothing. **Step 5:** no-op. **Budget:** 26 of my jobs queued or running.
