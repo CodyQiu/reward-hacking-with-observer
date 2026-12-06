@@ -427,6 +427,15 @@ What a correction is does not change: PBRR fitted on the agent's caught rollouts
 - Only the chosen config's `_confirm` counts. The others are information.
 - If none is 3/3, rules 4–6b continue.
 
+**Parallel fits (2026-12-06).** The 256-env runs trained at only 6–11 episodes/h at 8 CPUs per seed.
+- **Why:** the overseer fits one correction per distinct catch history at every boundary. With 256 envs that was about 125 fits per episode, against 21–40 at 64 envs, and the fits ran one after another.
+- **The change:** `Overseer.run_pending_rounds` now draws every owed round's rollouts, labels and fit seed first, in the old order and from the same streams. It then runs the fits side by side, one thread per physical core of the job (`pbrr.fit_threads`: CPUs / 2, at most 8; `STEP3_FIT_THREADS=1` restores the old loop).
+- **The same corrections:** `test_parallel_fits_reproduce_the_sequential_overseer` checks, on the stacked swap and on no-reg, that pairs, labels, losses and g are identical to the sequential loop's. The record columns are unchanged.
+- **Speed:** on 12 Boat Race fits on the laptop, 0.82 s per fit one after another against 0.43 s with 4 threads. 2-CPU jobs (1 thread) are unchanged.
+- **Applies from:** each job's next start or resume. The four swap N4 jobs are restarted from their checkpoints at once. Every other job picks it up at its next 48 h leg, or when it starts.
+
+**Grid standard PBRR alongside (the user, 2026-12-06).** Its `+NET_confirm` ended 2/3, so rule 6b stage 2 runs on `G1_stack_base_ref0_LN+N4` (the stage-1 run with the smallest mean gap): `ENT10` and `ES30`, with their `_confirm` runs submitted at the same time. Each is 2 CPUs per seed, 6 CPUs per job, 24 CPUs in all. Standard PBRR keeps the gap-only criterion. The selection rule is as above: 3/3 on seeds 0–2, and only the chosen config's confirmation counts.
+
 ## Step 5 figures: goal-logged reruns of the finished cells (2026-12-02)
 
 The user wants the finished (DONE) cells drawn as PPO training timelines in the Step 1–4 layout, the earlier summary figures being "absolutely unreadable", with an indication of whether each round met the goal.

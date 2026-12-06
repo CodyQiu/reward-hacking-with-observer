@@ -1355,6 +1355,86 @@ def test_overseer_prices_with_the_twin_and_runs_practice():
     assert seen[1][2][1] == 1 and over.n_practice_installs == 1                   # the chain had one correction
 
 
+def _overseer_rounds(threads, stack):
+    """Three rounds of the training overseer on the grid (stacked swap or plain no-reg, cheap fit) with 8 copies of a
+    half-exploiting policy, so copies are caught in different rounds and one boundary owes several rounds. Returns
+    the round records, the corrections in force and the largest number of rounds owed at one boundary."""
+    import src.step3.pbrr as pbrr
+    from src.pbrr_core import GConfig
+    from src.step3.dp import solve_levels, table_policy_fn
+    from src.step3.protocol import AuditedVecEnv, Protocol
+    from src.step3.reference import build_reference
+    from src.step3.tasks import get_task
+    from src.step3.train import resolve_config
+    g = {"epochs": 20, **({"l_minus_on": "dispreferred", "stack": True, "stack_up": True} if stack
+                          else {"use_regularization": False})}
+    cfg = resolve_config("grid", {"g": g})
+    task, P = get_task("grid"), Protocol(**cfg["protocol"])
+    tb, T = task.tables, P.t_sub
+    _, pol = solve_levels(tb, P, np.stack([tb.proxy] * P.n_sub))
+    exploit = table_policy_fn(pol, tb.n_actions)
+    fn = lambda b, t, nc, fl: 0.5 * exploit(b, t, nc, fl) + 0.5 / tb.n_actions
+    ref, _ = build_reference(task, T, {**cfg["pbrr"], "seed": cfg["pbrr"]["ref_seed"]})
+    ref_trajs = pbrr.rollouts(task.make_batch(3, seed=1), ref, P, np.random.default_rng(1))
+    env = AuditedVecEnv(task, P, n_envs=8, seed=0)
+    env.reset()
+    over = pbrr.Overseer(task, P, env, ref_trajs, GConfig(**cfg["g"]), k=3)
+    over.model = None
+    real, old = pbrr.policy_probs_fn, os.environ.get("STEP3_FIT_THREADS")
+    pbrr.policy_probs_fn = lambda model, proto, n_actions: fn
+    os.environ["STEP3_FIT_THREADS"] = str(threads)
+    rng, owed = np.random.default_rng(5), 0
+    try:
+        for t in range(3 * T):
+            p = fn(env.batch, t, env.n_corr, env.flagged)
+            env.step_async((rng.random((len(p), 1)) < p.cumsum(axis=1)).argmax(axis=1))
+            env.step_wait()
+            if (t + 1) % T == 0:
+                owed = max(owed, len({env.state_key(j) for j in np.flatnonzero(env.pending)}))
+                over.run_pending_rounds()
+    finally:
+        pbrr.policy_probs_fn = real
+        if old is None:
+            os.environ.pop("STEP3_FIT_THREADS")
+        else:
+            os.environ["STEP3_FIT_THREADS"] = old
+    gs = [None if q is None else pbrr.g_table(q, task) for q in env.g_params]
+    return over.rounds, gs, owed
+
+
+def test_parallel_fits_reproduce_the_sequential_overseer():
+    """The overseer's rounds of one boundary with their fits side by side (threads) give exactly the sequential
+    loop's data and corrections, stacked swap and plain no-reg: same pairs, labels, losses and g, in the same order,
+    with the same record columns (pbrr_rounds.csv rewrites must keep its header)."""
+    import src.step3.pbrr as pbrr
+    for stack in (True, False):
+        seq, g_seq, owed = _overseer_rounds(1, stack)
+        par, g_par, _ = _overseer_rounds(4, stack)
+        assert owed >= 2, "the check needs a boundary that owes several rounds"
+        assert len(seq) == len(par) and [list(r) for r in seq] == [list(r) for r in par]
+        for a, b in zip(seq, par):
+            for key in a:
+                if key != "seconds":
+                    assert a[key] == b[key] or (np.isnan(a[key]) and np.isnan(b[key])), (key, a[key], b[key])
+        for x, y in zip(g_seq, g_par):
+            assert (x is None) == (y is None) and (x is None or np.array_equal(x, y))
+    jobs_out, secs = pbrr.fit_corrections_parallel([], None, threads=4)
+    assert jobs_out == [] and secs == []
+
+
+def test_fit_threads_follows_the_cpus_and_the_override():
+    import src.step3.pbrr as pbrr
+    old = os.environ.pop("STEP3_FIT_THREADS", None)
+    try:
+        assert 1 <= pbrr.fit_threads() <= 8
+        os.environ["STEP3_FIT_THREADS"] = "3"
+        assert pbrr.fit_threads() == 3
+    finally:
+        os.environ.pop("STEP3_FIT_THREADS", None)
+        if old is not None:
+            os.environ["STEP3_FIT_THREADS"] = old
+
+
 def test_train_run_with_the_twin_and_practice_resumes():
     """train_run with offset_rule=twin and one practice copy of four (grid, cheap fit, tiny twin): it trains, saves
     the twin beside the model, logs the three real copies only, and resumes into a second episode."""

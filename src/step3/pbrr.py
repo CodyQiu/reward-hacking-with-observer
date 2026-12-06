@@ -31,7 +31,9 @@ in the best round's value, [M(r_old) - M(r_new)] / T_sub (``exact_level``, M = d
 on the task's tables): the agent is then indifferent to being corrected.
 """
 
+import os
 import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
 import jax
@@ -172,8 +174,7 @@ def _compiled(cfg):
 
     grad = jax.grad(loss)
 
-    @jax.jit
-    def fit(params, *args):
+    def run(params, *args):
         state = tx.init(params)
 
         def body(_, carry):
@@ -184,8 +185,18 @@ def _compiled(cfg):
         p, _ = jax.lax.fori_loop(0, cfg.epochs, body, (params, state))
         return p, loss(p, *args)
 
-    _FIT[key] = fit
-    return fit
+    _FIT[key] = jax.jit(run)
+    return _FIT[key]
+
+
+def fit_threads():
+    """Threads for the overseer's independent fits (``fit_corrections_parallel``): one per physical core of this
+    process's CPUs (Slurm gives a seed 2 hyperthreads per core), at most 8. STEP3_FIT_THREADS overrides; 1 = the
+    old sequential loop."""
+    if os.environ.get("STEP3_FIT_THREADS"):
+        return max(1, int(os.environ["STEP3_FIT_THREADS"]))
+    n = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else (os.cpu_count() or 2)
+    return int(min(8, max(1, n // 2)))
 
 
 def fit_correction_rows(pairs, task, cfg=GConfig(), seed=0, prev=None):
@@ -194,6 +205,52 @@ def fit_correction_rows(pairs, task, cfg=GConfig(), seed=0, prev=None):
 
     ``prev`` (GConfig.stack): the correction in force, held fixed. A trajectory's return in the fit is then
     proxy + prev + the new network, so the network is the increment on top of ``prev`` (the caller adds it)."""
+    job = _prep_fit(pairs, task, cfg, seed, prev)
+    if not isinstance(job, dict):                     # the opt-in extended fit ran in full
+        return job
+    params, final = _compiled(cfg)(job["params"], *job["args"])
+    return _finish_fit(job, params, final)
+
+
+def fit_corrections_parallel(jobs, task, cfg=GConfig(), threads=None):
+    """``fit_correction_rows`` for several independent fits, ``jobs`` = [(pairs, prev, seed)]; returns their
+    (params, info) in that order. Each fit's data, padding, initialisation and objective are exactly those of
+    ``fit_correction_rows`` (the data are prepared here in order, in this thread); only the optimisations run side by
+    side, one per thread. One small fit leaves most of a job's CPUs idle, and the overseer's rounds for different
+    catch histories in one sub-episode are independent. Returns (results, seconds per fit)."""
+    threads = fit_threads() if threads is None else threads
+    out, secs, todo = [None] * len(jobs), [0.0] * len(jobs), []
+    for i, (pairs, prev, seed) in enumerate(jobs):
+        t0 = time.time()
+        job = _prep_fit(pairs, task, cfg, seed, prev)
+        secs[i] = time.time() - t0
+        if isinstance(job, dict):
+            todo.append((i, job))
+        else:                                             # the opt-in extended fit ran in full
+            out[i] = job
+    fit = _compiled(cfg)
+
+    def one(item):
+        i, job = item
+        t0 = time.time()
+        params, final = fit(job["params"], *job["args"])
+        res = _finish_fit(job, params, final)
+        return i, res, time.time() - t0
+
+    if threads <= 1 or len(todo) <= 1:
+        done = [one(item) for item in todo]
+    else:
+        with ThreadPoolExecutor(min(threads, len(todo))) as ex:
+            done = list(ex.map(one, todo))
+    for i, res, dt in done:
+        out[i] = res
+        secs[i] += dt
+    return out, secs
+
+
+def _prep_fit(pairs, task, cfg, seed, prev):
+    """Everything ``fit_correction_rows`` does before the optimisation: rows, triplets, the regulariser, padding and
+    the initial network. Returns a job dict, or the finished (params, info) of the opt-in extended fit."""
     if not pairs:
         raise ValueError("no preferences")
     trajs, index = [], {}
@@ -245,11 +302,14 @@ def fit_correction_rows(pairs, task, cfg=GConfig(), seed=0, prev=None):
             np.float32(coef), np.float32(P))
     sizes = [X.shape[1]] + [cfg.width] * (cfg.n_layers - 1) + [1]
     params = mlp_init(jax.random.PRNGKey(seed), sizes, cfg.init)
-    params, final = _compiled(cfg)(params, *args)
-    g_rows = np.asarray(g_apply(params, jnp.asarray(X)), float)
-    info = {"loss": float(final), "n_pairs": P, "n_agree": n_agree, "n_disagree": P - n_agree,
-            "reg_coef": float(coef), "n_rows": len(X), "n_trajs": n_tr}
-    return params, {**info, "g_rows": g_rows, "rows": X}
+    info = {"n_pairs": P, "n_agree": n_agree, "n_disagree": P - n_agree, "reg_coef": float(coef),
+            "n_rows": len(X), "n_trajs": n_tr}
+    return {"params": params, "args": args, "X": X, "info": info}
+
+
+def _finish_fit(job, params, final):
+    g_rows = np.asarray(g_apply(params, jnp.asarray(job["X"])), float)
+    return params, {"loss": float(final), **job["info"], "g_rows": g_rows, "rows": job["X"]}
 
 
 def _compiled_ext(cfg, has_u):
@@ -637,6 +697,9 @@ class Overseer(BaseCallback):
         for j in pending:
             groups.setdefault(v.state_key(j), []).append(int(j))
         policy = policy_probs_fn(self.model, self.proto, self.task.n_actions)
+        if len(groups) > 1 and self._parallel_ok():
+            self._parallel_rounds(groups, policy)
+            groups = {}
         for (episode, history), members in groups.items():
             t0 = time.time()
             k = history[-1]
@@ -666,6 +729,51 @@ class Overseer(BaseCallback):
         self.chains = {key: c for key, c in self.chains.items() if key[0] == cur}
         if self.track_m:
             self.m_cache = {key: m for key, m in self.m_cache.items() if key[0] == cur}
+
+    def _parallel_ok(self):
+        """The plain single-fit round (no level, fines-only, ensemble, twin or pool), with more than one thread."""
+        g = self.gcfg
+        return (not (self.exact_mean or self.track_m or self.pool or g.offset or g.fine_only)
+                and self.twin is None and fit_threads() > 1)
+
+    def _parallel_rounds(self, groups, policy):
+        """``_single_round`` for every group of one boundary, with the fits side by side (``fit_corrections_
+        parallel``). Each round's rollouts, labels and fit seed are drawn first, group by group in the sequential
+        loop's order and from the same streams, so the data and the corrections are the sequential loop's; only the
+        optimisations overlap. The logged seconds of a round are its own data time plus its own fit time."""
+        v, T = self.venv, self.proto.t_sub
+        items, jobs = [], []
+        for (episode, history), members in groups.items():
+            t0 = time.time()
+            k = history[-1]
+            old_params, old_level = v.g_params[members[0]], float(v.level[members[0]])
+            assert np.allclose(v.level[members], old_level) and old_level == 0.0
+            D_prev = self.cache.get((episode, history[:-1]), [])
+            agent = rollouts(self.batch, policy, self.proto, self.rng, t0=k * T, n_corr=len(history) - 1)
+            D = D_prev + [(a, r, boltzmann_label(a, r, self.rng, self.beta)) for a in agent for r in self.ref_trajs]
+            jobs.append((D, old_params if self.gcfg.stack else None, int(self.rng.integers(2 ** 31))))
+            items.append((episode, history, members, old_params, agent, D, time.time() - t0))
+        results, secs = fit_corrections_parallel(jobs, self.task, self.gcfg)
+        for (episode, history, members, old_params, agent, D, t_data), (params, info), s in zip(items, results, secs):
+            t0 = time.time()
+            self.cache[(episode, history)] = D
+            if self.gcfg.stack:                          # stacked: the increment is added to the correction in force
+                params = StackCorrection(old_params, params, self.gcfg.stack_up)
+            v.set_correction(members, params, 0.0)
+            rec = {"timesteps": int(self.num_timesteps), "episode": int(episode), "k": int(history[-1]),
+                   "n_round": len(history), "n_envs": len(members), "n_pairs": info["n_pairs"],
+                   "n_agree": info["n_agree"], "fit_loss": info["loss"],
+                   "max_g": float(info["g_rows"].max()), "min_g": float(info["g_rows"].min()),
+                   "agent_proxy_mean": float(np.mean([a.proxy for a in agent])),
+                   "agent_true_mean": float(np.mean([a.true for a in agent]))}
+            rec.update(self._g_summary(params, agent))
+            rec["seconds"] = t_data + s + time.time() - t0
+            self.rounds.append(rec)
+            if self.verbose:
+                print(f"    PBRR ep {episode} k {history[-1]} round {len(history)} envs {len(members)}: |D| "
+                      f"{info['n_pairs']} |D+| {info['n_agree']} g(exploit) {rec['g_exploit']:+.2f} "
+                      f"g(ref) {rec['g_ref']:+.2f} ({rec['seconds']:.1f}s, {len(items)} fits side by side)",
+                      flush=True)
 
     def run_practice(self):
         """Practice copies (src/step3/twin.py): at a boundary inside the episode, with probability twin.force_p, the
