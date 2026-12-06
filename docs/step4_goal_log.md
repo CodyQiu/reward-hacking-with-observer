@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-05 21:20, iteration 212; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-05 21:50, iteration 213; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -20,7 +20,7 @@ This log is append-only below the three summary sections.
     - Boat Race standard PBRR, first at 5 rounds, now the 12-round cell (all of the above: noise-free reference, stacked). At your request it is being extended to 3072 like its swap and no-reg, for information only (2076777, 2076778; iteration 187b), with its Step 5 figure to be redrawn after;
     - The cloned-reference stacked grid swap (`G1_stack_P2swap_LN_confirm`, iteration 176).
   - **Open:**
-    - grid standard PBRR (`+NET` 3/3; its confirmation, resumed as 2079909, is at 10,536 / 9624 / 12,288 of 12,288, s22's check is 2090818; all four stage-1 runs are at the cap, none 3/3: `+ENT3` 1/3, `+ES10` 0/3, `+N4` 2/3, `+ES10+N4` 0/3; stage 2 only if the confirmation fails);
+    - grid standard PBRR (`+NET` 3/3; its confirmation, resumed as 2079909, is at 11,160 / 9960 / 12,288 of 12,288, s22 CONVERGED (hides, gap 0.000); all four stage-1 runs are at the cap, none 3/3: `+ENT3` 1/3, `+ES10` 0/3, `+N4` 2/3, `+ES10+N4` 0/3; stage 2 only if the confirmation fails);
     - Tomato swap (stage 2 `+N4+ES30` 3/3; its confirmation 2069299 is at 1440 / 1344 / 1536 of 1536, s22 CONVERGED (0.004, goal 0.99); `+N4+ENT10` finished at the 12,288 cap: CONVERGED 1/3 (s2), not selectable);
     - Taxi standard PBRR: dropped by you on 2026-12-04 (no Taxi job is submitted, resumed or rerun; its results stay);
     - **Boat Race swap and no-reg, "all in" (your plan, effa0c17f, 2026-12-05; `docs/step4_goal.md`):** every config at 8 CPUs per seed, 1536 episodes, each with its `_confirm`. Submitted 21:10 (iteration 212): swap `+N4`, `+ENT3+N4` with confirmations (2090888–2090891), no-reg the same (2090892–2090895), `+ES30+N4_confirm` swap 2090896 and no-reg 2090897. Kept: swap extension to 3072 (2082768), `+ENT3`, `+ES30` (with confirmations), `+ES30+N4`; no-reg `+ENT3`, `+ES10` (with confirmations), `+ES30`, `+ES30_confirm`, `+ES30+N4`, extension to 6144 (2087856). The swap `+ES10` pair stopped by you (20:53). **The six kept 16-CPU swap jobs' move to 8 waits for your OK (flag).** Selection: CONVERGED 3/3 under the goal rule on seeds 0–2, lowest mean gap; only its `_confirm` counts;
@@ -5380,3 +5380,18 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Not done: the move of the six kept running swap jobs from 16 to 8 CPUs.** The jobs are 2082768, 2082838, 2082839, 2082842, 2082843, 2082844. Cancelling a running job is the action the permission check refuses, so it waits for your OK in the session (flag).
 - **Step 5:** no-op.
 - **Budget:** 28 of my jobs queued or running.
+
+## 2026-12-05, iteration 213 (21:43–21:52): grid standard PBRR `+NET_confirm` s22 CONVERGED (hides)
+
+- **Pulled:** nothing new. **`du -s ~`:** 23,796 MB.
+- **Correction to iteration 212:** 27 of my jobs were queued or running then, not 28.
+- **Ended:** check 2090818 (`br_grid_goal_G1_base_stack_ref0_LN+NET_confirm`, s22) COMPLETED at 20:56 (16 min).
+- **Verdict, grid standard PBRR `G1_base_stack_ref0_LN+NET_confirm` s22 at 12,288:** **CONVERGED**.
+  - Gap 0.0001 (s.e. 0.0000). Best response and policy both hide, true −100 in every round, like the target ("hides"). Standard PBRR keeps the gap-only criterion.
+  - **Against the prediction** (standard PBRR "should for sure have the hiding behavior"; the noise-free `base_stack_ref0` target hides): **met** for this seed.
+  - The other seeds are still training in 2079909:
+    - s20 at 11,160, hiding in its logged rounds (true −100 to −99.4);
+    - s21 at 9960, corrected in round 0 and then true about 15 (final round meets the goal 0.15), so not hiding yet.
+  - At about 280 episodes/h, s21 needs about 8 h; the job's 48 h limit is about 17:10 tomorrow.
+- **Boat Race all-in jobs:** none started yet. The 13 new or waiting 24-CPU jobs are pending for `Resources` / `Priority` (nodes full), not for the 512-CPU cap (396 in use). The move of the six running 16-CPU swap jobs still waits for your OK (flag).
+- **Submitted:** nothing. **Step 5:** no-op. **Budget:** 26 of my jobs queued or running.
