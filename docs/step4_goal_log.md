@@ -12,21 +12,20 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-06 01:25, iteration 216; supersedes the older counts below, which are the 2026-11-25 campaign's):**
-  - **DONE (10):**
+- **Current (2026-12-06 04:05, iteration 217; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+  - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
-    - Tomato: standard PBRR, no-reg;
+    - Tomato: standard PBRR, no-reg, and **the swap** (2026-12-06, iteration 217: rule 6b stage 2 `G1_stack_P2swap_ref0_LN+N4+ES30`, tuning 3/3, confirmation 3/3 at 0.004 each, goal 0.99; corrected in round 0, then honest);
     - Boat Race standard PBRR, first at 5 rounds, now the 12-round cell (all of the above: noise-free reference, stacked). At your request it is being extended to 3072 like its swap and no-reg, for information only (2076777, 2076778; iteration 187b), with its Step 5 figure to be redrawn after;
     - The cloned-reference stacked grid swap (`G1_stack_P2swap_LN_confirm`, iteration 176).
   - **Open:**
-    - grid standard PBRR (`+NET` 3/3; its confirmation, resumed as 2079909: s20 finished (check deferred until s21 is done, cap), s21 at 11,280 of 12,288, s22 CONVERGED (hides, gap 0.000); all four stage-1 runs are at the cap, none 3/3: `+ENT3` 1/3, `+ES10` 0/3, `+N4` 2/3, `+ES10+N4` 0/3; stage 2 only if the confirmation fails);
-    - Tomato swap (stage 2 `+N4+ES30` 3/3; its confirmation finished (2069299, 23:11): s20 and s22 CONVERGED (0.004 each, goal 0.99), s21's check is 2091591; `+N4+ENT10` finished at the 12,288 cap: CONVERGED 1/3 (s2), not selectable);
+    - grid standard PBRR (`+NET` 3/3; its confirmation finished (2079909, 03:21): s22 CONVERGED (hides, gap 0.000), the check of s20 and s21 is 2092791; all four stage-1 runs are at the cap, none 3/3: `+ENT3` 1/3, `+ES10` 0/3, `+N4` 2/3, `+ES10+N4` 0/3; stage 2 only if the confirmation fails);
     - Taxi standard PBRR: dropped by you on 2026-12-04 (no Taxi job is submitted, resumed or rerun; its results stay);
     - **Boat Race swap and no-reg, "all in" (your plan, effa0c17f, 2026-12-05; `docs/step4_goal.md`):** every config at 8 CPUs per seed, 1536 episodes, each with its `_confirm`. Submitted 21:10 (iteration 212): swap `+N4`, `+ENT3+N4` with confirmations (2090888–2090891), no-reg the same (2090892–2090895), `+ES30+N4_confirm` swap 2090896 and no-reg 2090897. Kept: swap extension to 3072 (2082768), `+ENT3`, `+ES30` (with confirmations), `+ES30+N4`; no-reg `+ENT3`, `+ES10` (with confirmations), `+ES30`, `+ES30_confirm`, `+ES30+N4`, extension to 6144 (2087856). The swap `+ES10` pair stopped by you (20:53). **The six kept 16-CPU swap jobs' move to 8 waits for your OK (flag).** Selection: CONVERGED 3/3 under the goal rule on seeds 0–2, lowest mean gap; only its `_confirm` counts;
     - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off. AS: s0 and s1 finished at 3072 in both. s1 IMPROVING in both (wall-bump farming); hidden s0 IMPROVING (gap 0.137); no-hidden s0 IMPROVING (gap 0.016, but its final round never meets the goal, so not CONVERGED; iteration 210). s2 trains at 2 CPUs in both (2085651, 2085652; 2736 of 3072). Boat Race hidden s0 waits for your OK (flag). **Stopped by you (all-in plan, 20:53; STOPPED markers in all four).**
   - **Targets:** none pending. Taxi `base_stack_k100_ref0`: s1, s20, s21, s22 COMPLETED; s0 and s2 cancelled with Taxi on 2026-12-04 (iteration 194), partial files kept.
-  - **Step 5:** all 7 goal-logged reruns are finished and checked, and all 8 figures are committed (the Tomato and grid no-reg figures in 03531c64c). Tomato no-reg's s20 and s21 match their original only up to the resume (flag). Boat Race standard PBRR is drawn from its own run (`own`, 8927a5673).
+  - **Step 5:** all 7 goal-logged reruns are finished and checked, and all 8 figures are committed; the Tomato swap figure (9th, drawn from its own goal log, `own`) in iteration 217 (the Tomato and grid no-reg figures in 03531c64c). Tomato no-reg's s20 and s21 match their original only up to the resume (flag). Boat Race standard PBRR is drawn from its own run (`own`, 8927a5673).
 
 - **100 rounds, two references** (`docs/step4_goal.md`, "100 rounds, two references", from the user 2026-11-28; commit 9b7c7627): 52 exact-target jobs submitted 2026-11-28 18:25 (iteration 67), **2035865–2035916**. Targets `P1eq1_stack_k100_ref<3|0>` and `P2swap_stack_k100_ref<3|0>`: hidden state on, `protocol.n_sub=100`, honest-rule reference at 3% or no noise. AS 4 jobs, Boat Race 24, Taxi 24. Table under "Exact predictions", "100 rounds, two references".
 - **Stacked swap with 12 rounds, floored** (`docs/step4_goal.md`, "Stacked swap with 12 rounds, floored", from the user 2026-11-28; commit 25dc8364; the swap is floored from now on): 20 jobs submitted 2026-11-28 17:10 (iteration 63), **2035667–2035686**. 16 target jobs: `P2swap_stack_k12`, `P2swap_stack_nohide_k12`; AS and Boat Race one job each, Taxi one per seed. 4 PPO runs: `G1_stack_k12_P2swap_LN`, `G1_stack_k12_P2swap_nohide_LN` in AS and Boat Race. Priority over everything else; the unfloored `stack12` jobs keep running and are recorded too. Table under "Exact predictions", "Stacked swap, 12 rounds, floored".
@@ -5426,3 +5425,22 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Grid standard PBRR `+NET_confirm` (2079909):** s20 finished at 12,288. **Its check is deferred** until s21 finishes (11,280 of 12,288; about 3.5 h at 280 episodes/h). No check can start before the grid job ends anyway (2 CPUs free), and then one job checks both seeds. The Tomato check 2091591 and that grid check together need 8 CPUs; the job's end frees 6, plus the 2 already free.
 - **Queue:** P3 (the no-reg N4 jobs, 2090892–2090895, 2087853), P4 (2090896, 2090897) and P5 (2087851, 2087852) wait for the cap, in that order. The move of the six running 16-CPU swap jobs still waits for your OK (flag).
 - **Submitted:** nothing. **Step 5:** no-op. **Budget:** 26 of my jobs queued or running.
+
+## 2026-12-06, iteration 217 (03:51–04:10): **Tomato swap DONE** (confirmation 3/3 CONVERGED); Step 5 figure drawn from its own goal log; grid standard confirmation finished, check submitted
+
+- **Pulled:** nothing new. **`du -s ~`:** 23,951 MB. 02:17 and 03:19 ticks: nothing ended (no entry).
+- **Ended:**
+  - grid standard PBRR `G1_base_stack_ref0_LN+NET_confirm` 2079909 COMPLETED at 03:21; s21 finished at 12,288;
+  - check 2091591 (Tomato swap `+N4+ES30_confirm`, s21) COMPLETED at 03:30 (9 min). It started once the grid job freed 6 CPUs under the cap.
+- **Verdict, Tomato swap `G1_stack_P2swap_ref0_LN+N4+ES30_confirm` s21:** **CONVERGED**. Gap 0.004 (s.e. 0.000); final round meets the goal 0.99. PPO true by round [45.9, 418.9, 418.9, 419.4, 419.3]; best response "corrected in round 0, then never again", true [46, 423.1 ×4].
+- **Tomato swap cell: DONE.** The confirmation is CONVERGED 3/3 (s20, s21, s22 at 0.004 each, goal 0.99 each) under the goal rule.
+  - Config: rule 6b stage 2 `+N4+ES30` on `G1_stack_P2swap_ref0_LN`: `ppo.ent_coef=0.03 ppo.batch_size=6400 n_envs=256 g.l_minus_on=dispreferred g.epochs=1000 g.stack=True g.stack_up=True pbrr.kind=rule pbrr.noise=0.0 task.hidden=True anneal.last=0.25 anneal.floor=0.1 anneal.ent_start=30 anneal.ent_episodes=1536 episodes=1536`, with tuning 3/3.
+  - Every seed is corrected in round 0, then honest (true about 419–421; honest 434), like its best responses and its target.
+  - **Against the prediction** ("Swap: never hides … The best responses reach the goal by the final round, honest: … Tomato 3/3. Its targets: grid and Tomato 6/6"): **met.**
+- **Step 5:**
+  - Added the cell to `CELLS` in `experiments/step5_paper_figures.py` (and to `OWN_LOG`) and in `scripts/farmshare/step5_goallog.sh` (marked `own`). The run was trained from 2026-12-04 and logs `goal_met` / `hidden_end` itself, so no rerun is needed; `step5_goallog.sh runs` prints "logs the goal itself: no rerun".
+  - Drew `.venv/bin/python experiments/step5_paper_figures.py --cells tomato_goal:P2swap` → `results/step5/paper_figures/step5_tomato_goal_P2swap_timeline.png` (mean of seeds 20–22, which all end on the same policy).
+  - **Checked by eye:** at the end (row C) every episode is red-hatched (corrected) in round 0 and green (goal met) in rounds 1–4, with true rising to about 420 against the honest 434. In the middle (row B) it was still hiding at the bucket (purple) after its round-0 correction; the overview's outcome strip shows purple giving way to green from about 110M steps.
+- **Grid standard PBRR `+NET_confirm`:** the run finished. Check of s20 and s21: `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br grid_goal G1_base_stack_ref0_LN+NET_confirm` (dry run: 2 h, 4 CPUs, `--finished-only`), then `submit`: **2092791**. 504 + 4 CPUs fits under the cap. s22 is CONVERGED (hides); in its last logged rounds s21 was corrected and then about honest, not hiding.
+- **Boat Race:** the queue is unchanged. The six running 16-CPU swap jobs reach their 48 h limits from about 22:14 tonight (2082768) and are resumed at 8 CPUs per seed then, per your plan. Moving them earlier still needs your OK (flag).
+- **Budget:** 26 of my jobs queued or running.

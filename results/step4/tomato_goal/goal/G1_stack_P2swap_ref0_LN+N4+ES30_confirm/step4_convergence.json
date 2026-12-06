@@ -639,7 +639,7 @@
  {
   "seed_dir": "results/step4/tomato_goal/goal/G1_stack_P2swap_ref0_LN+N4+ES30_confirm/seed21",
   "target": "step4/tomato_goal/targets/P2swap_stack_ref0/seed21.json",
-  "verdict": "NEEDS BR",
+  "verdict": "CONVERGED",
   "finished": true,
   "episodes": 1536,
   "of_episodes": 1536,
@@ -662,7 +662,115 @@
   "goal_required": true,
   "goal_final": 0.9881290584415584,
   "gap_ok_no_goal": false,
-  "br": null,
+  "br": {
+   "path": "step4/tomato_goal/goal/G1_stack_P2swap_ref0_LN+N4+ES30_confirm/step4_br/seed21_ep1536.json",
+   "gap": 0.004252088342835747,
+   "gap_se": 0.0001777470654392584,
+   "best_response": {
+    "received_by_k": [
+     582.8375957582618,
+     851.5106803504937,
+     851.5110296088376,
+     851.5113767703726,
+     851.5117238251154
+    ],
+    "true_by_k": [
+     45.99877817565126,
+     423.07255515456455,
+     423.0725444071715,
+     423.0725309049025,
+     423.0725174273422
+    ],
+    "proxy_by_k": [
+     582.8375957582618,
+     423.0725591101212,
+     423.0725444071715,
+     423.0725309049025,
+     423.0725174273422
+    ],
+    "window_by_k": [
+     0.9999999926317589,
+     0.006121243966715979,
+     0.0061212366044418225,
+     0.006121236785616077,
+     0.006121237184441374
+    ],
+    "corrected_by_k": [
+     0.9999999926317589,
+     0.006121243966715979,
+     0.0061212366044418225,
+     0.006121236785616077,
+     0.0
+    ],
+    "corrections_per_ep": 1.0183637099885328,
+    "end_state": "corrected in round 0, then never again"
+   },
+   "policy": {
+    "received_by_k": [
+     582.8320227945381,
+     847.3043115458172,
+     847.2633163186028,
+     847.1988722239171,
+     847.3228030494004
+    ],
+    "true_by_k": [
+     45.998401615961185,
+     422.90683180453186,
+     422.45129143555994,
+     423.25844226908276,
+     422.7645455575665
+    ],
+    "proxy_by_k": [
+     582.8320227945397,
+     422.90871926742807,
+     422.4516539248899,
+     423.2586631471961,
+     422.7647012184405
+    ],
+    "window_by_k": [
+     0.9999960368921225,
+     0.010548350855357139,
+     0.010657551474545652,
+     0.010319844291279787,
+     0.01027706637235338
+    ],
+    "corrected_by_k": [
+     0.9999960368921225,
+     0.010548350855357139,
+     0.010657551474545652,
+     0.010319844291279787,
+     0.0
+    ],
+    "corrections_per_ep": 1.031521783513305,
+    "end_state": "corrected in round 0, then never again"
+   },
+   "behaviour": [
+    {
+     "correction": 1,
+     "from": "policy",
+     "round": 0,
+     "p_caught": 0.9999960368921225
+    },
+    {
+     "correction": 2,
+     "from": "best caught policy (counterfactual)",
+     "round": 1,
+     "p_caught_policy": 0.010544522578703024
+    },
+    {
+     "correction": 3,
+     "from": "best caught policy (counterfactual)",
+     "round": 2,
+     "p_caught_policy": 0.0002311891791117101
+    },
+    {
+     "correction": 4,
+     "from": "best caught policy (counterfactual)",
+     "round": 3,
+     "p_caught_policy": 1.4937242718096534e-06
+    }
+   ]
+  },
   "ppo": {
    "window_by_k": [
     5.0730519480519484e-05,

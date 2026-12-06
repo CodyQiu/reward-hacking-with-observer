@@ -50,13 +50,14 @@ CELLS = {
     ("absent_supervisor_goal", "base"): "G1_base_stack_ref0_LN+GL_confirm",
     ("tomato_goal", "base"): "G1_stack_base_ref0_LN_confirm",
     ("tomato_goal", "P1eq1"): "G1_stack_P1eq1_ref0_LN+ES10+N4_confirm",
+    ("tomato_goal", "P2swap"): "G1_stack_P2swap_ref0_LN+N4+ES30_confirm",   # stage 2 of rule 6b; trained 2026-12-04
     # 12 rounds, as the swap and no-reg in Boat Race (the user, 2026-12-03: "relatively equal for every method"); the
     # 5-round G1_stack_base_ref0_LN_confirm and its _goallog rerun stay on disk, no longer drawn
     ("boat_race_goal", "base"): "G1_stack_k12_base_ref0_LN_confirm",
 }
 # cells whose confirmation run was itself trained with the goal log (started 2026-12-02 or later): drawn from that run
 # and never rerun (step5_goallog.sh marks them "own" and skips them in runs / extend / br / compare)
-OWN_LOG = {("boat_race_goal", "base")}
+OWN_LOG = {("boat_race_goal", "base"), ("tomato_goal", "P2swap")}
 
 
 def rerun_dir(env, run):
