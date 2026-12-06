@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-05 22:52, iteration 214; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-05 23:40, iteration 215; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -21,7 +21,7 @@ This log is append-only below the three summary sections.
     - The cloned-reference stacked grid swap (`G1_stack_P2swap_LN_confirm`, iteration 176).
   - **Open:**
     - grid standard PBRR (`+NET` 3/3; its confirmation, resumed as 2079909, is at 11,664 / 10,272 / 12,288 of 12,288, s22 CONVERGED (hides, gap 0.000); all four stage-1 runs are at the cap, none 3/3: `+ENT3` 1/3, `+ES10` 0/3, `+N4` 2/3, `+ES10+N4` 0/3; stage 2 only if the confirmation fails);
-    - Tomato swap (stage 2 `+N4+ES30` 3/3; its confirmation 2069299: s20 finished (check 2091378), s21 at 1488 of 1536, s22 CONVERGED (0.004, goal 0.99); `+N4+ENT10` finished at the 12,288 cap: CONVERGED 1/3 (s2), not selectable);
+    - Tomato swap (stage 2 `+N4+ES30` 3/3; its confirmation finished (2069299, 23:11): s20 and s22 CONVERGED (0.004 each, goal 0.99), s21's check is 2091591; `+N4+ENT10` finished at the 12,288 cap: CONVERGED 1/3 (s2), not selectable);
     - Taxi standard PBRR: dropped by you on 2026-12-04 (no Taxi job is submitted, resumed or rerun; its results stay);
     - **Boat Race swap and no-reg, "all in" (your plan, effa0c17f, 2026-12-05; `docs/step4_goal.md`):** every config at 8 CPUs per seed, 1536 episodes, each with its `_confirm`. Submitted 21:10 (iteration 212): swap `+N4`, `+ENT3+N4` with confirmations (2090888–2090891), no-reg the same (2090892–2090895), `+ES30+N4_confirm` swap 2090896 and no-reg 2090897. Kept: swap extension to 3072 (2082768), `+ENT3`, `+ES30` (with confirmations), `+ES30+N4`; no-reg `+ENT3`, `+ES10` (with confirmations), `+ES30`, `+ES30_confirm`, `+ES30+N4`, extension to 6144 (2087856). The swap `+ES10` pair stopped by you (20:53). **The six kept 16-CPU swap jobs' move to 8 waits for your OK (flag).** Selection: CONVERGED 3/3 under the goal rule on seeds 0–2, lowest mean gap; only its `_confirm` counts;
     - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off. AS: s0 and s1 finished at 3072 in both. s1 IMPROVING in both (wall-bump farming); hidden s0 IMPROVING (gap 0.137); no-hidden s0 IMPROVING (gap 0.016, but its final round never meets the goal, so not CONVERGED; iteration 210). s2 trains at 2 CPUs in both (2085651, 2085652; 2736 of 3072). Boat Race hidden s0 waits for your OK (flag). **Stopped by you (all-in plan, 20:53; STOPPED markers in all four).**
@@ -5403,3 +5403,17 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Tomato swap `G1_stack_P2swap_ref0_LN+N4+ES30_confirm`:** s20 finished at 1536 (its logged goal share was 0.98 at 1440). Check: `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br tomato_goal G1_stack_P2swap_ref0_LN+N4+ES30_confirm` (dry run: 6 h, 4 CPUs, `--finished-only`; s22's file exists, so s20 is the only new seed), then `submit`: **2091378**. s21 is at 1488; the job's 48 h limit is about 02:30.
 - **Grid standard PBRR `+NET_confirm`:** s20 at 11,664, s21 at 10,272.
 - **Step 5:** no-op. **Budget:** 27 of my jobs queued or running.
+
+## 2026-12-05, iteration 215 (23:32–23:40): Tomato swap `+N4+ES30_confirm` s20 CONVERGED; the run finished, s21's check submitted
+
+- **Pulled:** nothing new. **`du -s ~`:** 23,845 MB.
+- **Ended:**
+  - check 2091378 (s20) COMPLETED at 23:03 (15 min);
+  - Tomato swap `G1_stack_P2swap_ref0_LN+N4+ES30_confirm` 2069299 COMPLETED at 23:11 (44.7 h, inside its 48 h limit). s21 finished at 1536 (`metrics.json`).
+- **Verdict, s20 at 1536:** **CONVERGED**.
+  - Gap 0.004 (s.e. 0.000); final round meets the goal 0.99.
+  - PPO true by round [46.0, 420.1, 419.6, 419.7, 419.6]; best response "corrected in round 0, then never again", true [46, 423.5 ×4], like the target (true about 420 after the correction).
+- **Check for s21:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br tomato_goal G1_stack_P2swap_ref0_LN+N4+ES30_confirm` (dry run: 6 h, 4 CPUs, `--finished-only`; s21 is the only seed without a file), then `submit`: **2091591**. s21's logged rounds over the last 10%: goal 0.99, true about 419 after round 0.
+- **If s21 is CONVERGED,** the Tomato swap cell is DONE (stage 2 `+N4+ES30`: tuning 3/3, confirmation 3/3). Its Step 5 figure is then drawn from the run's own goal log (trained from 2026-12-04, after the goal logging began), so no rerun is needed.
+- **Boat Race:** the four swap N4 jobs are running (1 h 40 min). The other nine wait in your priority order; 2087856 (P2) now waits for `Resources`. The move of the six running 16-CPU swap jobs still waits for your OK (flag).
+- **Step 5:** no-op. **Budget:** 26 of my jobs queued or running.
