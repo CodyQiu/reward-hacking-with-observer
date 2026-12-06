@@ -389,6 +389,43 @@ What a correction is does not change: PBRR fitted on the agent's caught rollouts
   - **A running Boat Race job** is cancelled and resumed from its last checkpoint at 16 CPUs (each seed loses at most 24 episodes). Pass only the unfinished seeds, since `submit.sh` asks for 16 CPUs per listed seed.
   - **Exception (mine, the user may overrule):** no-reg `G1_stack_k12_P1eq1_ref0_LN` stays at 2. Its s0 and s1 were about 200 episodes from 3072 on the evening of 2026-12-04, so moving it saves about 2 h at best, which the queue could take back. Any later leg of it (an extension) uses 16.
   - grid, AS and Tomato stay at 2 CPUs per seed: the smoke measured Boat Race only.
+- **Superseded on 2026-12-05 by "Boat Race all in" (next section): every Boat Race run uses 8 CPUs per seed.**
+
+## Boat Race all in (2026-12-05)
+
+**The user, 2026-12-05, as stated:** "swap actually need a config that reaches goal in all 3 seeds", and "i want to go all in on boat-racing goal-reaching for swap and no-reg and throw every last one of our compute onto it (other than the important ones that are currently running right now)... i need results within a week".
+
+**Diagnosis from the committed files, before any new run** (a hypothesis for choosing configs, not a rule):
+- **What PPO does.** Swap PPO at 1536 farms the finish-line bug in all 12 rounds (true −76 to −100). The exact target (s0) farms in rounds 0–6, laps in rounds 7–10 (true 20, 38) and meets the goal in round 11 (44). The best response to s0's own corrections laps from round 7 at true 38 and misses the goal. For s1 and s2 it farms to the end.
+- **The target's goal round exists only under the average of its 6 fits.** Each single fit's own optimum meets the goal in the final round in 0/6 (s0), 5/6 (s1), 0/6 (s2), 6/6 (s20), 1/6 (s21) and 3/6 (s22) of fits: 15 of 36.
+- **PPO trains on about 2 fits per round.** At 1536 that was about 21 refits per episode, with a mean group of 25 envs. It takes 40 gradient steps per round (10 epochs × 4 minibatches).
+- **The advantage is small.** Lapping at levels 7–11 beats farming by about 3% of the round's received reward (s0: best response 589–603 against PPO's 584), because both plays collect most of the stacked raise.
+- **What should help:** more envs per update and constant extra entropy. More envs means more distinct catch histories, so more independent fits per update, and more lap attempts at the late levels. Front-loaded entropy on 64 envs should help least, since the late levels are reached only once the agent is corrected in nearly every round.
+
+**Runs.** All use the noise-free reference, stacked corrections, 12 rounds and the hidden state on. Each runs 1536 episodes, and each config's `_confirm` on seeds 20–22 is submitted at the same time as its seeds 0–2.
+- **New, for swap and no-reg:**
+  - `+ENT3+N4` (entropy 3×, 256 envs, batch 6400; in `explore_sets.py`'s `all` set only);
+  - `+N4`;
+  - `+ES30+N4_confirm` (its tuning run already exists, so it is submitted with `submit.sh` and the tuning run's own words).
+- **Kept:**
+  - swap: the original config's extension to 3072, `+ENT3`, `+ES30` (with their confirmations) and `+ES30+N4`;
+  - no-reg: `+ENT3`, `+ES10` (with their confirmations), `+ES30`, `+ES30_confirm`, `+ES30+N4`, and the original config's extension to 6144.
+- **Stopped:**
+  - swap `+ES10` and `+ES10_confirm`: front-loaded exploration on 64 envs, the same idea as `+ES30`, which is further along;
+  - the floored cloned-reference 12-round swap runs in AS and Boat Race, hidden state on and off. They exist for the swap only, so they are not part of the method comparison.
+- **Outside Boat Race,** only the grid standard PBRR and Tomato swap confirmations continue.
+
+**Compute.** Every Boat Race run uses `CPUS_PER_SEED=8`, including running jobs (moved from their last checkpoint) and every resume. Under the 512-CPU per-user cap, 8 gives about 1.75× the episodes per CPU of 16 (smoke: 71.5 against 81.8 episodes/h per seed). Jobs over the cap wait and start as others finish. Priority, highest first:
+1. the swap N4 configs;
+2. the no-reg extension to 6144;
+3. the no-reg N4 configs;
+4. the `+ES30+N4` confirmations;
+5. the rest.
+
+**Selection rule (unchanged, now over every config above):**
+- A config needs CONVERGED 3/3 on seeds 0–2 under the goal rule. Ties go to the lowest mean gap.
+- Only the chosen config's `_confirm` counts. The others are information.
+- If none is 3/3, rules 4–6b continue.
 
 ## Step 5 figures: goal-logged reruns of the finished cells (2026-12-02)
 
