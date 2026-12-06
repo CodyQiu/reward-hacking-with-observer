@@ -22,6 +22,9 @@
   "matches_target": false,
   "above_target": false,
   "improving": false,
+  "goal_required": false,
+  "goal_final": 0.9999904648087876,
+  "gap_ok_no_goal": false,
   "br": {
    "path": "step4/grid_goal/goal/G1_stack_base_ref0_LN+N4/step4_br/seed0_ep12288.json",
    "gap": 0.7840687054192549,
@@ -3792,6 +3795,9 @@
   "matches_target": false,
   "above_target": false,
   "improving": true,
+  "goal_required": false,
+  "goal_final": 0.0,
+  "gap_ok_no_goal": false,
   "br": {
    "path": "step4/grid_goal/goal/G1_stack_base_ref0_LN+N4/step4_br/seed1_ep12288.json",
    "gap": 0.00025956277704941577,
@@ -7562,6 +7568,9 @@
   "matches_target": true,
   "above_target": false,
   "improving": false,
+  "goal_required": false,
+  "goal_final": 0.0012300396663954434,
+  "gap_ok_no_goal": false,
   "br": {
    "path": "step4/grid_goal/goal/G1_stack_base_ref0_LN+N4/step4_br/seed2_ep12288.json",
    "gap": 0.00998922925411927,

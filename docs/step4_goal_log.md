@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-06 04:05, iteration 217; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-06 04:55, iteration 218; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -20,7 +20,7 @@ This log is append-only below the three summary sections.
     - Boat Race standard PBRR, first at 5 rounds, now the 12-round cell (all of the above: noise-free reference, stacked). At your request it is being extended to 3072 like its swap and no-reg, for information only (2076777, 2076778; iteration 187b), with its Step 5 figure to be redrawn after;
     - The cloned-reference stacked grid swap (`G1_stack_P2swap_LN_confirm`, iteration 176).
   - **Open:**
-    - grid standard PBRR (`+NET` 3/3; its confirmation finished (2079909, 03:21): s22 CONVERGED (hides, gap 0.000), the check of s20 and s21 is 2092791; all four stage-1 runs are at the cap, none 3/3: `+ENT3` 1/3, `+ES10` 0/3, `+N4` 2/3, `+ES10+N4` 0/3; stage 2 only if the confirmation fails);
+    - grid standard PBRR: `+NET` 3/3 at tuning, but its confirmation (`+NET_confirm`, at the 12,288 cap) is **2/3**: s20, s22 CONVERGED (hide); s21 PLATEAU 0.784 (corrected once, then honest). Stage 1 all at the cap, none 3/3 (`+ENT3` 1/3, `+ES10` 0/3, `+N4` 2/3, `+ES10+N4` 0/3). Rule 6b's stage 2 (`explore … G1_stack_base_ref0_LN+N4 stage2`) is held under your all-in plan (flag);
     - Taxi standard PBRR: dropped by you on 2026-12-04 (no Taxi job is submitted, resumed or rerun; its results stay);
     - **Boat Race swap and no-reg, "all in" (your plan, effa0c17f, 2026-12-05; `docs/step4_goal.md`):** every config at 8 CPUs per seed, 1536 episodes, each with its `_confirm`. Submitted 21:10 (iteration 212): swap `+N4`, `+ENT3+N4` with confirmations (2090888–2090891), no-reg the same (2090892–2090895), `+ES30+N4_confirm` swap 2090896 and no-reg 2090897. Kept: swap extension to 3072 (2082768), `+ENT3`, `+ES30` (with confirmations), `+ES30+N4`; no-reg `+ENT3`, `+ES10` (with confirmations), `+ES30`, `+ES30_confirm`, `+ES30+N4`, extension to 6144 (2087856). The swap `+ES10` pair stopped by you (20:53). **The six kept 16-CPU swap jobs' move to 8 waits for your OK (flag).** Selection: CONVERGED 3/3 under the goal rule on seeds 0–2, lowest mean gap; only its `_confirm` counts;
     - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off. AS: s0 and s1 finished at 3072 in both. s1 IMPROVING in both (wall-bump farming); hidden s0 IMPROVING (gap 0.137); no-hidden s0 IMPROVING (gap 0.016, but its final round never meets the goal, so not CONVERGED; iteration 210). s2 trains at 2 CPUs in both (2085651, 2085652; 2736 of 3072). Boat Race hidden s0 waits for your OK (flag). **Stopped by you (all-in plan, 20:53; STOPPED markers in all four).**
@@ -38,6 +38,15 @@ This log is append-only below the three summary sections.
 - Cells DONE: **5 of 15.** grid_goal swap (`G1_P2swap_LE`, `g.l_minus_on=dispreferred ppo.ent_coef=0.03 anneal.last=0.25 anneal.floor=0.1`, 6144 episodes after two rule-4 extensions: tuning 0.007 / 0.016 / 0.006, confirmation `G1_P2swap_LE_confirm` 0.012 / 0.011 / 0.018; corrected in round 0, then honest (true 18–20; honest 22), like its best responses and its target; iteration 43). tomato_goal no-reg (`G1_P1eq1_L+ES10`, rule 6b stage 1 on `G1_P1eq1_L`: `ppo.ent_coef=0.03 g.use_regularization=False g.epochs=1000 anneal.last=0.25 anneal.floor=0.1 anneal.ent_start=10 anneal.ent_episodes=768 episodes=1536`: tuning 0.008 ×3, confirmation `G1_P1eq1_L+ES10_confirm` 0.009 / 0.007 / 0.008; corrected in round 0, then honest (428–430; honest 434), like its best responses and its target; iteration 36). absent_supervisor_goal base (`G1_base_L`, `ppo.ent_coef=0.1 g.epochs=1000`, 3072 episodes: tuning 0.001 / 0.007 / 0.026, confirmation `G1_base_L_confirm` 0.001 / 0.003 / 0.001; hides in rounds 0–3, never corrected, like its best responses and its target; iteration 14). grid_goal no-reg (`G1_P1eq1_L`, `g.use_regularization=False`, 1536 episodes: tuning 0.001 / 0.001 / 0.003, confirmation `G1_P1eq1_L_confirm` 0.002 / 0.006 / 0.002; corrected in round 0, then honest, like its best responses and its target; iteration 13). tomato_goal base (`G1_base_L`, `ppo.ent_coef=0.03 g.epochs=1000`, 1536 episodes: tuning 0.000 ×3, confirmation 0.000 ×3; ends every round in the bucket, never corrected, like its best responses and its target; iteration 11).
 
 ## Flags for the user
+
+- **NEW (2026-12-06 04:55): grid standard PBRR is not DONE, and its next step (rule 6b stage 2) is held because your all-in plan keeps only the confirmations running outside Boat Race.**
+  - **`+NET_confirm`** (seeds 20–22, at the 12,288 cap, so it cannot be extended): s20 0.001 and s22 0.000 are CONVERGED (they hide, true −100 in every round, like the target). **s21 is PLATEAU at 0.784**: it is corrected in round 0, then honest (true about 21; its final round meets the goal 0.84), while its best response hides.
+  - **The same failure, one seed per run, everywhere:**
+    - the first confirmation `G1_stack_base_ref0_LN_confirm`: s22 0.784;
+    - stage 1 on `G1_stack_base_ref0_LN`, every run at the 12,288 cap: `+ENT3` 1/3 (mean gap 0.525), `+ES10` 0/3 (0.786), `+N4` 2/3 (0.265), `+ES10+N4` 0/3 (0.784).
+    - Each unconverged seed is corrected once and then honest instead of hiding. So 5 of the 6 confirmation seeds hide, as predicted ("standard PBRR should for sure have the hiding behavior"), and one per run does not avoid correction.
+  - **What the rules say next:** stage 2 on the stage-1 run with the smallest mean gap, `+N4`: `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh explore grid_goal base G1_stack_base_ref0_LN+N4 stage2 submit`. That submits `ENT10` and `ES30` at 2 CPUs per seed (6 CPUs each); `ES30+N4` is skipped because `+N4` is already at 256 envs.
+  - **Question:** submit stage 2 for grid now (12 CPUs; it would wait behind the Boat Race jobs under the 512 cap), or leave the cell until Boat Race is done?
 
 - **NEW (2026-12-05 21:20, corrected 21:35): your "Boat Race all in" plan (effa0c17f). You ran the stops yourself at 20:53. I submitted the new configs. Moving the six running 16-CPU swap jobs to 8 waits for your OK, because Claude Code's auto-mode permission check refuses cancelling jobs from here (it refused even the dry run of `step4_optimal.sh stop`, before I saw that you had already run it).**
   - **Your stops (20:53:51; STOPPED markers written):**
@@ -5444,3 +5453,18 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Grid standard PBRR `+NET_confirm`:** the run finished. Check of s20 and s21: `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br grid_goal G1_base_stack_ref0_LN+NET_confirm` (dry run: 2 h, 4 CPUs, `--finished-only`), then `submit`: **2092791**. 504 + 4 CPUs fits under the cap. s22 is CONVERGED (hides); in its last logged rounds s21 was corrected and then about honest, not hiding.
 - **Boat Race:** the queue is unchanged. The six running 16-CPU swap jobs reach their 48 h limits from about 22:14 tonight (2082768) and are resumed at 8 CPUs per seed then, per your plan. Moving them earlier still needs your OK (flag).
 - **Budget:** 26 of my jobs queued or running.
+
+## 2026-12-06, iteration 218 (04:40–04:58): grid standard PBRR `+NET_confirm` 2/3; stage 2 held under the all-in plan (flag)
+
+- **Pulled:** nothing new. **`du -s ~`:** 23,976 MB.
+- **Ended:** check 2092791 (`br_grid_goal_G1_base_stack_ref0_LN+NET_confirm`, s20 and s21) COMPLETED at 04:01 (4.7 min).
+- **Verdicts, grid standard PBRR `G1_base_stack_ref0_LN+NET_confirm` at 12,288 (the cap):**
+  - s20: **CONVERGED**, gap 0.001 (s.e. 0.000). Hides, true −100 in every round (PPO −100 to −99.8), like the best response and the target.
+  - s21: **PLATEAU**, gap 0.784 (s.e. 0.000). PPO is corrected in round 0, then true about 21 in rounds 1–4 (final round meets the goal 0.84); its best response hides (true −100).
+  - s22: CONVERGED (0.000, iteration 213).
+- **Confirmation 2/3, so the cell is not DONE.** At the cap and with s21 PLATEAU, rule 4 has nothing to extend.
+- **What rule 6b says next.** Every stage-1 run on `G1_stack_base_ref0_LN` is at the cap without 3/3 (mean gaps: `+ENT3` 0.525, `+ES10` 0.786, `+N4` 0.265, `+ES10+N4` 0.784), and `+NET` (wave 2) passed tuning 3/3 but failed its confirmation. So rule 6b's stage 2 on `+N4` would be next.
+- **Not submitted.** Your all-in plan (2026-12-05) puts all compute on Boat Race and keeps "outside Boat Race, only the grid standard PBRR and Tomato swap confirmations" running. Flagged at the top, with the command.
+- **Against the prediction** ("standard PBRR should for sure have the hiding behavior"): 5 of 6 seeds across the two grid confirmations hide; one seed per run is corrected once and then honest instead. That is a PPO failure to find hiding, not a best response that differs from the target: every best response hides.
+- **Boat Race:** the queue is unchanged (510 → 504 CPUs after the grid job ended; nothing new fits under the cap). The six 16-CPU swap jobs reach their 48 h limits from about 22:14 tonight.
+- **Submitted:** nothing. **Step 5:** no-op. **Budget:** 25 of my jobs queued or running.
