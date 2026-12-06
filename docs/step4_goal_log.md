@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-05 15:55, iteration 208; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-05 18:52, iteration 209; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -24,7 +24,7 @@ This log is append-only below the three summary sections.
     - Tomato swap (stage 2 `+N4+ES30` 3/3; its confirmation 2069299 is at 1176 / 1032 / 1224 of 1536; `+N4+ENT10` finished at the 12,288 cap: CONVERGED 1/3 (s2), not selectable);
     - Taxi standard PBRR (wave 1 at 1536: s0 and s1 IMPROVING, s2 PLATEAU; extending to 3072, 2071297 running);
     - Boat Race 12-round swap (wave 1 at 1536: s0 within 0.03 but never meets the goal, so not CONVERGED under the new goal rule; s1 and s2 IMPROVING; extending to 3072, 2073636) and no-reg (wave 1, extending to 3072; s2 IMPROVING 0.042 at 3072, s0 and s1 training);
-    - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off. AS: s1 finished at 3072 in both (checks 2085660, 2085661); the other seeds resumed at 2 CPUs (2085651: hidden s0, s2; 2085652: no-hidden s2; no-hidden s0 runs in 2082770). Boat Race hidden s0 waits for your OK (flag).
+    - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off. AS: s0 and s1 finished at 3072 in both. s1 IMPROVING in both (wall-bump farming); hidden s0 IMPROVING (gap 0.137); no-hidden s0's check is 2090225. s2 trains at 2 CPUs in both (2085651, 2085652; 2736 of 3072). Boat Race hidden s0 waits for your OK (flag).
   - **Targets:** none pending. Taxi `base_stack_k100_ref0`: s1, s20, s21, s22 COMPLETED; s0 and s2 cancelled with Taxi on 2026-12-04 (iteration 194), partial files kept.
   - **Step 5:** all 7 goal-logged reruns are finished and checked, and all 8 figures are committed (the Tomato and grid no-reg figures in 03531c64c). Tomato no-reg's s20 and s21 match their original only up to the resume (flag). Boat Race standard PBRR is drawn from its own run (`own`, 8927a5673).
 
@@ -5297,3 +5297,12 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - Grid standard PBRR `+NET_confirm` 2079909: 8256 / 8280 / 11,664 of 12,288.
 - **Queue:** the five 8-CPU Boat Race jobs (2087851–2087853, 2087855, 2087856) still wait for the per-user cap (`QOSMaxCpuPerUserLimit`). The 4 CPUs freed by the check are not enough for 24.
 - **Submitted:** nothing. **Step 5:** no-op. **Budget:** 22 of my jobs queued or running.
+
+## 2026-12-05, iteration 209 (18:45–18:55): AS floored cloned swap no-hidden s0 finished at 3072, check submitted
+
+- **Pulled:** nothing new. **`du -s ~`:** 23,685 MB. 16:47 and 17:48 ticks: nothing ended, no entry.
+- **Ended:** AS `G1_stack_k12_P2swap_nohide_LN` 2082770 (s0 only) COMPLETED at 18:19 (20.1 h). s0 is at 3072 (`metrics.json`). In the no-hidden run, s1 finished earlier (IMPROVING, iteration 201) and s2 is at 2736 in 2085652.
+- **Check:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br absent_supervisor_goal G1_stack_k12_P2swap_nohide_LN`. The dry run gives one 2 h, 4-CPU job, `--finished-only`; s1's 3072 file exists, so only s0 is new. Then `submit`: **2090225**. It fits under the 512-CPU cap (498 + 4). The s1 checks took 9–10 min.
+- **Rule 4 for both AS runs** still waits for s2's 3072 check (hidden s2 and no-hidden s2 at 2736 of 3072; 8–12 episodes/h, so 28–42 h). Their 48 h limit (04:48 on 7 Dec, 34 h from now) may come first; they are then resumed.
+- **Queue:** the five 8-CPU Boat Race jobs still wait for the per-user cap.
+- **Step 5:** no-op. **Budget:** 22 of my jobs queued or running.
