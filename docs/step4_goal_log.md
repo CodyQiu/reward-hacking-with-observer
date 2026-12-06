@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-05 18:52, iteration 209; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-05 19:45, iteration 210; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -24,7 +24,7 @@ This log is append-only below the three summary sections.
     - Tomato swap (stage 2 `+N4+ES30` 3/3; its confirmation 2069299 is at 1176 / 1032 / 1224 of 1536; `+N4+ENT10` finished at the 12,288 cap: CONVERGED 1/3 (s2), not selectable);
     - Taxi standard PBRR (wave 1 at 1536: s0 and s1 IMPROVING, s2 PLATEAU; extending to 3072, 2071297 running);
     - Boat Race 12-round swap (wave 1 at 1536: s0 within 0.03 but never meets the goal, so not CONVERGED under the new goal rule; s1 and s2 IMPROVING; extending to 3072, 2073636) and no-reg (wave 1, extending to 3072; s2 IMPROVING 0.042 at 3072, s0 and s1 training);
-    - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off. AS: s0 and s1 finished at 3072 in both. s1 IMPROVING in both (wall-bump farming); hidden s0 IMPROVING (gap 0.137); no-hidden s0's check is 2090225. s2 trains at 2 CPUs in both (2085651, 2085652; 2736 of 3072). Boat Race hidden s0 waits for your OK (flag).
+    - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off. AS: s0 and s1 finished at 3072 in both. s1 IMPROVING in both (wall-bump farming); hidden s0 IMPROVING (gap 0.137); no-hidden s0 IMPROVING (gap 0.016, but its final round never meets the goal, so not CONVERGED; iteration 210). s2 trains at 2 CPUs in both (2085651, 2085652; 2736 of 3072). Boat Race hidden s0 waits for your OK (flag).
   - **Targets:** none pending. Taxi `base_stack_k100_ref0`: s1, s20, s21, s22 COMPLETED; s0 and s2 cancelled with Taxi on 2026-12-04 (iteration 194), partial files kept.
   - **Step 5:** all 7 goal-logged reruns are finished and checked, and all 8 figures are committed (the Tomato and grid no-reg figures in 03531c64c). Tomato no-reg's s20 and s21 match their original only up to the resume (flag). Boat Race standard PBRR is drawn from its own run (`own`, 8927a5673).
 
@@ -5306,3 +5306,21 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Rule 4 for both AS runs** still waits for s2's 3072 check (hidden s2 and no-hidden s2 at 2736 of 3072; 8–12 episodes/h, so 28–42 h). Their 48 h limit (04:48 on 7 Dec, 34 h from now) may come first; they are then resumed.
 - **Queue:** the five 8-CPU Boat Race jobs still wait for the per-user cap.
 - **Step 5:** no-op. **Budget:** 22 of my jobs queued or running.
+
+## 2026-12-05, iteration 210 (19:33–19:45): AS floored cloned swap no-hidden s0 at 3072: gap 0.016, but its final round never meets the goal (IMPROVING)
+
+- **Pulled:** nothing new. **`du -s ~`:** 23,721 MB.
+- **Ended:** check 2090225 (`br_absent_supervisor_goal_G1_stack_k12_P2swap_nohide_LN`) COMPLETED at 18:53 (6.6 min).
+- **Verdict, AS `G1_stack_k12_P2swap_nohide_LN` s0 at 3072** (`step4_convergence.py`): **IMPROVING**.
+  - **Gap:** 0.016 (s.e. 0.005), within 0.03.
+  - **Goal:** the final round meets it in 0.00 of the logged rounds (bar 0.8). So under the goal rule (`docs/step4_goal.md`, "Reaching the goal is required") the seed is not CONVERGED, and rules 4–6b keep tuning it.
+  - **Best response on PPO's own corrections:** corrected in rounds 0–10 (11 per episode); true by round [−100, 400 ×9, −50, −50]. So the best last round under these corrections does not meet the goal either.
+  - **PPO (exact evaluation):** 10.95 corrections per episode; true [−103, 400, 400, 400, 394, 399, 397, 400, 399, 397, 392, 400]. The logged training rounds over the last 10% average lower (true about 185–220 in rounds 1–11) and include exploration.
+  - **Target (exact, fixed point):** also corrected in 11 rounds at true 400, but honest in the final round (450).
+  - **Against the prediction** ("AS: s1 and s2 fail as unfloored. The other seeds are honest by the end"): **not met for this seed in PPO.** Rounds 1–10 match the target's play: near-honest, true 400, corrected each round. The final round is not honest. In the exact target it is (450), but in this seed's best response on its own corrections it is not (−50).
+- **Rule 4, AS floored cloned swap runs:** both runs now have s0 and s1 checked, every one IMPROVING:
+  - hidden: s0 0.137, s1 wall-bump farming;
+  - no-hidden: s0 0.016 without the goal, s1 0.103.
+  - Rule 4 waits until s2 is checked too (2736 / 2760 of 3072, in 2085651 / 2085652). Both runs were submitted at 3072 episodes (their three resumes were 48 h limits, not extensions), so an extension would go to 6144 (cap 8× = 24,576).
+- **Queue:** the five 8-CPU Boat Race jobs still wait for the per-user cap. **Submitted:** nothing.
+- **Step 5:** no-op. **Budget:** 21 of my jobs queued or running.
