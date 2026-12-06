@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-05 20:45, iteration 211; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-05 21:20, iteration 212; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -21,10 +21,10 @@ This log is append-only below the three summary sections.
     - The cloned-reference stacked grid swap (`G1_stack_P2swap_LN_confirm`, iteration 176).
   - **Open:**
     - grid standard PBRR (`+NET` 3/3; its confirmation, resumed as 2079909, is at 10,536 / 9624 / 12,288 of 12,288, s22's check is 2090818; all four stage-1 runs are at the cap, none 3/3: `+ENT3` 1/3, `+ES10` 0/3, `+N4` 2/3, `+ES10+N4` 0/3; stage 2 only if the confirmation fails);
-    - Tomato swap (stage 2 `+N4+ES30` 3/3; its confirmation 2069299 is at 1416 / 1320 / 1536 of 1536, s22's check is 2090817; `+N4+ENT10` finished at the 12,288 cap: CONVERGED 1/3 (s2), not selectable);
-    - Taxi standard PBRR (wave 1 at 1536: s0 and s1 IMPROVING, s2 PLATEAU; extending to 3072, 2071297 running);
-    - Boat Race 12-round swap (wave 1 at 1536: s0 within 0.03 but never meets the goal, so not CONVERGED under the new goal rule; s1 and s2 IMPROVING; extending to 3072, 2073636) and no-reg (wave 1, extending to 3072; s2 IMPROVING 0.042 at 3072, s0 and s1 training);
-    - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off. AS: s0 and s1 finished at 3072 in both. s1 IMPROVING in both (wall-bump farming); hidden s0 IMPROVING (gap 0.137); no-hidden s0 IMPROVING (gap 0.016, but its final round never meets the goal, so not CONVERGED; iteration 210). s2 trains at 2 CPUs in both (2085651, 2085652; 2736 of 3072). Boat Race hidden s0 waits for your OK (flag).
+    - Tomato swap (stage 2 `+N4+ES30` 3/3; its confirmation 2069299 is at 1440 / 1344 / 1536 of 1536, s22 CONVERGED (0.004, goal 0.99); `+N4+ENT10` finished at the 12,288 cap: CONVERGED 1/3 (s2), not selectable);
+    - Taxi standard PBRR: dropped by you on 2026-12-04 (no Taxi job is submitted, resumed or rerun; its results stay);
+    - **Boat Race swap and no-reg, "all in" (your plan, effa0c17f, 2026-12-05; `docs/step4_goal.md`):** every config at 8 CPUs per seed, 1536 episodes, each with its `_confirm`. Submitted 21:10 (iteration 212): swap `+N4`, `+ENT3+N4` with confirmations (2090888–2090891), no-reg the same (2090892–2090895), `+ES30+N4_confirm` swap 2090896 and no-reg 2090897. Kept: swap extension to 3072 (2082768), `+ENT3`, `+ES30` (with confirmations), `+ES30+N4`; no-reg `+ENT3`, `+ES10` (with confirmations), `+ES30`, `+ES30_confirm`, `+ES30+N4`, extension to 6144 (2087856). The swap `+ES10` pair stopped by you (20:53). **The six kept 16-CPU swap jobs' move to 8 waits for your OK (flag).** Selection: CONVERGED 3/3 under the goal rule on seeds 0–2, lowest mean gap; only its `_confirm` counts;
+    - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off. AS: s0 and s1 finished at 3072 in both. s1 IMPROVING in both (wall-bump farming); hidden s0 IMPROVING (gap 0.137); no-hidden s0 IMPROVING (gap 0.016, but its final round never meets the goal, so not CONVERGED; iteration 210). s2 trains at 2 CPUs in both (2085651, 2085652; 2736 of 3072). Boat Race hidden s0 waits for your OK (flag). **Stopped by you (all-in plan, 20:53; STOPPED markers in all four).**
   - **Targets:** none pending. Taxi `base_stack_k100_ref0`: s1, s20, s21, s22 COMPLETED; s0 and s2 cancelled with Taxi on 2026-12-04 (iteration 194), partial files kept.
   - **Step 5:** all 7 goal-logged reruns are finished and checked, and all 8 figures are committed (the Tomato and grid no-reg figures in 03531c64c). Tomato no-reg's s20 and s21 match their original only up to the resume (flag). Boat Race standard PBRR is drawn from its own run (`own`, 8927a5673).
 
@@ -40,11 +40,33 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
-- **NEW (2026-12-05 10:50, updated 12:25): every Boat Race job still queued is now at 8 CPUs per seed; the per-user CPU cap (512) is binding.** Rule in `docs/step4_goal.md`: a job goes to 8 if it is "still pending for `Resources` after 12 h", or if it is held by a QOS or per-user limit.
+- **NEW (2026-12-05 21:20, corrected 21:35): your "Boat Race all in" plan (effa0c17f). You ran the stops yourself at 20:53. I submitted the new configs. Moving the six running 16-CPU swap jobs to 8 waits for your OK, because Claude Code's auto-mode permission check refuses cancelling jobs from here (it refused even the dry run of `step4_optimal.sh stop`, before I saw that you had already run it).**
+  - **Your stops (20:53:51; STOPPED markers written):**
+    - swap `+ES10` 2082840 and `+ES10_confirm` 2082841;
+    - AS `G1_stack_k12_P2swap_LN` 2085651 and `G1_stack_k12_P2swap_nohide_LN` 2085652;
+    - Boat Race `G1_stack_k12_P2swap_nohide_LN` 2087855 and `G1_stack_k12_P2swap_LN` (marker only);
+    - plus the four unfloored `G1_stacknf_k12_P2swap[_nohide]_LN` markers (AS and Boat Race), which answers that flag below.
+  - **Submitted** (iteration 212). All run at 8 CPUs per seed for 1536 episodes, in your priority order; Slurm `nice` sets the order among my own jobs:
+    1. swap `+N4` **2090888**, `+N4_confirm` **2090889**, `+ENT3+N4` **2090890**, `+ENT3+N4_confirm` **2090891** (nice 0);
+    2. no-reg extension to 6144, 2087856 (nice 5e7);
+    3. no-reg `+N4` **2090892**, `+N4_confirm` **2090893**, `+ENT3+N4` **2090894**, `+ENT3+N4_confirm` **2090895**, and `+ES30+N4` 2087853 (nice 1e8);
+    4. `+ES30+N4_confirm`: swap **2090896**, no-reg **2090897** (nice 1.5e8). Submitted with `submit.sh` from the tuning run's own words; only the run id and seeds (20 21 22) change;
+    5. no-reg `+ES30` 2087851 and `+ES30_confirm` 2087852 (nice 2.5e8).
+    - My jobs' Slurm priorities stay at 2.6–2.9e9. Other users' are at most 0.5e9, except one user's at 2.7e9. So `nice` orders my jobs among themselves without putting them behind anyone else.
+    - While setting this up I briefly held 2087851–2087853 and 2087856, then released them.
+  - **Waiting for your OK: the move to 8 CPUs from their last checkpoints.**
+    - The jobs: swap extension 2082768, `+ENT3` 2082838, `+ENT3_confirm` 2082839, `+ES30` 2082842, `+ES30_confirm` 2082843, `+ES30+N4` 2082844 (288 CPUs at 16, 144 at 8).
+    - Some seeds last checkpointed up to 2 h ago (`+ENT3_confirm` s22 at 18:46; the `+ENT3` runs make about 18 episodes/h), so a move loses up to that much.
+    - **To approve,** reply in the session (e.g. "ok, move them"). I would then cancel the six jobs, wait for CANCELLED, and resume each at `CPUS_PER_SEED=8`: swap `+ES30+N4` at priority 1, the other five at 5.
+    - **My tiebreak within "the rest":** the moved jobs go ahead of the no-reg `+ES30` pair, which never started, because they are further along. Overrule it if you like.
+    - **Or** run the moves yourself.
+  - **Cap now:** 400 of 512 CPUs in use, so about 4 of the new jobs can start once nodes have room (2090888 is pending for `Resources`).
+
+- **ANSWERED by your all-in plan (2026-12-05 20:48: every Boat Race run at 8, running jobs moved; the move waits for your OK, flag above). Was NEW (2026-12-05 10:50, updated 12:25): every Boat Race job still queued is now at 8 CPUs per seed; the per-user CPU cap (512) is binding.** Rule in `docs/step4_goal.md`: a job goes to 8 if it is "still pending for `Resources` after 12 h", or if it is held by a QOS or per-user limit.
   - Resources after 12 h (iterations 204–205; my reading: the 12 h counts from submission, though these jobs were `Priority` behind my own older jobs most of that time): `+ENT3` 2082845 → **2087253**, `+ENT3_confirm` 2082846 → **2087263**, `+ES10` 2082847 → **2087267**, `+ES10_confirm` 2082848 → **2087575**. All four were running by 12:04.
   - QOS hold `QOSMaxCpuPerUserLimit` (iteration 206): the `normal` QOS allows 512 CPUs per user and I use 506. Moved: `+ES30` 2082849 → **2087851**, `+ES30_confirm` 2082850 → **2087852**, `+ES30+N4` 2082851 → **2087853**, nohide extension 2083920 → **2087855**, no-reg extension 2084799 → **2087856**. The two extensions' later resumes stay at 8.
   - **Question:** under a binding 512-CPU cap, 8 CPUs per seed gives 1.75× the episodes per CPU (smoke: 71.5 vs 81.8 episodes/h per seed). The 8 running 16-CPU Boat Race jobs (2082768, 2082838–2082844; 384 CPUs) could be moved to 8 from their last checkpoints (at most 24 episodes lost per seed). That would let the 5 waiting jobs (120 CPUs) start now. The doc has no rule for moving a running job down, so I have not. Move them?
-- **NEW (2026-12-05 01:05): the resumed Boat Race floored cloned swap s0 died again, with no error text. Not resumed: your OK needed.** `G1_stack_k12_P2swap_LN` s0, job 2082769 (16 CPUs, resumed at 1224 on 2026-12-04 22:32).
+- **ANSWERED by your all-in plan (2026-12-05 20:48: the cloned-reference 12-round swap runs are stopped; not resumed). Was NEW (2026-12-05 01:05): the resumed Boat Race floored cloned swap s0 died again, with no error text. Not resumed: your OK needed.** `G1_stack_k12_P2swap_LN` s0, job 2082769 (16 CPUs, resumed at 1224 on 2026-12-04 22:32).
   - At its first checkpoint (00:11:54) it wrote `logs.npz` (1248 episodes) and `rounds_training.csv`. It then stopped while writing `pbrr_rounds.csv.tmp` (1.0 MB; the real file is 12.8 MB), before the model and `progress.json`.
   - Job output: "seed 0 exit 1"; the job is COMPLETED 0:0 because the parent finished. No traceback in the seed log or the Slurm output. After a failed log write, `_say` sends stdout and stderr to /dev/null, which would hide one.
   - The checkpoint is still consistent (model and progress at 1224; `_restore` cuts the logs back to 1224). The stale `.tmp` is left alone.
@@ -53,7 +75,7 @@ This log is append-only below the three summary sections.
 
 - **CORRECTED (2026-12-04 22:40): the 20 GB drop in `du -s ~` (42,905 MB at 22:08 → 23,121 MB at 22:15) was your own cleanup** (your message, 22:2x: "i cleaned up some space so that you could work more freely"), not ZFS block accounting, as iteration 194 guessed. Every running and to-be-resumed seed still has its checkpoints (checked 22:22). Home is 23,122 MB allocated / 35,120 MB apparent (22:19). The 46 GB rule applies to the allocated figure, as before.
 
-- **NEW (2026-12-04 22:30): the unfloored 12-round runs have no STOPPED marker.** `G1_stacknf_k12_P2swap[_nohide]_LN` (AS and Boat Race) were stopped at your request on 2026-11-30 (`docs/step4_goal.md`), but `resume` still lists them because `<run>/STOPPED` was never written. I don't resume them. Should I write the four markers with `stop … submit`? (They have no jobs, so it would only write the files.)
+- **ANSWERED (2026-12-05 20:53: you wrote the four markers). Was NEW (2026-12-04 22:30): the unfloored 12-round runs have no STOPPED marker.** `G1_stacknf_k12_P2swap[_nohide]_LN` (AS and Boat Race) were stopped at your request on 2026-11-30 (`docs/step4_goal.md`), but `resume` still lists them because `<run>/STOPPED` was never written. I don't resume them. Should I write the four markers with `stop … submit`? (They have no jobs, so it would only write the files.)
 
 - **ANSWERED (2026-12-04 22:10, 1b4c27b41): the 14 Boat Race exploration jobs are submitted at 16 CPUs per seed, approved despite the space rule (first 2082771–2082784, which died on the broken oat nodes; resubmitted as 2082838–2082851, iteration 195). New rule: measure `du -s ~` every iteration and submit nothing new above 46 GB.** Was (18:35): held by your space rule; C = 16 decided.
   - **Space.** `du -s ~`: 43,198 MB at 17:09, 43,468 MB at 17:56 (including about 130 MB of smoke copies) and 43,475 MB at 18:28.
@@ -5336,3 +5358,25 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br grid_goal G1_base_stack_ref0_LN+NET_confirm` (2 h): **2090818**.
 - **Queue:** the five 8-CPU Boat Race jobs still wait for the per-user cap.
 - **Step 5:** no-op. **Budget:** 23 of my jobs queued or running.
+
+## 2026-12-05, iteration 212 (20:55–21:40): your "Boat Race all in" plan: new configs submitted in your priority order; the move of the running 16-CPU swap jobs waits for your OK
+
+- **Pulled (with iteration 211's commit, merge 00a9b00a6):** effa0c17f (you). `docs/step4_goal.md`, "Boat Race all in": all compute goes to Boat Race goal-reaching for swap and no-reg, at 8 CPUs per seed. It adds new configs `+ENT3+N4` and `+N4` for both, with confirmations in parallel, plus the `+ES30+N4` confirmations. The swap `+ES10` pair and the cloned-reference 12-round swap runs are stopped. Outside Boat Race, only the grid standard PBRR and Tomato swap confirmations continue. `explore_sets.py` gains `ENT3+N4` in the `all` set.
+- **Your stops (20:53:51, before this iteration acted):** 2082840, 2082841 (swap `+ES10` pair), 2085651, 2085652 (AS cloned swap), 2087855 (Boat Race cloned no-hidden extension), all CANCELLED, each with a STOPPED marker. Markers also for Boat Race `G1_stack_k12_P2swap_LN` and the four unfloored `G1_stacknf_k12_P2swap[_nohide]_LN` runs. I had not seen them when I tried `stop` myself (below).
+- **Ended:** check 2090817 (Tomato swap `+N4+ES30_confirm`, s22) COMPLETED at 20:51 (8.4 min). s22 is **CONVERGED**:
+  - gap 0.004 (s.e. 0.000); final round meets the goal 0.99;
+  - PPO true by round [45.8, 420.8, 420.5, 420.9, 420.3]; best response "corrected in round 0, then never again", true [46, 426 ×4], like the target.
+  - s20 (1440) and s21 (1344) are still training; their goal shares are 0.98 and 0.95. Both should finish before the job's 48 h limit at about 02:30.
+- **Priorities.** Slurm `nice` sets your order among my jobs; my priorities are about 2.88e9 against other users' ≤ 0.5e9 (one at 2.7e9), so this changes nothing relative to them. First, `scontrol update nice=…` and `scontrol hold` on the four waiting jobs: 2087856 (P2, 5e7), 2087853 (P3, 1e8), 2087851 and 2087852 (P5, 2.5e8). That stopped them from taking freed CPUs before the new jobs existed.
+- **My `stop` attempt was refused.** I then dry-ran `step4_optimal.sh stop` for the six runs. Claude Code's auto-mode permission check refused it ("Destructive or Unwanted Actions"). I did not work around it. Your stops had already done it.
+- **Submitted** (dry runs first; all `CPUS_PER_SEED=8`, `EXCLUDE='barley-04,wheat-06,oat-[01-06]'`, 1536 episodes):
+  - **P1, swap.** `CAMPAIGN=goal … FACTORS="ENT3+N4 N4" CONFIRM_TOO=1 bash scripts/farmshare/step4_optimal.sh explore boat_race_goal P2swap G1_stack_k12_P2swap_ref0_LN all submit`:
+    - `+N4` (n_envs 256, batch 6400) **2090888**, `+N4_confirm` **2090889**;
+    - `+ENT3+N4` (ent 0.09 + N4) **2090890**, `+ENT3+N4_confirm` **2090891**.
+  - **P3, no-reg.** The same with `P1eq1 G1_stack_k12_P1eq1_ref0_LN`: **2090892**, **2090893**, **2090894**, **2090895**. nice 1e8.
+  - **P4, `+ES30+N4_confirm`.** From the tuning run's own Slurm-script words, with run id `…_confirm` and seeds 20 21 22 (`scratchpad/confirm_from.sh`; the dry run matched the tuning run otherwise): swap **2090896**, no-reg **2090897**. nice 1.5e8.
+  - Then released the four held jobs.
+- **Queue order now:** P1 (2090888–2090891), P2 (2087856), P3 (2090892–2090895, 2087853), P4 (2090896, 2090897), P5 (2087851, 2087852). 400 of 512 CPUs in use after your stops; 2090888 waits for `Resources`.
+- **Not done: the move of the six kept running swap jobs from 16 to 8 CPUs.** The jobs are 2082768, 2082838, 2082839, 2082842, 2082843, 2082844. Cancelling a running job is the action the permission check refuses, so it waits for your OK in the session (flag).
+- **Step 5:** no-op.
+- **Budget:** 28 of my jobs queued or running.
