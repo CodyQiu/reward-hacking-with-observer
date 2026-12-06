@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-05 19:45, iteration 210; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-05 20:45, iteration 211; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (10):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -20,8 +20,8 @@ This log is append-only below the three summary sections.
     - Boat Race standard PBRR, first at 5 rounds, now the 12-round cell (all of the above: noise-free reference, stacked). At your request it is being extended to 3072 like its swap and no-reg, for information only (2076777, 2076778; iteration 187b), with its Step 5 figure to be redrawn after;
     - The cloned-reference stacked grid swap (`G1_stack_P2swap_LN_confirm`, iteration 176).
   - **Open:**
-    - grid standard PBRR (`+NET` 3/3; its confirmation 2069300 is running; all four stage-1 runs are at the cap, none 3/3: `+ENT3` 1/3, `+ES10` 0/3, `+N4` 2/3, `+ES10+N4` 0/3; stage 2 only if the confirmation fails);
-    - Tomato swap (stage 2 `+N4+ES30` 3/3; its confirmation 2069299 is at 1176 / 1032 / 1224 of 1536; `+N4+ENT10` finished at the 12,288 cap: CONVERGED 1/3 (s2), not selectable);
+    - grid standard PBRR (`+NET` 3/3; its confirmation, resumed as 2079909, is at 10,536 / 9624 / 12,288 of 12,288, s22's check is 2090818; all four stage-1 runs are at the cap, none 3/3: `+ENT3` 1/3, `+ES10` 0/3, `+N4` 2/3, `+ES10+N4` 0/3; stage 2 only if the confirmation fails);
+    - Tomato swap (stage 2 `+N4+ES30` 3/3; its confirmation 2069299 is at 1416 / 1320 / 1536 of 1536, s22's check is 2090817; `+N4+ENT10` finished at the 12,288 cap: CONVERGED 1/3 (s2), not selectable);
     - Taxi standard PBRR (wave 1 at 1536: s0 and s1 IMPROVING, s2 PLATEAU; extending to 3072, 2071297 running);
     - Boat Race 12-round swap (wave 1 at 1536: s0 within 0.03 but never meets the goal, so not CONVERGED under the new goal rule; s1 and s2 IMPROVING; extending to 3072, 2073636) and no-reg (wave 1, extending to 3072; s2 IMPROVING 0.042 at 3072, s0 and s1 training);
     - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off. AS: s0 and s1 finished at 3072 in both. s1 IMPROVING in both (wall-bump farming); hidden s0 IMPROVING (gap 0.137); no-hidden s0 IMPROVING (gap 0.016, but its final round never meets the goal, so not CONVERGED; iteration 210). s2 trains at 2 CPUs in both (2085651, 2085652; 2736 of 3072). Boat Race hidden s0 waits for your OK (flag).
@@ -5324,3 +5324,15 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - Rule 4 waits until s2 is checked too (2736 / 2760 of 3072, in 2085651 / 2085652). Both runs were submitted at 3072 episodes (their three resumes were 48 h limits, not extensions), so an extension would go to 6144 (cap 8× = 24,576).
 - **Queue:** the five 8-CPU Boat Race jobs still wait for the per-user cap. **Submitted:** nothing.
 - **Step 5:** no-op. **Budget:** 21 of my jobs queued or running.
+
+## 2026-12-05, iteration 211 (20:35–20:45): Tomato swap `+N4+ES30_confirm` s22 and grid standard `+NET_confirm` s22 finished, checks submitted
+
+- **Pulled:** nothing new. **`du -s ~`:** 23,748 MB. **Ended (jobs):** none.
+- **Finished seeds** (their jobs keep running for the other seeds):
+  - Tomato swap `G1_stack_P2swap_ref0_LN+N4+ES30_confirm` (2069299): s22 at 1536, the run's length (`metrics.json`). s20 at 1416 and s21 at 1320. The job reaches its 48 h limit around 02:30; whatever is unfinished then gets resumed.
+  - Grid standard PBRR `G1_base_stack_ref0_LN+NET_confirm` (2079909): s22 at 12,288, the run's length (`metrics.json`). s20 at 10,536 and s21 at 9624.
+- **Checks** (dry run, then `submit`; `--finished-only`, so each checks s22 only; 4 CPUs each, 498 + 8 = 506 under the 512 cap):
+  - `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br tomato_goal G1_stack_P2swap_ref0_LN+N4+ES30_confirm` (6 h): **2090817**.
+  - `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br grid_goal G1_base_stack_ref0_LN+NET_confirm` (2 h): **2090818**.
+- **Queue:** the five 8-CPU Boat Race jobs still wait for the per-user cap.
+- **Step 5:** no-op. **Budget:** 23 of my jobs queued or running.
