@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-06 12:15, iteration 219; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-06 12:50, iteration 220; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5494,3 +5494,14 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - The jobs still on the old sequential code pick up parallel fits at their next leg: the six 16-CPU swap jobs at their 48 h limits from about 22:14, the no-reg `+ENT3`/`+ES10` jobs from about 12:00 tomorrow, and the no-reg extension 2087856.
   - The move of the six running 16-CPU swap jobs to 8 still waits for your OK (flag); otherwise they move at their 48 h limits.
 - **Step 5:** no-op. **Budget:** 28 of my jobs queued or running.
+
+## 2026-12-06, iteration 220 (12:43–12:50): the four swap N4 resumes are running on the parallel-fit code
+
+- **Pulled:** nothing new. **`du -s ~`:** 24,163 MB. **Ended:** nothing.
+- **Started:**
+  - the swap N4 resumes 2094306 (12:08), 2094307, 2094308, 2094309 (12:25–12:35);
+  - grid stage 2 `+N4+ENT10` 2094287.
+  - The no-reg N4 resumes, the `+ES30+N4` confirmations, the no-reg `+ES30` pair and three grid jobs wait for the 512 cap (510 in use), in that priority order.
+- **Check:** `+N4` s0 logged "resumed at episode 96 -> 1536", and its `config.json` records the resume at 96 with git 59e3442d1. Each seed has its own 8 CPUs (`seed 0: CPUs [6, 7, 10, 11, 46, 47, 50, 51]`), so `fit_threads()` gives 4 threads.
+- **Next:** I measure the N4 runs' episodes per hour once they have a few checkpoints. They made 3–10 episodes/h before the change.
+- **Submitted:** nothing. **Budget:** 28 of my jobs queued or running.
