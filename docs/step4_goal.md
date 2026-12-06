@@ -436,6 +436,18 @@ What a correction is does not change: PBRR fitted on the agent's caught rollouts
 
 **Grid standard PBRR alongside (the user, 2026-12-06).** Its `+NET_confirm` ended 2/3, so rule 6b stage 2 runs on `G1_stack_base_ref0_LN+N4` (the stage-1 run with the smallest mean gap): `ENT10` and `ES30`, with their `_confirm` runs submitted at the same time. Each is 2 CPUs per seed, 6 CPUs per job, 24 CPUs in all. Standard PBRR keeps the gap-only criterion. The selection rule is as above: 3/3 on seeds 0–2, and only the chosen config's confirmation counts.
 
+## Method comparison figure (the mentor, 2026-12-06)
+
+**The mentor, as relayed:** "we should have plots that show all methods performance on the same plot": the ground-truth return of each method, how often the agent reaches the goal and how often it hides, and how often each agent's reward function is corrected, "as simple as possible with minimal text".
+
+- **Data:** `experiments/step5_compare_export.py` (FarmShare; `test_compare_export_matches_the_logs`). For every cell's reported run (the Step 5 cells' goal-logged reruns or own runs, plus the open cells' current runs) it reads each seed's `logs.npz` and writes `results/step5/compare/<env>_<variant>.json`. Per seed, per bin of 24 episodes and per round, the file holds:
+  - the env-mean true return;
+  - the share of envs corrected;
+  - the share meeting the goal;
+  - the share ending on the hidden state (null where not logged).
+  These files are small and committed, so the figure can be drawn anywhere.
+- **Draft layout** (under discussion with the user): learning curves. The columns are environments, the rows are true return (normalized: 0 = the reward-hacking policy, 1 = honest), reaches goal, hides and corrections per episode. There is one line per seed and one colour per method.
+
 ## Step 5 figures: goal-logged reruns of the finished cells (2026-12-02)
 
 The user wants the finished (DONE) cells drawn as PPO training timelines in the Step 1–4 layout, the earlier summary figures being "absolutely unreadable", with an indication of whether each round met the goal.

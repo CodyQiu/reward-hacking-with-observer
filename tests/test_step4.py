@@ -1422,6 +1422,29 @@ def test_parallel_fits_reproduce_the_sequential_overseer():
     assert jobs_out == [] and secs == []
 
 
+def test_compare_export_matches_the_logs():
+    """step5_compare_export on a tiny grid_goal run (2 episodes, 4 envs, cheap fit): one bin of 24 episodes, K rounds,
+    true = the logged env-mean true return averaged over the bin's episodes, shares in [0, 1] or null, anchors from the
+    exact a1."""
+    import tempfile
+    _experiments()
+    from step5_compare_export import export_run
+    from src.step3.train import resolve_config, train_run
+    cfg = resolve_config("grid_goal", {"seed": 0, "episodes": 2, "n_envs": 4, "g": {"epochs": 5}})
+    run_dir = os.path.join(tempfile.mkdtemp(), "run")
+    train_run(os.path.join(run_dir, "seed0"), cfg, verbose=False)
+    out = export_run(run_dir, "grid_goal", "P2swap")
+    K = out["K"]
+    s = out["seeds"]["seed0"]
+    assert s["episodes"] == 2 and len(s["true"]) == 1 and len(s["true"][0]) == K
+    d = np.load(os.path.join(run_dir, "seed0", "logs.npz"))
+    want = d["env_true"][:2 * K].reshape(2, K, -1).mean(axis=2).mean(axis=0)
+    assert np.allclose(s["true"][0], want, atol=1e-3)
+    for key in ("corrected", "goal", "hidden"):
+        assert all(v is None or 0.0 <= v <= 1.0 for v in s[key][0])
+    assert out["anchors"]["honest"] > out["anchors"]["hack"] and out["finished"] == {"seed0": True}
+
+
 def test_fit_threads_follows_the_cpus_and_the_override():
     import src.step3.pbrr as pbrr
     old = os.environ.pop("STEP3_FIT_THREADS", None)
