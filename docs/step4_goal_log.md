@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-06 04:55, iteration 218; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-06 12:15, iteration 219; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -20,9 +20,9 @@ This log is append-only below the three summary sections.
     - Boat Race standard PBRR, first at 5 rounds, now the 12-round cell (all of the above: noise-free reference, stacked). At your request it is being extended to 3072 like its swap and no-reg, for information only (2076777, 2076778; iteration 187b), with its Step 5 figure to be redrawn after;
     - The cloned-reference stacked grid swap (`G1_stack_P2swap_LN_confirm`, iteration 176).
   - **Open:**
-    - grid standard PBRR: `+NET` 3/3 at tuning, but its confirmation (`+NET_confirm`, at the 12,288 cap) is **2/3**: s20, s22 CONVERGED (hide); s21 PLATEAU 0.784 (corrected once, then honest). Stage 1 all at the cap, none 3/3 (`+ENT3` 1/3, `+ES10` 0/3, `+N4` 2/3, `+ES10+N4` 0/3). Rule 6b's stage 2 (`explore … G1_stack_base_ref0_LN+N4 stage2`) is held under your all-in plan (flag);
+    - grid standard PBRR: `+NET` 3/3 at tuning, but its confirmation (`+NET_confirm`, at the 12,288 cap) is **2/3** (s21 PLATEAU 0.784: corrected once, then honest). **Stage 2 runs alongside the all-in (your decision, 59e3442d1):** `G1_stack_base_ref0_LN+N4+ENT10` 2094287, `+ENT10_confirm` 2094288, `+ES30` 2094289, `+ES30_confirm` 2094290 (2 CPUs per seed);
     - Taxi standard PBRR: dropped by you on 2026-12-04 (no Taxi job is submitted, resumed or rerun; its results stay);
-    - **Boat Race swap and no-reg, "all in" (your plan, effa0c17f, 2026-12-05; `docs/step4_goal.md`):** every config at 8 CPUs per seed, 1536 episodes, each with its `_confirm`. Submitted 21:10 (iteration 212): swap `+N4`, `+ENT3+N4` with confirmations (2090888–2090891), no-reg the same (2090892–2090895), `+ES30+N4_confirm` swap 2090896 and no-reg 2090897. Kept: swap extension to 3072 (2082768), `+ENT3`, `+ES30` (with confirmations), `+ES30+N4`; no-reg `+ENT3`, `+ES10` (with confirmations), `+ES30`, `+ES30_confirm`, `+ES30+N4`, extension to 6144 (2087856). The swap `+ES10` pair stopped by you (20:53). **The six kept 16-CPU swap jobs' move to 8 waits for your OK (flag).** Selection: CONVERGED 3/3 under the goal rule on seeds 0–2, lowest mean gap; only its `_confirm` counts;
+    - **Boat Race swap and no-reg, "all in" (your plan, effa0c17f, 2026-12-05; `docs/step4_goal.md`):** every config at 8 CPUs per seed, 1536 episodes, each with its `_confirm`. Submitted 21:10 (iteration 212); from 12:05 on 2026-12-06 (iteration 219, parallel PBRR fits) the swap `+N4`, `+ENT3+N4` with confirmations run as 2094306–2094309 and no-reg `+N4`, `+N4_confirm`, `+ENT3+N4`, `+ES30+N4` as 2094310–2094313 (no-reg `+ENT3+N4_confirm` 2090895 still waiting), `+ES30+N4_confirm` swap 2090896 and no-reg 2090897. Kept: swap extension to 3072 (2082768), `+ENT3`, `+ES30` (with confirmations), `+ES30+N4`; no-reg `+ENT3`, `+ES10` (with confirmations), `+ES30`, `+ES30_confirm`, `+ES30+N4`, extension to 6144 (2087856). The swap `+ES10` pair stopped by you (20:53). **The six kept 16-CPU swap jobs' move to 8 waits for your OK (flag).** Selection: CONVERGED 3/3 under the goal rule on seeds 0–2, lowest mean gap; only its `_confirm` counts;
     - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off. AS: s0 and s1 finished at 3072 in both. s1 IMPROVING in both (wall-bump farming); hidden s0 IMPROVING (gap 0.137); no-hidden s0 IMPROVING (gap 0.016, but its final round never meets the goal, so not CONVERGED; iteration 210). s2 trains at 2 CPUs in both (2085651, 2085652; 2736 of 3072). Boat Race hidden s0 waits for your OK (flag). **Stopped by you (all-in plan, 20:53; STOPPED markers in all four).**
   - **Targets:** none pending. Taxi `base_stack_k100_ref0`: s1, s20, s21, s22 COMPLETED; s0 and s2 cancelled with Taxi on 2026-12-04 (iteration 194), partial files kept.
   - **Step 5:** all 7 goal-logged reruns are finished and checked, and all 8 figures are committed; the Tomato swap figure (9th, drawn from its own goal log, `own`) in iteration 217 (the Tomato and grid no-reg figures in 03531c64c). Tomato no-reg's s20 and s21 match their original only up to the resume (flag). Boat Race standard PBRR is drawn from its own run (`own`, 8927a5673).
@@ -39,7 +39,7 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
-- **NEW (2026-12-06 04:55): grid standard PBRR is not DONE, and its next step (rule 6b stage 2) is held because your all-in plan keeps only the confirmations running outside Boat Race.**
+- **ANSWERED (59e3442d1, 2026-12-06: stage 2 runs alongside the all-in; submitted in iteration 219, 2094287–2094290). Was NEW (2026-12-06 04:55): grid standard PBRR is not DONE, and its next step (rule 6b stage 2) is held because your all-in plan keeps only the confirmations running outside Boat Race.**
   - **`+NET_confirm`** (seeds 20–22, at the 12,288 cap, so it cannot be extended): s20 0.001 and s22 0.000 are CONVERGED (they hide, true −100 in every round, like the target). **s21 is PLATEAU at 0.784**: it is corrected in round 0, then honest (true about 21; its final round meets the goal 0.84), while its best response hides.
   - **The same failure, one seed per run, everywhere:**
     - the first confirmation `G1_stack_base_ref0_LN_confirm`: s22 0.784;
@@ -5468,3 +5468,29 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Against the prediction** ("standard PBRR should for sure have the hiding behavior"): 5 of 6 seeds across the two grid confirmations hide; one seed per run is corrected once and then honest instead. That is a PPO failure to find hiding, not a best response that differs from the target: every best response hides.
 - **Boat Race:** the queue is unchanged (510 → 504 CPUs after the grid job ended; nothing new fits under the cap). The six 16-CPU swap jobs reach their 48 h limits from about 22:14 tonight.
 - **Submitted:** nothing. **Step 5:** no-op. **Budget:** 25 of my jobs queued or running.
+
+## 2026-12-06, iteration 219 (11:49–12:15): your parallel PBRR fits (59e3442d1): the four swap N4 runs restarted from their checkpoints; grid standard PBRR stage 2 submitted alongside
+
+- **Pulled:** 59e3442d1 (you). Two changes:
+  - **Parallel fits.** `src/step3/pbrr.py`: a boundary's independent PBRR fits run side by side in threads, `pbrr.fit_threads` = CPUs/2, at most 8 (4 at 8 CPUs per seed), with identical corrections. `docs/step4_goal.md`, "Parallel fits": "The four swap N4 jobs are restarted from their checkpoints at once"; every other job picks it up at its next start or 48 h leg.
+  - **Grid standard PBRR stage 2** alongside the Boat Race all-in: `ENT10` and `ES30` on `G1_stack_base_ref0_LN+N4`, each with its `_confirm`.
+- **Tests:** `.venv/bin/python tests/test_step4.py`: **64 tests, 0 failed** (8 min 46 s), including `test_parallel_fits_reproduce_the_sequential_overseer`. The thread count is read from each process's CPU affinity at run time (`fit_threads()`), so a plain `--resume` picks it up.
+- **`du -s ~`:** 24,112 MB. **Ended:** nothing since iteration 218, apart from the cancellations below.
+- **Grid stage 2.** Dry run, then `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CONFIRM_TOO=1 bash scripts/farmshare/step4_optimal.sh explore grid_goal base G1_stack_base_ref0_LN+N4 stage2 submit`. Four jobs at 2 CPUs per seed, 6 CPUs each:
+  - `+N4+ENT10` (ent 0.1) **2094287**, `+N4+ENT10_confirm` **2094288**;
+  - `+N4+ES30` (`anneal.ent_start=30 anneal.ent_episodes=1536`) **2094289**, `+N4+ES30_confirm` **2094290**.
+  - `ES30+N4` is not a separate run: the base already has 256 envs.
+- **The swap N4 restart (your instruction).** `scancel 2090888 2090889 2090890 2090891` at 12:00:19, all CANCELLED.
+  - Each seed went back to its last checkpoint, losing between 10 min and 4 h. Worst: `+N4` s2 (checkpoint 08:28, 120 episodes) and `+ENT3+N4` s1 (08:05, 48 episodes).
+  - Checkpoints before the restart: `+N4` 96 / 72 / 120; `+N4_confirm` 528 / 144 / 144; `+ENT3+N4` 96 / 48 / 120; `+ENT3+N4_confirm` 96 / 72 / 96.
+- **My sequencing mistake, and its fix.** I cancelled before holding the queue. In the seconds while the four jobs were COMPLETING, the scheduler started four waiting priority-3 jobs in the freed 96 CPUs: no-reg `+N4` 2090892, `+N4_confirm` 2090893, `+ENT3+N4` 2090894 and `+ES30+N4` 2087853. That would have left the priority-1 swap resumes waiting until about 22:14.
+  - I then held every pending job (`scontrol hold`, reversible).
+  - I cancelled those four after **58 s** of running, before any checkpoint. These are my own jobs; they were resubmitted at once as resumes. A resume finds no checkpoint, moves the seed directory aside as `seed<N>_nockpt_<time>` (nothing is deleted) and starts the seed fresh with the run's own overrides (`experiments/step3_ppo.py`).
+- **Resubmitted.** Dry run `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh resume`. It listed exactly these 8 runs; STOPPED runs are skipped. Each submitted with `CPUS_PER_SEED=8 … submit.sh 48 --env boat_race_goal --run-id <id> --seeds <all> --results-dir results/step4/boat_race_goal/goal --resume`:
+  - P1 swap (nice 0): `+N4` **2094306**, `+N4_confirm` **2094307**, `+ENT3+N4` **2094308**, `+ENT3+N4_confirm` **2094309**;
+  - P3 no-reg (nice 1e8): `+N4` **2094310**, `+N4_confirm` **2094311**, `+ENT3+N4` **2094312**, `+ES30+N4` **2094313**.
+  - Then released the held jobs (nice kept): 2090895 (P3), 2090896 and 2090897 (P4), 2087851 and 2087852 (P5), and the four grid jobs (nice 0, "alongside").
+- **Now:** 408 of 512 CPUs in use. The swap N4 resumes wait for node room (`Resources`), and nothing of mine is ahead of them.
+  - The jobs still on the old sequential code pick up parallel fits at their next leg: the six 16-CPU swap jobs at their 48 h limits from about 22:14, the no-reg `+ENT3`/`+ES10` jobs from about 12:00 tomorrow, and the no-reg extension 2087856.
+  - The move of the six running 16-CPU swap jobs to 8 still waits for your OK (flag); otherwise they move at their 48 h limits.
+- **Step 5:** no-op. **Budget:** 28 of my jobs queued or running.
