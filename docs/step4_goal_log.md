@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-07 11:40, iteration 237; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-07 12:40, iteration 238; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5798,3 +5798,12 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - Both pick up parallel fits.
 - **Flag settled:** all six former 16-CPU swap jobs reached their 48 h limits and run at 8 CPUs per seed; the last, `+ES30+N4`, is 2100572. Marked SETTLED at the top.
 - **Budget:** 28 of my jobs queued or running.
+
+## 2026-12-07, iteration 238 (12:33–12:40): checks for grid stage 2 `+N4+ES30` s2 and `+N4+ES30_confirm` s20
+
+- **Pulled:** nothing new. **`du -s ~`:** 25,616 MB. **Ended (jobs):** none.
+- **Missing checks** (`step4_br.py --missing`), each submitted after a dry run (2 h, 4 CPUs; 8 CPUs free):
+  - grid standard `G1_stack_base_ref0_LN+N4+ES30` s2 at 1536 (s0 1176, s1 1128): **2100987**;
+  - `G1_stack_base_ref0_LN+N4+ES30_confirm` s20 at 1536 (s21 1032, s22 1200): **2100988**.
+- **Queue:** 2100573, 2100841, 2100842 (nice 2e8) and 2087852 (2.5e8) wait for the cap (504 in use).
+- **Budget:** 30 of my jobs queued or running.
