@@ -1,7 +1,7 @@
 {
  "seed": 21,
  "n_envs": 256,
- "episodes": 1536,
+ "episodes": 3072,
  "ppo": {
   "learning_rate": 0.0003,
   "batch_size": 6400,
@@ -85,5 +85,17 @@
   ]
  },
  "git": "26c2a233c",
- "started": "2026-12-06 19:58:19"
+ "started": "2026-12-06 19:58:19",
+ "resumes": [
+  {
+   "at_episodes": 1536,
+   "episodes": 3072,
+   "anneal": {
+    "last": 0.25,
+    "floor": 0.1
+   },
+   "git": "88e18fcc7",
+   "time": "2026-12-07 04:57:55"
+  }
+ ]
 }

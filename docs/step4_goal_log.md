@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-07 04:20, iteration 230; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-07 05:05, iteration 231; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5698,3 +5698,18 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - Both running.
 - **Queue:** unchanged. 2098812, 2099361, 2099362 and 2099363 (nice 2e8) and 2087852 wait for the cap (498 + 8 in use).
 - **Budget:** 29 of my jobs queued or running.
+
+## 2026-12-07, iteration 231 (04:55–05:05): grid `+N4+ENT10_confirm` 1 of 3 CONVERGED (hides) → 3072; no-reg `+ES10` s2 IMPROVING
+
+- **Pulled:** nothing new. **`du -s ~`:** 25,042 MB. **Missing checks (current runs):** none.
+- **Ended:** checks 2099494 (04:30, 16 min) and 2099495 (04:31, 17 min).
+- **Verdict, grid standard `G1_stack_base_ref0_LN+N4+ENT10_confirm` at 1536:**
+  - s21 **CONVERGED**: 0.001; hides, true −100 in every round, like the target.
+  - s20 and s22 **IMPROVING**: 0.784; corrected once, then honest, true about 21; final round meets the goal 0.89 / 0.99.
+  - Same pattern as its tuning run, though there 0 of 3 hid.
+  - **Rule 4** (a confirmation is extended like any run): `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh extend grid_goal G1_stack_base_ref0_LN+N4+ENT10_confirm 3072` (dry run: 2 CPUs per seed), then `submit`: **2099582**.
+  - It counts only if `+N4+ENT10` is chosen (its tuning run is IMPROVING 0/3 CONVERGED, extending to 3072 in 2098792).
+- **Verdict, no-reg `G1_stack_k12_P1eq1_ref0_LN+ES10` s2 at 1536: IMPROVING**, 0.078 (s.e. 0.014); final round meets the goal 0.00.
+  - Its best response is corrected in all 11 rounds and farms (true −88 to −100).
+  - s0 (1416) and s1 (1488) are still training. Their logged true rises over the episode, from −94 in round 0 to about −13 in round 11. Rule 4 waits for their checks.
+- **Budget:** 28 of my jobs queued or running.
