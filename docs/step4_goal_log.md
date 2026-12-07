@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-06 23:10, iteration 224; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-07 01:00, iteration 225; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5578,3 +5578,28 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **`br_missing` dry run:** it also lists about 40 checks of older runs: wave-1 L/LE/LN configs, finished cells' superseded runs, and Taxi, which you dropped. **Not submitted** under your all-in plan; tell me if you want them.
 - **Method comparison:** your 18:2x refresh (8bf3c8cde) already includes the original swap config's s0 and s1 at 3072. I re-export when its s2 finishes.
 - **Budget:** 31 of my jobs queued or running.
+
+## 2026-12-07, iteration 225 (00:50–01:00): your request: grid standard stage 2 `+N4+ES30` and `+N4+ES30_confirm` started now, by cancelling the Boat Race job that loses least
+
+- **Your request (00:50):** start 2094289 and 2094290 now. Cancel the one running Boat Race job that loses the least work (the smallest total time since each seed's last checkpoint, from `progress.json`), resume it held at the same priority as the other held Boat Race resumes, let the grid jobs and the four checks into the freed CPUs, and keep the Boat Race resumes held until all six have started.
+- **Correction to iteration 224:** 30 of my jobs were queued or running, not 31.
+- **Choice.** For each running Boat Race job: the sum over its unfinished seeds of the time since the later of the seed's last checkpoint and the job's start.
+  - The least is no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30` **2087851** (24 CPUs, started 22:51): **0.22 h**.
+    - s0: checkpoint 384 at 00:45:37;
+    - s1: 336 at 00:43:58;
+    - s2: 480 at 00:50:08.
+  - Next were `+ES30+N4_confirm` 2090896 (0.36 h), `+ES10_confirm` 2087575 (0.51 h) and `+ES30+N4` 2094313 (0.58 h).
+- **Cancelled:** `scancel 2087851` at 00:51:31 (CANCELLED).
+  - It checkpoints every 24 episodes, about every 7.5 min (about 190 episodes/h per seed), and each seed's last log line equals its checkpoint.
+  - **Lost:** s0 about 6 min (about 19 episodes), s1 about 7.5 min (about 23), s2 about 1.4 min (about 4); fewer than 24 each.
+- **Started in the freed 24 CPUs:**
+  - **grid `+N4+ES30` 2094289 and `+N4+ES30_confirm` 2094290 at 00:51:35**;
+  - checks 2096617 (swap `+ES30`) and 2096836 (grid `+N4+ENT10`) at 00:51:35;
+  - check 2097708 (swap original config s0, s1) at 00:51:45.
+  - Check 2097709 (no-reg `+ES10_confirm` s21) waits for 4 CPUs (2 free; Slurm estimates 01:07, when a running check ends).
+- **Resume:**
+  - Dry run `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh resume` printed only this run.
+  - Submitted `SBATCH_HOLD=1 CPUS_PER_SEED=8 EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/submit.sh 48 --env boat_race_goal --run-id G1_stack_k12_P1eq1_ref0_LN+ES30 --seeds 0 1 2 --results-dir results/step4/boat_race_goal/goal --resume` → **2098669**, nice 2e8 like the other held resumes.
+  - `SBATCH_HOLD` did not hold it. It was waiting under the cap (510 in use) and had not started, so I held it with `scontrol hold 2098669`.
+- **Held until 2097709 starts:** 2097705, 2097706, 2097707 (swap resumes), 2098669 (no-reg `+ES30`) and 2087852 (no-reg `+ES30_confirm`). Then I release them.
+- **Budget:** 30 of my jobs queued or running.
