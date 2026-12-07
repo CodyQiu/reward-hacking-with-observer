@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-06 20:00, iteration 222; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-06 21:00, iteration 223; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5540,3 +5540,17 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Next for `+ES30` (rule 6b, exploration runs):** "while any seed of an exploration run is not CONVERGED, extend the run to 2× its episodes, whatever the verdict", up to 12,288. So it goes to 3072 at 8 CPUs per seed (P5, "the rest"), but only after 2096617 has read the 1536 checkpoint: an extension that started first would move `metrics.json` aside, and the `--finished-only` check would skip those seeds.
 - **Method comparison:** no refresh yet. The open cells' runs have not reached a milestone; `+ES30` is an exploration run, not the cell's `OPEN` run.
 - **Submitted:** 2096617. **Budget:** 28 of my jobs queued or running.
+
+## 2026-12-06, iteration 223 (20:53–21:00): grid standard stage 2 `+N4+ENT10` finished 1536 (corrected once, then honest in all 3 seeds); check submitted
+
+- **Pulled:** nothing new. **`du -s ~`:** 24,433 MB.
+- **Ended:** grid standard PBRR `G1_stack_base_ref0_LN+N4+ENT10` 2094287 COMPLETED at 19:58 (7.5 h; seeds 0–2 at 1536, `metrics.json`). Its 6 CPUs went to `+N4+ENT10_confirm` 2094288.
+- **Logged rounds over the last 10%:** all three seeds are corrected in round 0, then honest. PPO true by round:
+  - s0 [−100, 14, 18, 18, 20] (final round meets the goal 0.75);
+  - s1 [−100, 20, 20, 20, 21] (0.89);
+  - s2 [−100, 21, 21, 21, 22] (0.97).
+  - The target (and every best response so far) hides, true −100 in every round. This is the same PPO failure as the one unconverged seed of each earlier grid standard run, now in all three seeds.
+- **Check:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br grid_goal G1_stack_base_ref0_LN+N4+ENT10` (dry run: 2 h, 4 CPUs, `--finished-only`), then `submit`: **2096836**. Like 2096617, it waits for 4 CPUs under the cap (510 in use).
+- **Next (rule 6b):** extend to 3072 (2 CPUs per seed) once the check has read 1536, unless all three seeds are CONVERGED.
+- **Queue:** unchanged otherwise. The six 16-CPU swap jobs reach their 48 h limits at 22:14 (2082768), 22:24 (2082838), 22:50 (2082839), about 03:05 (2082843) and 09:50 (2082844) tomorrow. They are resumed at 8 CPUs per seed (P5, and P1 for `+ES30+N4`).
+- **Submitted:** 2096836. **Budget:** 29 of my jobs queued or running.
