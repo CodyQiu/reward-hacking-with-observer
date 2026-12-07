@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-07 03:25, iteration 229; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-07 04:20, iteration 230; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5686,3 +5686,15 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Resume:** dry run `… CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh resume` listed only `G1_stack_k12_P2swap_ref0_LN+ES30_confirm` (seeds 20–22). Submitted with `submit.sh 48 … --resume` at 8 CPUs per seed: **2099361** (nice 2e8).
 - **Queue:** waiting for the cap: 2098812, 2099361, 2099362, 2099363 (nice 2e8) and 2087852 (2.5e8).
 - **Budget:** 28 of my jobs queued or running.
+
+## 2026-12-07, iteration 230 (04:12–04:20): checks for grid `+N4+ENT10_confirm` and no-reg `+ES10` s2
+
+- **Pulled:** nothing new. **`du -s ~`:** 24,980 MB.
+- **Ended:** grid standard `G1_stack_base_ref0_LN+N4+ENT10_confirm` 2094288 COMPLETED at 03:18 (7.3 h; seeds 20–22 at 1536).
+- **Finished seed:** no-reg `G1_stack_k12_P1eq1_ref0_LN+ES10` s2 at 1536 (`metrics.json`); s0 and s1 still train in 2087267.
+- **Missing checks.** I now run `step4_br.py --missing` on the current Boat Race and grid stage-2 runs every iteration, so finished seeds are no longer missed. Each submitted after a dry run; both 4-CPU checks fit in the 14 free CPUs, where no waiting 24-CPU job can start:
+  - `br grid_goal G1_stack_base_ref0_LN+N4+ENT10_confirm` **2099494**;
+  - `br boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ES10` (s2) **2099495**.
+  - Both running.
+- **Queue:** unchanged. 2098812, 2099361, 2099362 and 2099363 (nice 2e8) and 2087852 wait for the cap (498 + 8 in use).
+- **Budget:** 29 of my jobs queued or running.
