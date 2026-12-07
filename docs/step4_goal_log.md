@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-07 01:00, iteration 225; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-07 01:20, iteration 226; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5603,3 +5603,28 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - `SBATCH_HOLD` did not hold it. It was waiting under the cap (510 in use) and had not started, so I held it with `scontrol hold 2098669`.
 - **Held until 2097709 starts:** 2097705, 2097706, 2097707 (swap resumes), 2098669 (no-reg `+ES30`) and 2087852 (no-reg `+ES30_confirm`). Then I release them.
 - **Budget:** 30 of my jobs queued or running.
+
+## 2026-12-07, iteration 226 (01:10–01:20): all four checks started; held Boat Race jobs released; verdicts for grid `+N4+ENT10`, swap `+ES30` and the original swap config; two extensions
+
+- **Pulled:** nothing new.
+- **Started:** check 2097709 at 01:05:15, so both grid stage-2 jobs and all four checks have started.
+  - As you asked, I released the held Boat Race jobs (`scontrol release 2097705,2097706,2097707,2098669,2087852`). They wait for the 512 cap in priority order.
+- **Ended:**
+  - check 2096836 (grid `+N4+ENT10`) at 01:05 (14 min);
+  - check 2097708 (original swap config s0, s1) at 01:07 (16 min);
+  - check 2096617 (swap `+ES30`) at 01:12 (21 min).
+- **Verdict, grid standard `G1_stack_base_ref0_LN+N4+ENT10` at 1536: IMPROVING 3/3** (gaps 0.795 / 0.790 / 0.784).
+  - Every best response hides (true −100 in every round), like the target.
+  - PPO is corrected once, then honest (true 14–22; final round meets the goal 0.75 / 0.89 / 0.97).
+  - **Extended (rule 6b, and rule 4 for IMPROVING) to 3072:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh extend grid_goal G1_stack_base_ref0_LN+N4+ENT10 3072` (dry run: 2 CPUs per seed, `--resume --extend-to 3072`), then `submit`: **2098792**. It waits for node room (Slurm estimates 01:37).
+- **Verdict, swap `G1_stack_k12_P2swap_ref0_LN+ES30` at 1536: IMPROVING 3/3** (gaps 0.115 / 0.035 / 0.236); the final round meets the goal 0.00 in every seed.
+  - The best responses are corrected in all 11 rounds. s0 and s2 farm to the end (true −88). s1's best response laps from round 8 (true 20) and meets the goal in round 11 (44), while PPO farms (true about −80).
+  - **Extended (rule 6b) to 3072 at 8 CPUs per seed:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30 3072` (dry run, then `submit`): **2098812**, nice 2e8 (P5).
+- **Verdict, original swap config `G1_stack_k12_P2swap_ref0_LN` at 3072:**
+  - s0 **IMPROVING**: gap 0.008 but the final round meets the goal 0.00, so not CONVERGED. Its best response is corrected in all 11 rounds and laps from round 9 (true 32), short of the goal.
+  - s1 **IMPROVING**: 0.037, goal 0.00.
+  - s2 at 2952 (resume 2097705).
+  - Rule 4 waits for s2's check.
+- **Re-held 2097705** (the original config's s2 resume, 8 CPUs). After the release it became eligible under the cap (502 + 8). It would have left 2 CPUs, blocking the 6-CPU grid extension 2098792, which ranks lower (small jobs rank low here). I release it once 2098792 starts.
+- **Method comparison:** no refresh yet; the original swap config's s2 is still at 2952.
+- **Budget:** 29 of my jobs queued or running.
