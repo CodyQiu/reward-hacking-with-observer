@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-07 14:30, iteration 240; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-07 15:15, iteration 241; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5831,3 +5831,17 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - grid `+N4+ES30_confirm` s21, s22: **2101230**.
 - **Held for 2 min.** With 20 CPUs free, the waiting 16-CPU resume 2100842 (no-reg `+ENT3_confirm`, which ranks above 4-CPU jobs) would have left room for one check only. I held it (`scontrol hold`) until all three checks were running (14:25), then released it. It starts when the checks end (about 10 min).
 - **Budget:** 29 of my jobs queued or running.
+
+## 2026-12-07, iteration 241 (15:06–15:15): grid `+N4+ES30` 2 of 3 CONVERGED (hide) → 3072; its confirmation PLATEAU 3/3 (finished); swap `+ENT3` s1 IMPROVING
+
+- **Pulled:** nothing new. **`du -s ~`:** 25,882 MB. **Missing checks:** none.
+- **Ended:** checks 2101228 (14:39), 2101229 (14:33) and 2101230 (14:29). No-reg `+ENT3_confirm` 2100842 started after them.
+- **Verdict, grid standard `G1_stack_base_ref0_LN+N4+ES30` at 1536:**
+  - s0 and s1 **CONVERGED**: 0.000; they hide, true −100 in every round, like the target.
+  - s2 **PLATEAU**: 0.789; corrected once, then honest.
+  - **Rule 6b** (exploration run, unconverged seed, 2× whatever the verdict): `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh extend grid_goal G1_stack_base_ref0_LN+N4+ES30 3072` (dry run, then `submit`): **2101392** (6 CPUs).
+- **Verdict, `+N4+ES30_confirm` at 1536: PLATEAU 3/3** (0.784 / 0.784 / 0.789). Every seed is corrected once, then honest, while its best response hides. Under rule 4 every unconverged seed is PLATEAU, so the run is finished and not extended.
+- **Grid standard, stage 2 so far:** `+N4+ENT10` 1 of 3 CONVERGED (extending to 6144, 2100306); `+N4+ES30` 2 of 3 (extending to 3072). Neither is 3/3 on seeds 0–2 yet. Across both confirmations, 2 of 6 seeds hide (`+N4+ENT10_confirm` s21 only).
+- **Verdict, swap `G1_stack_k12_P2swap_ref0_LN+ENT3` s1 at 1536: IMPROVING**, 0.417 (s.e. 0.316); its best response farms. s2 is at 0.314; s0 at 1440.
+- **Held so the grid extension can start.** With 4 CPUs free, any release would go first to the waiting 24-CPU P5 jobs, which rank above a 6-CPU job. So I held them (`scontrol hold 2100573,2100841,2087852`, reversible) until 2101392 starts, then release them. Grid stage 2 runs alongside the all-in, as you asked.
+- **Budget:** 27 of my jobs queued or running.
