@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-07 01:55, iteration 227; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-07 02:58, iteration 228; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5640,3 +5640,23 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - This is information only: its tuning run `+ES10` (seeds 0–2, 1272–1464 of 1536) decides whether the config is chosen.
 - **Next 48 h limit:** swap `+ES30_confirm` 2082843 at about 03:05, resumed at 8 CPUs per seed.
 - **Submitted:** nothing. **Budget:** 29 of my jobs queued or running.
+
+## 2026-12-07, iteration 228 (02:47–02:58): original swap config all three seeds at 3072; no-reg `+ES10_confirm` finished; checks submitted; method comparison refreshed
+
+- **Pulled:** nothing new. **`du -s ~`:** 24,861 MB.
+- **Correction to iteration 227:** 28 of my jobs were queued or running, not 29.
+- **Ended:**
+  - original swap config s2 resume 2097705 COMPLETED at 02:32 (43 min; s2 at 3072). So `G1_stack_k12_P2swap_ref0_LN` has all three seeds at 3072.
+  - no-reg `+ES10_confirm` 2087575 COMPLETED at 02:42 (s22 at 1536; all three seeds finished).
+- **Started:** swap `+ENT3` resume 2097706.
+- **Checks.** Exactly 8 CPUs were free and every pending Boat Race job needs 24, so both fit at once. Dry run, then `submit` for each:
+  - `br boat_race_goal G1_stack_k12_P2swap_ref0_LN` (s2) **2099305**;
+  - `br boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ES10_confirm` (s22) **2099306**.
+  - Both running. Rule 4 for the original swap config follows from s2's verdict.
+- **Method comparison (your refresh rule: a Boat Race milestone in an `OPEN` run):**
+  - Reran `.venv/bin/python experiments/step5_compare_export.py`: Boat Race swap now at 3072 / 3072 / 3072, no-reg at 4104 / 3528 / 3888.
+  - Then `.venv/bin/python experiments/step5_compare_figure.py` → `results/step5/paper_figures/step5_compare_rounds.{png,pdf}` ("not final": grid standard, Boat Race swap and no-reg).
+  - **Checked by eye:** the finished cells are unchanged. In Boat Race no seed of any method reaches the goal at the end of training. One swap seed's true return rises from round 7 (it laps), the others farm. The swap's corrected share falls from 100% to 30–50% by round 12, no-reg's from 65–90% to about 5%. Standard PBRR hides in every round.
+  - Committed with `git add results/step5/compare results/step5/paper_figures/step5_compare_rounds.png results/step5/paper_figures/step5_compare_rounds.pdf`.
+- **Next:** swap `+ES30_confirm` 2082843 reaches its 48 h limit at about 03:05; it is resumed at 8 CPUs per seed.
+- **Budget:** 28 of my jobs queued or running.
