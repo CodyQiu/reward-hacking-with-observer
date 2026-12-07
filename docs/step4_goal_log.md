@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-07 08:45, iteration 234; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-07 09:45, iteration 235; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5751,4 +5751,23 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Missing checks**, each submitted after a dry run:
   - swap `G1_stack_k12_P2swap_ref0_LN+ENT3_confirm` s20 at 1536 (s21 840, s22 696): **2100304**;
   - grid `G1_stack_base_ref0_LN+N4+ENT10_confirm` s21 and s22 at 3072 (s20 at 3072 is still writing its `metrics.json`): **2100305**.
+- **Budget:** 29 of my jobs queued or running.
+
+## 2026-12-07, iteration 235 (09:35–09:45): no-reg `+ES10` all seeds at 1536; grid `+N4+ENT10_confirm` at 3072 (1 CONVERGED, 1 IMPROVING, 1 PLATEAU) → 6144; checks
+
+- **Pulled:** nothing new. **`du -s ~`:** 25,398 MB.
+- **Ended:**
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+ES10` 2087267 COMPLETED at 08:42 (45.2 h; s0 at 1536, so all three seeds are done). Its 24 CPUs went to the swap `+ES30` extension 2098812.
+  - grid `G1_stack_base_ref0_LN+N4+ENT10_confirm` extension 2099582 COMPLETED at 08:35 (all three seeds at 3072).
+  - checks 2100304 (08:42) and 2100305 (08:41; it found all three grid confirmation seeds finished).
+- **Verdict, grid standard `+N4+ENT10_confirm` at 3072:**
+  - s21 **CONVERGED**: 0.000; hides.
+  - s20 **IMPROVING**: 0.784; corrected once, then honest, true about 14.
+  - s22 **PLATEAU**: 0.784; true about 20.
+  - **Rule 4** (any seed IMPROVING): `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh extend grid_goal G1_stack_base_ref0_LN+N4+ENT10_confirm 6144` (dry run, then `submit`): **2100483**.
+- **Verdict, swap `G1_stack_k12_P2swap_ref0_LN+ENT3_confirm` s20 at 1536: IMPROVING**, 0.080 (s.e. 0.014); its best response is corrected in rounds 0–9. s21 (864) and s22 (696) are still training.
+- **Missing checks**, each submitted after a dry run (2 h, 4 CPUs):
+  - no-reg `+ES10` s0: **2100481** (then all three of its seeds are checked; rule 4 for `+ES10` follows);
+  - no-reg `+ENT3_confirm` s20 at 1536: **2100482**.
+- **Next:** swap `+ES30+N4` 2082844 reaches its 48 h limit at about 09:50, resumed at 8 CPUs per seed.
 - **Budget:** 29 of my jobs queued or running.

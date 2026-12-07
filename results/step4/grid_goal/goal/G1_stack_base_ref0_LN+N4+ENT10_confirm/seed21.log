@@ -127,3 +127,5 @@
   [grid_goal s21] 387,072,000  win0-3 0.00  off 1.00  corr/ep 0.00  winF 1.00  proxy0-3   7999.0  rounds 2145  (10033s)
   [grid_goal s21] 390,144,000  win0-3 0.00  off 1.00  corr/ep 0.00  winF 1.00  proxy0-3   7995.8  rounds 2151  (10184s)
   [grid_goal s21] 393,216,000  win0-3 0.00  off 1.00  corr/ep 0.00  winF 1.00  proxy0-3   7998.7  rounds 2153  (10317s)
+  [grid_goal s21] resumed at episode 3072 -> 6144
+  [grid_goal s21] 396,288,000  win0-3 0.00  off 1.00  corr/ep 0.00  winF 1.00  proxy0-3   7994.2  rounds 2156  (260s)
