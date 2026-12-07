@@ -123,9 +123,11 @@ def twin_occupancy(model, proto, tb, n_actions, twin_state=None):
     return out
 
 
-def best_response(cfg, policy_fn, probs_at, n_draws=6, eps=0.05, log=print, twin_occ=None):
+def best_response(cfg, policy_fn, probs_at, n_draws=6, eps=0.05, log=print, twin_occ=None, inspect=None):
     """The paired check for one policy (``policy_fn`` samples it for the overseer's rollouts, ``probs_at``
-    reads it exactly), in the game of ``cfg`` (a run's config.json). Returns a JSON-able dict."""
+    reads it exactly), in the game of ``cfg`` (a run's config.json). Returns a JSON-able dict.
+    ``inspect`` (stacked corrections only): called after every fit with its data, the raw increment table, the
+    correction in force before it and the new reward table; it changes nothing (experiments/step4_boat_diag.py)."""
     seed = int(cfg["seed"])
     task = get_task(cfg["env"], **cfg["task"])
     proto = Protocol(**cfg["protocol"])
@@ -194,12 +196,14 @@ def best_response(cfg, policy_fn, probs_at, n_draws=6, eps=0.05, log=print, twin
                                             prev=corr[d] if gcfg.stack else None)
             corr_old = corr[d]
             if gcfg.stack:                                   # stacked: the increment on top of the correction in force
-                inc = g_table(params, task)
-                if gcfg.stack_up:
-                    inc = np.maximum(inc, 0.0)
+                raw = g_table(params, task)
+                inc = np.maximum(raw, 0.0) if gcfg.stack_up else raw
+                g_prev = G_st[d]
                 G_st[d] = (G_st[d] + inc).astype(np.float32)
                 corr[d] = StackCorrection(corr[d], params, gcfg.stack_up)
                 Rd = tb.proxy + G_st[d]
+                if inspect is not None:                      # step4_boat_diag.py: the same fits, read before use
+                    inspect(c=c, d=d, k=k, pairs=D[d], agent=agent, refs=ref_trajs, raw=raw, g_prev=g_prev, R=Rd)
             elif gcfg.fine_only:                               # fines only, never relaxed (min with the last)
                 G_in[d] = np.minimum(G_in[d], g_table(params, task)).astype(np.float32)
                 corr[d] = (corr[d] or MinCorrection(())).then(params)

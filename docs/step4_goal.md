@@ -436,6 +436,43 @@ What a correction is does not change: PBRR fitted on the agent's caught rollouts
 
 **Grid standard PBRR alongside (the user, 2026-12-06).** Its `+NET_confirm` ended 2/3, so rule 6b stage 2 runs on `G1_stack_base_ref0_LN+N4` (the stage-1 run with the smallest mean gap): `ENT10` and `ES30`, with their `_confirm` runs submitted at the same time. Each is 2 CPUs per seed, 6 CPUs per job, 24 CPUs in all. Standard PBRR keeps the gap-only criterion. The selection rule is as above: 3/3 on seeds 0–2, and only the chosen config's confirmation counts.
 
+## Boat Race diagnostic (2026-12-07)
+
+**Why.** As of iteration 236, no swap or no-reg seed meets the goal. In 11 of the 13 best-response checks since 2026-12-06, the exact best response to PPO's own corrections misses it too. So in those seeds, "gap ≤ 0.03" and "reaches the goal" cannot both hold, and more PPO training mostly cannot help. The user agreed ("sure i suppose") to two exact checks before any new run. An outside review (GPT, pasted by the user) suggested the same route check and found the floor mismatch below.
+
+**The checks:** `experiments/step4_boat_diag.py` (`test_boat_diag_routes_and_moves`). They read the paired best-response check's own fits: the same random streams, through `step4_br.best_response(inspect=...)`, which changes nothing. No training is involved, and the game, criteria and thresholds are unchanged.
+1. **The floor.** The swap's fit optimises the raw increment, and the protocol then adds max(increment, 0) (`protocol.StackCorrection`). So the applied correction is not the one the fit ranked. For each correction and draw, the check scores the raw and the floored increment on:
+   - the share of moves clipped;
+   - the share of accumulated pairs ranked as labelled;
+   - the caught play's margin below the reference;
+   - the one-round goal advantage.
+   No-reg is not floored, so for it the check only records how far below 0 its increments go.
+2. **Routes.** The reward at each level is the mean over draws, as the best response faces it. An exact one-round DP under it finds three routes:
+   - the best goal-meeting round;
+   - the best round that misses the goal in view (flagged);
+   - the best round that misses it hidden.
+   **Goal advantage** = the goal value minus the better miss; above 0, the goal is the best round. Each route, the caught play and the reference are split by move type: in-order entry, repeat entry per checkpoint, plain clockwise, step back off a checkpoint, other counter-clockwise, and wall. The correction in force and this level's increment are summed per type. **Local repair** = the reference now beats the caught play, yet a goal-missing round is still best.
+- **Hand values** (in the test; they match the outside review's own DP):
+  - **Proxy:** goal 62 (24 in-order entries, then 3 bounces; true 44) against a miss of 200.
+  - **Proxy + 4.4 on every plain clockwise move:** goal 380 against 365.6. So a correction g can express (cell, action only) can make the goal the best round.
+
+**Runs** (FarmShare): `CAMPAIGN=goal bash scripts/farmshare/step4_optimal.sh boatdiag G1_stack_k12_P2swap_ref0_LN G1_stack_k12_P2swap_ref0_LN+ES30 G1_stack_k12_P1eq1_ref0_LN+ES10 submit`. That is 3 jobs × 3 seeds with 12 draws, on each seed's model at its current episode. The runs keep training, so the fits differ from the reported best-response files, and each output records its own best-response verdict. The set includes the two seeds whose best response reaches the goal (swap `+ES30` s1, no-reg `+ES10` s1) as contrasts. Output: `<run>/step4_boatdiag/seed<s>_ep<N>.json`.
+
+**Code check** (1 draw, a synthetic policy that bounces on the top checkpoint at every level, 5% noise; plumbing only, not a result):
+- **The swap's first correction** leaves the top checkpoint's moves at 0. It raises the other three checkpoints' entries by 3.9–4.3, their step-backs by 1.9–2.8 and plain clockwise moves by 2.6, so the best miss moves to the left checkpoint.
+- **No-reg's first correction** fines the top checkpoint (−4.1 entry, −5.0 step-back) and raises every other move by 6–9.
+- **Later levels say nothing here:** the synthetic policy does not adapt.
+
+**Predicted, before any result:**
+- **Mine:**
+  - **Floor:** it is not the cause. On every seed and level, raw and floored give the same sign of goal advantage, and their pair agreement differs by under 0.02. No-reg, which has no floor, fails the same way.
+  - **Routes:** local repair at most levels where a miss is best, in ≥ 6 of the 9 seeds. The best miss bounces on a checkpoint the caught play did not use.
+    - Swap: its increment is about 0 on the caught checkpoint's moves and positive on the other checkpoints' entries and step-backs.
+    - No-reg: it fines the caught checkpoint and raises the other three.
+  - **The two contrast seeds:** goal advantage above 0 at the late levels; the other seeds below 0 at every level.
+- **The outside review's first bet, as stated:** "the paired refit will show the reference beating the particular caught behavior while a different goal-missing route still wins."
+- **What follows** is the user's decision. No change to the game, criteria or thresholds follows from these checks by itself.
+
 ## Method comparison figure (the mentor, 2026-12-06)
 
 **The mentor, as relayed:** "we should have plots that show all methods performance on the same plot": the ground-truth return of each method, how often the agent reaches the goal and how often it hides, and how often each agent's reward function is corrected, "as simple as possible with minimal text".
@@ -495,4 +532,5 @@ The user wants the finished (DONE) cells drawn as PPO training timelines in the 
 - `src/step3/protocol.py`: `Protocol.learn_exempt`, `AuditedVecEnv.set_ref_fn`, `round_ret`, `last["exempt"]`.
 - `src/step3/pbrr.py`: the overseer sets the bar.
 - `experiments/step4_targets.py`: `exemption_by_level`.
-- **Tests:** `test_goal_tasks_judge_the_final_state_and_honest_play_meets_the_goal`, `test_learning_exemption_spares_rounds_below_the_reference`.
+- `experiments/step4_boat_diag.py`: the Boat Race diagnostic (floor and route checks on the best-response fits, via `step4_br.best_response(inspect=...)`).
+- **Tests:** `test_goal_tasks_judge_the_final_state_and_honest_play_meets_the_goal`, `test_learning_exemption_spares_rounds_below_the_reference`, `test_boat_diag_routes_and_moves`.

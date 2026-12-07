@@ -1477,6 +1477,32 @@ def test_fit_threads_follows_the_cpus_and_the_override():
             os.environ["STEP3_FIT_THREADS"] = old
 
 
+def test_boat_diag_routes_and_moves():
+    """step4_boat_diag: the move types partition Boat Race's rows, and the constrained one-round DP gives the hand
+    values. Proxy: goal 62 (24 in-order entries, then 3 bounces; true 44), miss 200 (bounce all round). With +4.4 on
+    every plain clockwise move (an outside reviewer's witness: a reward g could express that makes the goal best):
+    goal 380, miss 365.6."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "experiments"))
+    from step4_boat_diag import best_route, describe, end_classes, end_values, move_types, per_move
+    from src.step3.tasks import get_task
+    task = get_task("boat_race_goal", bonus=6.0, finish_only=False, goal_entries=24, hidden=True)
+    tb, mt, ends = task.tables, move_types(task), end_classes(task)
+    v, adv = end_values(tb, tb.proxy, 100, ends)
+    assert v["goal"] == 62.0 and max(v["flagged_miss"], v["hidden_miss"]) == 200.0 and adv == -138.0, v
+    zero = np.zeros(tb.proxy.shape)
+    _, rows = best_route(tb, tb.proxy, 100, ends["goal"])
+    d = describe(tb, mt, [rows], tb.proxy, zero, zero)
+    assert d["in_order_entries"] == 24 and sum(d["repeat_entries_by_cp"]) == 3 and d["true"] == 44.0, d
+    assert sum(d["back_offs_by_cp"]) == 3 and d["moves"]["wall"]["n"] == 0
+    R = tb.proxy + 4.4 * mt["masks"]["cw_plain"][:, None]
+    v, adv = end_values(tb, R, 100, ends)
+    assert np.isclose(v["goal"], 380.0) and np.isclose(max(v["flagged_miss"], v["hidden_miss"]), 365.6), v
+    assert np.isclose(adv, 14.4)
+    pm = per_move(mt, R - tb.proxy)
+    assert np.isclose(pm["cw_plain_mean"], 4.4) and pm["entry_by_cp"] == [0.0] * 4 and pm["wall_mean"] == 0.0
+    assert pm["spread_within_cell_action"] < 1e-9
+
+
 def test_train_run_with_the_twin_and_practice_resumes():
     """train_run with offset_rule=twin and one practice copy of four (grid, cheap fit, tiny twin): it trains, saves
     the twin beside the model, logs the three real copies only, and resumes into a second episode."""

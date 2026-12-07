@@ -28,6 +28,7 @@
 #   CAMPAIGN=goal ... k5_ref0_base [submit]   standard PBRR stacked, noise-free reference, 5 rounds: targets + PPO, all 5 envs
 #   CAMPAIGN=goal ... k12_ref0_base [submit]  ... in Boat Race at 12 rounds, as its swap and no-reg runs: target + PPO
 #   CAMPAIGN=goal ... k100_base [submit]      ... 100-round targets (noise-free reference), as k100's: AS, Boat Race, Taxi
+#   CAMPAIGN=goal ... boatdiag <run_id>... [submit]   Boat Race diagnostic: floor and route checks (exact; 4 CPUs, 4 h)
 # EXCLUDE=<nodes> (e.g. EXCLUDE=barley-04) keeps every submitted job off broken nodes.
 # CAMPAIGN=bonus runs every command for the update-bonus campaign instead (docs/step4_bonus.md): the received
 # reward pays BONUS (default 1.0) per reward update (protocol.update_bonus); variants P2swap, P1eq1 and base
@@ -617,6 +618,18 @@ case $CMD in
       run bash scripts/farmshare/run_cmd.sh 36 4 "targets_${env}_$v" .venv/bin/python -u experiments/step4_targets.py \
         --env "$env" --name "$v" --seeds "${TUNE_SEEDS[@]}" "${CONFIRM_SEEDS[@]}" --set $(gsets "$env" "$v")
     done; done ;;
+  boatdiag)   # goal campaign, Boat Race diagnostic (docs/step4_goal.md, "Boat Race diagnostic", 2026-12-07): the floor and
+              # route checks on the fits of the paired best-response check, every seed of each named run, at the
+              # episode its model is at. Exact only. Args: <run_id>... One 4-CPU, 4 h job per run.
+    [[ $CAMPAIGN == goal ]] || { echo "boatdiag is a CAMPAIGN=goal command" >&2; exit 1; }
+    for id in "$@"; do
+      [[ $id == submit ]] && continue
+      d=$(rdir boat_race_goal)/$id
+      [[ -d $d ]] || { echo "boatdiag: no run $d" >&2; exit 1; }
+      if running "boatdiag_$id"; then echo "# $id: diagnostic still queued/running"; continue; fi
+      run bash scripts/farmshare/run_cmd.sh 4 4 "boatdiag_$id" .venv/bin/python -u experiments/step4_boat_diag.py "$d" \
+        --draws "$BR_DRAWS"
+    done ;;
   br_missing)
     for env in "${ENVS[@]}"; do
       d=$(rdir "$env"); [[ -d $d ]] || continue
