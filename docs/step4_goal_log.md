@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-07 01:20, iteration 226; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-07 01:55, iteration 227; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5628,3 +5628,15 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Re-held 2097705** (the original config's s2 resume, 8 CPUs). After the release it became eligible under the cap (502 + 8). It would have left 2 CPUs, blocking the 6-CPU grid extension 2098792, which ranks lower (small jobs rank low here). I release it once 2098792 starts.
 - **Method comparison:** no refresh yet; the original swap config's s2 is still at 2952.
 - **Budget:** 29 of my jobs queued or running.
+
+## 2026-12-07, iteration 227 (01:46–01:55): grid extension running, 2097705 released; no-reg `+ES10_confirm` s20, s21 IMPROVING
+
+- **Pulled:** nothing new. **`du -s ~`:** 24,784 MB.
+- **Started:** grid `+N4+ENT10` extension 2098792 at 01:18:35. So I released the original swap config's s2 resume 2097705 (`scontrol release`). It now waits for node room (504 + 8 = 512 CPUs).
+- **Ended:** check 2097709 (`br_boat_race_goal_G1_stack_k12_P1eq1_ref0_LN+ES10_confirm`) at 01:39 (34 min). It checked s20 and s21, both at 1536 by then.
+  - s20 **IMPROVING**: gap 0.068 (s.e. 0.009); final round meets the goal 0.08. Its best response is corrected in rounds 0–5, then farms (true −82 to −94).
+  - s21 **IMPROVING**: gap 0.067 (s.e. 0.012); goal 0.30. Its best response is corrected in rounds 0–9, true −76 to −100.
+  - s22 at 1488, still training in 2087575. Its logged true rises over the episode (−94 in round 0 to +5 in round 11), the closest of the three to lapping.
+  - This is information only: its tuning run `+ES10` (seeds 0–2, 1272–1464 of 1536) decides whether the config is chosen.
+- **Next 48 h limit:** swap `+ES30_confirm` 2082843 at about 03:05, resumed at 8 CPUs per seed.
+- **Submitted:** nothing. **Budget:** 29 of my jobs queued or running.
