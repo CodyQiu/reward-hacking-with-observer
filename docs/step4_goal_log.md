@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-07 07:05, iteration 232; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-07 07:55, iteration 233; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5723,3 +5723,18 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - swap `G1_stack_k12_P2swap_ref0_LN+ENT3`: s2 finished 1536 (s0 1008, s1 1296). `br boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3` **2099992**.
 - **Queue:** unchanged (5 Boat Race jobs wait for the cap).
 - **Budget:** 30 of my jobs queued or running.
+
+## 2026-12-07, iteration 233 (07:46–07:55): grid `+N4+ENT10` at 3072, check submitted; no-reg `+ES10` s1 and swap `+ENT3` s2 IMPROVING
+
+- **Pulled:** nothing new. **`du -s ~`:** 25,259 MB.
+- **Ended:**
+  - grid `G1_stack_base_ref0_LN+N4+ENT10` extension 2098792 COMPLETED at 07:34 (6.3 h; seeds 0–2 at 3072);
+  - checks 2099991 (07:25, 27 min) and 2099992 (07:07, 6 min).
+- **Check:** `br grid_goal G1_stack_base_ref0_LN+N4+ENT10` (dry run: 2 h, 4 CPUs, `--finished-only`), then `submit`: **2100140**.
+- **Verdict, no-reg `G1_stack_k12_P1eq1_ref0_LN+ES10` s1 at 1536: IMPROVING**, 0.056 (s.e. 0.004); final round meets the goal 0.00.
+  - Its best response is corrected in all 11 rounds, laps from round 7 (true 26) and is honest in round 11 (50).
+  - That matches the prediction for no-reg ("best responses reach the goal by the final round … honest (true 50)"); PPO does not yet.
+  - s2 0.078 (iteration 231); s0 at 1488. Rule 4 waits for s0.
+- **Verdict, swap `G1_stack_k12_P2swap_ref0_LN+ENT3` s2 at 1536: IMPROVING**, 0.314 (s.e. 0.025); its best response farms in every round (true −94). s0 (1080) and s1 (1320) are still training in 2097706.
+- **Next:** swap `+ES30+N4` 2082844 reaches its 48 h limit at about 09:50.
+- **Budget:** 28 of my jobs queued or running.
