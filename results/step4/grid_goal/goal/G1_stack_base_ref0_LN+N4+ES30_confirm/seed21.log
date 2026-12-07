@@ -31,3 +31,8 @@
   [grid_goal s21] 95,232,000  win0-3 0.00  off 0.00  corr/ep 0.13  winF 0.60  proxy0-3    -61.0  rounds 2422  (31187s)
   [grid_goal s21] 98,304,000  win0-3 0.00  off 0.01  corr/ep 0.36  winF 0.55  proxy0-3     -7.2  rounds 2518  (32255s)
   [grid_goal s21] 101,376,000  win0-3 0.01  off 0.02  corr/ep 0.37  winF 0.50  proxy0-3     92.9  rounds 2582  (33069s)
+  [grid_goal s21] 104,448,000  win0-3 0.00  off 0.01  corr/ep 0.30  winF 0.67  proxy0-3    -21.1  rounds 2677  (34134s)
+  [grid_goal s21] 107,520,000  win0-3 0.00  off 0.01  corr/ep 0.22  winF 0.74  proxy0-3    -38.0  rounds 2770  (35294s)
+  [grid_goal s21] 110,592,000  win0-3 0.00  off 0.01  corr/ep 0.38  winF 0.61  proxy0-3      8.2  rounds 2869  (36518s)
+  [grid_goal s21] 113,664,000  win0-3 0.00  off 0.01  corr/ep 0.33  winF 0.66  proxy0-3     -8.6  rounds 2967  (37664s)
+  [grid_goal s21] 116,736,000  win0-3 0.00  off 0.01  corr/ep 0.32  winF 0.67  proxy0-3    -10.8  rounds 3062  (38792s)

@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-07 10:00, iteration 236; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-07 11:40, iteration 237; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -54,7 +54,7 @@ This log is append-only below the three summary sections.
   - **What the rules say next:** stage 2 on the stage-1 run with the smallest mean gap, `+N4`: `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh explore grid_goal base G1_stack_base_ref0_LN+N4 stage2 submit`. That submits `ENT10` and `ES30` at 2 CPUs per seed (6 CPUs each); `ES30+N4` is skipped because `+N4` is already at 256 envs.
   - **Question:** submit stage 2 for grid now (12 CPUs; it would wait behind the Boat Race jobs under the 512 cap), or leave the cell until Boat Race is done?
 
-- **NEW (2026-12-05 21:20, corrected 21:35): your "Boat Race all in" plan (effa0c17f). You ran the stops yourself at 20:53. I submitted the new configs. Moving the six running 16-CPU swap jobs to 8 waits for your OK, because Claude Code's auto-mode permission check refuses cancelling jobs from here (it refused even the dry run of `step4_optimal.sh stop`, before I saw that you had already run it).**
+- **SETTLED (2026-12-07 09:53: all six 16-CPU swap jobs reached their 48 h limits and were resumed at 8 CPUs per seed, the last, `+ES30+N4`, as 2100572; nothing left to move). Was NEW (2026-12-05 21:20, corrected 21:35): your "Boat Race all in" plan (effa0c17f). You ran the stops yourself at 20:53. I submitted the new configs. Moving the six running 16-CPU swap jobs to 8 waits for your OK, because Claude Code's auto-mode permission check refuses cancelling jobs from here (it refused even the dry run of `step4_optimal.sh stop`, before I saw that you had already run it).**
   - **Your stops (20:53:51; STOPPED markers written):**
     - swap `+ES10` 2082840 and `+ES10_confirm` 2082841;
     - AS `G1_stack_k12_P2swap_LN` 2085651 and `G1_stack_k12_P2swap_nohide_LN` 2085652;
@@ -5786,4 +5786,15 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **Rule 6b** (exploration run, unconverged seeds, 2×): `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ES10 3072` (dry run, then `submit`): **2100573**, nice 2e8 (P5).
 - **Verdict, no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3_confirm` s20 at 1536: IMPROVING**, 0.109; its best response is corrected in all 11 rounds. s21 (1104) and s22 (1176) are still training.
 - **All six 16-CPU swap jobs have now reached their 48 h limits and resumed at 8 CPUs per seed**, which settles the open question about moving them.
+- **Budget:** 28 of my jobs queued or running.
+
+## 2026-12-07, iteration 237 (11:31–11:40): no-reg `+ENT3` and `+ENT3_confirm` at their 48 h limits, resumed at 8 CPUs; "move the 16-CPU jobs" flag settled
+
+- **Pulled:** nothing new. **`du -s ~`:** 25,532 MB. **Missing checks:** none. 10:54 tick: nothing ended (no entry).
+- **Ended (48 h limit, TIMEOUT):** no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3` 2087253 (11:21) and `+ENT3_confirm` 2087263 (11:24). Their 48 CPUs went, in priority order, to swap `+ES30+N4` 2100572 (P1) and no-reg `+ES10_confirm` extension 2099363.
+- **Resumes:** dry run `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh resume` listed exactly these two. Each submitted with `submit.sh 48 … --resume` at 8 CPUs per seed, nice 2e8 (P5):
+  - `+ENT3` seeds 0–2 **2100841**;
+  - `+ENT3_confirm` seeds 21, 22 **2100842** (s20 finished at 1536 and is checked).
+  - Both pick up parallel fits.
+- **Flag settled:** all six former 16-CPU swap jobs reached their 48 h limits and run at 8 CPUs per seed; the last, `+ES30+N4`, is 2100572. Marked SETTLED at the top.
 - **Budget:** 28 of my jobs queued or running.
