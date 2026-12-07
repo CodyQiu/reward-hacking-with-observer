@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-07 13:28, iteration 239; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-07 14:30, iteration 240; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5818,3 +5818,16 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - s21 (1224; true 9–14) and s22 (1392; true 17–22, goal 1.00) are still training.
 - **Next:** rule 6b for `+N4+ES30` once s0 and s1 are checked (extend to 3072 unless all three are CONVERGED).
 - **Budget:** 28 of my jobs queued or running.
+
+## 2026-12-07, iteration 240 (14:22–14:30): grid stage 2 `+N4+ES30` and its confirmation finished 1536; three checks (2100842 held 2 min so they could start)
+
+- **Pulled:** nothing new. **`du -s ~`:** 25,833 MB.
+- **Ended:**
+  - grid standard `G1_stack_base_ref0_LN+N4+ES30` 2094289 COMPLETED at 13:41 (12.8 h; seeds 0–2 at 1536);
+  - `+N4+ES30_confirm` 2094290 COMPLETED at 14:21 (13.5 h; seeds 20–22 at 1536).
+- **Missing checks**, each submitted after a dry run (2 h, 4 CPUs):
+  - swap `G1_stack_k12_P2swap_ref0_LN+ENT3` (another finished seed): **2101228**;
+  - grid `+N4+ES30` s0, s1: **2101229**;
+  - grid `+N4+ES30_confirm` s21, s22: **2101230**.
+- **Held for 2 min.** With 20 CPUs free, the waiting 16-CPU resume 2100842 (no-reg `+ENT3_confirm`, which ranks above 4-CPU jobs) would have left room for one check only. I held it (`scontrol hold`) until all three checks were running (14:25), then released it. It starts when the checks end (about 10 min).
+- **Budget:** 29 of my jobs queued or running.
