@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-07 05:05, iteration 231; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-07 07:05, iteration 232; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5713,3 +5713,13 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - Its best response is corrected in all 11 rounds and farms (true −88 to −100).
   - s0 (1416) and s1 (1488) are still training. Their logged true rises over the episode, from −94 in round 0 to about −13 in round 11. Rule 4 waits for their checks.
 - **Budget:** 28 of my jobs queued or running.
+
+## 2026-12-07, iteration 232 (06:57–07:05): checks for no-reg `+ES10` s1 and swap `+ENT3` s2
+
+- **Pulled:** nothing new. **`du -s ~`:** 25,198 MB. 05:57 tick: nothing ended, no missing checks (no entry).
+- **Started earlier:** grid `+N4+ENT10_confirm` extension 2099582.
+- **Missing checks** (`step4_br.py --missing` on the current runs), each submitted after a dry run:
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+ES10`: s1 finished 1536 (s2 was checked in iteration 231; s0 at 1464). `br boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ES10` **2099991** (running).
+  - swap `G1_stack_k12_P2swap_ref0_LN+ENT3`: s2 finished 1536 (s0 1008, s1 1296). `br boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3` **2099992**.
+- **Queue:** unchanged (5 Boat Race jobs wait for the cap).
+- **Budget:** 30 of my jobs queued or running.
