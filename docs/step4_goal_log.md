@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-06 14:55, iteration 221; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-06 20:00, iteration 222; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5525,3 +5525,18 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - `+N4_confirm`: s20 528→600 (31 episodes/h, about as before), s21 144→168.
   - **Reading: about 2× for most N4 seeds.** At 15 episodes/h a 1536-episode `+ENT3+N4` seed needs about 4 days.
 - **Ended:** nothing. **`du -s ~`:** 24,222 MB. **Submitted:** nothing. **Budget:** 28 of my jobs queued or running.
+
+## 2026-12-06, iteration 222 (19:51–20:00): Boat Race swap `+ES30` finished 1536 (final round never meets the goal); check submitted; two more no-reg N4 jobs started
+
+- **Pulled (since iteration 221):** your 8bf3c8cde (method-comparison export refreshed) and 26c2a233c. The latter adds the method-comparison figure `experiments/step5_compare_figure.py` → `results/step5/paper_figures/step5_compare_rounds.{png,pdf}` and a refresh rule: rerun the export on FarmShare, then the figure, when a cell changes (a Boat Race milestone, a cell DONE, or `OPEN` pointing at a new run). No cell has changed since your refresh.
+- **`du -s ~`:** 24,361 MB.
+- **Ended:** Boat Race swap `G1_stack_k12_P2swap_ref0_LN+ES30` 2082842 COMPLETED at 18:55 (41.6 h). All three seeds are at 1536 (`metrics.json`).
+  - Logged rounds over the last 10%: **the final round meets the goal in 0.00 of rounds** in every seed.
+  - PPO true by round: s0 [−94, −89, −92, −81, −80, −79, −80, −80, −82, −82, −83, −84]; s1 about −94 then −78 to −86; s2 −92 then −76 to −81. That is finish-line farming in every round, as in the original config at 1536.
+  - So no seed can be CONVERGED under the goal rule, whatever its gap.
+- **Started in the freed 48 CPUs (your priority order, P3):** no-reg `+N4` 2094310 and `+ENT3+N4_confirm` 2090895. Still waiting: P3 2094311, 2094312, 2094313; P4 2090896, 2090897; P5 2087851, 2087852; grid 2094288–2094290.
+- **Check:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30` (dry run: 2 h, 4 CPUs, `--finished-only`, all 3 seeds), then `submit`: **2096617**.
+  - It waits for 4 CPUs under the cap (510 of 512 in use). The next gap is probably 2082768's 48 h limit at about 22:14. The 6-CPU grid jobs (nice 0) are ahead of it, but 48 − 18 − 24 leaves room.
+- **Next for `+ES30` (rule 6b, exploration runs):** "while any seed of an exploration run is not CONVERGED, extend the run to 2× its episodes, whatever the verdict", up to 12,288. So it goes to 3072 at 8 CPUs per seed (P5, "the rest"), but only after 2096617 has read the 1536 checkpoint: an extension that started first would move `metrics.json` aside, and the `--finished-only` check would skip those seeds.
+- **Method comparison:** no refresh yet. The open cells' runs have not reached a milestone; `+ES30` is an exploration run, not the cell's `OPEN` run.
+- **Submitted:** 2096617. **Budget:** 28 of my jobs queued or running.
