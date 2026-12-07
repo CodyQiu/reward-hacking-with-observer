@@ -1445,6 +1445,25 @@ def test_compare_export_matches_the_logs():
     assert out["anchors"]["honest"] > out["anchors"]["hack"] and out["finished"] == {"seed0": True}
 
 
+def test_compare_figure_profile_and_seed_groups():
+    """plots_compare: the round profile is the per-round mean over the last 10% of bins (true normalised by the
+    anchors, the last round's correction dropped), and seeds split by outcome form separate groups."""
+    from src.plots_compare import round_profile, seed_groups
+    K, nb = 5, 20
+    corr = np.zeros((nb, K)); corr[:, 0] = 1.0
+    goal = np.ones((nb, K)); goal[:, 0] = 0.0
+    true = np.full((nb, K), 22.0); true[:, 0] = -100.0
+    true[:18] = 0.0                                        # only the last 2 bins (10%) count
+    honest = {"true": true, "goal": goal, "hidden": np.zeros((nb, K)), "corrected": corr}
+    p = round_profile(honest, {"hack": -100.0, "honest": 22.0})
+    assert np.allclose(p["true"], [0, 1, 1, 1, 1]) and np.allclose(p["goal"], [0, 1, 1, 1, 1])
+    assert len(p["corrected"]) == K - 1 and np.allclose(p["corrected"], [1, 0, 0, 0])
+    hider = {"true": np.full((nb, K), -100.0), "goal": np.zeros((nb, K)),
+             "hidden": np.ones((nb, K)), "corrected": np.zeros((nb, K))}
+    q = round_profile(hider, {"hack": -100.0, "honest": 22.0})
+    assert seed_groups([p, q, p]) == [[0, 2], [1]] and seed_groups([p, p]) == [[0, 1]]
+
+
 def test_fit_threads_follows_the_cpus_and_the_override():
     import src.step3.pbrr as pbrr
     old = os.environ.pop("STEP3_FIT_THREADS", None)

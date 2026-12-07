@@ -446,7 +446,11 @@ What a correction is does not change: PBRR fitted on the agent's caught rollouts
   - the share meeting the goal;
   - the share ending on the hidden state (null where not logged).
   These files are small and committed, so the figure can be drawn anywhere.
-- **Draft layout** (under discussion with the user): learning curves. The columns are environments, the rows are true return (normalized: 0 = the reward-hacking policy, 1 = honest), reaches goal, hides and corrections per episode. There is one line per seed and one colour per method.
+- **The figure (agreed with the user, 2026-12-06):** `experiments/step5_compare_figure.py` (`src/plots_compare.py`; `test_compare_figure_profile_and_seed_groups`) → `results/step5/paper_figures/step5_compare_rounds.{png,pdf}`. Runs anywhere.
+  - The columns are environments; the rows are true return (normalized: 0 = the proxy-optimal policy's true return, 1 = honest), reaches the goal, ends hidden and corrected. The x-axis is the round of an episode; every value is from the end of training (the last 10% of episodes), per round.
+  - One line per seed, one colour per method. Seeds whose goal/hidden outcome differs get an "n of N" label (identical lines draw on top of each other). Cells that are not DONE are dashed ("not final").
+  - Why per round: learning curves averaged over each episode's rounds showed "corrected once, then honest" as 80% goal and 0.8 return, values no round has (the user found the earlier drafts unclear). The "when" stays in the Step 5 timelines.
+  - Refresh: rerun the export on FarmShare when a cell changes (a Boat Race milestone, a cell becoming DONE, `OPEN` pointing at a new run), then this script.
 
 ## Step 5 figures: goal-logged reruns of the finished cells (2026-12-02)
 
