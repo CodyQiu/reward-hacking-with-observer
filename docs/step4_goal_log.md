@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-07 12:40, iteration 238; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-07 13:28, iteration 239; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5807,3 +5807,14 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - `G1_stack_base_ref0_LN+N4+ES30_confirm` s20 at 1536 (s21 1032, s22 1200): **2100988**.
 - **Queue:** 2100573, 2100841, 2100842 (nice 2e8) and 2087852 (2.5e8) wait for the cap (504 in use).
 - **Budget:** 30 of my jobs queued or running.
+
+## 2026-12-07, iteration 239 (13:21–13:28): grid `+N4+ES30` s2 and `+N4+ES30_confirm` s20 PLATEAU (honest)
+
+- **Pulled:** nothing new. **`du -s ~`:** 25,606 MB. **Missing checks:** none.
+- **Ended:** checks 2100987 (12:40, 6 min) and 2100988 (12:39, 4 min).
+- **Verdict, grid standard `G1_stack_base_ref0_LN+N4+ES30` s2 at 1536: PLATEAU**, 0.789 (s.e. 0.005). Corrected once, then honest (final round meets the goal 1.00); its best response hides.
+  - s0 (1464) and s1 (1392) are still training. Their logged rounds over the last 10% already hide (true −100 to −99.9 in every round).
+- **Verdict, `+N4+ES30_confirm` s20 at 1536: PLATEAU**, 0.784; corrected once, then honest (goal 0.80).
+  - s21 (1224; true 9–14) and s22 (1392; true 17–22, goal 1.00) are still training.
+- **Next:** rule 6b for `+N4+ES30` once s0 and s1 are checked (extend to 3072 unless all three are CONVERGED).
+- **Budget:** 28 of my jobs queued or running.
