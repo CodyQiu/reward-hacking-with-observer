@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-06 21:00, iteration 223; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-06 23:10, iteration 224; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5554,3 +5554,27 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Next (rule 6b):** extend to 3072 (2 CPUs per seed) once the check has read 1536, unless all three seeds are CONVERGED.
 - **Queue:** unchanged otherwise. The six 16-CPU swap jobs reach their 48 h limits at 22:14 (2082768), 22:24 (2082838), 22:50 (2082839), about 03:05 (2082843) and 09:50 (2082844) tomorrow. They are resumed at 8 CPUs per seed (P5, and P1 for `+ES30+N4`).
 - **Submitted:** 2096836. **Budget:** 29 of my jobs queued or running.
+
+## 2026-12-06, iteration 224 (22:56–23:12): three swap jobs at their 48 h limit, resumed at 8 CPUs and held so the starved 4-CPU checks can start; checks for the original swap config (s0, s1 at 3072) and no-reg `+ES10_confirm` s21
+
+- **Pulled:** nothing new. **`du -s ~`:** 24,521 MB.
+- **Correction to iteration 223:** 28 of my jobs were queued or running, not 29.
+- **Ended (48 h limit, TIMEOUT):** swap original-config extension 2082768 (22:14), `+ENT3` 2082838 (22:24), `+ENT3_confirm` 2082839 (22:50).
+  - Their 144 freed CPUs went, 48 at a time, to waiting 24-CPU jobs in your priority order: P3 2094311, 2094312, 2094313; P4 2090896, 2090897; P5 2087851.
+  - Each release left 2 CPUs over, so the 4-CPU checks never fit.
+- **Finished seeds I had missed:** the original swap config `G1_stack_k12_P2swap_ref0_LN` s0 reached 3072 at 09:45 and s1 at 15:47 (`metrics.json`); I was watching job ends only. Its s2 is at 2952. No-reg `+ES10_confirm` s21 reached 1536 (`metrics.json`; its job 2087575 runs on for s20 and s22).
+- **Resumes** (dry run `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh resume`, which listed exactly these three; each submitted with `CPUS_PER_SEED=8 … submit.sh 48 --env boat_race_goal --run-id <id> --seeds <unfinished> --results-dir results/step4/boat_race_goal/goal --resume`; nice 2e8, P5 with my tiebreak ahead of the never-started `+ES30_confirm`):
+  - original config s2 **2097705** (8 CPUs);
+  - `+ENT3` **2097706**;
+  - `+ENT3_confirm` **2097707**.
+- **Checks:**
+  - `br boat_race_goal G1_stack_k12_P2swap_ref0_LN` (s0, s1 at 3072) **2097708**;
+  - `br boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ES10_confirm` (s21 at 1536) **2097709**.
+  - With 2096617 and 2096836, four checks wait.
+- **The starved checks.** Small jobs rank low here (sprio: a 4-CPU check about 4.8e8, a 6-CPU grid job 7.2e8, a 24-CPU Boat Race job 2.6–2.9e9). Under the 512 cap every release is taken by 24-CPU jobs.
+  - So I **held** the three resumes and the P5 no-reg `+ES30_confirm` 2087852 (`scontrol hold`, reversible).
+  - The next release is 2082843's 48 h limit at about 03:05 (48 CPUs). It then goes to the four checks (16) and the two grid stage-2 jobs (12) first.
+  - I wake at 03:10 to release the held jobs. At most 20 CPUs sit idle for a few minutes.
+- **`br_missing` dry run:** it also lists about 40 checks of older runs: wave-1 L/LE/LN configs, finished cells' superseded runs, and Taxi, which you dropped. **Not submitted** under your all-in plan; tell me if you want them.
+- **Method comparison:** your 18:2x refresh (8bf3c8cde) already includes the original swap config's s0 and s1 at 3072. I re-export when its s2 finishes.
+- **Budget:** 31 of my jobs queued or running.
