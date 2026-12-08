@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-08 09:55, iteration 261; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-08 10:45, iteration 262; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6204,4 +6204,17 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - PPO's final round meets the goal 0.00, and PPO's true return is −100 in every logged round.
   - s1 (864 at 09:03) and s2 (1152) are still training. With the confirmation's s20 (iteration 258), the swap N4 config is 0 of 2 checked seeds near the goal.
 - **Missing check:** no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4` s0 at 1536 (s2 checked; s1 at 1440), dry run, then `submit`: **2106115**.
+- **Budget:** 27 of my jobs queued or running.
+
+## 2026-12-08, iteration 262 (10:39–10:45): no-reg `+ES30+N4` s0 IMPROVING, and its best response reaches the goal; check for swap `+ENT3_confirm` s21
+
+- **Pulled:** nothing new. **`du -s ~`:** 26973 MB.
+- **Ended:** check 2106115 (10:08, 17 min).
+- **Verdict, no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4` s0 at 1536: IMPROVING**, 0.089 (s.e. 0.006).
+  - **Its best response reaches the goal:** corrected in rounds 0–8, true 38 in rounds 7–8, then the goal (true 50) in rounds 9–11.
+  - **PPO's final round meets the goal in 0.01 of the logged rounds.** That is the first nonzero Boat Race swap or no-reg value; the criterion is 0.8.
+  - The run so far: s0 and s2 IMPROVING (s2's best response stops being corrected after round 5 but misses the goal; iteration 260); s1 at 1464.
+  - **Rule 4** applies, but I extend once s1 finishes and is checked, so that the extension job doesn't run on the run while 2094313 still trains s1.
+- **No-reg best responses that reach the goal so far:** 4 (`+ES30` s1, `+ENT3` s0 and s1, `+ES30+N4` s0).
+- **Missing check:** swap `G1_stack_k12_P2swap_ref0_LN+ENT3_confirm` s21 at 1536 (s20 checked; s22 at 1368; resume 2097707), dry run, then `submit`: **2106214**.
 - **Budget:** 27 of my jobs queued or running.
