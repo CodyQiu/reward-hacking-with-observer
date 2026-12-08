@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-08 05:30, iteration 256; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-08 06:32, iteration 257; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6156,3 +6156,9 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - The extension to 3072 (2105507, rule 4) is already queued; its dependency on the check is satisfied.
 - **No-reg best responses that reach the goal so far:** 3 (`+ES30` s1, `+ENT3` s0 and s1).
 - **Budget:** 26 of my jobs queued or running.
+
+## 2026-12-08, iteration 257 (06:27–06:32): swap `+N4_confirm` s20 at 1536; check
+
+- **Pulled:** nothing new. **`du -s ~`:** 26790 MB. **Ended (jobs):** none.
+- **Missing check:** swap `G1_stack_k12_P2swap_ref0_LN+N4_confirm` s20 at 1536, the first swap N4 seed to finish (s21 936, s22 984; the tuning run `+N4` is at 1368 / 792 / 1032). Dry run, then `submit`: **2105710**, running.
+- **Budget:** 27 of my jobs queued or running.
