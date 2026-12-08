@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-07 16:10, iteration 242; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-07 16:45, iteration 243; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5851,4 +5851,17 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Started:** grid `+N4+ES30` extension 2101392 at 16:05:29, in CPUs freed when swap `+ENT3` 2097706 ended. A background wait then released the three held P5 jobs (`scontrol release 2100573,2100841,2087852`); they wait for the cap.
 - **Ended:** swap `G1_stack_k12_P2swap_ref0_LN+ENT3` resume 2097706 COMPLETED at 16:04 (13.4 h). s0 reached 1536, so all three seeds are done.
 - **Check:** `br boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3` (s0; dry run, then `submit`): **2101514**. s1 0.417 and s2 0.314 (IMPROVING) were checked before. Rule 6b follows from s0's verdict.
+- **Budget:** 30 of my jobs queued or running.
+
+## 2026-12-07, iteration 243 (16:37–16:45): swap `+ENT3` IMPROVING 3/3 → 3072; check for swap `+ES30_confirm` s20; your Boat Race diagnostic noted
+
+- **Pulled:** your 47dee5df8 and da15583dc.
+  - `docs/step4_goal.md`, "Boat Race diagnostic": two exact checks on the best-response fits, a floor check and a route check, via `step4_optimal.sh boatdiag`, with predictions written first.
+  - Your run 2101490 (`boatdiag_G1_stack_k12_P2swap_ref0_LN`, 16:22) wrote `step4_boatdiag/seed{0,1,2}_ep{3312,3288,3312}.json`.
+  - These are your jobs. I do not submit or duplicate boatdiag, and by the doc nothing follows from them without you.
+- **`du -s ~`:** 25,974 MB.
+- **Ended:** check 2101514 (16:15, 9 min).
+- **Verdict, swap `G1_stack_k12_P2swap_ref0_LN+ENT3` at 1536: IMPROVING 3/3** (s0 0.322, s1 0.417 with s.e. 0.316, s2 0.314). The final round meets the goal 0.00 in every seed, and every best response farms (true −88 to −100), corrected in all 11 rounds.
+  - **Rule 6b:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3 3072` (dry run, then `submit`): **2101596**, nice 2e8 (P5).
+- **Missing check:** swap `G1_stack_k12_P2swap_ref0_LN+ES30_confirm` s20 at 1536 (s21 and s22 at 1440): **2101594**.
 - **Budget:** 30 of my jobs queued or running.
