@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-08 02:35, iteration 253; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-08 03:35, iteration 254; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6122,3 +6122,14 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ENT3_confirm 3072` (dry run, then `submit`): **2105219**, nice 2e8 (P5).
 - **Missing check:** no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3` s1 at 1536 (s2 checked; s0 at 1392): **2105218**. It waits behind other users' jobs (`Priority`); 20 of my CPUs are free.
 - **Budget:** 27 of my jobs queued or running.
+
+## 2026-12-08, iteration 254 (03:29–03:35): no-reg `+ENT3` s1 IMPROVING, and its best response reaches the goal
+
+- **Pulled:** nothing new. **`du -s ~`:** 26629 MB. **Missing checks:** none.
+- **Ended:** check 2105218 (02:42, 11 min).
+- **Verdict, no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3` s1 at 1536: IMPROVING**, 0.095 (s.e. 0.008).
+  - **Its best response reaches the goal:** corrected in rounds 0–8, then the goal (true 50) in rounds 9–11. This is the second no-reg best response whose final round meets the goal, after `+ES30` s1 (iteration 251).
+  - PPO's own final round meets the goal 0.00.
+  - s2 is IMPROVING (iteration 251). s0 (1464) is still training (resume 2100841), and the run is extended once it finishes.
+- **Waiting for CPUs** (20 free, each needs 24): 2104699, 2105219, 2103376, 2087852.
+- **Budget:** 26 of my jobs queued or running.

@@ -66,3 +66,4 @@
   [boat_race_goal s2] resumed at episode 1536 -> 3072
   [boat_race_goal s2] 119,808,000  win0-3 0.09  off 0.90  corr/ep 7.01  winF 0.07  proxy0-3    160.8  rounds 47360  (3460s)
   [boat_race_goal s2] 121,651,200  win0-3 0.09  off 0.61  corr/ep 4.32  winF 0.10  proxy0-3     85.1  rounds 49011  (9220s)
+  [boat_race_goal s2] 123,494,400  win0-3 0.09  off 0.72  corr/ep 5.24  winF 0.09  proxy0-3    125.1  rounds 50795  (15264s)
