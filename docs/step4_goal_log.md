@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-07 15:15, iteration 241; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-07 16:10, iteration 242; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5845,3 +5845,10 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Verdict, swap `G1_stack_k12_P2swap_ref0_LN+ENT3` s1 at 1536: IMPROVING**, 0.417 (s.e. 0.316); its best response farms. s2 is at 0.314; s0 at 1440.
 - **Held so the grid extension can start.** With 4 CPUs free, any release would go first to the waiting 24-CPU P5 jobs, which rank above a 6-CPU job. So I held them (`scontrol hold 2100573,2100841,2087852`, reversible) until 2101392 starts, then release them. Grid stage 2 runs alongside the all-in, as you asked.
 - **Budget:** 27 of my jobs queued or running.
+
+## 2026-12-07, iteration 242 (16:05–16:10): grid `+N4+ES30` extension started, held jobs released; swap `+ENT3` finished, check for s0
+
+- **Started:** grid `+N4+ES30` extension 2101392 at 16:05:29, in CPUs freed when swap `+ENT3` 2097706 ended. A background wait then released the three held P5 jobs (`scontrol release 2100573,2100841,2087852`); they wait for the cap.
+- **Ended:** swap `G1_stack_k12_P2swap_ref0_LN+ENT3` resume 2097706 COMPLETED at 16:04 (13.4 h). s0 reached 1536, so all three seeds are done.
+- **Check:** `br boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3` (s0; dry run, then `submit`): **2101514**. s1 0.417 and s2 0.314 (IMPROVING) were checked before. Rule 6b follows from s0's verdict.
+- **Budget:** 30 of my jobs queued or running.
