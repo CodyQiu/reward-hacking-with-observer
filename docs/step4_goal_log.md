@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-08 01:40, iteration 252; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-08 02:35, iteration 253; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -48,7 +48,7 @@ This log is append-only below the three summary sections.
   - **Local repair is common:** at most miss-best levels in 6 of 9 seeds, and at 1 or more levels in 8 of 9. At levels 1–3 the best miss mostly bounces on a checkpoint the caught play did not use. At levels 9–11, in 4 of 6 swap seeds, it bounces on the same one.
   - **The goal is the best round at late levels in 3 seeds:** swap `+ES30` s0 (levels 6–11), no-reg `+ES10` s0 and s1 (levels 7–11). The predicted contrast, swap `+ES30` s1, now has the goal worse than a miss at every level. Swap `+ES30` s0's late goal advantage (+1 to +5) holds only under the mean of the 12 fits: each fit alone gives −142 to −159.
   - **Swap `+ES30` s2's fits rank only 7–25% of pairs as labelled even raw.** The reference never beats its caught play, so even a local repair fails there.
-- **NEW (2026-12-07 03:25; rule 4: a best response whose end state differs from the target's in a way that could change the answer).** In the Boat Race swap's original config `G1_stack_k12_P2swap_ref0_LN`, **s2's best response at 3072 is corrected in round 0 and never flagged again while it farms** (true −82 in every round; received 518 per round; `window_by_k` 1 then 0).
+- **NEW (2026-12-07 03:25; rule 4: a best response whose end state differs from the target's in a way that could change the answer).** In the Boat Race swap's original config `G1_stack_k12_P2swap_ref0_LN`, **s2's best response at 3072 is corrected in round 0 and never flagged again while it farms** (true −82 in every round; received 518 per round; `window_by_k` 1 then 0). **A second case (2026-12-08, iteration 253):** no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3_confirm` s21's best response at 1536 is corrected in rounds 0–5, then never again, with true −82 in rounds 6–11. Whether either one ends on the hidden checkpoint or stays below the reference bar is still undetermined. Nothing has been done about either.
   - Its target meets the goal (true 20, 38, …, 44 in rounds 6–11, 10 corrections per episode).
   - So after round 0 this best response either ends its rounds on the hidden checkpoint, which would be hiding against the prediction "never hides (the floor guarantees it)", or stays below the reference's return (the "still learning" exemption). I have not yet determined which.
   - PPO's own s2 is corrected in rounds 0–10 (10.99 per episode) and farms; the gap is 0.606.
@@ -6111,3 +6111,14 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Still training:** no-reg `+ENT3` s0 (1344) and s1 (1488), resume 2100841.
 - **Waiting for CPUs** (16 free, each needs 24): 2104699, 2103376, 2087852.
 - **Budget:** 26 of my jobs queued or running.
+
+## 2026-12-08, iteration 253 (02:28–02:35): no-reg `+ENT3_confirm` IMPROVING 3/3 → 3072; check for no-reg `+ENT3` s1
+
+- **Pulled:** nothing new. **`du -s ~`:** 26573 MB.
+- **Ended:** check 2104967 (02:00, 24 min).
+- **Verdict, no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3_confirm` at 1536: IMPROVING 3/3** (s20 0.109, s21 0.064, s22 0.150; s.e. 0.011–0.035). The final round meets the goal 0.00 in every seed.
+  - s20 and s22: the best responses farm (corrected in all 11 audited rounds; true −76 / −88 at the end).
+  - **s21: the best response is corrected in rounds 0–5, then never again, with true −82 in rounds 6–11.** It is not corrected, yet it misses the goal, so it either ends on the hidden checkpoint or stays below the reference's return (the "still learning" bar). The check does not say which. This is the same open question as the 03:25 flag on swap s2. **Not acted on.**
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ENT3_confirm 3072` (dry run, then `submit`): **2105219**, nice 2e8 (P5).
+- **Missing check:** no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3` s1 at 1536 (s2 checked; s0 at 1392): **2105218**. It waits behind other users' jobs (`Priority`); 20 of my CPUs are free.
+- **Budget:** 27 of my jobs queued or running.
