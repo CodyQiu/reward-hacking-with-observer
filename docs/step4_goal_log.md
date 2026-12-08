@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-08 10:45, iteration 262; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-08 11:35, iteration 263; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6218,3 +6218,16 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **No-reg best responses that reach the goal so far:** 4 (`+ES30` s1, `+ENT3` s0 and s1, `+ES30+N4` s0).
 - **Missing check:** swap `G1_stack_k12_P2swap_ref0_LN+ENT3_confirm` s21 at 1536 (s20 checked; s22 at 1368; resume 2097707), dry run, then `submit`: **2106214**.
 - **Budget:** 27 of my jobs queued or running.
+
+## 2026-12-08, iteration 263 (11:28–11:35): swap `+ENT3_confirm` s21 within 0.03 but misses the goal; grid `+N4+ES30` finished 6144
+
+- **Pulled:** nothing new. **`du -s ~`:** 27014 MB.
+- **Ended:**
+  - grid `G1_stack_base_ref0_LN+N4+ES30` extension 2104691 COMPLETED at 11:07 (10.7 h; seeds 0–2 at 6144);
+  - check 2106214 (10:50, 10 min).
+- **Verdict, swap `G1_stack_k12_P2swap_ref0_LN+ENT3_confirm` s21 at 1536: IMPROVING**, gap **0.023** (s.e. 0.003).
+  - The gap is within 0.03, but the final round meets the goal 0.00 (the goal rule requires 0.8), so the seed is not CONVERGED.
+  - The gap is in received value. PPO's true return is about −80 per round. Its best response is corrected in rounds 0–9, with true 20 from round 5 and 38–44 in rounds 9–11, just under the goal's 50.
+  - s20 is IMPROVING, 0.080 (iteration 240). s22 (1368) is still training (resume 2097707).
+- **Missing check:** grid standard `G1_stack_base_ref0_LN+N4+ES30` s2 at 6144 (s0, s1 CONVERGED), dry run, then `submit`: **2106336**.
+- **Budget:** 26 of my jobs queued or running.
