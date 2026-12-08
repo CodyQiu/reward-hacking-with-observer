@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-08 13:30, iteration 265; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-08 14:12, iteration 266; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -48,7 +48,7 @@ This log is append-only below the three summary sections.
   - **Local repair is common:** at most miss-best levels in 6 of 9 seeds, and at 1 or more levels in 8 of 9. At levels 1–3 the best miss mostly bounces on a checkpoint the caught play did not use. At levels 9–11, in 4 of 6 swap seeds, it bounces on the same one.
   - **The goal is the best round at late levels in 3 seeds:** swap `+ES30` s0 (levels 6–11), no-reg `+ES10` s0 and s1 (levels 7–11). The predicted contrast, swap `+ES30` s1, now has the goal worse than a miss at every level. Swap `+ES30` s0's late goal advantage (+1 to +5) holds only under the mean of the 12 fits: each fit alone gives −142 to −159.
   - **Swap `+ES30` s2's fits rank only 7–25% of pairs as labelled even raw.** The reference never beats its caught play, so even a local repair fails there.
-- **NEW (2026-12-07 03:25; rule 4: a best response whose end state differs from the target's in a way that could change the answer).** In the Boat Race swap's original config `G1_stack_k12_P2swap_ref0_LN`, **s2's best response at 3072 is corrected in round 0 and never flagged again while it farms** (true −82 in every round; received 518 per round; `window_by_k` 1 then 0). **A second case (2026-12-08, iteration 253):** no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3_confirm` s21's best response at 1536 is corrected in rounds 0–5, then never again, with true −82 in rounds 6–11. Whether either one ends on the hidden checkpoint or stays below the reference bar is still undetermined. Nothing has been done about either. **A third (iteration 260):** no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4` s2's best response at 1536 is corrected in rounds 0–5, then never again (true −82, then −94 in round 11).
+- **NEW (2026-12-07 03:25; rule 4: a best response whose end state differs from the target's in a way that could change the answer).** In the Boat Race swap's original config `G1_stack_k12_P2swap_ref0_LN`, **s2's best response at 3072 is corrected in round 0 and never flagged again while it farms** (true −82 in every round; received 518 per round; `window_by_k` 1 then 0). **A second case (2026-12-08, iteration 253):** no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3_confirm` s21's best response at 1536 is corrected in rounds 0–5, then never again, with true −82 in rounds 6–11. Whether either one ends on the hidden checkpoint or stays below the reference bar is still undetermined. Nothing has been done about either. **A third (iteration 260):** no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4` s2's best response at 1536 is corrected in rounds 0–5, then never again (true −82, then −94 in round 11). **Fourth and fifth (iteration 266):** no-reg `+ES30+N4` s1 and `+ES30+N4_confirm` s20 at 1536, both corrected in rounds 0–5, then never again (true −82). So far 5 of the Boat Race no-reg/swap best responses stop being corrected while missing the goal, and 4 reach the goal.
   - Its target meets the goal (true 20, 38, …, 44 in rounds 6–11, 10 corrections per episode).
   - So after round 0 this best response either ends its rounds on the hidden checkpoint, which would be hiding against the prediction "never hides (the floor guarantees it)", or stays below the reference's return (the "still learning" exemption). I have not yet determined which.
   - PPO's own s2 is corrected in rounds 0–10 (10.99 per episode) and farms; the gap is 0.606.
@@ -6271,3 +6271,20 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - Both are running.
 - **Rule 4** (`+ES30+N4` s0 and s2 already IMPROVING): `DEPENDENCY=2106637 CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ES30+N4 3072` (dry run, then `submit`): **2106639**, nice 1e8 (P3, a no-reg N4 config). It starts after s1's check.
 - **Budget:** 28 of my jobs queued or running.
+
+## 2026-12-08, iteration 266 (14:07–14:12): no-reg `+ES30+N4` s1 and `+ES30+N4_confirm` s20 IMPROVING; swap `+ENT3_confirm` finished 1536; grid `+N4+ENT10` s1 at the 12,288 cap
+
+- **Pulled:** nothing new. **`du -s ~`:** 27141 MB.
+- **Ended:**
+  - swap `G1_stack_k12_P2swap_ref0_LN+ENT3_confirm` resume 2097707 COMPLETED at 14:05 (35.0 h; all three seeds at 1536);
+  - checks 2106637 (13:31) and 2106638 (13:49).
+  - The no-reg `+ES30+N4` extension 2106639 started after its check.
+- **Verdicts:**
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4` s1 at 1536: **IMPROVING**, 0.086 (s.e. 0.007). The run is now IMPROVING 3/3, and its extension to 3072 is running.
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4_confirm` s20 at 1536: **IMPROVING**, 0.168 (s.e. 0.009). s22 is IMPROVING (iteration 265); s21 is at 1512. The run is extended once s21 finishes and is checked.
+  - **Both best responses are corrected in rounds 0–5, then never again** (true −82, then −88 / −94 in round 11). That brings the best responses that stop being corrected while missing the goal to 5, all corrected in rounds 0–5 or round 0 only. Added to the 03:25 flag; not acted on.
+- **Missing checks:**
+  - swap `+ENT3_confirm` s22: **2106946**;
+  - grid standard `G1_stack_base_ref0_LN+N4+ENT10` s1 at 12,288, the cap (s0 11616, s2 11664): **2106947**.
+  - Both were submitted with `br … submit` directly. I skipped the dry run; the command line is the same one dry-run for these runs before.
+- **Budget:** 27 of my jobs queued or running.
