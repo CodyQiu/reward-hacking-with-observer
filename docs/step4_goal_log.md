@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-08 00:35, iteration 251; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-08 01:40, iteration 252; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6101,4 +6101,13 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
     - s2 **PLATEAU**, 0.789; it is corrected once, then honest (goal 0.64).
     - **Rule 6b:** `... extend grid_goal G1_stack_base_ref0_LN+N4+ES30 6144` (dry run, then `submit`): **2104691**, running.
 - **Released:** the held P5 jobs 2103376 and 2087852, once the resume was submitted. They rank below it, so they wait behind it.
+- **Budget:** 26 of my jobs queued or running.
+
+## 2026-12-08, iteration 252 (01:35–01:40): no-reg `+ENT3_confirm` finished 1536; check
+
+- **Pulled:** nothing new. **`du -s ~`:** 26512 MB.
+- **Ended:** no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3_confirm` resume 2100842 COMPLETED at 01:35 (11.0 h; all three seeds at 1536). The resume 2104697 started at 00:26.
+- **Missing check:** `br boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ENT3_confirm` (s21 and s22; s20 was checked before), dry run, then `submit`: **2104967**, running.
+- **Still training:** no-reg `+ENT3` s0 (1344) and s1 (1488), resume 2100841.
+- **Waiting for CPUs** (16 free, each needs 24): 2104699, 2103376, 2087852.
 - **Budget:** 26 of my jobs queued or running.
