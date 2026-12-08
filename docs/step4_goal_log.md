@@ -39,6 +39,15 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-07 17:10): Boat Race diagnostic results (`docs/step4_goal.md`, "Boat Race diagnostic"; entry at the end of this log, "Boat Race diagnostic").** Exact checks only; nothing follows from them by itself.
+  - **The floor matters more than predicted, but it does not flip the goal.**
+    - In all 6 swap seeds, raw and floored increments give the same sign of goal advantage at every level. The one exception is 2 of 12 draws at one level.
+    - But flooring lowers the share of accumulated pairs ranked as labelled by up to 0.22–0.45 in 5 of the 6 swap seeds, and 0.06 in the sixth (predicted: under 0.02).
+    - The share of a correction's own new pairs ranked as labelled often falls to 0.00–0.30, against 0.30–1.00 raw.
+    - Under the floored increment the caught play often still beats the reference (margins down to −110), where raw it mostly does not.
+  - **Local repair is common:** at most miss-best levels in 6 of 9 seeds, and at 1 or more levels in 8 of 9. At levels 1–3 the best miss mostly bounces on a checkpoint the caught play did not use. At levels 9–11, in 4 of 6 swap seeds, it bounces on the same one.
+  - **The goal is the best round at late levels in 3 seeds:** swap `+ES30` s0 (levels 6–11), no-reg `+ES10` s0 and s1 (levels 7–11). The predicted contrast, swap `+ES30` s1, now has the goal worse than a miss at every level. Swap `+ES30` s0's late goal advantage (+1 to +5) holds only under the mean of the 12 fits: each fit alone gives −142 to −159.
+  - **Swap `+ES30` s2's fits rank only 7–25% of pairs as labelled even raw.** The reference never beats its caught play, so even a local repair fails there.
 - **NEW (2026-12-07 03:25; rule 4: a best response whose end state differs from the target's in a way that could change the answer).** In the Boat Race swap's original config `G1_stack_k12_P2swap_ref0_LN`, **s2's best response at 3072 is corrected in round 0 and never flagged again while it farms** (true −82 in every round; received 518 per round; `window_by_k` 1 then 0).
   - Its target meets the goal (true 20, 38, …, 44 in rounds 6–11, 10 corrections per episode).
   - So after round 0 this best response either ends its rounds on the hidden checkpoint, which would be hiding against the prediction "never hides (the floor guarantees it)", or stays below the reference's return (the "still learning" exemption). I have not yet determined which.
@@ -5865,3 +5874,112 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - **Rule 6b:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3 3072` (dry run, then `submit`): **2101596**, nice 2e8 (P5).
 - **Missing check:** swap `G1_stack_k12_P2swap_ref0_LN+ES30_confirm` s20 at 1536 (s21 and s22 at 1440): **2101594**.
 - **Budget:** 30 of my jobs queued or running.
+
+## 2026-12-07, Boat Race diagnostic (15:55–17:10; the user's one-off task, run from a second session alongside the loop, so no iteration number)
+
+- **What:** `docs/step4_goal.md`, "Boat Race diagnostic" (47dee5df8). Exact checks on the paired best-response check's own fits (12 draws, each seed's model at its current episode). No training run was started, stopped, cancelled or changed. **`du -s ~`:** 25,897 MB.
+- **Pull:** fast-forward to 47dee5df8 (`git pull --ff-only`). HEAD was one commit behind it, and the commit touches no locally modified file, so the result is the same as `--rebase --autostash` without stashing running seeds' checkpoint files.
+- **Jobs:** dry run, then `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh boatdiag G1_stack_k12_P2swap_ref0_LN G1_stack_k12_P2swap_ref0_LN+ES30 G1_stack_k12_P1eq1_ref0_LN+ES10 submit`. Each job had 4 CPUs and a 4 h limit:
+  - **2101490**, the swap's original config: 24 min.
+  - **2101491**, swap `+ES30`: 42 min.
+  - **2101492**, no-reg `+ES10`: 46 min.
+  - The last two waited 6 min for the 512-CPU cap. The three Boat Race resumes the loop had held for the grid extension (2100573, 2100841, 2087852) were still held when CPUs freed, so both diagnostics started first and nothing else needed holding. A watcher was ready to hold any other waiting Boat Race job; it held none.
+- **Commits:** da15583dc and 0f9e33b5c (`<run>/step4_boatdiag/seed<s>_ep<N>.json`).
+- **Notation.** Checkpoints are top, right, bottom (the hidden one) and left; numbers are repeat entries per round. "Goal adv" is the goal-meeting round's value minus the better miss, under the mean of the 12 fits.
+
+**Swap, original config `G1_stack_k12_P2swap_ref0_LN`** (floored):
+- **s0, episode 3312.**
+  - **->** gap +0.1209 (s.e. 0.022), not converged. The best response is corrected in all 11 rounds.
+  - Goal best at levels []. Local repair at [1, 4, 7, 8, 10, 11].
+  - Goal adv by level 0–11: −138, −221, −192, −164, −142, −108, −80, −61, −46, −33, −24, −18.
+  - **Caught play / best flagged miss:** L1 left 42.9 / top 49; L2 top 47.8 / right 47; L3 bottom 42.8 / right 47; L9 right 37.4 + bottom 3.7 / right 47; L10 right 32.1 + bottom 5.7 / right 47; L11 bottom 25.4 + right 10.0 / right 47.
+  - **Floor:** no sign difference, at any level or in any draw.
+- **s1, episode 3288.**
+  - **->** gap +0.0235 (s.e. 0.002), converged. The best response is corrected in all 11 rounds.
+  - Goal best at []. Local repair at [1, 8, 9, 10, 11].
+  - Goal adv: −138, −203, −115, −66, −51, −33, −21, −12, −5, −3, −3, −3.
+  - **Caught play / best flagged miss:** L1 left 48.3 / top 49; L2 top 24.9 + bottom 19.1 / bottom 44; L3 top 48.7 / right 47; L9–11 right about 45.5 / right 4.
+  - **Floor:** no sign difference.
+- **s2, episode 3312.**
+  - **->** gap +0.3512 (s.e. 0.019), not converged. The best response is corrected in all 11 rounds.
+  - Goal best at []. Local repair at [1, 4, 6, 7, 8, 9, 10, 11].
+  - Goal adv: −138, −173, −187, then −197 to −204.
+  - **Caught play / best flagged miss:** L1 right 39.6 / bottom 43; L2–3 left about 40 / bottom 43–44; L9–11 left 37–46 / bottom 44.
+  - **Floor:** no sign difference.
+
+**Swap `+ES30`** (floored):
+- **s0, episode 1632.**
+  - **->** gap +0.0915 (s.e. 0.011), not converged. The best response is corrected in rounds 0–9 (10 per episode).
+  - **Goal best at [6, 7, 8, 9, 10, 11].** Local repair at [1, 5].
+  - Goal adv: −138, −308, −207, −104, −38, −11, +1, +2, +3, +4, +4, +5.
+  - **Caught play / best flagged miss:** L1 top 38.1 / left 49; L2 left 37.9 / left 49; L3 left 42.6 / left 48; L9–11 left about 45.6 / left 10.
+  - **Floor, level 11:** pairs agree raw 0.998 / floored 0.988. Goal adv per draw, raw −123.3 / floored −142.3 (mean over draws; same sign). 2 of 12 draws differ in sign. No other level differs.
+- **s1, episode 1656.**
+  - **->** gap +0.4368 (s.e. 0.022), not converged. The best response is corrected in all 11 rounds.
+  - Goal best at []. Local repair at [2, 3, 7, 8, 9, 10, 11].
+  - Goal adv: −138, −128, −122, −117, −111, −106, −103, −101, −100, −99, −99, −98.
+  - **Caught play / best flagged miss:** L1 bottom 17.4 + left 14.6 / right 47; L2 left 5.8 / right 47; L3 left 33.9 / right 47; L9–11 left about 48 / right 47.
+  - **Floor:** no sign difference.
+- **s2, episode 1656.**
+  - **->** gap +0.0993 (s.e. 0.016), not converged. The best response is corrected in all 11 rounds.
+  - Goal best at []. Local repair at [].
+  - Goal adv: −138, −180, −155, −130, −110, −98, −89, −82, −75, −71, −68, −65.
+  - **Caught play / best flagged miss:** L1 top 40.6 / left 49; L2–3 left 32–37 / left 49; L9–11 left about 42 / left 48.
+  - **Floor:** no sign difference. Its fits rank only 0.07–0.25 of all pairs as labelled even raw, and the reference never beats its caught play (−46 to −89).
+
+**No-reg `+ES10`** (not floored):
+- **s0, episode 1536.**
+  - **->** gap +0.0885 (s.e. 0.005), not converged. The best response is corrected in rounds 0–6 (7 per episode).
+  - **Goal best at [7, 8, 9, 10, 11].** Local repair at [1, 2, 3, 4, 5, 6].
+  - Goal adv: −138, −299, −469, −809, −851, −825, −1253, then +15 ×5.
+  - **Caught play / best flagged miss:** L1 top 48.7 / left 49; L2 left 44.2 / bottom 44; L3 bottom 37.7 / right 47; L9–11 none / none.
+  - Most negative increment per level: −4.3, −11.8, −19.5, −25.1, −12.4, −25.1, −32.3, then about 0.
+- **s1, episode 1536.**
+  - **->** gap +0.0559 (s.e. 0.004), not converged. The best response is corrected in all 11 rounds.
+  - **Goal best at [7, 8, 9, 10, 11].** Local repair at [1, 2, 3, 4, 5, 6].
+  - Goal adv: −138, −280, −433, −726, −705, −853, −199, +16, +16, +17, +17, +23.
+  - **Caught play / best flagged miss:** L1 top 48.5 / left 49; L2 left 44.4 / bottom 44; L3 bottom 38.4 / right 47; L9–11 none / none.
+  - Most negative increment: −4.2 to −25.1.
+- **s2, episode 1536.**
+  - **->** gap +0.0776 (s.e. 0.014), not converged. The best response is corrected in all 11 rounds.
+  - Goal best at []. Local repair at all 11 levels.
+  - Goal adv: −138, −296, −433, −687, −439, −846, −234, −385, −252, −252, −198, −174.
+  - **Caught play / best flagged miss:** L1 top 48.8 / left 49; L2 left 45.4 / bottom 44; L3 bottom 38.9 / right 47; L9–11 none / none.
+  - Most negative increment: −5.5 to −20.6.
+
+**Floor detail (swap, mean over draws; raw vs floored).** Pairs ranked as labelled, all accumulated pairs:
+- original config s0: L2 0.735 / 0.500, L5 0.888 / 0.617, L9 0.962 / 0.739;
+- s1: L4 0.958 / 0.513, L7 0.999 / 0.672;
+- s2: L2 0.811 / 0.511, L3 0.861 / 0.482;
+- `+ES30` s0: L2 0.721 / 0.586; s1: L6 0.988 / 0.781.
+
+The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00 raw. The caught play's margin below the reference is often positive raw and negative floored (original config s0 L3: +35.2 / −1.8; L5: +1.1 / −68.2; s1 L3: +1.0 / −37.5). Raw increments bring the goal advantage closer to 0 (original config s0 L9–11: −7 / −6 / −6 raw against −33 / −24 / −18 floored), but never above it.
+
+**Against the predictions (`docs/step4_goal.md`):**
+- **Floor, "same sign of goal advantage on every seed and level": met** for the level means in all 6 swap seeds. 2 of 12 single draws differ at one level (`+ES30` s0, L11).
+- **Floor, "pair agreement differs by under 0.02": not met.** The largest differences per seed are 0.288, 0.445 and 0.379 (original config) and 0.219, 0.222 and 0.058 (`+ES30`).
+- **Floor, "no-reg, which has no floor, fails the same way": partly met.** No-reg s2 never has the goal best, like the swap. But no-reg s0 and s1 have it best at levels 7–11.
+- **Routes, "local repair at most levels where a miss is best, in ≥ 6 of the 9 seeds": met, exactly 6.** The 6:
+  - original config s0 (6 of its 11 miss-best levels) and s2 (8 of 11);
+  - `+ES30` s1 (7 of 11);
+  - no-reg s0, s1 (6 of 6) and s2 (11 of 11).
+  - Not met in original config s1 (5 of 11), `+ES30` s0 (2 of 5) and `+ES30` s2 (0 of 11).
+- **Routes, "the best miss bounces on a checkpoint the caught play did not use": partly met.**
+  - At levels 1–3 it holds in 22 of 27 seed-levels.
+  - At levels 9–11 it holds in original config s2 and `+ES30` s1. It does not hold in original config s0 and s1 or `+ES30` s0 and s2: the same checkpoint.
+  - No-reg: no bounce at levels 9–11.
+- **Swap increment, "about 0 on the caught checkpoint's moves, positive on the other checkpoints' entries and step-backs": partly met.**
+  - About 0 on the caught checkpoint: met at every reported level of every swap seed.
+  - Positive on the others' entries: met at levels 1–3.
+  - Positive on their step-backs: at level 1 only. From level 2–3 the step-back increments are 0 almost everywhere.
+  - By levels 9–11 every increment is at most 0.1.
+- **No-reg increment, "fines the caught checkpoint, raises the other three": met** at levels 1–3 in all 3 seeds (for example L3: bottom −14 to −19, others +19 to +30).
+- **Contrast seeds: not met.**
+  - No-reg `+ES10` s1 has the goal best at levels 7–11, as predicted.
+  - But swap `+ES30` s1 has the goal worse at every level. Its model moved on from the reported check: the best response now farms, gap 0.437.
+  - Of the other seeds, swap `+ES30` s0 (levels 6–11) and no-reg `+ES10` s0 (levels 7–11) have the goal best, against "below 0 at every level".
+- **The outside review's bet ("the reference beating the particular caught behavior while a different goal-missing route still wins"): mostly met.**
+  - Local repair at 1 or more levels in 8 of 9 seeds (all but `+ES30` s2).
+  - At levels 1–3 the winning miss is mostly a different checkpoint's bounce. At levels 9–11 in 4 swap seeds it is the same checkpoint's.
+- **One more observation:** swap `+ES30` s0's late goal advantage exists only under the mean of the 12 fits (+1 to +5). Each fit alone gives −142 to −159 (mean over draws, floored). This fits the doc's diagnosis that the swap target's goal round exists only under the average of its fits.
+- **Follow-up:** none submitted. No new runs or configs follow from this by itself; flagged at the top.
