@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-07 20:27, iteration 246; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-07 21:15, iteration 247; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6008,8 +6008,18 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Ended:**
   - swap `G1_stack_k12_P2swap_ref0_LN+ES30_confirm` resume 2099361 COMPLETED at 19:39 (9.8 h; all three seeds at 1536). Its CPUs went to the no-reg `+ES10` extension 2100573 (P5).
   - checks 2103216 (19:36) and 2103217 (19:32).
-- **Check:** `br boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30_confirm` (s21): ****.
+- **Check:** `br boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30_confirm` (s21): **2103291** (job id restored in iteration 247; it was blank in this entry and in its commit message).
 - **Verdicts:**
   - swap `+ES30_confirm` s22 at 1536: **IMPROVING**, 0.252 (s.e. 0.019); its best response farms (true −88). s20 is 0.087.
   - grid standard `+N4+ENT10_confirm` s21 at 6144: **CONVERGED**, 0.001; it hides, as at 3072. In the logged rounds s22 (5856) now hides (true −100 in every round), while s20 (5664) is still corrected once, then honest (true 12–17).
 - **Budget:** 27 of my jobs queued or running.
+
+## 2026-12-07, iteration 247 (21:07–21:15): swap `+ES30_confirm` IMPROVING 3/3 → 3072; check for grid `+N4+ENT10_confirm` s22 at 6144
+
+- **Pulled:** nothing new. **`du -s ~`:** 26,244 MB.
+- **Correction to iteration 246:** the s21 check's job id, 2103291, was blank in that entry and in its commit message (a shell variable set in another call). Restored in the entry.
+- **Ended:** check 2103291 (20:33, 13 min).
+- **Verdict, swap `G1_stack_k12_P2swap_ref0_LN+ES30_confirm` at 1536: IMPROVING 3/3** (s20 0.087, s21 0.068, s22 0.252). The final round meets the goal 0.00 in every seed, and the best responses farm (true −76 to −88), corrected in 10–11 rounds.
+  - **Rule 4** (a confirmation is extended like any run): `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30_confirm 3072` (dry run, then `submit`): **2103376**, nice 2e8 (P5). Its tuning run `+ES30` is extending to 3072 too (2098812).
+- **Missing check:** grid standard `G1_stack_base_ref0_LN+N4+ENT10_confirm` s22 at 6144 (s21 checked CONVERGED; s20 at 5952): **2103375**.
+- **Budget:** 28 of my jobs queued or running.
