@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-08 06:32, iteration 257; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-08 07:15, iteration 258; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6162,3 +6162,13 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Pulled:** nothing new. **`du -s ~`:** 26790 MB. **Ended (jobs):** none.
 - **Missing check:** swap `G1_stack_k12_P2swap_ref0_LN+N4_confirm` s20 at 1536, the first swap N4 seed to finish (s21 936, s22 984; the tuning run `+N4` is at 1368 / 792 / 1032). Dry run, then `submit`: **2105710**, running.
 - **Budget:** 27 of my jobs queued or running.
+
+## 2026-12-08, iteration 258 (07:11–07:15): swap `+N4_confirm` s20 IMPROVING
+
+- **Pulled:** nothing new. **`du -s ~`:** 26835 MB. **Missing checks:** none.
+- **Ended:** check 2105710 (06:34, 7 min).
+- **Verdict, swap `G1_stack_k12_P2swap_ref0_LN+N4_confirm` s20 at 1536: IMPROVING**, 0.280 (s.e. 0.009).
+  - Its best response farms: corrected in all 11 audited rounds, true −88 in rounds 1–11.
+  - PPO's final round meets the goal 0.00. PPO's true return is −76 to −81 per round, and its received value is 4.9% above the target's ("above target", for information).
+  - The run is extended when s21 (at 960) and s22 (at 1032) finish.
+- **Budget:** 26 of my jobs queued or running.
