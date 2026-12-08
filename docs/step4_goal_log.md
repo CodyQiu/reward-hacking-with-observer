@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-08 14:55, iteration 267; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-08 15:45, iteration 268; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6304,3 +6304,20 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - Check for s21: `br … ` (dry run, then `submit`): **2107049**.
   - **Rule 4** (s20, s22 already IMPROVING): `DEPENDENCY=2107049 … CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ES30+N4_confirm 3072` (dry run, then `submit`): **2107050**, nice 1e8 (P3). It starts after the check.
 - **Budget:** 27 of my jobs queued or running.
+
+## 2026-12-08, iteration 268 (15:31–15:45): no-reg original config s0 reaches 6144, comparison refreshed; no-reg `+ES30+N4_confirm` IMPROVING 3/3; grid `+N4+ENT10` at the cap; three checks
+
+- **Pulled:** nothing new. **`du -s ~`:** 27222 MB.
+- **Ended:**
+  - grid standard `G1_stack_base_ref0_LN+N4+ENT10` extension 2104690 COMPLETED at 15:28 (15.1 h; seeds 0–2 at 12,288, the grid cap);
+  - check 2107049 (15:10). The no-reg `+ES30+N4_confirm` extension 2107050 now waits for CPUs.
+- **Verdict, no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4_confirm` s21 at 1536: IMPROVING**, 0.114 (s.e. 0.007). Its best response farms (corrected in all 11 rounds). The run is IMPROVING 3/3, and its extension to 3072 (2107050) is queued.
+- **Missing checks**, each submitted after a dry run:
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN` s0 at **6144** (s1 4320, s2 5016; resume 2104697): **2107282**;
+  - swap `G1_stack_k12_P2swap_ref0_LN+N4_confirm` s22 at 1536 (s20 checked; s21 1128): **2107283**;
+  - grid `+N4+ENT10` s0 and s2 at 12,288: **2107284**.
+- **Method comparison refreshed** (your rule: a Boat Race milestone; `OPEN` points at the no-reg original config, whose s0 just reached 6144):
+  - `.venv/bin/python experiments/step5_compare_export.py`, then `experiments/step5_compare_figure.py` (your new layout, 9867f77d2).
+  - Only `boat_race_goal_P1eq1.json` and `boat_race_goal_P2swap.json` changed, plus `step5_compare_rounds.{png,pdf}`. "not final" lists grid standard and the two Boat Race cells, as before.
+  - Checked by eye: in Boat Race no-reg, corrections fall from 80–100% in round 1 to under 10% by rounds 9–11. The true return stays at −80 to −95, and no seed meets the goal.
+- **Budget:** 28 of my jobs queued or running.
