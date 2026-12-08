@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-08 09:10, iteration 260; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-08 09:55, iteration 261; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6193,4 +6193,15 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
     - s0 (1512) and s1 (1440) are still training. In s0's logged rounds PPO's true return rises across the episode, from −94 in round 0 to −40 in round 11 (the goal is 50).
   - grid standard `G1_stack_base_ref0_LN+N4+ES30` at 6144: s0 and s1 **CONVERGED**, 0.000 each; both hide, as before. The check also covered s1, which finished at 08:16. s2 (5352) is still training and is corrected once, then honest (goal 1.00).
 - **Missing check:** swap `G1_stack_k12_P2swap_ref0_LN+N4` s0 at 1536 (s1 864, s2 1152), dry run, then `submit`: **2106014**.
+- **Budget:** 27 of my jobs queued or running.
+
+## 2026-12-08, iteration 261 (09:51–09:55): swap `+N4` s0 IMPROVING; check for no-reg `+ES30+N4` s0
+
+- **Pulled:** nothing new. **`du -s ~`:** 26983 MB.
+- **Ended:** check 2106014 (09:11, 6 min).
+- **Verdict, swap `G1_stack_k12_P2swap_ref0_LN+N4` s0 at 1536: IMPROVING**, 0.320 (s.e. 0.014).
+  - Its best response farms: corrected in all 11 audited rounds, true −94 then −88.
+  - PPO's final round meets the goal 0.00, and PPO's true return is −100 in every logged round.
+  - s1 (864 at 09:03) and s2 (1152) are still training. With the confirmation's s20 (iteration 258), the swap N4 config is 0 of 2 checked seeds near the goal.
+- **Missing check:** no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4` s0 at 1536 (s2 checked; s1 at 1440), dry run, then `submit`: **2106115**.
 - **Budget:** 27 of my jobs queued or running.
