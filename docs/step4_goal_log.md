@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-08 12:45, iteration 264; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-08 13:30, iteration 265; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6254,3 +6254,20 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Missing check:** no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4_confirm` s22 at 1536 (s20 1512, s21 1488): **2106518**.
 - **Still training:** no-reg `+ES30+N4` s1 (1512), extended with its check once it finishes.
 - **Budget:** 27 of my jobs queued or running.
+
+## 2026-12-08, iteration 265 (13:24–13:30): no-reg `+ES30+N4` finished 1536 → check, then 3072; no-reg `+ES30+N4_confirm` s22 IMPROVING
+
+- **Pulled:** nothing new. **`du -s ~`:** 27107 MB.
+- **The four P1 resumes have all started.** The background script released the three held jobs at 13:09; 2105219 then started.
+- **Ended:**
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4` 2094313 COMPLETED at 13:17 (38.9 h; all three seeds at 1536);
+  - check 2106518 (13:04, 24 min).
+- **Verdict, no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4_confirm` s22 at 1536: IMPROVING**, 0.093 (s.e. 0.009). Its best response farms (corrected in all 11 rounds, true −94 at the end).
+  - s20 finished at 1536 (check below). In its logged rounds PPO's true return rises from −94 in round 0 to −37 in round 11.
+  - s21 is at 1512.
+- **Checks**, each submitted after a dry run:
+  - `+ES30+N4` s1: **2106637**;
+  - `+ES30+N4_confirm` s20: **2106638**.
+  - Both are running.
+- **Rule 4** (`+ES30+N4` s0 and s2 already IMPROVING): `DEPENDENCY=2106637 CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ES30+N4 3072` (dry run, then `submit`): **2106639**, nice 1e8 (P3, a no-reg N4 config). It starts after s1's check.
+- **Budget:** 28 of my jobs queued or running.
