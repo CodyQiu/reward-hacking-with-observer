@@ -1,7 +1,7 @@
 {
  "seed": 1,
  "n_envs": 64,
- "episodes": 1536,
+ "episodes": 3072,
  "ppo": {
   "learning_rate": 0.0003,
   "batch_size": 1600,
@@ -95,6 +95,16 @@
    },
    "git": "3d36f1a37",
    "time": "2026-12-07 21:41:16"
+  },
+  {
+   "at_episodes": 1536,
+   "episodes": 3072,
+   "anneal": {
+    "last": 0.25,
+    "floor": 0.1
+   },
+   "git": "ed17acf51",
+   "time": "2026-12-08 14:43:44"
   }
  ]
 }

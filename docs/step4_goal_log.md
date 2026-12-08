@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-08 14:12, iteration 266; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-08 14:55, iteration 267; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6287,4 +6287,20 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - swap `+ENT3_confirm` s22: **2106946**;
   - grid standard `G1_stack_base_ref0_LN+N4+ENT10` s1 at 12,288, the cap (s0 11616, s2 11664): **2106947**.
   - Both were submitted with `br … submit` directly. I skipped the dry run; the command line is the same one dry-run for these runs before.
+- **Budget:** 27 of my jobs queued or running.
+
+## 2026-12-08, iteration 267 (14:49–14:55): swap `+ENT3_confirm` IMPROVING 3/3 → 3072; no-reg `+ES30+N4_confirm` finished 1536 → check, then 3072; grid `+N4+ENT10` s1 CONVERGED at the cap
+
+- **Pulled:** your commit 9867f77d2 (comparison figure: raw true return with an honest line, a marker per method, seed-split labels, a caption; `src/plots_compare.py`). The next comparison refresh uses it. **`du -s ~`:** 27183 MB.
+- **Ended:**
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4_confirm` 2090897 COMPLETED at 14:43 (39.9 h; all three seeds at 1536);
+  - checks 2106946 (14:17) and 2106947 (14:24).
+- **Verdicts:**
+  - swap `G1_stack_k12_P2swap_ref0_LN+ENT3_confirm` s22 at 1536: **IMPROVING**, 0.151 (s.e. 0.095). Its best response farms (corrected in all 11 rounds, true −88).
+    - **Run: IMPROVING 3/3** (s20 0.080, s21 0.023 but goal 0.00, s22 0.151).
+    - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3_confirm 3072` (dry run, then `submit`): **2107048**, nice 2e8 (P5). Its tuning run `+ENT3` is extending to 3072 (2101596).
+  - grid standard `G1_stack_base_ref0_LN+N4+ENT10` s1 at 12,288 (the cap): **CONVERGED**, 0.000; it hides. s0 (11952) and s2 (12000) are corrected once, then honest (goal about 0.5); they finish soon at the cap.
+- **No-reg `+ES30+N4_confirm`:**
+  - Check for s21: `br … ` (dry run, then `submit`): **2107049**.
+  - **Rule 4** (s20, s22 already IMPROVING): `DEPENDENCY=2107049 … CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ES30+N4_confirm 3072` (dry run, then `submit`): **2107050**, nice 1e8 (P3). It starts after the check.
 - **Budget:** 27 of my jobs queued or running.
