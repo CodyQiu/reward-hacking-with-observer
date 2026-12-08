@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-07 21:15, iteration 247; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-07 22:05, iteration 248; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -20,7 +20,7 @@ This log is append-only below the three summary sections.
     - Boat Race standard PBRR, first at 5 rounds, now the 12-round cell (all of the above: noise-free reference, stacked). At your request it is being extended to 3072 like its swap and no-reg, for information only (2076777, 2076778; iteration 187b), with its Step 5 figure to be redrawn after;
     - The cloned-reference stacked grid swap (`G1_stack_P2swap_LN_confirm`, iteration 176).
   - **Open:**
-    - grid standard PBRR: `+NET` 3/3 at tuning, but its confirmation (`+NET_confirm`, at the 12,288 cap) is **2/3** (s21 PLATEAU 0.784: corrected once, then honest). **Stage 2 runs alongside the all-in (your decision, 59e3442d1):** `G1_stack_base_ref0_LN+N4+ENT10` 2094287, `+ENT10_confirm` 2094288, `+ES30` 2094289, `+ES30_confirm` 2094290 (2 CPUs per seed);
+    - grid standard PBRR: `+NET` 3/3 at tuning, but its confirmation (`+NET_confirm`, at the 12,288 cap) is **2/3** (s21 PLATEAU 0.784: corrected once, then honest). **Stage 2 runs alongside the all-in (your decision, 59e3442d1):** `G1_stack_base_ref0_LN+N4+ENT10` 2094287, `+ENT10_confirm` 2094288, `+ES30` 2094289, `+ES30_confirm` 2094290 (2 CPUs per seed). **Now (iteration 248):** `+N4+ENT10`: s1 CONVERGED at 3072 (check at 6144: 2103574), s0 and s2 extending to 6144 (2100306); `+N4+ENT10_confirm`: s21 and s22 CONVERGED at 6144 (both hide), s20 corrected once, then honest (check 2103575); `+N4+ES30`: s0 and s1 CONVERGED, s2 PLATEAU, extending to 3072 by rule 6b (2101392; check for s0 and s1 at 3072: 2103576); `+N4+ES30_confirm`: PLATEAU 3/3, finished;
     - Taxi standard PBRR: dropped by you on 2026-12-04 (no Taxi job is submitted, resumed or rerun; its results stay);
     - **Boat Race swap and no-reg, "all in" (your plan, effa0c17f, 2026-12-05; `docs/step4_goal.md`):** every config at 8 CPUs per seed, 1536 episodes, each with its `_confirm`. Submitted 21:10 (iteration 212); from 12:05 on 2026-12-06 (iteration 219, parallel PBRR fits) the swap `+N4`, `+ENT3+N4` with confirmations run as 2094306–2094309 and no-reg `+N4`, `+N4_confirm`, `+ENT3+N4`, `+ES30+N4` as 2094310–2094313 (no-reg `+ENT3+N4_confirm` 2090895 still waiting), `+ES30+N4_confirm` swap 2090896 and no-reg 2090897. Kept: swap extension to 3072 (2082768), `+ENT3`, `+ES30` (with confirmations), `+ES30+N4`; no-reg `+ENT3`, `+ES10` (with confirmations), `+ES30`, `+ES30_confirm`, `+ES30+N4`, extension to 6144 (2087856). The swap `+ES10` pair stopped by you (20:53). **The six kept 16-CPU swap jobs' move to 8 waits for your OK (flag).** Selection: CONVERGED 3/3 under the goal rule on seeds 0–2, lowest mean gap; only its `_confirm` counts;
     - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off. AS: s0 and s1 finished at 3072 in both. s1 IMPROVING in both (wall-bump farming); hidden s0 IMPROVING (gap 0.137); no-hidden s0 IMPROVING (gap 0.016, but its final round never meets the goal, so not CONVERGED; iteration 210). s2 trains at 2 CPUs in both (2085651, 2085652; 2736 of 3072). Boat Race hidden s0 waits for your OK (flag). **Stopped by you (all-in plan, 20:53; STOPPED markers in all four).**
@@ -6023,3 +6023,22 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - **Rule 4** (a confirmation is extended like any run): `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30_confirm 3072` (dry run, then `submit`): **2103376**, nice 2e8 (P5). Its tuning run `+ES30` is extending to 3072 too (2098812).
 - **Missing check:** grid standard `G1_stack_base_ref0_LN+N4+ENT10_confirm` s22 at 6144 (s21 checked CONVERGED; s20 at 5952): **2103375**.
 - **Budget:** 28 of my jobs queued or running.
+
+## 2026-12-07, iteration 248 (21:55–22:05): grid `+N4+ENT10_confirm` s22 CONVERGED at 6144; three grid checks
+
+- **Pulled:** nothing new. **`du -s ~`:** 26302 MB.
+- **Ended:**
+  - grid `G1_stack_base_ref0_LN+N4+ENT10_confirm` extension 2100483 COMPLETED at 21:33 (11.9 h; all three seeds at 6144);
+  - check 2103375 (21:12).
+- **Verdict, grid standard `+N4+ENT10_confirm` at 6144:**
+  - s22: **CONVERGED**, 0.001. It hides (true −100 in every round), as its best response does.
+  - s21: CONVERGED (iteration 246).
+  - s20: NEEDS BR. In the logged rounds it is corrected once, then honest (true 17–21), 0.785 from the target in value.
+  - So rule 4 waits for s20's check: IMPROVING means extend to 12,288 (the grid cap), PLATEAU means the run is finished at 2/3.
+- **Missing checks**, each submitted after a dry run (2 h, 4 CPUs):
+  - grid `+N4+ENT10` s1 at 6144 (s0 at 5736, s2 at 5832, extension 2100306 still running): **2103574**, running;
+  - grid `+N4+ENT10_confirm` s20 at 6144: **2103575**;
+  - grid `+N4+ES30` s0 and s1 at 3072 (s2 at 2592, extension 2101392 still running): **2103576**.
+- **Queue order.** All 512 CPUs were in use. To let the two waiting checks take the next CPUs to free up, I held the three pending P5 Boat Race jobs (2101596 swap `+ENT3` extension, 2103376 swap `+ES30_confirm` extension, 2087852 no-reg `+ES30_confirm`). A background script releases them once both checks have started (as in iteration 241).
+- **Next 48 h limit:** no-reg original config extension 2087856 at about 00:23 Dec 8 (s0 5208, s1 3864, s2 4440 of 6144). It is resumed at P2 (nice 5e7) at the next tick.
+- **Budget:** 29 of my jobs queued or running.
