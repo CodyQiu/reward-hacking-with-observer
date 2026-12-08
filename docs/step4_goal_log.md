@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-08 07:15, iteration 258; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-08 08:20, iteration 259; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6172,3 +6172,13 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - PPO's final round meets the goal 0.00. PPO's true return is −76 to −81 per round, and its received value is 4.9% above the target's ("above target", for information).
   - The run is extended when s21 (at 960) and s22 (at 1032) finish.
 - **Budget:** 26 of my jobs queued or running.
+
+## 2026-12-08, iteration 259 (08:14–08:20): checks for no-reg `+ES30+N4` s2 and grid `+N4+ES30` s0 at 6144
+
+- **Pulled:** nothing new. **`du -s ~`:** 26895 MB. **Ended (jobs):** none.
+- **Missing checks**, each submitted after a dry run (2 h, 4 CPUs):
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4` s2 at 1536 (s0 1512, s1 1416), the first no-reg N4 seed to finish: **2105906**;
+  - grid standard `G1_stack_base_ref0_LN+N4+ES30` s0 at 6144 (s1 6120, s2 5040; extension 2104691): **2105907**.
+  - Both wait behind other users (`Priority`).
+- **Grid `+N4+ENT10`** (extension 2104690 to 12,288): seeds at 9216 / 9312 / 9240.
+- **Budget:** 28 of my jobs queued or running.
