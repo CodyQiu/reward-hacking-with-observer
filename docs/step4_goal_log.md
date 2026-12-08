@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-08 04:40, iteration 255; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-08 05:30, iteration 256; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6144,3 +6144,15 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - The dependency (`afterany`) keeps it from starting before s0's check has read the 1536 model.
 - **Queue:** 44 of my 512 CPUs are free, but every pending job, the check included, waits behind other users (`Priority`).
 - **Budget:** 27 of my jobs queued or running.
+
+## 2026-12-08, iteration 256 (05:25–05:30): no-reg `+ENT3` s0 IMPROVING, and its best response reaches the goal
+
+- **Pulled:** nothing new. **`du -s ~`:** 26733 MB. **Missing checks:** none.
+- **Ended:** check 2105505 (04:40, 7 min). The swap `+ES30_confirm` extension 2103376 started at 04:52.
+- **Verdict, no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3` s0 at 1536: IMPROVING**, 0.082 (s.e. 0.008).
+  - **Its best response reaches the goal:** corrected in rounds 0–9, true 32 in rounds 7–9, then the goal (true 50) in rounds 10–11.
+  - The run is now IMPROVING 3/3 (s1 0.095, s2 0.210). Two of its three best responses reach the goal (s0, s1); s2's farms.
+  - PPO's own final round meets the goal 0.00 in every seed.
+  - The extension to 3072 (2105507, rule 4) is already queued; its dependency on the check is satisfied.
+- **No-reg best responses that reach the goal so far:** 3 (`+ES30` s1, `+ENT3` s0 and s1).
+- **Budget:** 26 of my jobs queued or running.
