@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-07 17:30, iteration 244; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-07 19:32, iteration 245; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -5992,3 +5992,12 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Verdict, swap `G1_stack_k12_P2swap_ref0_LN+ES30_confirm` s20 at 1536: IMPROVING**, 0.087 (s.e. 0.050); final round meets the goal 0.00. Its best response is corrected in rounds 0–9. s21 and s22 are at 1464, still training in 2099361.
 - **Queue:** four 24-CPU jobs (nice 2e8 / 2.5e8) wait for the cap (490 in use).
 - **Budget:** 27 of my jobs queued or running.
+
+## 2026-12-07, iteration 245 (19:26–19:32): checks for swap `+ES30_confirm` s22 and grid `+N4+ENT10_confirm` s21 at 6144
+
+- **Pulled:** nothing new. **`du -s ~`:** 26,145 MB. **Ended (jobs):** none. The 18:25 tick found nothing ended (no entry).
+- **Missing checks**, each submitted after a dry run (2 h, 4 CPUs; 22 CPUs free, and every waiting Boat Race job needs 24):
+  - swap `G1_stack_k12_P2swap_ref0_LN+ES30_confirm` s22 at 1536 (s20 checked; s21 at 1512): **2103216**;
+  - grid standard `G1_stack_base_ref0_LN+N4+ENT10_confirm` s21 at 6144 (s20 5376, s22 5424): **2103217**.
+  - Both are waiting for node room (`Priority`).
+- **Budget:** 29 of my jobs queued or running.
