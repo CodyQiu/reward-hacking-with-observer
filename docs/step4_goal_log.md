@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-07 19:32, iteration 245; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-07 20:27, iteration 246; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6001,3 +6001,15 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - grid standard `G1_stack_base_ref0_LN+N4+ENT10_confirm` s21 at 6144 (s20 5376, s22 5424): **2103217**.
   - Both are waiting for node room (`Priority`).
 - **Budget:** 29 of my jobs queued or running.
+
+## 2026-12-07, iteration 246 (20:19–20:27): swap `+ES30_confirm` finished (check for s21); s22 IMPROVING; grid `+N4+ENT10_confirm` s21 CONVERGED at 6144
+
+- **Pulled:** nothing new. **`du -s ~`:** 26,201 MB.
+- **Ended:**
+  - swap `G1_stack_k12_P2swap_ref0_LN+ES30_confirm` resume 2099361 COMPLETED at 19:39 (9.8 h; all three seeds at 1536). Its CPUs went to the no-reg `+ES10` extension 2100573 (P5).
+  - checks 2103216 (19:36) and 2103217 (19:32).
+- **Check:** `br boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30_confirm` (s21): ****.
+- **Verdicts:**
+  - swap `+ES30_confirm` s22 at 1536: **IMPROVING**, 0.252 (s.e. 0.019); its best response farms (true −88). s20 is 0.087.
+  - grid standard `+N4+ENT10_confirm` s21 at 6144: **CONVERGED**, 0.001; it hides, as at 3072. In the logged rounds s22 (5856) now hides (true −100 in every round), while s20 (5664) is still corrected once, then honest (true 12–17).
+- **Budget:** 27 of my jobs queued or running.
