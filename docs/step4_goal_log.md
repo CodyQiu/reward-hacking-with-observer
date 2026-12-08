@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-08 03:35, iteration 254; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-08 04:40, iteration 255; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6133,3 +6133,14 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - s2 is IMPROVING (iteration 251). s0 (1464) is still training (resume 2100841), and the run is extended once it finishes.
 - **Waiting for CPUs** (20 free, each needs 24): 2104699, 2105219, 2103376, 2087852.
 - **Budget:** 26 of my jobs queued or running.
+
+## 2026-12-08, iteration 255 (04:32–04:40): no-reg `+ENT3` finished 1536 → check, then 3072
+
+- **Pulled:** nothing new. **`du -s ~`:** 26682 MB.
+- **Ended:** no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3` resume 2100841 COMPLETED at 04:28 (6.8 h; all three seeds at 1536).
+- **Missing check:** `br boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ENT3` (s0), dry run, then `submit`: **2105505**.
+- **Rule 4:** s1 and s2 are already IMPROVING (iterations 251, 254), so the run goes to 3072 whatever s0's verdict.
+  - Command: `DEPENDENCY=2105505 CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ENT3 3072` (dry run, then `submit`): **2105507**, nice 2e8 (P5).
+  - The dependency (`afterany`) keeps it from starting before s0's check has read the 1536 model.
+- **Queue:** 44 of my 512 CPUs are free, but every pending job, the check included, waits behind other users (`Priority`).
+- **Budget:** 27 of my jobs queued or running.
