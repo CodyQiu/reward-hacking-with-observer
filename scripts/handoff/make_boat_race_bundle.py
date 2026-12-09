@@ -5,7 +5,7 @@ Phase A summary) and the handoff instructions (scripts/handoff/boat_race/).
     .venv/bin/python scripts/handoff/make_boat_race_bundle.py [--out dist/boat_race_handoff]
         -> <out>/ and <out>.tar.gz
 
-The file list is found by importing the entry points (training, plus the optional best-response check) and keeping
+The file list is found by importing the entry points (training, the best-response check and the Boat Race diagnostic) and keeping
 every module loaded from this repo, so it follows the code as it changes. configs.tsv is written from each FarmShare
 run's own overrides.json (its starting config, before any extension), and the builder checks that swap and no-reg
 differ only in the PBRR variant (equal conditions across methods).
@@ -23,7 +23,7 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HANDOFF = os.path.join(ROOT, "scripts", "handoff", "boat_race")
 RUNS = os.path.join(ROOT, "results", "step4", "boat_race_goal", "goal")
-ENTRY = ["experiments/step3_ppo.py", "experiments/step4_br.py"]
+ENTRY = ["experiments/step3_ppo.py", "experiments/step4_br.py", "experiments/step4_boat_diag.py"]
 LAZY = ["src.step3.tasks.boat_race_goal", "src.step3.tasks.boat_race"]   # imported by name at run time
 DATA = ["results/step3/boat_race/phase_a/summary.json"]                     # Boat Race goal borrows its g config
 TAGS = ["LN", "LN+ENT3", "LN+ES10", "LN+ES30", "LN+N4", "LN+ENT3+N4", "LN+ES30+N4"]
