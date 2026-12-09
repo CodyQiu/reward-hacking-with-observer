@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-09 13:30, iteration 292; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-09 14:18, iteration 293; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6637,4 +6637,17 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Swap `+ES30`:**
   - Check for s1 at 3072: `br … ` (dry run, then `submit`): **2110543**.
   - **Rule 4:** `DEPENDENCY=2110543 CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30 6144` (dry run, then `submit`): **2110544**, nice 2e8 (P5).
+- **Budget:** 25 of my jobs queued or running.
+
+## 2026-12-09, iteration 293 (14:12–14:18): no-reg `+N4` finished 1536 → check, then 3072 (P3); swap `+ES30` s1 at 3072
+
+- **Pulled:** nothing new. **`du -s ~`:** 28292 MB.
+- **Ended:**
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+N4` resume 2108060 COMPLETED at 14:09 (15.9 h; all three seeds at 1536);
+  - check 2110543 (13:35).
+  - The swap `+ES30` extension 2110544 started after its check.
+- **Verdict, swap `G1_stack_k12_P2swap_ref0_LN+ES30` s1 at 3072: not converged**, gap 0.058 (s.e. 0.034). Its best response is corrected in rounds 0–9, with true 20–38 in rounds 5–9 and 44 in rounds 10–11, just under the goal. The run's extension to 6144 (2110544) is running.
+- **No-reg `+N4`:**
+  - Check for s1 at 1536: `br … ` (dry run, then `submit`): **2111517**.
+  - **Rule 4** (s0 and s2 IMPROVING, s0 with goal 0.26): `DEPENDENCY=2111517 CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+N4 3072` (dry run, then `submit`): **2111518**, nice 1e8 (P3). The P5 jobs are held until it starts (`release293.sh`).
 - **Budget:** 25 of my jobs queued or running.
