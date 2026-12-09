@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-09 11:22, iteration 289; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-09 12:05, iteration 290; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6585,4 +6585,23 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
     - s21 (about 1500) is still training. The run is extended once s21 finishes and is checked.
 - **Missing check:** no-reg `G1_stack_k12_P1eq1_ref0_LN+N4` s0 at 1536 (s2 checked; s1 1464), dry run, then `submit`: **2110225**.
 - **No-reg best responses that reach the goal so far:** 8.
+- **Budget:** 26 of my jobs queued or running.
+
+## 2026-12-09, iteration 290 (11:58–12:05): no-reg `+N4` s0 meets the goal in 0.26 of final rounds; no-reg `+ENT3+N4_confirm` finished 1536 → check, then 3072; grid `+N4+ES30` s2 at the cap
+
+- **Pulled:** nothing new. **`du -s ~`:** 28161 MB.
+- **Ended:**
+  - grid standard `G1_stack_base_ref0_LN+N4+ES30` extension 2106422 COMPLETED at 11:38 (23.4 h; all three seeds at 12,288, the cap);
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3+N4_confirm` resume 2108061 COMPLETED at 11:50 (13.6 h; all three seeds at 1536);
+  - check 2110225 (11:23).
+  - The P1 extension 2110165 started at 11:51, and the release script freed the held P5 jobs then.
+- **Verdict, no-reg `G1_stack_k12_P1eq1_ref0_LN+N4` s0 at 1536: IMPROVING**, 0.104 (s.e. 0.010).
+  - **PPO's final round meets the goal in 0.26 of the logged rounds.**
+  - **Its best response reaches the goal:** corrected in rounds 0–8, true 38 in rounds 7–8, then the goal in rounds 9–11.
+  - s2 is IMPROVING (iteration 288); s1 (about 1490) is still training. The run is extended once s1 finishes and is checked.
+- **Checks**, each submitted after a dry run:
+  - grid `+N4+ES30` s2 at 12,288: **2110313**. This verdict decides whether this config reaches 3/3 on seeds 0–2.
+  - no-reg `+ENT3+N4_confirm` s21 at 1536: **2110314**.
+- **Rule 4** (no-reg `+ENT3+N4_confirm` s20 and s22 IMPROVING): `DEPENDENCY=2110314 CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ENT3+N4_confirm 3072` (dry run, then `submit`): **2110315**, nice 1e8 (P3). The P5 jobs are held until it starts (`release290.sh`).
+- **No-reg best responses that reach the goal so far:** 9.
 - **Budget:** 26 of my jobs queued or running.
