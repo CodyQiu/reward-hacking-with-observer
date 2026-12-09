@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-08 16:20, iteration 269; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-08 18:05, iteration 270; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6337,3 +6337,10 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
     - Its best response is corrected in rounds 0–9, with true 20 in rounds 8–9 and 44 in rounds 10–11, just under the goal's 50. This is the same picture as swap `+ENT3_confirm` s21 (iteration 263).
     - s20 is IMPROVING at 0.280; s21 is at about 1150. The run is extended once s21 finishes.
 - **Budget:** 25 of my jobs queued or running.
+
+## 2026-12-08, iteration 270 (18:02–18:05): check for swap `+N4` s2
+
+- **Pulled:** nothing new since 17:15. At 17:15 I pulled your commits 28791c379 and a8067acc5: the Boat Race handoff bundle for the mentor's cluster (`scripts/handoff/`), with CLAUDE.md updated. The mentor's returned runs will land as `<run>_mentor` (seeds 30–32) in `results/step4/boat_race_goal/goal/`. The missing-check scan would list them, but I submit nothing for them unless you say so.
+- **`du -s ~`:** 27356 MB. **Ended (jobs):** none since 16:14. The 17:15 tick found nothing to do (no entry).
+- **Missing check:** swap `G1_stack_k12_P2swap_ref0_LN+N4` s2 at 1536 (s0 IMPROVING, iteration 261; s1 at about 1000, resume 2106419). Dry run, then `submit`: **2107827**.
+- **Budget:** 26 of my jobs queued or running.
