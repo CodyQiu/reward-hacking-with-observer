@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-09 05:41, iteration 282; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-09 06:24, iteration 283; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6494,4 +6494,15 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - Its best response is corrected in all 11 rounds, with true 26–38 in rounds 8–10 and the goal in round 11.
   - The run is IMPROVING 3/3, and its extension to 6144 (2109486, P5) is queued.
 - **Missing check:** swap `G1_stack_k12_P2swap_ref0_LN+ES30+N4` s0 and s2 at 1536 (s1 at 1440; extension job 2100572), dry run, then `submit`: **2109553**.
+- **Budget:** 26 of my jobs queued or running.
+
+## 2026-12-09, iteration 283 (06:19–06:24): swap `+ES30+N4` s0 and s2 IMPROVING; check for grid `+N4+ES30` s0 and s1 at the cap
+
+- **Pulled:** nothing new. **`du -s ~`:** 27966 MB.
+- **Ended:** check 2109553 (06:01, 24 min).
+- **Verdicts, swap `G1_stack_k12_P2swap_ref0_LN+ES30+N4` at 1536:**
+  - s0: **IMPROVING**, 0.239 (s.e. 0.022). Its best response farms (corrected in all 11 rounds, true −88 / −76).
+  - s2: **IMPROVING**, 0.042 (s.e. 0.013). Its best response is corrected in all 11 rounds, with true 20 in rounds 5–10 and 44 in round 11, just under the goal's 50.
+  - PPO's final round meets the goal 0.00 in both. s1 (1440 at 05:37) is still training. The run is extended once s1 finishes and is checked.
+- **Missing check:** grid standard `G1_stack_base_ref0_LN+N4+ES30` s0 and s1 at 12,288, the cap (s2 at 10320; extension 2106422): **2109613**.
 - **Budget:** 26 of my jobs queued or running.
