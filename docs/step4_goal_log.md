@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-08 18:47, iteration 271; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-08 19:55, iteration 272; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6354,3 +6354,21 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - PPO's final round meets the goal 0.00. Its received value is 15% above the target's ("above target", for information).
   - s0 is IMPROVING (iteration 261); s1 is at 1008 (resume 2106419). Rule 4 takes the run to 3072 once s1 finishes and is checked.
 - **Budget:** 25 of my jobs queued or running.
+
+## 2026-12-08, iteration 272 (19:45–19:55): two P3 no-reg N4 jobs hit their 48 h limits at 18:55 and are resumed; check for no-reg `+ES10_confirm` s20 at 3072
+
+- **Pulled:** nothing new. **`du -s ~`:** 27432 MB.
+- **Ended:** two jobs **TIMEOUT** at the 48 h limit, both at 18:55:
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+N4` 2094310 (1248 / 1200 / 1272 at the last checkpoint);
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3+N4_confirm` 2090895 (1440 / 1224 / 1200).
+- **My miss.** I had not planned for these two limits (both started 18:55 on Dec 6). The 48 CPUs they freed went at 18:55:37 to the waiting extensions 2107050 (no-reg `+ES30+N4_confirm`, P3) and 2107048 (swap `+ENT3_confirm`, P5). The P3 resumes therefore wait for the next CPUs to free up. I did not cancel 2107048 to make room: that would discard its work since its last checkpoint.
+- **Resumes** (rule 1, P3, nice 1e8). The dry run of `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh resume` gave exactly these two lines:
+  - `+N4` seeds 0–2: **2108060**;
+  - `+ENT3+N4_confirm` seeds 20–22: **2108061**.
+  - Both rank above the P5 job 2087852.
+- **Next 48 h limits:**
+  - no-reg `+N4_confirm` 2094311 and `+ENT3+N4` 2094312 at about 22:14 (P3);
+  - swap `+ES30+N4_confirm` 2090896 at about 22:24 (P4).
+  - A background script holds the pending P5 jobs at 22:08; I resume the three at the next ticks.
+- **Missing check:** no-reg `G1_stack_k12_P1eq1_ref0_LN+ES10_confirm` s20 at 3072 (s21 2928, s22 2784; extension 2099363): **2108062**.
+- **Budget:** 26 of my jobs queued or running.
