@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-08 18:05, iteration 270; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-08 18:47, iteration 271; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6344,3 +6344,13 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **`du -s ~`:** 27356 MB. **Ended (jobs):** none since 16:14. The 17:15 tick found nothing to do (no entry).
 - **Missing check:** swap `G1_stack_k12_P2swap_ref0_LN+N4` s2 at 1536 (s0 IMPROVING, iteration 261; s1 at about 1000, resume 2106419). Dry run, then `submit`: **2107827**.
 - **Budget:** 26 of my jobs queued or running.
+
+## 2026-12-08, iteration 271 (18:44–18:47): swap `+N4` s2 IMPROVING
+
+- **Pulled:** nothing new. **`du -s ~`:** 27397 MB. **Missing checks:** none.
+- **Ended:** check 2107827 (18:14, 5 min).
+- **Verdict, swap `G1_stack_k12_P2swap_ref0_LN+N4` s2 at 1536: IMPROVING**, 0.115 (s.e. 0.024).
+  - Its best response farms: corrected in all 11 rounds, true −100 from round 1.
+  - PPO's final round meets the goal 0.00. Its received value is 15% above the target's ("above target", for information).
+  - s0 is IMPROVING (iteration 261); s1 is at 1008 (resume 2106419). Rule 4 takes the run to 3072 once s1 finishes and is checked.
+- **Budget:** 25 of my jobs queued or running.
