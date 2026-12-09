@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-09 07:10, iteration 284; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-09 07:52, iteration 285; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6516,3 +6516,11 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - s2's verdict at the cap decides whether this config reaches 3/3 on seeds 0–2. If it is unconverged there, no grid standard config has 3/3, and the cell is flagged for you.
 - **Missing check:** swap `G1_stack_k12_P2swap_ref0_LN+ES30` s2 at 3072 (s0 2760, s1 2736; extension 2098812), dry run, then `submit`: **2109681**.
 - **Budget:** 26 of my jobs queued or running.
+
+## 2026-12-09, iteration 285 (07:48–07:52): swap `+ES30` s2 IMPROVING at 3072
+
+- **Pulled:** nothing new. **`du -s ~`:** 27981 MB. **Missing checks:** none.
+- **Ended:** check 2109681 (07:17, 10 min).
+- **Verdict, swap `G1_stack_k12_P2swap_ref0_LN+ES30` s2 at 3072: IMPROVING**, 0.074 (s.e. 0.017). Its best response farms (corrected in all 11 rounds, true −76). PPO's final round meets the goal 0.00.
+- **48 h limits today** (from `squeue %e`): swap `+ES30` 2098812 at 08:42 (s0 2760, s1 2736 of 3072), swap original config 2099362 at 09:51, swap `+ES30+N4` 2100572 at 11:21, swap `+ENT3` 2101596 at 23:23. All are resumed at their own tier as they end.
+- **Budget:** 25 of my jobs queued or running.
