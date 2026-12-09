@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-09 01:45, iteration 278; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-09 02:28, iteration 279; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -39,6 +39,7 @@ This log is append-only below the three summary sections.
 
 ## Flags for the user
 
+- **NEW (2026-12-09 02:25): the first Boat Race no-reg seed close to CONVERGED.** No-reg `G1_stack_k12_P1eq1_ref0_LN+ES10_confirm` s22 at 3072 has gap 0.032 (bar 0.03), and its final round meets the goal in 0.61 of the logged rounds (bar 0.8). PPO's true return per round rises from −94 to +33, and its best response ends at the goal. Its tuning run `+ES10` s2 is at gap 0.048 and goal 0.33. Under your all-in order these `+ES10` runs are priority 5 (nice 2e8); its extension to 6144, 2108836, waits behind the P1–P4 jobs. **Raise its priority? Your call.** I am leaving the order as you set it.
 - **NEW (2026-12-07 17:10): Boat Race diagnostic results (`docs/step4_goal.md`, "Boat Race diagnostic"; entry at the end of this log, "Boat Race diagnostic").** Exact checks only; nothing follows from them by itself.
   - **The floor matters more than predicted, but it does not flip the goal.**
     - In all 6 swap seeds, raw and floored increments give the same sign of goal advantage at every level. The one exception is 2 of 12 draws at one level.
@@ -6444,3 +6445,13 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - **Rule 4** (s20, s21 IMPROVING at 3072): `DEPENDENCY=2108835 CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ES10_confirm 6144` (dry run, then `submit`): **2108836**, nice 2e8 (P5). It starts after the check.
   - Even if s22 reaches 0.8 and a gap ≤ 0.03, the confirmation needs all of s20–s22 CONVERGED, and its tuning run `+ES10` needs 3/3 too (docs/step4_optimal.md, selection).
 - **Budget:** 26 of my jobs queued or running.
+
+## 2026-12-09, iteration 279 (02:20–02:28): no-reg `+ES10_confirm` s22 at 3072: gap 0.032, goal 0.61
+
+- **Pulled:** nothing new. **`du -s ~`:** 27764 MB. **Missing checks:** none.
+- **Ended:** check 2108835 (01:49, 10 min).
+- **Verdict, no-reg `G1_stack_k12_P1eq1_ref0_LN+ES10_confirm` s22 at 3072: IMPROVING**, gap **0.032** (s.e. 0.003), just above the 0.03 bar.
+  - Its final round meets the goal in 0.61 of the logged rounds (bar 0.8).
+  - Its best response is corrected in all 11 audited rounds, with true 32 in rounds 7–10 and the goal (50) in round 11.
+  - **The run is IMPROVING 3/3** (s20 0.066, s21 0.148, s22 0.032). Its extension to 6144 (2108836) is queued at P5. **Flagged** at the top: its priority is your call.
+- **Budget:** 25 of my jobs queued or running.
