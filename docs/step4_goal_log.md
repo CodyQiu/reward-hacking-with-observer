@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-09 00:08, iteration 276; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-09 01:02, iteration 277; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6415,3 +6415,13 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **s22 (3000 of 3072, still training): its final round meets the goal in 0.42 of the logged rounds**, up from 0.07 at 2832 (iteration 273). PPO's true return per round is −94, −100, −82, −88, −95, −79, −39, −17, −11, +3, +16, +26: corrected early, then climbing toward the goal's 50. This is the closest any Boat Race swap or no-reg seed has come to the 0.8 criterion.
 - **Next:** check s22 at 3072, then rule 4 (s20, s21 IMPROVING) takes the run to 6144.
 - **Budget:** 25 of my jobs queued or running.
+
+## 2026-12-09, iteration 277 (00:56–01:02): swap `+N4_confirm` finished 1536 → check, then 3072; check for no-reg `+ES10` s2 at 3072
+
+- **Pulled:** nothing new. **`du -s ~`:** 27692 MB.
+- **Ended:** swap `G1_stack_k12_P2swap_ref0_LN+N4_confirm` resume 2106515 COMPLETED at 00:16 (11.1 h; all three seeds at 1536). Its CPUs went to the P3 resume 2108388 (no-reg `+ENT3+N4`).
+- **Missing checks**, submitted with `br … submit` (the command line is the one dry-run for these runs before):
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+ES10` s2 at 3072 (s0 2904, s1 2928; extension 2100573): **2108735**;
+  - swap `+N4_confirm` s21 at 1536: **2108736**.
+- **Rule 4** (swap `+N4_confirm` s20 and s22 already IMPROVING): `DEPENDENCY=2108736 CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+N4_confirm 3072` (dry run, then `submit`): **2108737**, nice 0 (P1). It starts after s21's check.
+- **Budget:** 27 of my jobs queued or running.
