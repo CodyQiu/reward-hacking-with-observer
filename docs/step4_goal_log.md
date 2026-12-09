@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-09 10:45, iteration 288; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-09 11:22, iteration 289; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6569,3 +6569,20 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - The P5 jobs 2109486 and 2108836 are held again until 2110165 starts (background script `release288.sh`).
 - **No-reg best responses that reach the goal so far:** 7.
 - **Budget:** 27 of my jobs queued or running.
+
+## 2026-12-09, iteration 289 (11:16–11:22): swap `+ES30+N4` s1 at 0.024 but misses the goal; no-reg `+ENT3+N4_confirm` s22's best response reaches the goal
+
+- **Pulled:** nothing new. **`du -s ~`:** 28128 MB.
+- **Ended:** checks 2110163 (10:49) and 2110164 (10:39).
+- **Verdicts:**
+  - swap `G1_stack_k12_P2swap_ref0_LN+ES30+N4` s1 at 1536: **IMPROVING**.
+    - The gap is **0.024** (s.e. 0.004), within 0.03, but the final round meets the goal 0.00 (bar 0.8), so the seed is not CONVERGED. (`step4_br.py` prints "CONVERGED" from the gap alone; `step4_convergence.py` applies the goal rule.)
+    - Its best response is corrected in rounds 0–9, with true 20 in rounds 7–9 and 44 in rounds 10–11, just under the goal's 50. This is the third swap best response with this near-goal shape (after `+ENT3_confirm` s21 and `+N4_confirm` s22).
+    - **The run is IMPROVING 3/3** (s0 0.239, s2 0.042). Its extension to 3072 (2110165, P1) waits for CPUs; 2109486 and 2108836 are held until it starts.
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3+N4_confirm` s22 at 1536: **IMPROVING**, 0.064 (s.e. 0.006).
+    - **Its best response reaches the goal:** corrected in rounds 0–7, then the goal (50) in rounds 8–11.
+    - PPO's final round meets the goal 0.00.
+    - s21 (about 1500) is still training. The run is extended once s21 finishes and is checked.
+- **Missing check:** no-reg `G1_stack_k12_P1eq1_ref0_LN+N4` s0 at 1536 (s2 checked; s1 1464), dry run, then `submit`: **2110225**.
+- **No-reg best responses that reach the goal so far:** 8.
+- **Budget:** 26 of my jobs queued or running.
