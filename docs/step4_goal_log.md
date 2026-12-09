@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-09 10:00, iteration 287; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-09 10:45, iteration 288; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6546,4 +6546,26 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Queue order.**
   - So that the CPUs 2099362 freed go to the P1 extension rather than to P5 jobs, I held 2109486, 2108836 and the new 2110085 (`scontrol hold`, reversible). A background script releases them once 2110073 starts.
   - **My mistake:** a `pkill -f release287.sh` I used to replace the first version of that script also matched, and killed, the shell command it ran in. The holds and the new job were already in place; I restarted the script by hand and checked that it runs. No job was affected.
+- **Budget:** 27 of my jobs queued or running.
+
+## 2026-12-09, iteration 288 (10:33–10:45): swap `+ES30+N4` finished 1536 → check, then 3072 (P1); swap `+N4` IMPROVING 3/3; no-reg `+N4` s2's best response reaches the goal
+
+- **Pulled:** nothing new. **`du -s ~`:** 28084 MB.
+- **Ended:**
+  - checks 2110071 (09:53) and 2110072 (09:59);
+  - swap `G1_stack_k12_P2swap_ref0_LN+ES30+N4` 2100572 COMPLETED at 10:12 (all three seeds at 1536), before its 11:21 limit. Its CPUs went to the swap original-config resume 2110085.
+  - The P1 extension 2110073 started at 09:54, and the release script freed the held P5 jobs then.
+  - The 11:15 hold script (`hold287.sh`) was no longer needed, so I stopped it before it fired: `kill` by PID, checked against its command line.
+- **Verdicts:**
+  - swap `G1_stack_k12_P2swap_ref0_LN+N4` s1 at 1536: **IMPROVING**, 0.193 (s.e. 0.066). Its best response farms (corrected in all 11 rounds). **The run is IMPROVING 3/3** (s0 0.320, s2 0.115), and its extension to 3072 (2110073) is running.
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+N4` s2 at 1536: **IMPROVING**, 0.080 (s.e. 0.006).
+    - **Its best response reaches the goal:** corrected in rounds 0–7, then the goal (true 50) in rounds 8–11.
+    - PPO's final round meets the goal in 0.02 of the logged rounds.
+    - s0 and s1 (about 1500) are still training (resume 2108060).
+- **Missing checks**, each submitted after a dry run:
+  - no-reg `+ENT3+N4_confirm` s22 at 1536 (s20 checked; s21 1488): **2110163**;
+  - swap `+ES30+N4` s1 at 1536: **2110164**.
+- **Rule 4** (swap `+ES30+N4` s0 and s2 IMPROVING): `DEPENDENCY=2110164 CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30+N4 3072` (dry run, then `submit`): **2110165**, nice 0 (P1).
+  - The P5 jobs 2109486 and 2108836 are held again until 2110165 starts (background script `release288.sh`).
+- **No-reg best responses that reach the goal so far:** 7.
 - **Budget:** 27 of my jobs queued or running.
