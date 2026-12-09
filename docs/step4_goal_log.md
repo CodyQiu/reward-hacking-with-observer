@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-09 06:24, iteration 283; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-09 07:10, iteration 284; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6505,4 +6505,14 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - s2: **IMPROVING**, 0.042 (s.e. 0.013). Its best response is corrected in all 11 rounds, with true 20 in rounds 5–10 and 44 in round 11, just under the goal's 50.
   - PPO's final round meets the goal 0.00 in both. s1 (1440 at 05:37) is still training. The run is extended once s1 finishes and is checked.
 - **Missing check:** grid standard `G1_stack_base_ref0_LN+N4+ES30` s0 and s1 at 12,288, the cap (s2 at 10320; extension 2106422): **2109613**.
+- **Budget:** 26 of my jobs queued or running.
+
+## 2026-12-09, iteration 284 (07:06–07:10): grid `+N4+ES30` s0 and s1 CONVERGED at the cap; check for swap `+ES30` s2 at 3072
+
+- **Pulled:** nothing new. **`du -s ~`:** 28000 MB.
+- **Ended:** check 2109613 (06:30, 10 min).
+- **Verdict, grid standard `G1_stack_base_ref0_LN+N4+ES30` at 12,288 (the cap):** s0 and s1 **CONVERGED**, 0.000 each; both hide, as at every length.
+  - s2 (10608) is still training; it is corrected once, then honest (goal 0.84 in the logged rounds).
+  - s2's verdict at the cap decides whether this config reaches 3/3 on seeds 0–2. If it is unconverged there, no grid standard config has 3/3, and the cell is flagged for you.
+- **Missing check:** swap `G1_stack_k12_P2swap_ref0_LN+ES30` s2 at 3072 (s0 2760, s1 2736; extension 2098812), dry run, then `submit`: **2109681**.
 - **Budget:** 26 of my jobs queued or running.
