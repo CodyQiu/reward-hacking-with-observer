@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-09 12:50, iteration 291; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-09 13:30, iteration 292; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6620,3 +6620,21 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - no-reg `G1_stack_k12_P1eq1_ref0_LN+N4_confirm` s22 at 1536, the first seed of that run (s20 1464, s21 1392): **2110416**;
   - swap `G1_stack_k12_P2swap_ref0_LN+ES30` s0 at 3072 (s2 checked; s1 3000; resume 2109928): **2110417**.
 - **Budget:** 26 of my jobs queued or running.
+
+## 2026-12-09, iteration 292 (13:24–13:30): swap `+ES30` finished 3072 → check, then 6144; no-reg `+N4_confirm` s22 meets the goal in 0.25 of final rounds
+
+- **Pulled:** nothing new. **`du -s ~`:** 28245 MB.
+- **Ended:**
+  - swap `G1_stack_k12_P2swap_ref0_LN+ES30` resume 2109928 COMPLETED at 13:24 (3.9 h; all three seeds at 3072);
+  - checks 2110416 (12:57) and 2110417 (12:49).
+  - The P3 extension 2110315 started at 13:24, and the release script freed the held P5 jobs then.
+- **Verdicts:**
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+N4_confirm` s22 at 1536: **IMPROVING**, 0.063 (s.e. 0.006).
+    - **PPO's final round meets the goal in 0.25 of the logged rounds.**
+    - Its best response is corrected in all 11 rounds, with the goal in round 11.
+    - s20 (about 1490) and s21 (about 1420) are still training (resume 2108387).
+  - swap `+ES30` s0 at 3072: **IMPROVING**, 0.039 (s.e. 0.035). Its best response farms (true −76). s2 is IMPROVING (0.074).
+- **Swap `+ES30`:**
+  - Check for s1 at 3072: `br … ` (dry run, then `submit`): **2110543**.
+  - **Rule 4:** `DEPENDENCY=2110543 CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30 6144` (dry run, then `submit`): **2110544**, nice 2e8 (P5).
+- **Budget:** 25 of my jobs queued or running.
