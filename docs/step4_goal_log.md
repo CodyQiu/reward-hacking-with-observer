@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-09 08:48, iteration 286; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-09 10:00, iteration 287; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6531,3 +6531,19 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Ended:** swap `G1_stack_k12_P2swap_ref0_LN+ES30` extension 2098812 **TIMEOUT** at 08:42 (the 48 h limit; s0 and s1 at about 2760 / 2740 of 3072; s2 finished and was checked). Its CPUs went to the oldest P5 job, no-reg `+ES30_confirm` 2087852, which had waited since 2026-12-05.
 - **Resume** (rule 1, P5). The dry run of `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh resume` gave one line, seeds 0 and 1 of this run; submitted: **2109928**, nice 2e8.
 - **Budget:** 25 of my jobs queued or running.
+
+## 2026-12-09, iteration 287 (09:45–10:00): swap `+N4` finished 1536 → check, then 3072 (P1); swap original config resumed after its 48 h limit; check for no-reg `+N4` s2
+
+- **Pulled:** nothing new. **`du -s ~`:** 28034 MB.
+- **Ended:**
+  - swap `G1_stack_k12_P2swap_ref0_LN+N4` resume 2106419 COMPLETED at 09:30 (21.3 h; all three seeds at 1536). The swap `+ES30` resume 2109928 started then.
+  - swap `G1_stack_k12_P2swap_ref0_LN` (original config, extension to 6144) 2099362 **TIMEOUT** at 09:51 (the 48 h limit; s0 5136, s1 4872, s2 5256 at the last checkpoint).
+- **Missing checks**, submitted with `br … submit` (the command line is the one dry-run for these runs before):
+  - swap `+N4` s1 at 1536: **2110071**;
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+N4` s2 at 1536 (s0 1488, s1 1440; resume 2108060): **2110072**.
+- **Rule 4** (swap `+N4` s0 and s2 IMPROVING): `DEPENDENCY=2110071 CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+N4 3072` (dry run, then `submit`): **2110073**, nice 0 (P1). It starts after s1's check.
+- **Resume** (rule 1, P5). The dry run of `… resume` gave exactly one line, the swap original config, seeds 0–2; submitted: **2110085**, nice 2e8.
+- **Queue order.**
+  - So that the CPUs 2099362 freed go to the P1 extension rather than to P5 jobs, I held 2109486, 2108836 and the new 2110085 (`scontrol hold`, reversible). A background script releases them once 2110073 starts.
+  - **My mistake:** a `pkill -f release287.sh` I used to replace the first version of that script also matched, and killed, the shell command it ran in. The holds and the new job were already in place; I restarted the script by hand and checked that it runs. No job was affected.
+- **Budget:** 27 of my jobs queued or running.
