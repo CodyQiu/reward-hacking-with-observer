@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-09 07:52, iteration 285; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-09 08:48, iteration 286; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6523,4 +6523,11 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Ended:** check 2109681 (07:17, 10 min).
 - **Verdict, swap `G1_stack_k12_P2swap_ref0_LN+ES30` s2 at 3072: IMPROVING**, 0.074 (s.e. 0.017). Its best response farms (corrected in all 11 rounds, true −76). PPO's final round meets the goal 0.00.
 - **48 h limits today** (from `squeue %e`): swap `+ES30` 2098812 at 08:42 (s0 2760, s1 2736 of 3072), swap original config 2099362 at 09:51, swap `+ES30+N4` 2100572 at 11:21, swap `+ENT3` 2101596 at 23:23. All are resumed at their own tier as they end.
+- **Budget:** 25 of my jobs queued or running.
+
+## 2026-12-09, iteration 286 (08:44–08:48): swap `+ES30` hit its 48 h limit and is resumed
+
+- **Pulled:** nothing new. **`du -s ~`:** 28021 MB. **Missing checks:** none.
+- **Ended:** swap `G1_stack_k12_P2swap_ref0_LN+ES30` extension 2098812 **TIMEOUT** at 08:42 (the 48 h limit; s0 and s1 at about 2760 / 2740 of 3072; s2 finished and was checked). Its CPUs went to the oldest P5 job, no-reg `+ES30_confirm` 2087852, which had waited since 2026-12-05.
+- **Resume** (rule 1, P5). The dry run of `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh resume` gave one line, seeds 0 and 1 of this run; submitted: **2109928**, nice 2e8.
 - **Budget:** 25 of my jobs queued or running.
