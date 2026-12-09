@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-09 14:58, iteration 294; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-09 15:40, iteration 295; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6657,5 +6657,18 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Pulled:** nothing new. **`du -s ~`:** 28321 MB.
 - **Ended:** check 2111517 (14:25, 12 min).
 - **Verdict, no-reg `G1_stack_k12_P1eq1_ref0_LN+N4` s1 at 1536: not converged**, gap 0.095 (s.e. 0.011). Its best response farms (corrected in all 11 rounds, true −76 at the end). The run is unconverged 3/3, and its extension to 3072 (2111518, P3) waits for CPUs with the P5 jobs held behind it.
-- **Missing check:** no-reg `G1_stack_k12_P1eq1_ref0_LN+N4_confirm`, next seed at 1536 (dry run, then `submit`): **2111972**.
+- **Missing check:** no-reg `G1_stack_k12_P1eq1_ref0_LN+N4_confirm` s20 at 1536 (s22 checked; s21 1464), dry run, then `submit`: **2111972**.
 - **Budget:** 25 of my jobs queued or running.
+
+## 2026-12-09, iteration 295 (15:36–15:40): no-reg `+N4_confirm` s20's best response reaches the goal; checks for no-reg `+ES30` s0 at 3072 and the no-reg original config s2 at 6144
+
+- **Pulled:** nothing new. **`du -s ~`:** 28360 MB. **Correction:** the iteration-294 entry's "Missing check" line was fixed after its commit started (it now names s20); it is committed with this entry.
+- **Ended:** check 2111972 (15:06, 11 min).
+- **Verdict, no-reg `G1_stack_k12_P1eq1_ref0_LN+N4_confirm` s20 at 1536: not converged**, gap 0.059 (s.e. 0.003).
+  - **Its best response reaches the goal:** corrected in rounds 0–8, true 38 in round 8, then the goal in rounds 9–11.
+  - s22 is IMPROVING (goal 0.25, iteration 292); s21 is at about 1490. The run is extended once s21 finishes and is checked.
+- **Missing checks**, each submitted after a dry run:
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30` s0 at 3072 (s1 2880, s2 3024; extension 2104699): **2112113**;
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN` (original config) s2 at 6144 (s0 checked IMPROVING; s1 4872; resume 2104697): **2112114**.
+- **No-reg best responses that reach the goal so far:** 10.
+- **Budget:** 26 of my jobs queued or running.
