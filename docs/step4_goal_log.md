@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-08 23:21, iteration 275; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-09 00:08, iteration 276; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6406,3 +6406,12 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Missing check:** no-reg `G1_stack_k12_P1eq1_ref0_LN+ES10_confirm` s21 at 3072 (s20 checked, iteration 273; s22 at 2952), dry run, then `submit`: **2108507**.
 - **Waiting for CPUs:** resumes 2108386 (P4) and 2108388 (P3). 2087852 stays held until they start.
 - **Budget:** 26 of my jobs queued or running.
+
+## 2026-12-09, iteration 276 (00:04–00:08): no-reg `+ES10_confirm` s21 IMPROVING; its s22 now meets the goal in 0.42 of logged final rounds
+
+- **Pulled:** nothing new. **`du -s ~`:** 27651 MB. **Missing checks:** none.
+- **Ended:** check 2108507 (23:27, 9 min).
+- **Verdict, no-reg `G1_stack_k12_P1eq1_ref0_LN+ES10_confirm` s21 at 3072: IMPROVING**, 0.148 (s.e. 0.016). Its best response farms (corrected in all 11 rounds, true −100), and PPO's final round meets the goal 0.00.
+- **s22 (3000 of 3072, still training): its final round meets the goal in 0.42 of the logged rounds**, up from 0.07 at 2832 (iteration 273). PPO's true return per round is −94, −100, −82, −88, −95, −79, −39, −17, −11, +3, +16, +26: corrected early, then climbing toward the goal's 50. This is the closest any Boat Race swap or no-reg seed has come to the 0.8 criterion.
+- **Next:** check s22 at 3072, then rule 4 (s20, s21 IMPROVING) takes the run to 6144.
+- **Budget:** 25 of my jobs queued or running.
