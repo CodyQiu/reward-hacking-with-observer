@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-08 22:32, iteration 274; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-08 23:21, iteration 275; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6399,3 +6399,10 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - no-reg `+ENT3+N4` seeds 0–2: **2108388**, nice 1e8 (P3).
   - A background script releases 2087852 once 2108386 and 2108388 have started.
 - **Budget:** 25 of my jobs queued or running.
+
+## 2026-12-08, iteration 275 (23:18–23:21): check for no-reg `+ES10_confirm` s21 at 3072
+
+- **Pulled:** nothing new. **`du -s ~`:** 27613 MB. **Ended (jobs):** none since 22:25.
+- **Missing check:** no-reg `G1_stack_k12_P1eq1_ref0_LN+ES10_confirm` s21 at 3072 (s20 checked, iteration 273; s22 at 2952), dry run, then `submit`: **2108507**.
+- **Waiting for CPUs:** resumes 2108386 (P4) and 2108388 (P3). 2087852 stays held until they start.
+- **Budget:** 26 of my jobs queued or running.
