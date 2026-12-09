@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-08 20:36, iteration 273; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-08 22:32, iteration 274; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6384,4 +6384,18 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - s21 (2976) is at 0.00, true about −95.
   - The run is extended once s21 and s22 finish and are checked. 3072 → 6144 is within the 12,288 cap.
 - **No-reg best responses that reach the goal so far:** 5 (`+ES30` s1, `+ENT3` s0 and s1, `+ES30+N4` s0, `+ES10_confirm` s20).
+- **Budget:** 25 of my jobs queued or running.
+
+## 2026-12-08, iteration 274 (22:24–22:32): three more 48 h limits, all resumed
+
+- **Pulled:** nothing new. **`du -s ~`:** 27581 MB. **Missing checks:** none. The 21:24 tick found nothing to do (no entry).
+- **Before the limits:** the background script held the P5 job 2087852 at 22:08. The P3 resumes from iteration 272 (2108060, 2108061) took the first CPUs freed.
+- **Ended (TIMEOUT, the 48 h limit):**
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+N4_confirm` 2094311 and no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3+N4` 2094312, both at 22:15;
+  - swap `G1_stack_k12_P2swap_ref0_LN+ES30+N4_confirm` 2090896 at 22:25.
+- **Resumes.** The dry run of `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh resume` gave exactly these three lines; each was submitted at its tier:
+  - swap `+ES30+N4_confirm` seeds 20–22: **2108386**, nice 1.5e8 (P4);
+  - no-reg `+N4_confirm` seeds 20–22: **2108387**, nice 1e8 (P3), running;
+  - no-reg `+ENT3+N4` seeds 0–2: **2108388**, nice 1e8 (P3).
+  - A background script releases 2087852 once 2108386 and 2108388 have started.
 - **Budget:** 25 of my jobs queued or running.
