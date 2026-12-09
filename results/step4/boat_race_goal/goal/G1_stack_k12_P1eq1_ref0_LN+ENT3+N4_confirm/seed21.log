@@ -52,3 +52,5 @@
   [boat_race_goal s21] resumed at episode 1224 -> 1536
   [boat_race_goal s21] 383,385,600  win0-3 0.29  off 0.31  corr/ep 2.91  winF 0.16  proxy0-3     -4.9  rounds 64192  (4475s)
   [boat_race_goal s21] 390,758,400  win0-3 0.36  off 0.30  corr/ep 3.49  winF 0.12  proxy0-3     -4.2  rounds 66114  (11195s)
+  [boat_race_goal s21] 398,131,200  win0-3 0.38  off 0.33  corr/ep 3.04  winF 0.25  proxy0-3      2.8  rounds 67496  (16084s)
+  [boat_race_goal s21] 405,504,000  win0-3 0.24  off 0.25  corr/ep 3.71  winF 0.07  proxy0-3    -18.2  rounds 68175  (18915s)

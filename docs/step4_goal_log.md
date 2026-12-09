@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-09 02:28, iteration 279; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-09 04:16, iteration 280; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6455,3 +6455,12 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - Its best response is corrected in all 11 audited rounds, with true 32 in rounds 7–10 and the goal (50) in round 11.
   - **The run is IMPROVING 3/3** (s20 0.066, s21 0.148, s22 0.032). Its extension to 6144 (2108836) is queued at P5. **Flagged** at the top: its priority is your call.
 - **Budget:** 25 of my jobs queued or running.
+
+## 2026-12-09, iteration 280 (04:12–04:16): checks for no-reg `+ENT3+N4_confirm` s20 and no-reg `+ES10` s1
+
+- **Pulled:** nothing new. **`du -s ~`:** 27847 MB. **Ended (jobs):** none since 02:20. The 03:12 tick found nothing to do (no entry).
+- **Missing checks**, each submitted after a dry run:
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3+N4_confirm` s20 at 1536, the first seed of that run (s21 1320, s22 1368; resume 2108061): **2109409**;
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+ES10` s1 at 3072 (s2 checked; s0 at 3048): **2109410**.
+- **Your call still open:** the priority of no-reg `+ES10_confirm`'s extension 2108836 (flag of 02:25).
+- **Budget:** 27 of my jobs queued or running.
