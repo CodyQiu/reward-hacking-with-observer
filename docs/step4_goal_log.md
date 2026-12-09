@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-09 04:16, iteration 280; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-09 05:00, iteration 281; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6464,3 +6464,23 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - no-reg `G1_stack_k12_P1eq1_ref0_LN+ES10` s1 at 3072 (s2 checked; s0 at 3048): **2109410**.
 - **Your call still open:** the priority of no-reg `+ES10_confirm`'s extension 2108836 (flag of 02:25).
 - **Budget:** 27 of my jobs queued or running.
+
+## 2026-12-09, iteration 281 (04:55–05:00): no-reg `+ES10` finished 3072 → check, then 6144; no-reg `+ENT3+N4_confirm` s20's best response reaches the goal
+
+- **Pulled:** nothing new. **`du -s ~`:** 27887 MB.
+- **Ended:**
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+ES10` extension 2100573 COMPLETED at 04:43 (33.1 h; all three seeds at 3072). Its CPUs went to swap `+ES30+N4_confirm` (2108386, P4).
+  - The held 2087852 was then released (04:43), as planned.
+  - Checks 2109409 (04:33) and 2109410 (04:21).
+- **Verdicts:**
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+ES10` s1 at 3072: **IMPROVING**, 0.044 (s.e. 0.004). Its best response is corrected in all 11 rounds (true −70 in rounds 8–10, the goal in round 11). PPO's final round meets the goal 0.00.
+  - no-reg `+ES10`, the run so far: s2 IMPROVING 0.048 (goal 0.33); s1 IMPROVING 0.044 (goal 0.00); s0 at 3072 meets the goal in 0.25 of logged final rounds, with PPO's true return rising to +20 in round 11 (check below).
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3+N4_confirm` s20 at 1536: **IMPROVING**, 0.055 (s.e. 0.002).
+    - **Its best response reaches the goal:** corrected in rounds 0–6, true 26 in round 6, then the goal (50) in rounds 7–11.
+    - PPO's final round meets the goal 0.00.
+    - s21 (about 1340) and s22 (about 1390) are still training (resume 2108061).
+- **No-reg `+ES10`:**
+  - Check for s0: `br … ` (dry run, then `submit`): **2109485**.
+  - **Rule 4** (s1, s2 IMPROVING): `DEPENDENCY=2109485 CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ES10 6144` (dry run, then `submit`): **2109486**, nice 2e8 (P5, like its confirmation's 2108836).
+- **No-reg best responses that reach the goal so far:** 6.
+- **Budget:** 26 of my jobs queued or running.
