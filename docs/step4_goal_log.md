@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-10 06:58, iteration 309; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-10 07:52, iteration 310; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6841,3 +6841,14 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - All 512 CPUs are in use, so 2115005 and 2115225 are held until both checks have started (`release309.sh`).
 - **No-reg best responses that reach the goal so far:** 13.
 - **Budget:** 26 of my jobs queued or running.
+
+## 2026-12-10, iteration 310 (07:42–07:52): one missing check (swap `+ES30_confirm` s22 at 3072); nothing ended
+
+- **Pulled:** nothing new. Iteration 309's commit (26b772be7) pushed. **`du -s ~`:** 29,219 MB.
+- **Ended since 06:50:** nothing. Checks 2115223 and 2115224 are still waiting at the 512-CPU cap. 2115005 and 2115225 are still held.
+- **Missing check:** `step4_br.py --missing` also lists swap `G1_stack_k12_P2swap_ref0_LN+ES30_confirm`: s22 finished 3072 at about 07:06, and s20/s21 continue in 2115004. Command:
+  - `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30_confirm`
+  - dry run, then `submit`: **2115292**.
+  - The release script now waits for all three checks (`release310.sh` replaces `release309.sh`).
+- **Pace check:** swap `+ENT3+N4` s2 has not checkpointed since 05:00. That is not a stall: in this resume it runs about 6 episodes/h (912 → 1152 in 40 h), i.e. 24 episodes per about 4 h.
+- **Budget:** 27 of my jobs queued or running.
