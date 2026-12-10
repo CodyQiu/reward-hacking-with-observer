@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-09 22:50, iteration 301; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-09 23:30, iteration 302; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6743,3 +6743,14 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
     - **no-reg** `G1_stack_k12_P1eq1_ref0_LN` s2 at 6144: its final round meets the goal in **0.45** of the logged rounds, with true return per round −94, −100, −82, −88, −97, −65, −25, −18, −3, +15, +27, +27. Its check at 6144 (iteration 296) gave gap 0.063. s1 (about 5150) climbs to −44; s0 stays at about −96.
     - **swap** (original config): corrections fall to 30–55% by round 11, the true return stays at −76 to −84, and the goal is 0.00.
 - **Budget:** 25 of my jobs queued or running.
+
+## 2026-12-09, iteration 302 (23:17–23:30): swap original config s2 not converged at 6144; swap `+ENT3` resumed after its 48 h limit
+
+- **Pulled:** nothing new. **`du -s ~`:** 28739 MB.
+- **Ended:**
+  - check 2113854 (22:47, 9 min);
+  - swap `G1_stack_k12_P2swap_ref0_LN+ENT3` extension 2101596 **TIMEOUT** at 23:23 (the 48 h limit; seeds below 3072).
+- **Verdict, swap `G1_stack_k12_P2swap_ref0_LN` (original config) s2 at 6144: not converged**, gap 0.105 (s.e. 0.031). Its best response farms (corrected in all 11 rounds, true −76). s0 (6048) and s1 (5592) are still training (resume 2110085). Once both reach 6144, rule 4 takes the run to 12,288.
+- **Resume** (rule 1, P5). The dry run of `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh resume` gave one line, this run, seeds 0–2; submitted: **2114182**, nice 2e8.
+- **Next limit:** the no-reg original config 2104697 at about 00:27 (P2). The hold script fires at 00:20; I resume it at the next tick.
+- **Budget:** 24 of my jobs queued or running.
