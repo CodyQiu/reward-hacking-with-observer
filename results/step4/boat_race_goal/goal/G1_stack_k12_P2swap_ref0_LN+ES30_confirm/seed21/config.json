@@ -113,6 +113,18 @@
    },
    "git": "a274b36b8",
    "time": "2026-12-08 04:52:20"
+  },
+  {
+   "at_episodes": 2544,
+   "episodes": 3072,
+   "anneal": {
+    "last": 0.25,
+    "floor": 0.1,
+    "ent_start": 30,
+    "ent_episodes": 1536
+   },
+   "git": "7ebd9f9d4",
+   "time": "2026-12-10 06:29:57"
   }
  ]
 }

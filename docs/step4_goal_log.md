@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-10 05:52, iteration 308; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-10 06:58, iteration 309; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6819,4 +6819,25 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Pulled:** nothing new. **`du -s ~`:** 29103 MB. **Ended (jobs):** none since 04:52.
 - **Missing check:** no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3` s0 at 3072 (s1 2880, s2 2808; extension 2105507), dry run, then `submit`: **2115077**.
 - **Queue:** all 512 CPUs are in use. 2115003 and 2115077 wait for the next free CPUs. The held P5 jobs (2115004, 2115005) stay held until both checks have started; `release308.sh` replaces `release307.sh` (the old one was stopped by PID).
+- **Budget:** 26 of my jobs queued or running.
+
+## 2026-12-10, iteration 309 (06:48–06:58): no-reg `+ES30_confirm` finished 1536 → 3072; no-reg `+ENT3` s0's best response reaches the goal at 3072; two checks
+
+- **Pulled:** nothing new. **`du -s ~`:** 29166 MB.
+- **Ended:**
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30_confirm` 2087852 COMPLETED at 06:05 (21.4 h; all three seeds at 1536);
+  - checks 2115003 (06:29) and 2115077 (06:18).
+  - The held P5 jobs were released at 06:06; 2115004 started.
+- **Verdicts:**
+  - no-reg `+ES30_confirm` at 1536:
+    - s20: not converged, 0.131 (farms);
+    - s21: not converged, 0.070. **Its best response reaches the goal**: corrected in rounds 0–5, then true 50 in rounds 6–10 (32 in round 11).
+    - s22: 0.088 (iteration 307).
+    - Unconverged 3/3. **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ES30_confirm 3072` (dry run, then `submit`): **2115225**, nice 2.5e8 (its own earlier tier).
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3` s0 at 3072: not converged, 0.044 (s.e. 0.004). **Its best response reaches the goal**: corrected in rounds 0–6, then the goal in rounds 7–11. PPO's final round meets the goal 0.00.
+- **Missing checks**, each submitted after a dry run:
+  - no-reg `+ENT3+N4` s0 at 1536 (s2 checked; s1 1272): **2115223**;
+  - no-reg `+ENT3_confirm` s21 at 3072 (s20 3000, s22 2784; extension 2105219): **2115224**.
+  - All 512 CPUs are in use, so 2115005 and 2115225 are held until both checks have started (`release309.sh`).
+- **No-reg best responses that reach the goal so far:** 13.
 - **Budget:** 26 of my jobs queued or running.
