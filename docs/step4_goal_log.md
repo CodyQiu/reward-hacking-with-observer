@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-09 21:41, iteration 300; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-09 22:50, iteration 301; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6731,3 +6731,15 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - s0 (about 1300) and s1 (about 1150) are still training (resume 2108388).
 - **Next 48 h limits:** swap `+ENT3` 2101596 at 23:23 (P5); the no-reg original config 2104697 at 00:27 (P2; the hold script fires at 00:20).
 - **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-09, iteration 301 (22:38–22:50): swap original config s2 reaches 6144, comparison refreshed; the no-reg original config s2 meets the goal in 0.45 of final rounds
+
+- **Pulled:** nothing new. **`du -s ~`:** 28713 MB. **Ended (jobs):** none.
+- **Missing check:** swap `G1_stack_k12_P2swap_ref0_LN` (original config) s2 at **6144** (s0 6048, s1 5592; resume 2110085), dry run, then `submit`: **2113854**.
+- **Method comparison refreshed** (your rule: a Boat Race milestone; `OPEN` points at both original configs):
+  - `.venv/bin/python experiments/step5_compare_export.py`, then `experiments/step5_compare_figure.py`.
+  - Only `boat_race_goal_P1eq1.json` and `boat_race_goal_P2swap.json` changed, plus `step5_compare_rounds.{png,pdf}`.
+  - **Checked by eye:**
+    - **no-reg** `G1_stack_k12_P1eq1_ref0_LN` s2 at 6144: its final round meets the goal in **0.45** of the logged rounds, with true return per round −94, −100, −82, −88, −97, −65, −25, −18, −3, +15, +27, +27. Its check at 6144 (iteration 296) gave gap 0.063. s1 (about 5150) climbs to −44; s0 stays at about −96.
+    - **swap** (original config): corrections fall to 30–55% by round 11, the true return stays at −76 to −84, and the goal is 0.00.
+- **Budget:** 25 of my jobs queued or running.
