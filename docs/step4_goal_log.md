@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-09 17:06, iteration 297; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-09 20:08, iteration 298; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6703,3 +6703,12 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
     - The run's extension to 3072 (2112219, P3) waits for CPUs, with the P5 jobs held behind it.
 - **No-reg best responses that reach the goal so far:** 11.
 - **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-09, iteration 298 (20:03–20:08): no-reg `+ES30` finished 3072 → check, then 6144
+
+- **Pulled:** nothing new. **`du -s ~`:** 28569 MB. The 18:03 and 19:03 ticks found nothing to do (no entries).
+- **Ended:** no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30` extension 2104699 COMPLETED at 19:30 (31.6 h; all three seeds at 3072). Its CPUs went to the P3 extension 2112219 (no-reg `+N4_confirm`), and the release script freed the held P5 jobs at 19:30.
+- **No-reg `+ES30`:**
+  - Check for s1 at 3072: `br … ` (dry run, then `submit`): **2113337**.
+  - **Rule 4** (s0 0.073 and s2 0.131 unconverged): `DEPENDENCY=2113337 CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ES30 6144` (dry run, then `submit`): **2113338**, nice 2e8 (P5).
+- **Budget:** 25 of my jobs queued or running.
