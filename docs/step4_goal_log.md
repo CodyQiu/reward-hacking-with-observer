@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-09 23:30, iteration 302; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-10 00:35, iteration 303; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6753,4 +6753,14 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Verdict, swap `G1_stack_k12_P2swap_ref0_LN` (original config) s2 at 6144: not converged**, gap 0.105 (s.e. 0.031). Its best response farms (corrected in all 11 rounds, true −76). s0 (6048) and s1 (5592) are still training (resume 2110085). Once both reach 6144, rule 4 takes the run to 12,288.
 - **Resume** (rule 1, P5). The dry run of `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh resume` gave one line, this run, seeds 0–2; submitted: **2114182**, nice 2e8.
 - **Next limit:** the no-reg original config 2104697 at about 00:27 (P2). The hold script fires at 00:20; I resume it at the next tick.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-10, iteration 303 (00:23–00:35): the no-reg original config hit its 48 h limit and is resumed (s1 only)
+
+- **Pulled:** nothing new. **`du -s ~`:** 28805 MB.
+- **Before the limit:** the hold script held the pending P5 jobs (2114182, 2109486, 2108836) at 00:20.
+- **Ended:** no-reg `G1_stack_k12_P1eq1_ref0_LN` (original config, extension to 6144) 2104697 **TIMEOUT** at 00:27 (the 48 h limit). s0 and s2 had finished 6144 and been checked; s1 was at 5208.
+- **Resume** (rule 1, P2). The dry run of `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh resume` gave one line, seed 1 of this run; submitted: **2114352**, nice 5e7, running since 00:28.
+  - A background script released the held P5 jobs at 00:29; the swap `+ENT3` resume 2114182 then started.
+  - When s1 reaches 6144 and is checked, rule 4 takes the run to 12,288 (s0 and s2 are unconverged at 6144; s2 meets the goal in 0.45 of logged final rounds).
 - **Budget:** 24 of my jobs queued or running.
