@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-10 11:50, iteration 312; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-10 13:12, iteration 313; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6873,7 +6873,7 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Ended:**
   - no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3` 2105507 COMPLETED at 11:17 (44.6 h; all three seeds at 3072);
   - no-reg `+ENT3_confirm` 2105219 COMPLETED at 11:25. Its s22 finished before the 13:17 limit; my iteration-311 estimate of 14:36 was too late.
-  - Checks 2115292 (11:21), 2115223 (11:26), 2115224 (11:41) and 2116816 (11:52).
+  - Checks 2115292 (11:21), 2115223 (11:26), 2115224 (11:33) and 2116816 (11:40). (End times corrected from sacct after the iteration-312 commit.)
   - `release310.sh` released 2115005 and 2115225 at 11:18. 2115005 (swap LN → 12288) started; 2115225 is waiting.
 - **Verdicts:**
   - **no-reg `+ENT3+N4` s0 at 1536:** not converged, 0.117 (s.e. 0.014). **Its best response reaches the goal:** corrected in rounds 0–6, then true 50 in rounds 7–11. PPO is corrected in 10.5 rounds per episode (true about −85). s2 was checked earlier; s1 is at 1344, in 2108388.
@@ -6894,3 +6894,17 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - then 2106639 (P3) at 14:05;
   - `hold311.sh` at 18:50 for 2107050 and 2107048.
 - **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-10, iteration 313 (12:47–13:12): both P1 swap `+ENT3+N4` jobs hit the 48 h limit and are resumed at P1
+
+- **Pulled:** nothing new. Iteration 312's commit (2d3863272) pushed.
+- **A background wait from iteration 312 never ended.** Its `pgrep -f` pattern matched its own command line. I stopped it, and the two end times it was meant to fix (2115224 11:33 and 2116816 11:40, from sacct) are corrected in iteration 312's entry by this commit.
+- **`hold307.sh`** held 2116862 and 2115225 at 12:50:01.
+- **48 h limits:**
+  - **2106516** (swap `G1_stack_k12_P2swap_ref0_LN+ENT3+N4`, P1): TIMEOUT at 12:57:04, with s0/s1/s2 at about 1176–1200 of 1536.
+    - The resume dry run (`CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh resume`) listed only this run.
+    - Submitted that line, `EXCLUDE=... CPUS_PER_SEED=8 bash scripts/farmshare/submit.sh 48 --env boat_race_goal --run-id G1_stack_k12_P2swap_ref0_LN+ENT3+N4 --seeds 0 1 2 --results-dir results/step4/boat_race_goal/goal --resume`: **2117161**, nice 0. It started at once.
+  - **2106517** (swap `+ENT3+N4_confirm`, P1): TIMEOUT at 13:09:34. s20 was already done at 1536.
+    - The dry run listed seeds 21 22 only, and I submitted that line: **2117381**, nice 0. It started at once.
+- **Holds kept** until the P3 resume after 2106639's limit (14:05). Otherwise the freed CPUs would go to a P5 job in the minute before the resume is submitted.
+- **Budget:** 24 of my jobs queued or running; 504 of 512 CPUs in use.
