@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-10 00:35, iteration 303; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-10 01:35, iteration 304; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6764,3 +6764,12 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - A background script released the held P5 jobs at 00:29; the swap `+ENT3` resume 2114182 then started.
   - When s1 reaches 6144 and is checked, rule 4 takes the run to 12,288 (s0 and s2 are unconverged at 6144; s2 meets the goal in 0.45 of logged final rounds).
 - **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-10, iteration 304 (01:28–01:35): checks for swap `+ENT3+N4_confirm` s20 and swap original config s0 at 6144
+
+- **Pulled:** nothing new. **`du -s ~`:** 28860 MB. **Ended (jobs):** none since 00:27.
+- **Missing checks**, each submitted after a dry run:
+  - swap `G1_stack_k12_P2swap_ref0_LN+ENT3+N4_confirm` s20 at 1536, the first seed of that run (s21 1032, s22 1152; resume 2106517): **2114593**;
+  - swap `G1_stack_k12_P2swap_ref0_LN` (original config) s0 at 6144 (s2 checked; s1 5832; resume 2110085): **2114594**.
+- **Queue:** all 512 CPUs are in use. I held the P5 jobs 2109486 and 2108836 so that the two 4-CPU checks get the next CPUs to free up; `release304.sh` releases them once both checks have started.
+- **Budget:** 26 of my jobs queued or running.
