@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-10 01:35, iteration 304; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-10 03:27, iteration 305; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6773,3 +6773,11 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - swap `G1_stack_k12_P2swap_ref0_LN` (original config) s0 at 6144 (s2 checked; s1 5832; resume 2110085): **2114594**.
 - **Queue:** all 512 CPUs are in use. I held the P5 jobs 2109486 and 2108836 so that the two 4-CPU checks get the next CPUs to free up; `release304.sh` releases them once both checks have started.
 - **Budget:** 26 of my jobs queued or running.
+
+## 2026-12-10, iteration 305 (03:21–03:27): check for swap `+ES30+N4_confirm` s20; all three checks wait at the 512-CPU cap
+
+- **Pulled:** nothing new. **`du -s ~`:** 28957 MB. **Ended (jobs):** none since 00:27. The 02:21 tick found nothing to do (no entry).
+- **Missing check:** swap `G1_stack_k12_P2swap_ref0_LN+ES30+N4_confirm` s20 at 1536, the first seed of that run (s21, s22 at 1368; resume 2108386), dry run, then `submit`: **2114776**.
+- **Queue:** 2114593, 2114594 and 2114776 wait for the next CPUs to free up (`QOSMaxCpuPerUserLimit`). The P5 jobs stay held until all three have started (`release305.sh`, which replaces `release304.sh`; the old script was stopped by PID).
+- **Next 48 h limit:** swap `+ES30_confirm` extension 2103376 at 04:52 (P5).
+- **Budget:** 27 of my jobs queued or running.
