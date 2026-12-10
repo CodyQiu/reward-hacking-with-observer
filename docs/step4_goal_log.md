@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-10 05:05, iteration 307; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-10 05:52, iteration 308; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6813,3 +6813,10 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Resume** (rule 1, P5). The dry run of `… resume` gave one line, swap `+ES30_confirm` seeds 20–22; submitted: **2115004**, nice 2e8.
 - **Missing check:** no-reg `+ES30_confirm` s21 at 1536 (dry run, then `submit`): **2115003**. All 512 CPUs are in use, so 2115004 and 2115005 are held until it starts (`release307.sh`).
 - **Budget:** 25 of my jobs queued or running.
+
+## 2026-12-10, iteration 308 (05:46–05:52): check for no-reg `+ENT3` s0 at 3072; checks still wait at the cap
+
+- **Pulled:** nothing new. **`du -s ~`:** 29103 MB. **Ended (jobs):** none since 04:52.
+- **Missing check:** no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3` s0 at 3072 (s1 2880, s2 2808; extension 2105507), dry run, then `submit`: **2115077**.
+- **Queue:** all 512 CPUs are in use. 2115003 and 2115077 wait for the next free CPUs. The held P5 jobs (2115004, 2115005) stay held until both checks have started; `release308.sh` replaces `release307.sh` (the old one was stopped by PID).
+- **Budget:** 26 of my jobs queued or running.
