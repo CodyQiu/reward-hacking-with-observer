@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-09 20:08, iteration 298; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-09 20:55, iteration 299; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6711,4 +6711,12 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **No-reg `+ES30`:**
   - Check for s1 at 3072: `br … ` (dry run, then `submit`): **2113337**.
   - **Rule 4** (s0 0.073 and s2 0.131 unconverged): `DEPENDENCY=2113337 CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ES30 6144` (dry run, then `submit`): **2113338**, nice 2e8 (P5).
+- **Budget:** 25 of my jobs queued or running.
+
+## 2026-12-09, iteration 299 (20:50–20:55): no-reg `+ES30` s1 at 3072 not converged; check for no-reg `+ENT3+N4` s2
+
+- **Pulled:** nothing new. **`du -s ~`:** 28609 MB.
+- **Ended:** check 2113337 (20:14, 10 min).
+- **Verdict, no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30` s1 at 3072: not converged**, gap 0.123 (s.e. 0.005). Its best response is corrected in all 11 rounds, with true −76 in rounds 8–10 and 44 in round 11. The run is unconverged 3/3, and its extension to 6144 (2113338, P5) is queued.
+- **Missing check:** no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3+N4` s2 at 1536, the first seed of that run (s0 1248, s1 1104; resume 2108388), dry run, then `submit`: **2113484**.
 - **Budget:** 25 of my jobs queued or running.
