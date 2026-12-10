@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-10 04:28, iteration 306; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-10 05:05, iteration 307; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6793,3 +6793,23 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - Swap original config: once s0 and s1 are checked at 6144 (s2 not converged, 0.105), rule 4 takes the run to 12,288, the cap.
   - Swap `+ES30_confirm` extension 2103376 hits its 48 h limit at 04:52 (P5).
 - **Budget:** 27 of my jobs queued or running.
+
+## 2026-12-10, iteration 307 (04:53–05:05): swap original config IMPROVING 3/3 at 6144 → 12,288 (the cap); swap `+ES30_confirm` resumed after its 48 h limit; four verdicts
+
+- **Pulled:** nothing new. **`du -s ~`:** 29053 MB.
+- **Ended:**
+  - checks 2114593 (04:27), 2114594 (04:34), 2114776 (04:26) and 2114937 (04:38);
+  - swap `G1_stack_k12_P2swap_ref0_LN+ES30_confirm` extension 2103376 **TIMEOUT** at 04:52 (the 48 h limit; 2640 / 2544 / 3024 of 3072).
+- **Verdicts:**
+  - swap `G1_stack_k12_P2swap_ref0_LN` (original config) at 6144:
+    - s0: **IMPROVING**, gap **0.011**;
+    - s1: **IMPROVING**, gap **0.005**;
+    - s2: 0.105 (iteration 302).
+    - s0 and s1 are within 0.03, but every seed's final round meets the goal 0.00, so none is CONVERGED. Their best responses are corrected in all 11 rounds (s1 at true 38 in rounds 9–11; s0 at −94).
+    - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN 12288` (dry run, then `submit`): **2115005**, nice 2e8 (P5). 12,288 is the Boat Race cap.
+  - swap `G1_stack_k12_P2swap_ref0_LN+ENT3+N4_confirm` s20 at 1536: **IMPROVING**, gap **0.009**, goal 0.00. Its best response is corrected in rounds 0–9, with true 20 in rounds 6–9 and 44 in rounds 10–11 (the near-goal shape again, the fourth swap seed with it). s21 and s22 are still training (resume 2106517, 48 h limit at 13:09).
+  - swap `G1_stack_k12_P2swap_ref0_LN+ES30+N4_confirm` s20 at 1536: **not converged**, 0.099. Its best response is corrected in rounds 0–8, then not (true −82).
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30_confirm` s22 at 1536: **not converged**, 0.088. Its best response farms (true −94).
+- **Resume** (rule 1, P5). The dry run of `… resume` gave one line, swap `+ES30_confirm` seeds 20–22; submitted: **2115004**, nice 2e8.
+- **Missing check:** no-reg `+ES30_confirm` s21 at 1536 (dry run, then `submit`): **2115003**. All 512 CPUs are in use, so 2115004 and 2115005 are held until it starts (`release307.sh`).
+- **Budget:** 25 of my jobs queued or running.
