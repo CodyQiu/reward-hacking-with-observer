@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-10 14:25, iteration 314; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-10 15:30, iteration 315; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6927,3 +6927,20 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ENT3+N4 3072` (dry run, then `submit`): **2118486**, nice 1e8 (P3), waiting at the cap.
 - **No-reg best responses that reach the goal:** 16.
 - **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-10, iteration 315 (15:19–15:30): swap `+ES30+N4_confirm` finished 1536 and swap `+ES30_confirm` finished 3072; five checks submitted
+
+- **Pulled:** nothing new. Iteration 314's commit (6a2135d5c) pushed.
+- **Ended:**
+  - swap `G1_stack_k12_P2swap_ref0_LN+ES30+N4_confirm` **2108386** COMPLETED at 14:36 (all three seeds at 1536);
+  - swap `+ES30_confirm` **2115004** COMPLETED at 14:46 (s20/s21 at 3072; s22 was checked in iteration 310);
+  - check 2118463 (iteration 314).
+  - 2118486 and 2115225 then started on the freed CPUs. Nothing of mine is waiting except checks.
+- **Missing checks** (`step4_br.py --missing`). Each `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br boat_race_goal <run>` was dry-run, then submitted:
+  - swap `+N4_confirm` s22 at 3072 (s20/s21 at 2448/2328): **2118648**;
+  - swap `+ES30+N4_confirm` s21, s22 at 1536: **2118649**;
+  - swap `+ES30_confirm` s20, s21 at 3072: **2118650**;
+  - swap `+ENT3` s1 at 3072 (s0 2904, s2 2808): **2118651**;
+  - swap `+ENT3_confirm` s22 at 3072 (s20 2832, s21 2640): **2118652**.
+  - 2118648 and 2118649 run on the 8 free CPUs; the other three wait at the cap for them.
+- **Budget:** 27 of my jobs queued or running.
