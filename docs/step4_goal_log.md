@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-10 07:52, iteration 310; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-10 09:29, iteration 311; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6851,4 +6851,18 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - dry run, then `submit`: **2115292**.
   - The release script now waits for all three checks (`release310.sh` replaces `release309.sh`).
 - **Pace check:** swap `+ENT3+N4` s2 has not checkpointed since 05:00. That is not a stall: in this resume it runs about 6 episodes/h (912 → 1152 in 40 h), i.e. 24 episodes per about 4 h.
+- **Budget:** 27 of my jobs queued or running.
+
+## 2026-12-10, iteration 311 (09:29): nothing ended; two more 48 h limits today at 18:55 (hold set)
+
+- **Pulled:** nothing new. **Ended since 07:42:** nothing. The checks 2115223, 2115224 and 2115292 are still waiting at the 512-CPU cap. A job keeps its CPUs until all its seeds are done, so no CPUs free up before about 12:40.
+- **Expected end times**, from each seed's own pace in its current resume:
+  - no-reg `+ENT3` 2105507: about 12:40 (it would then need checks for s1/s2).
+  - Then the 48 h limits:
+    - 12:56: 2106516 (swap `+ENT3+N4`, P1);
+    - 13:09: 2106517 (swap `+ENT3+N4_confirm`, P1);
+    - 13:17: 2105219 (no-reg `+ENT3_confirm`, P5; only s22 unfinished, at 2880);
+    - 14:05: 2106639 (no-reg `+ES30+N4`, P3);
+    - **18:55: 2107050** (no-reg `+ES30+N4_confirm`, P3) **and 2107048** (swap `+ENT3_confirm`, P5). My iteration-309 list missed these two.
+- **Hold script `hold311.sh`:** at 18:50 it holds my pending Boat Race training jobs with nice > 0, so that the CPUs freed at 18:55 go to the two resumes. It is the same as `hold307.sh` (12:50) except for the time.
 - **Budget:** 27 of my jobs queued or running.
