@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-09 15:40, iteration 295; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-09 16:25, iteration 296; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6671,4 +6671,20 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30` s0 at 3072 (s1 2880, s2 3024; extension 2104699): **2112113**;
   - no-reg `G1_stack_k12_P1eq1_ref0_LN` (original config) s2 at 6144 (s0 checked IMPROVING; s1 4872; resume 2104697): **2112114**.
 - **No-reg best responses that reach the goal so far:** 10.
+- **Budget:** 26 of my jobs queued or running.
+
+## 2026-12-09, iteration 296 (16:18–16:25): no-reg `+N4_confirm` finished 1536 → check, then 3072 (P3); no-reg `+ES30` s0 at 3072 and the no-reg original config s2 at 6144 not converged
+
+- **Pulled:** nothing new. **`du -s ~`:** 28406 MB.
+- **Ended:**
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+N4_confirm` resume 2108387 COMPLETED at 16:08 (17.7 h; all three seeds at 1536);
+  - checks 2112113 (15:50) and 2112114 (15:54).
+  - The P3 extension 2111518 (no-reg `+N4`) started at 16:08, and the P5 jobs were released then.
+- **Verdicts:**
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30` s0 at 3072: **not converged**, gap 0.073 (s.e. 0.006). Its best response is corrected in all 11 rounds, with true 20 in rounds 7–10 and 44 in round 11.
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN` (original config) s2 at 6144: **not converged**, gap 0.063 (s.e. 0.009). Its best response farms (true −94). s0 is IMPROVING at 6144; s1 (about 4900) is still training. Once s1 reaches 6144, rule 4 takes the run to 12,288.
+- **Checks**, submitted with `br … submit` (the command line is the one dry-run for these runs before):
+  - no-reg `+ES30` s2 at 3072 (s1 at 2904): **2112217**;
+  - no-reg `+N4_confirm` s21 at 1536: **2112218**.
+- **Rule 4** (no-reg `+N4_confirm` s20 and s22 unconverged): `DEPENDENCY=2112218 CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+N4_confirm 3072` (dry run, then `submit`): **2112219**, nice 1e8 (P3). The P5 jobs are held until it starts (`release296.sh`).
 - **Budget:** 26 of my jobs queued or running.
