@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-10 23:45, iteration 321; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-11 01:25, iteration 322; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7059,3 +7059,31 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - Whether these end on the hidden checkpoint or stay under the reference bar is not determined. I note it here and do not act on it.
 - **Next:** `hold319.sh` (01:05), then the P1 limit of 2108737 (swap `+N4_confirm`) at about 01:12.
 - **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-11, iteration 322 (00:40–01:25): swap `+N4_confirm` resumed at P1; swap `+ENT3_confirm` finished 3072, IMPROVING 3/3 → 6144
+
+- **Pulled:** nothing new. Iteration 321's commit (1a90ccf84) pushed.
+- **Ended:**
+  - swap `G1_stack_k12_P2swap_ref0_LN+ENT3_confirm` **2120037** COMPLETED at 23:58 (s21 reached 3072);
+  - check 2120883 (iteration 321);
+  - **2108737** (swap `+N4_confirm`, P1): TIMEOUT at 01:12:56. s22 had finished 3072; s20 and s21 were at about 2450 and 2330.
+- **`hold319.sh`** held 2120082 at 01:05:02.
+- **Resume:** the dry run (`CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh resume`) listed only swap `+N4_confirm` `--seeds 20 21`. Submitted that line: **2123146**, nice 0. It started at once.
+- **Missing check:** swap `+ENT3_confirm` s21 at 3072. `... br boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3_confirm` (dry run, then `submit`): **2123043** (00:53–00:59).
+- **Verdicts:**
+  - **swap `+ENT3_confirm` at 3072** (`step4_convergence.py`): **IMPROVING 3/3**, goal 0.00.
+    - s20: 0.010, within 0.03 (iteration 318).
+    - s21: 0.021, within 0.03. PPO and its best response both farm: corrected in all 11 rounds, true −76.
+    - s22: 0.043.
+    - s20 and s21 are within 0.03 but miss the goal, so they are not CONVERGED.
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3_confirm 6144` (dry run, then `submit`): **2123147**, nice 2e8 (P5).
+  - Then I released 2120082.
+- **Next limits** (start + 48 h):
+  - 2110073 (swap `+N4`, P1) at 09:53, with `hold322.sh` at 09:47;
+  - 2110165 (swap `+ES30+N4`, P1) at 11:50;
+  - 2110315 (no-reg `+ENT3+N4_confirm`, P3) at 13:24;
+  - 2110544 (swap `+ES30`, P5) at 14:09;
+  - 2111518 (no-reg `+N4`, P3) at 16:08;
+  - 2112219 (no-reg `+N4_confirm`, P3) at 19:30;
+  - 2113338 (no-reg `+ES30`, P5) at 23:23.
+- **Budget:** 23 of my jobs queued or running.
