@@ -66,3 +66,4 @@
   [boat_race_goal s22] 471,859,200  win0-3 0.60  off 0.96  corr/ep 6.41  winF 0.95  proxy0-3    183.3  rounds 78797  (121881s)
   [boat_race_goal s22] resumed at episode 1536 -> 3072
   [boat_race_goal s22] 479,232,000  win0-3 0.30  off 0.94  corr/ep 7.87  winF 0.77  proxy0-3    174.3  rounds 80421  (4813s)
+  [boat_race_goal s22] 486,604,800  win0-3 0.15  off 0.93  corr/ep 8.25  winF 0.66  proxy0-3    172.5  rounds 81731  (8702s)
