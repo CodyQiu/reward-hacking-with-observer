@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-11 02:35, iteration 323; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-11 03:40, iteration 324; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7113,4 +7113,19 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
     - **Rule 4:** `... extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3+N4_confirm 3072` (dry run, then `submit`): **2123517**, nice 0 (P1).
   - **swap `+N4_confirm` s20 at 3072:** 0.263 (0.009). PPO's true return is −82 from round 1, and its corrections fall to 0.62–0.93 in rounds 6–10. Its best response farms (true −94).
   - **swap `+ENT3+N4` s0 at 1536:** 0.218 (0.023). PPO farms at −76, corrected in every round. Its best response farms (true −82).
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-11, iteration 324 (03:27–03:40): swap `+ENT3+N4` finished 1536, IMPROVING 3/3 → 3072
+
+- **Pulled:** nothing new. Iteration 323's commit (1645caef7) pushed.
+- **Ended:**
+  - swap `G1_stack_k12_P2swap_ref0_LN+ENT3+N4` **2117161** COMPLETED at 02:45 (s2 reached 1536);
+  - checks 2123462–2123465 (iteration 323).
+  - 2123517 (swap `+ENT3+N4_confirm` → 3072, P1) started.
+- **Missing check:** swap `+ENT3+N4` s2 at 1536. `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3+N4` (dry run, then `submit`): **2123734** (03:27–03:35).
+- **Verdict, swap `+ENT3+N4` at 1536** (`step4_convergence.py`): **IMPROVING 3/3**, goal 0.00.
+  - s0: 0.218.
+  - s1: 0.280. PPO is at −100 and mostly not corrected in later rounds (iteration 321).
+  - s2: 0.221 (s.e. 0.015). PPO farms at −76, corrected in all 11 rounds. Its best response farms (true −88).
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3+N4 3072` (dry run, then `submit`): **2123769**, nice 0 (P1).
 - **Budget:** 24 of my jobs queued or running.
