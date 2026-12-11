@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-11 08:15, iteration 326; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-11 10:00, iteration 327; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7165,3 +7165,16 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Status and flag updated.**
 - **Next:** `hold322.sh` at 09:47, then the 09:53 P1 limit of 2110073 (swap `+N4`).
 - **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-11, iteration 327 (09:06–10:00): swap `+N4` resumed at P1 (s0 only)
+
+- **Pulled:** nothing new. Iteration 326's commit (ea8974be9) pushed. **`du -s ~`:** 30709 MB.
+- **Ended:** nothing between 08:05 and 09:54, apart from the limit below.
+- **`hold322.sh`** held 2123518 and 2123147 at 09:47:07.
+- **48 h limit:** **2110073** (swap `G1_stack_k12_P2swap_ref0_LN+N4`, P1) TIMEOUT at 09:54:05. s1 and s2 had finished 3072 (checked: 0.020 and 0.245); s0 was at about 2550.
+  - The resume dry run (`CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh resume`) listed only `--seeds 0` of this run.
+  - Submitted that line: **2124855**, nice 0. It started at once.
+  - 2123769 (swap `+ENT3+N4` → 3072, P1) had started on the freed CPUs just before.
+- **Released** 2123518 and 2123147. 2123518 (no-reg `+ES30+N4_confirm` → 6144) started.
+- **Next limit:** 2110165 (swap `+ES30+N4`, P1) at about 11:50, with the same hold, `hold327.sh`, at 11:44.
+- **Budget:** 23 of my jobs queued or running.
