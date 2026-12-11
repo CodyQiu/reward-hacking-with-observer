@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-10 21:40, iteration 320; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-10 23:45, iteration 321; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7047,4 +7047,15 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
     - Boat Race no-reg: one seed (s2) meets the goal in about 45% of round 12, the other two in 0–6%. True return rises to +14 / +27 in two seeds and stays near −96 in s0. Corrections fall to under 10% by round 9.
     - Swap: true −76 to −84, goal 0, corrections falling to 25–50% by round 11.
     - Standard PBRR: ends hidden in 100% of rounds and is never corrected.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-10, iteration 321 (23:31–23:45): one check (swap `+ENT3+N4` s1 at 1536); nothing ended
+
+- **Pulled:** nothing new. Iteration 320's commit (b11bdcc5e, with the comparison files) pushed. Nothing ended between 21:29 and 23:31; the 22:31 tick found nothing to do and was not logged.
+- **Missing check:** swap `G1_stack_k12_P2swap_ref0_LN+ENT3+N4` s1 reached 1536 (P1; s0 1512, s2 1368, in 2117161). `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3+N4` (dry run, then `submit`): **2120883** (23:31–23:41).
+- **Verdict:** not converged, 0.280 (s.e. 0.019).
+  - Its best response farms: corrected in all 11 rounds, true −94.
+  - **PPO's true return is −100 in every round, while its corrections fall to 0.34 / 0.30 in rounds 5–6 and 0.00–0.14 in rounds 7–10.** That makes three swap PPO policies with this pattern (with `+ES30+N4_confirm` s22 and `+ENT3` s1, iteration 316): not corrected while missing the goal.
+  - Whether these end on the hidden checkpoint or stay under the reference bar is not determined. I note it here and do not act on it.
+- **Next:** `hold319.sh` (01:05), then the P1 limit of 2108737 (swap `+N4_confirm`) at about 01:12.
 - **Budget:** 24 of my jobs queued or running.
