@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-11 13:30, iteration 329; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-11 14:15, iteration 330; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7221,4 +7221,16 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - The freed CPUs went first to the pending P1 extension 2127299 (swap `+N4_confirm` → 6144), which started at 13:24:36. That is the right tier order; 2131190 waits.
 - **Released** 2127524 (P3, same tier as 2131190). Holding it would only favour the P5 resume at 14:09.
 - **Next limit:** 2110544 (swap `+ES30`, P5) at about 14:09. The two pending P3 jobs come first; its P5 resume will wait behind them.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-11, iteration 330 (14:10–14:15): swap `+ES30` resumed at P5
+
+- **48 h limit:** **2110544** (swap `G1_stack_k12_P2swap_ref0_LN+ES30`, P5) TIMEOUT at 14:09:37, with all three seeds under 6144.
+  - The resume dry run listed `--seeds 0 1 2` of this run. Submitted that line: **2131964**, nice 2e8 (P5).
+  - The freed CPUs went to 2131190 (no-reg `+ENT3+N4_confirm` resume, P3).
+- **Next limits** (start + 48 h):
+  - 2111518 (no-reg `+N4`, P3) at 16:08, with `hold329.sh` at 16:02, which holds only jobs with nice > 1e8 so P3 jobs keep their place;
+  - 2112219 (no-reg `+N4_confirm`, P3) at 19:30;
+  - 2113338 (no-reg `+ES30`, P5) at 23:23;
+  - 2108836 and 2109486 (no-reg `+ES10_confirm`, `+ES10`, P5) at about 04:40 on Dec 12.
 - **Budget:** 24 of my jobs queued or running.
