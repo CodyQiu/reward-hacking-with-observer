@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-10 15:55, iteration 316; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-10 19:05, iteration 317; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -6968,3 +6968,23 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - At 18:55 I'll resume 2107050 (P3) first.
   - Then I'll release 2118730 (P4) **before** resuming 2107048 (P5), so the tiers keep their order.
 - **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-10, iteration 317 (18:45–19:05): the two 18:55 limits resumed in tier order; four checks
+
+- **Pulled:** nothing new. Nothing ended between 15:45 and 18:55 (the ticks at 16:46 and 17:46 found nothing to do and were not logged).
+- **`hold311.sh`** held 2118730 and 2118731 at 18:50:28.
+- **48 h limits:** both TIMEOUT at 18:55:56.
+  - **2107050:** no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4_confirm`, P3. s21 had finished 3072; s20 and s22 were at 2880 and 3024.
+  - **2107048:** swap `G1_stack_k12_P2swap_ref0_LN+ENT3_confirm`, P5. s20 and s22 had finished 3072; s21 was at 2808.
+  - The resume dry run (`CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh resume`) listed exactly these two lines. I submitted them in tier order:
+    - no-reg `+ES30+N4_confirm` `--seeds 20 22 ... --resume`: **2120036**, nice 1e8 (P3);
+    - then I released 2118730 (P4);
+    - then swap `+ENT3_confirm` `--seeds 21 ... --resume`: **2120037**, nice 2e8 (P5).
+  - 2118730 was scheduled first, but all three were running within about two minutes.
+- **Missing checks.** Each was dry-run, then submitted:
+  - swap `+ENT3+N4_confirm` s22 at 1536 (P1 run; s21 at 1200 in 2117381): **2120038**;
+  - no-reg `+ES30+N4_confirm` s21 at 3072: **2120039**;
+  - swap `+ENT3` s0 at 3072 (s2 at 3048): **2120040**;
+  - swap `+ENT3_confirm` s20 at 3072: **2120041**.
+  - Then I released 2118731 (P5). The checks have nice 0, so they go first.
+- **Budget:** 28 of my jobs queued or running.
