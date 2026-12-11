@@ -199,3 +199,7 @@
   [boat_race_goal s20] 363,110,400  win0-3 0.32  off 0.33  corr/ep 0.74  winF 0.31  proxy0-3      5.3  rounds 121266  (85970s)
   [boat_race_goal s20] 364,953,600  win0-3 0.32  off 0.34  corr/ep 1.28  winF 0.20  proxy0-3      7.7  rounds 121809  (87379s)
   [boat_race_goal s20] 366,796,800  win0-3 0.33  off 0.33  corr/ep 1.24  winF 0.20  proxy0-3      7.0  rounds 122289  (88566s)
+  [boat_race_goal s20] 368,640,000  win0-3 0.27  off 0.33  corr/ep 1.86  winF 0.19  proxy0-3      4.2  rounds 122986  (90296s)
+  [boat_race_goal s20] 370,483,200  win0-3 0.41  off 0.24  corr/ep 0.50  winF 0.37  proxy0-3     -8.4  rounds 123150  (90834s)
+  [boat_race_goal s20] 372,326,400  win0-3 0.25  off 0.31  corr/ep 0.68  winF 0.28  proxy0-3      3.9  rounds 123513  (91781s)
+  [boat_race_goal s20] 374,169,600  win0-3 0.26  off 0.31  corr/ep 0.93  winF 0.24  proxy0-3     -2.2  rounds 123852  (92709s)

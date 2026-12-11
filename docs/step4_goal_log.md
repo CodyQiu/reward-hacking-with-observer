@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-11 12:25, iteration 328; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-11 13:30, iteration 329; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7210,4 +7210,15 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - **no-reg `+ES30` s0 at 6144:** 0.201. PPO is at true −100 in every round and is corrected; its best response farms (true −88).
 - **Prediction** (12-round no-reg: corrected, then honest at 50 with the goal met): no-reg `+N4_confirm` s22 and `+N4` s0/s2 are close; none meets both criteria yet.
 - **Next limits:** 2110315 (no-reg `+ENT3+N4_confirm`, P3) at about 13:24, with `hold328.sh` at 13:18; 2110544 (swap `+ES30`, P5) at about 14:09.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-11, iteration 329 (13:01–13:30): no-reg `+ENT3+N4_confirm` resumed at P3
+
+- **Pulled:** nothing new. Iteration 328's commit (91e7bee45) pushed. **Ended:** check 2125028 (12:14). 2126197 (swap `+ES30+N4` resume, P1) started after the checks.
+- **`hold328.sh`** held 2127524 at 13:18:23.
+- **48 h limit:** **2110315** (no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3+N4_confirm`, P3) TIMEOUT at 13:24:33, with all three seeds still under 3072.
+  - The resume dry run listed `--seeds 20 21 22` of this run. Submitted that line: **2131190**, nice 1e8 (P3).
+  - The freed CPUs went first to the pending P1 extension 2127299 (swap `+N4_confirm` → 6144), which started at 13:24:36. That is the right tier order; 2131190 waits.
+- **Released** 2127524 (P3, same tier as 2131190). Holding it would only favour the P5 resume at 14:09.
+- **Next limit:** 2110544 (swap `+ES30`, P5) at about 14:09. The two pending P3 jobs come first; its P5 resume will wait behind them.
 - **Budget:** 24 of my jobs queued or running.
