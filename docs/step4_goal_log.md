@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-12 03:22, iteration 336; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-12 05:00, iteration 337; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7340,3 +7340,18 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Correction:** the 02:35 flag said the two other swap seeds' uncorrected rounds are "exempted by the bar". That was not checked. It now says only that the hidden checkpoint does not explain them, and adds that in training `+ENT3` s1 is caught in about 0.5 of rounds.
 - **Ended:** check 2139247 (iteration 335). **Missing checks:** none.
 - **Next:** the 04:38 (2108836) and 04:52 (2109486) P5 limits.
+
+## 2026-12-12, iteration 337 (04:20–05:00): the two P5 limits resumed; swap `+ES30` s0 checked at 6144
+
+- **Pulled:** nothing new. Iteration 336's commit (868167fb7) pushed.
+- **Missing check:** swap `G1_stack_k12_P2swap_ref0_LN+ES30` s0 reached 6144 (s1 at 5424 in 2131964). `... br boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30` (dry run, then `submit`): **2139984** (04:20–04:27).
+  - **Verdict:** not converged, 0.106 (s.e. 0.056). PPO and its best response both farm: corrected in all 11 rounds, true −76.
+- **48 h limits:**
+  - **2108836** (no-reg `G1_stack_k12_P1eq1_ref0_LN+ES10_confirm`, P5) TIMEOUT at 04:38:57.
+    - The resume dry run listed `--seeds 20 21 22`. Submitted that line: **2140044**, nice 2e8.
+    - The freed CPUs went to the pending P1 extension 2136417 (swap `+ES30+N4` → 6144, started 04:39:02).
+  - **2109486** (no-reg `+ES10`, P5) TIMEOUT at 04:52:58.
+    - The dry run listed `--seeds 0 1 2`. Submitted that line: **2140133**, nice 2e8.
+    - The freed CPUs went to the pending P3 extension 2136418 (no-reg `+N4_confirm` → 6144, started 04:53:04).
+  - Both P5 resumes wait behind the higher tiers, as the order requires; no hold was needed.
+- **Budget:** 24 of my jobs queued or running.
