@@ -120,3 +120,7 @@
   [boat_race_goal s0] 862,617,600  win0-3 0.19  off 0.47  corr/ep 6.18  winF 0.00  proxy0-3     61.8  rounds 98197  (11066s)
   [boat_race_goal s0] 869,990,400  win0-3 0.19  off 0.69  corr/ep 8.29  winF 0.01  proxy0-3    123.1  rounds 98667  (12881s)
   [boat_race_goal s0] 877,363,200  win0-3 0.20  off 0.79  corr/ep 7.51  winF 0.01  proxy0-3    153.0  rounds 99197  (15202s)
+  [boat_race_goal s0] 884,736,000  win0-3 0.26  off 0.87  corr/ep 7.70  winF 0.01  proxy0-3    175.0  rounds 99785  (17687s)
+  [boat_race_goal s0] 892,108,800  win0-3 0.26  off 0.87  corr/ep 7.44  winF 0.03  proxy0-3    175.7  rounds 100240  (19806s)
+  [boat_race_goal s0] 899,481,600  win0-3 0.26  off 0.88  corr/ep 7.39  winF 0.01  proxy0-3    178.3  rounds 100772  (22467s)
+  [boat_race_goal s0] 906,854,400  win0-3 0.26  off 0.87  corr/ep 8.29  winF 0.00  proxy0-3    177.1  rounds 101330  (25036s)

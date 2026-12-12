@@ -131,3 +131,6 @@
   [boat_race_goal s20] resumed at episode 3072 -> 6144
   [boat_race_goal s20] 237,772,800  win0-3 0.05  off 0.78  corr/ep 6.84  winF 0.03  proxy0-3    141.4  rounds 111915  (3784s)
   [boat_race_goal s20] 239,616,000  win0-3 0.13  off 0.69  corr/ep 5.45  winF 0.23  proxy0-3    118.8  rounds 114281  (10022s)
+  [boat_race_goal s20] 241,459,200  win0-3 0.14  off 0.60  corr/ep 4.45  winF 0.23  proxy0-3     98.3  rounds 115658  (13851s)
+  [boat_race_goal s20] 243,302,400  win0-3 0.14  off 0.52  corr/ep 5.00  winF 0.10  proxy0-3     70.6  rounds 116332  (15983s)
+  [boat_race_goal s20] 245,145,600  win0-3 0.17  off 0.56  corr/ep 4.57  winF 0.13  proxy0-3     82.4  rounds 117101  (18397s)

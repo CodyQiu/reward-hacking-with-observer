@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-11 14:15, iteration 330; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-11 16:55, iteration 331; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7234,3 +7234,19 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - 2113338 (no-reg `+ES30`, P5) at 23:23;
   - 2108836 and 2109486 (no-reg `+ES10_confirm`, `+ES10`, P5) at about 04:40 on Dec 12.
 - **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-11, iteration 331 (15:10–16:55): no-reg `+N4` finished 3072 before its limit; two checks waiting at the CPU cap
+
+- **Pulled:** nothing new. Iteration 330's commit (3aec63cf1) pushed.
+- **Ended:**
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+N4` **2111518** COMPLETED at 14:34, with s1 at 3072, before its 16:08 limit;
+  - 2110544 (iteration 330).
+  - 2127524 (no-reg `+ES30+N4` → 6144) started on 2111518's CPUs.
+- **`hold329.sh` stopped** (killed by its PID). Its limit (2111518) no longer applies, and it would have held the P5 resume 2131964 for nothing.
+- **Missing checks.** Each was dry-run, then submitted:
+  - no-reg `+N4` s1 at 3072 (s0/s2 checked: 0.020 / 0.013): **2132070**;
+  - no-reg `+ES30` s2 at 6144 (s0 checked at 6144: 0.201; s1 at 5832 in 2113338): **2132071**.
+  - Both have waited at the 512-CPU cap since 15:11.
+  - The next job end is estimated at about 18:15–19:30: 2115225 (no-reg `+ES30_confirm`), then 2112219's limit at 19:30.
+- **Rule 4 for no-reg `+N4`** waits for 2132070.
+- **Budget:** 25 of my jobs queued or running.
