@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-11 21:20, iteration 333; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-12 00:25, iteration 334; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7311,4 +7311,14 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - swap `+ES30+N4` → 6144: **2136417**, nice 0 (P1);
   - no-reg `+N4_confirm` → 6144: **2136418**, nice 1e8 (P3);
   - no-reg `+ES30` → **12288** (the cap): **2136419**, nice 2e8 (P5).
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-12, iteration 334 (00:12–00:25): one check (swap `+ES30` s2 at 6144); nothing ended
+
+- **Pulled:** nothing new. Iteration 333's commit (75ba45732) pushed. Nothing ended between 21:10 and 00:12; the 22:12 and 23:12 ticks found nothing to do and were not logged.
+- **Missing check:** swap `G1_stack_k12_P2swap_ref0_LN+ES30` s2 reached 6144 (s0 5808, s1 5160 in 2131964). `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30` (dry run, then `submit`): **2138661** (00:12–00:22).
+- **Verdict:** not converged, 0.038 (s.e. 0.011).
+  - Its best response is corrected in rounds 0–9, with true 20 in rounds 7–9 and 44 in rounds 10–11 (not corrected in round 10).
+  - PPO farms at true −76, corrected in all 11 rounds.
+- **Next limits:** 2108836 (no-reg `+ES10_confirm`, P5) at 04:38 and 2109486 (no-reg `+ES10`, P5) at 04:52. The pending jobs are P1, P3 and P5, so tier order puts them ahead of or level with the P5 resumes, and no hold is needed.
 - **Budget:** 24 of my jobs queued or running.
