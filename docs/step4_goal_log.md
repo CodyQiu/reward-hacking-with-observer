@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-12 20:58, iteration 341; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-13 00:05, iteration 342; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7412,3 +7412,19 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 
 - **Correction:** iteration 340 said no limit falls before Dec 14. In fact five jobs reach their limits between 23:58 tonight and 09:55 tomorrow. The entry now lists them, with holds at 23:52 (`hold340a.sh`, nice > 5e7, for the P2 resume) and 02:39 (`hold340b.sh`, nice > 0, for the P1 resume).
 - **Ended:** nothing since 18:58. Check 2146255 is still waiting at the CPU cap.
+
+## 2026-12-12/13, iteration 342 (21:56–00:05): three more checks; no-reg original config (LN) resumed at P2 after its limit
+
+- **Pulled:** nothing new. Iteration 341's commit (b85545f46) pushed.
+- **Missing checks** (seeds finished inside running jobs). Each was dry-run, then submitted at 21:57:
+  - no-reg `+ENT3+N4_confirm` s22 at 3072 (s20 3000, s21 3048 in 2131190): **2146663**;
+  - no-reg `+ENT3` s1 at 6144 (s0 6120, s2 5928 in 2143125): **2146664**;
+  - no-reg `+ES10_confirm` s20 at 6144 (s21 5736, s22 5880 in 2140044): **2146665**.
+  - With 2146255 they waited at the CPU cap.
+- **48 h limit:** **2120127** (no-reg original config `G1_stack_k12_P1eq1_ref0_LN` → 12288, P2) TIMEOUT at 23:58:58.
+  - `hold340a.sh` held the two pending P5 jobs (2146254, 2141989) at 23:52:11.
+  - Check 2146255 started on the freed CPUs; the other three still wait (reason "Priority").
+  - The resume dry run listed `--seeds 0 1 2`. Submitted that line: **2147274**, nice 5e7. It waits at the cap.
+  - `release342.sh` releases the two held P5 jobs once 2147274 has started.
+- **Next:** `hold340b.sh` at 02:39 (nice > 0), then the P1 limit of 2123517 (swap `+ENT3+N4_confirm`) at 02:45.
+- **Budget:** 28 of my jobs queued or running.
