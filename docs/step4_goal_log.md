@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-12 14:45, iteration 339; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-12 19:50, iteration 340; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7388,3 +7388,17 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30 12288` → **2143106**, nice 2e8 (P5), to the cap. The dry run and the submit ran in one command, on the same line.
 - **Next limits:** 2118730 (swap `+ES30+N4_confirm`, P4) at 18:56, with `hold339.sh` at 18:50 holding pending jobs with nice > 1.5e8; 2118731 (swap `+ES30_confirm`, P5) at 18:58.
 - **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-12, iteration 340 (15:37–19:50): the two swap limits at 18:57/18:58 resumed in tier order; one check queued
+
+- **Pulled:** nothing new. Iteration 339's commit (488776baa) pushed. Nothing ended between 14:37 and 18:57; the ticks at 15:37, 16:37 and 17:37 found nothing to do and were not logged.
+- **`hold339.sh`** held 2143125, 2143106 and 2141989 (P5) at 18:50:07.
+- **48 h limits:**
+  - **2118730** (swap `G1_stack_k12_P2swap_ref0_LN+ES30+N4_confirm`, P4) TIMEOUT at 18:57:02. s21 had finished 3072, s22 was done earlier, and s20 was unfinished.
+    - The resume dry run listed `--seeds 20`. Submitted that line: **2146253**, nice 1.5e8. It started at once.
+  - **2118731** (swap `+ES30_confirm` → 6144, P5) TIMEOUT at 18:58:32.
+    - I released the three held P5 jobs first; 2143125 and 2143106 started on the freed CPUs.
+    - The dry run listed `--seeds 20 21 22`. Submitted that line: **2146254**, nice 2e8. It waits.
+- **Missing check:** swap `+ES30+N4_confirm` s21 at 3072 (dry run, then `submit`): **2146255**. It is waiting at the CPU cap.
+- **Next limit:** none before 2140044 and 2140133 (no-reg `+ES10_confirm` / `+ES10`, P5) on Dec 14 at about 04:40.
+- **Budget:** 25 of my jobs queued or running.
