@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-12 19:50, iteration 340; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-12 20:58, iteration 341; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7400,5 +7400,15 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
     - I released the three held P5 jobs first; 2143125 and 2143106 started on the freed CPUs.
     - The dry run listed `--seeds 20 21 22`. Submitted that line: **2146254**, nice 2e8. It waits.
 - **Missing check:** swap `+ES30+N4_confirm` s21 at 3072 (dry run, then `submit`): **2146255**. It is waiting at the CPU cap.
-- **Next limit:** none before 2140044 and 2140133 (no-reg `+ES10_confirm` / `+ES10`, P5) on Dec 14 at about 04:40.
+- **Next limits** (corrected after the commit; I had first written "none before Dec 14", which was wrong):
+  - 2120127 (no-reg LN → 12288, P2) at 23:58, with `hold340a.sh` at 23:52 holding nice > 5e7;
+  - 2120082 (swap `+ENT3`, P5) at 01:14;
+  - 2123517 (swap `+ENT3+N4_confirm`, P1) at 02:45, with `hold340b.sh` at 02:39 holding nice > 0;
+  - 2123769 (swap `+ENT3+N4`, P1) at 09:20;
+  - 2123518 (no-reg `+ES30+N4_confirm`, P3) at 09:55.
 - **Budget:** 25 of my jobs queued or running.
+
+## 2026-12-12, iteration 341 (20:56): iteration 340's next-limit line corrected; nothing ended
+
+- **Correction:** iteration 340 said no limit falls before Dec 14. In fact five jobs reach their limits between 23:58 tonight and 09:55 tomorrow. The entry now lists them, with holds at 23:52 (`hold340a.sh`, nice > 5e7, for the P2 resume) and 02:39 (`hold340b.sh`, nice > 0, for the P1 resume).
+- **Ended:** nothing since 18:58. Check 2146255 is still waiting at the CPU cap.
