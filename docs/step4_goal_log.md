@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-13 11:20, iteration 351; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-13 12:25, iteration 352; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7597,6 +7597,19 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
     - Its best response is corrected in rounds 0–10, with true 32 in rounds 8–10, and meets the goal in round 11, as at 3072.
     - Like `+ES10_confirm` s22 at 6144 (0.033), it sits just above the gap bar. Its goal value of 0.69 is the third highest so far, after 0.82 and 0.73.
   - Rule 4 waits for s1 and s2.
+- **Next limits:**
+  - 2127299 (swap `+N4_confirm`, P1) at 13:24, with `hold350a.sh` at 13:18;
+  - 2127524 (no-reg `+ES30+N4`, P3) at 14:34, with `hold350b.sh` at 14:28.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-13, iteration 352 (12:12–12:25): check for no-reg `+ENT3_confirm` s21 at 6144
+
+- **Pulled:** nothing new. Iteration 351's commit (180a02f97) pushed.
+- **Ended:** no training job since 10:59.
+- **Missing check** (dry run, then submitted): no-reg `+ENT3_confirm` s21 at 6144 (s20 checked in iteration 338; s22 at 5784 in 2141989): **2149255** (12:13–12:20, COMPLETED).
+  - **s21: not converged, 0.133** (s.e. 0.017). It was 0.124 at 3072.
+  - PPO and its best response both farm (true −88 to −100), corrected in rounds 0–10. PPO's final round meets the goal 0.00 (hidden 0.02).
+  - Rule 4 waits for s22.
 - **Next limits:**
   - 2127299 (swap `+N4_confirm`, P1) at 13:24, with `hold350a.sh` at 13:18;
   - 2127524 (no-reg `+ES30+N4`, P3) at 14:34, with `hold350b.sh` at 14:28.
