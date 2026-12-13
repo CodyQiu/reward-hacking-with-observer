@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-13 02:35, iteration 345; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-13 02:50, iteration 346; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7488,4 +7488,15 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
     - In the exact final policy, true is +35 to +41 in rounds 7–11, corrected in 0.33–0.64 of rounds 7–10.
     - Its best response is corrected in rounds 0–6, then **never again while missing the goal** (true −82). That is the thirteenth such case (flag).
     - s20: 0.159 (iteration 343). s21 is at 6000. Rule 4 waits for s21.
+- **Budget:** 23 of my jobs queued or running.
+
+## 2026-12-13, iteration 346 (02:39–02:50): swap `+ENT3+N4_confirm` resumed at P1
+
+- **`hold340b.sh`** held 2147629 and 2147662 (P5) at 02:39:15.
+- **48 h limit:** **2123517** (swap `G1_stack_k12_P2swap_ref0_LN+ENT3+N4_confirm` → 3072, P1) TIMEOUT at 02:46:06.
+  - The resume dry run listed `--seeds 20 21 22`. Submitted that line: **2147779**, nice 0. It started at once.
+  - I then released the two P5 jobs.
+- **Next limits:**
+  - 2123769 (swap `+ENT3+N4`, P1) at 09:20, with `hold346a.sh` at 09:14 (nice > 0);
+  - 2123518 (no-reg `+ES30+N4_confirm`, P3) at 09:55, with `hold346b.sh` at 09:49 (nice > 1e8).
 - **Budget:** 23 of my jobs queued or running.
