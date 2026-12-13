@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-13 12:25, iteration 352; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-13 13:35, iteration 353; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7613,4 +7613,19 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Next limits:**
   - 2127299 (swap `+N4_confirm`, P1) at 13:24, with `hold350a.sh` at 13:18;
   - 2127524 (no-reg `+ES30+N4`, P3) at 14:34, with `hold350b.sh` at 14:28.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-13, iteration 353 (13:25–13:35): swap `+N4_confirm` resumed at P1
+
+- **Pulled:** nothing new. Iteration 352's commit (a6438563e) pushed. It took about 14 minutes, apparently because the NFS home was slow: the script spent the time in its `git add` loop.
+- **`hold350a.sh`** held 2148379, 2149029 and 2148902 (P5) at 13:18:05.
+- **48 h limit:** **2127299** (swap `G1_stack_k12_P2swap_ref0_LN+N4_confirm` → 6144, P1) TIMEOUT at 13:25:05, with seeds at 4968 / 4368 / 4824.
+  - The resume dry run listed `--seeds 20 21 22`. Submitted that line: **2149410**, nice 0. It started at once.
+  - I then released the three P5 jobs.
+- **Missing checks:** none.
+- **Next limits:**
+  - 2127524 (no-reg `+ES30+N4`, P3) at 14:34, with `hold350b.sh` at 14:28;
+  - 2134431 (no-reg `+N4`, P3) at 19:33;
+  - 2134519 (no-reg `+ES30_confirm`, P5) at 20:04;
+  - 2136415 (swap `+N4`, P1) at 21:12.
 - **Budget:** 24 of my jobs queued or running.
