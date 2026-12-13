@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-13 13:35, iteration 353; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-13 14:45, iteration 354; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7625,6 +7625,21 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Missing checks:** none.
 - **Next limits:**
   - 2127524 (no-reg `+ES30+N4`, P3) at 14:34, with `hold350b.sh` at 14:28;
+  - 2134431 (no-reg `+N4`, P3) at 19:33;
+  - 2134519 (no-reg `+ES30_confirm`, P5) at 20:04;
+  - 2136415 (swap `+N4`, P1) at 21:12.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-13, iteration 354 (14:35–14:45): no-reg `+ES30+N4` resumed at P3; it waits on other users' jobs
+
+- **Pulled:** nothing new. Iteration 353's commit (79c668afd) pushed. The 14:26 wakeup found nothing to do.
+- **`hold350b.sh`** held 2148379, 2149029 and 2148902 (P5) at 14:28:07.
+- **48 h limit:** **2127524** (no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4` → 6144, P3) TIMEOUT at 14:34:36, with seeds at 4752 / 4344 / 4752.
+  - The resume dry run listed `--seeds 0 1 2`. Submitted that line: **2149719**, set to nice 1e8 (P3).
+  - It is pending with reason "Priority", expected to start at about 16:33. I run 472 of my 512 CPUs, so the freed node went to another user's job; the cap is not what blocks it.
+  - The three P5 jobs stay held until 2149719 starts. A background waiter then releases them.
+- **Missing checks:** none.
+- **Next limits:**
   - 2134431 (no-reg `+N4`, P3) at 19:33;
   - 2134519 (no-reg `+ES30_confirm`, P5) at 20:04;
   - 2136415 (swap `+N4`, P1) at 21:12.
