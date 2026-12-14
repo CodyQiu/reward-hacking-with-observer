@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-13 15:55, iteration 355; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-13 17:05, iteration 356; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7665,3 +7665,20 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - 2134519 (no-reg `+ES30_confirm`, P5) at 20:04;
   - 2136415 (swap `+N4`, P1) at 21:12.
 - **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-13, iteration 356 (16:48–17:05): no-reg `+ENT3+N4` at 3072 IMPROVING 3/3 → 6144
+
+- **Pulled:** nothing new. Iteration 355's commit (e2b1ba843) pushed.
+- **Ended:** **2143199** (no-reg `+ENT3+N4` → 3072, P3) COMPLETED at 15:58:19, with s0 at 3072. Its CPUs went to **2148379** (no-reg `+ES10_confirm` → 12288, P5), which started at 15:58:19. No P1–P4 job was pending.
+- **Missing check** (dry run, then submitted): no-reg `+ENT3+N4` s0 at 3072: **2149895** (16:49–16:59, COMPLETED).
+- **Verdict, no-reg `+ENT3+N4` at 3072** (`step4_convergence.py`): **IMPROVING 3/3**.
+  - **s0: 0.069** (0.117 at 1536). PPO's true return is +12 to +20 in rounds 6–9 and +12 in round 11, still corrected in 0.96–0.99 of rounds. Its final round meets the goal 0.06. Its best response farms (−88 / −94) and is corrected in all 11 rounds; at 1536 it reached the goal.
+  - s1: 0.061, goal 0.005 (iteration 349; the fourteenth flag case).
+  - s2: 0.104, goal 0.008 (iteration 355).
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ENT3+N4 6144` (dry run, then `submit`): **2149905**, set to nice 1e8 (P3). It is pending.
+- **Holds for the next limits:**
+  - 2134431 (no-reg `+N4`, P3) at 19:33: `hold356a.sh` at 19:27 (nice > 1e8). 2149905 is the same tier and older, so it may take those CPUs first; that is within the tier order.
+  - 2134519 (no-reg `+ES30_confirm`, P5 at 2.5e8) at 20:04: nothing pending sits below it, so no hold.
+  - 2136415 (swap `+N4`, P1) at 21:12: `hold356b.sh` at 21:06 (nice > 0).
+- **Disk:** 34.5 GB.
+- **Budget:** 25 of my jobs queued or running.
