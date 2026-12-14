@@ -203,3 +203,5 @@
   [boat_race_goal s1] 1,467,187,200  win0-3 0.17  off 0.56  corr/ep 9.20  winF 0.00  proxy0-3    124.0  rounds 159334  (167781s)
   [boat_race_goal s1] 1,474,560,000  win0-3 0.18  off 0.41  corr/ep 7.10  winF 0.00  proxy0-3     58.7  rounds 159984  (169821s)
   [boat_race_goal s1] 1,481,932,800  win0-3 0.19  off 0.50  corr/ep 8.00  winF 0.09  proxy0-3     93.0  rounds 160554  (171690s)
+  [boat_race_goal s1] resumed at episode 4800 -> 6144
+  [boat_race_goal s1] 1,481,932,800  win0-3 0.18  off 0.48  corr/ep 7.94  winF 0.06  proxy0-3     86.0  rounds 160674  (2183s)
