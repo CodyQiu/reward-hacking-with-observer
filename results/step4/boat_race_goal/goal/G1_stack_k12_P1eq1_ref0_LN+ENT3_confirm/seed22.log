@@ -259,3 +259,6 @@
   [boat_race_goal s22] 470,016,000  win0-3 0.17  off 0.30  corr/ep 5.76  winF 0.03  proxy0-3     52.5  rounds 182816  (60561s)
   [boat_race_goal s22] 471,859,200  win0-3 0.17  off 0.29  corr/ep 5.73  winF 0.03  proxy0-3     51.2  rounds 183211  (61703s)
   [boat_race_goal s22] resumed at episode 6144 -> 12288
+  [boat_race_goal s22] 473,702,400  win0-3 0.13  off 0.22  corr/ep 4.06  winF 0.03  proxy0-3    -14.5  rounds 183538  (1271s)
+  [boat_race_goal s22] 475,545,600  win0-3 0.10  off 0.21  corr/ep 2.58  winF 0.04  proxy0-3    -24.5  rounds 183937  (2687s)
+  [boat_race_goal s22] 477,388,800  win0-3 0.14  off 0.27  corr/ep 0.82  winF 0.12  proxy0-3     -4.2  rounds 184160  (3545s)
