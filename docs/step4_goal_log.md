@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-14 00:40, iteration 361; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-14 01:55, iteration 362; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7757,6 +7757,25 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - PPO is at true −100 in every round, corrected in 0.94–1.00 of rounds 0–10. Its final round meets the goal 0.00, and it ends hidden in 0.07–0.19 of rounds 5–11.
   - Its best response farms at −94, corrected in all 11 rounds.
   - Rule 4 waits for s20.
+- **Next limits** (holds armed):
+  - 2136417 (swap `+ES30+N4`, P1) at 04:39, with `hold358a.sh` at 04:33;
+  - 2136418 (no-reg `+N4_confirm`, P3) at 04:53, with `hold358b.sh` at 04:47.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-14, iteration 362 (01:32–01:55): no-reg `+ES10` at 6144 IMPROVING 3/3 → 12288
+
+- **Pulled:** nothing new. Iteration 361's commit (ea2a7b83b) pushed.
+- **Ended:** **2140133** (no-reg `+ES10` → 6144, P5) COMPLETED at 01:11:29, with s1 and s2 at 6144. Its CPUs went to **2149029** (swap `+ENT3_confirm` resume, P5), which started at 01:11:29.
+- **Missing check** (dry run, then submitted): no-reg `+ES10` s1 and s2 at 6144: **2150919** (01:33–01:50, COMPLETED).
+- **Verdict, no-reg `+ES10` at 6144** (`step4_convergence.py`): **IMPROVING 3/3**.
+  - s0: 0.030, PPO goal 0.69 (iteration 351).
+  - **s1: 0.107**, worse than 0.044 at 3072.
+    - PPO now farms at true −72 to −96, corrected in every round, with goal 0.00. At 3072 its true return reached +15 to +34 in rounds 8–11.
+    - Its best response farms at −100. At 3072 it met the goal in round 11.
+  - **s2: 0.042** (0.048 at 3072).
+    - In the exact final policy, true is +39 / +48 / +47 / +48 in rounds 8–11, corrected in only 0.27 / 0.07 / 0.07 of rounds 8–10. Over the last 10% of training its final round meets the goal 0.23.
+    - Its best response is corrected in rounds 0–9 (true 32 in rounds 8–9), then reaches the goal in rounds 10–11. It reached the goal at 3072 too, so the count is unchanged.
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ES10 12288` (dry run, then `submit`): **2150959**, set to nice 2e8 (P5), to the cap. It is pending.
 - **Next limits** (holds armed):
   - 2136417 (swap `+ES30+N4`, P1) at 04:39, with `hold358a.sh` at 04:33;
   - 2136418 (no-reg `+N4_confirm`, P3) at 04:53, with `hold358b.sh` at 04:47.
