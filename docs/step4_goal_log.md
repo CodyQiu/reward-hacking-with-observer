@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-14 05:00, iteration 363; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-14 07:10, iteration 364; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7798,4 +7798,23 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - 2147628 (swap `+ES30+N4_confirm`, P4) at 01:15, with `hold363b.sh` at 01:09 (nice > 1.5e8);
   - 2147779 (swap `+ENT3+N4_confirm`, P1) at 02:47, with `hold363c.sh` at 02:41 (nice > 0);
   - 2148113 (no-reg `+ENT3+N4_confirm`, P3) at 04:40, with `hold363d.sh` at 04:34 (nice > 1e8).
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-14, iteration 364 (06:54–07:10): checks for swap `+N4` s2 and swap `+N4_confirm` s20 at 6144
+
+- **Pulled:** nothing new. Iteration 363's commit (00fce00a1) pushed. The 05:54 wakeup found nothing to do.
+- **Ended:** no training job since 04:53.
+- **Missing checks** (each dry-run, then submitted; both ran 06:55–07:03, COMPLETED):
+  - swap `+N4` s2 at 6144 (s0 at 5472, s1 at 5232 in 2150411): **2151245**;
+  - swap `+N4_confirm` s20 at 6144 (s21 at 5160, s22 at 5976 in 2149410): **2151246**.
+- **swap `+N4` s2: not converged, 0.109** (s.e. 0.034); it was 0.245 at 3072. PPO farms at true −76 and is corrected in rounds 0–10; goal 0.00. Its best response farms at −100, then at −76 from round 7.
+- **swap `+N4_confirm` s20: not converged, 0.263** (s.e. 0.009), the same as at 3072.
+  - In the exact final policy, PPO farms at true −82 and is corrected in every round 0–10.
+  - Over the last 10% of training it ends the round hidden in 0.26–0.45 of rounds 6–11, and its final round meets the goal 0.00.
+  - Its best response farms at −94 and is corrected in all 11 rounds.
+- Rule 4 waits in both runs.
+- **Disk:** 35.4 GB.
+- **Next limits:**
+  - 2136419 (no-reg `+ES30`, P5) at 11:26; 2141947 (swap LN, P5) at 14:07; 2143106 (swap `+ES30`, P5) at 18:59. These need no holds.
+  - Dec 15 holds armed for 00:07, 01:15, 02:47 and 04:40 (iteration 363).
 - **Budget:** 24 of my jobs queued or running.
