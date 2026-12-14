@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-14 01:55, iteration 362; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-14 05:00, iteration 363; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7779,4 +7779,23 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Next limits** (holds armed):
   - 2136417 (swap `+ES30+N4`, P1) at 04:39, with `hold358a.sh` at 04:33;
   - 2136418 (no-reg `+N4_confirm`, P3) at 04:53, with `hold358b.sh` at 04:47.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-14, iteration 363 (04:39–05:00): swap `+ES30+N4` resumed at P1, no-reg `+N4_confirm` resumed at P3
+
+- **Pulled:** nothing new. Iteration 362's commit (e0cb2e91a) pushed. The 02:51 and 03:51 wakeups found nothing to do.
+- **`hold358a.sh`** held 2150097, 2150959 and 2150309 (P5) at 04:33:09. `hold358b.sh` held the same three again at 04:47:09.
+- **48 h limits:**
+  - **2136417** (swap `G1_stack_k12_P2swap_ref0_LN+ES30+N4` → 6144, P1) TIMEOUT at 04:39:04, with seeds at 4920 / 4512 / 4416.
+    - The resume dry run listed `--seeds 0 1 2`. Submitted: **2151159**, nice 0. It started at 04:40:10.
+  - **2136418** (no-reg `G1_stack_k12_P1eq1_ref0_LN+N4_confirm` → 6144, P3) TIMEOUT at 04:53:04, with seeds at 4056 / 4104 / 4104.
+    - The resume dry run listed `--seeds 20 21 22`. Submitted: **2151166**, set to nice 1e8. It started at 04:53:39.
+  - I then released the three P5 jobs.
+- **Missing checks:** none.
+- **Holds armed for the next limits:**
+  - 2136419 (no-reg `+ES30`, P5) at 11:26, 2141947 (swap LN, P5) at 14:07 and 2143106 (swap `+ES30`, P5) at 18:59. Only P5 jobs are pending, so these need no hold.
+  - 2147274 (no-reg LN, P2) at 00:07 on 2026-12-15, with `hold363a.sh` at 00:01 (nice > 5e7);
+  - 2147628 (swap `+ES30+N4_confirm`, P4) at 01:15, with `hold363b.sh` at 01:09 (nice > 1.5e8);
+  - 2147779 (swap `+ENT3+N4_confirm`, P1) at 02:47, with `hold363c.sh` at 02:41 (nice > 0);
+  - 2148113 (no-reg `+ENT3+N4_confirm`, P3) at 04:40, with `hold363d.sh` at 04:34 (nice > 1e8).
 - **Budget:** 24 of my jobs queued or running.
