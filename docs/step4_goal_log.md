@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-14 12:40, iteration 367; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-14 14:15, iteration 368; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7860,4 +7860,16 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Next limits:**
   - 2141947 (swap LN, P5) at 14:07; 2143106 (swap `+ES30`, P5) at 18:59;
   - Dec 15 holds armed for 00:07, 01:15, 02:47 and 04:40.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-14, iteration 368 (14:07–14:15): swap LN resumed at P5
+
+- **Pulled:** nothing new. Iteration 367's commit (3ffd204e9) pushed. The 13:31 wakeup found nothing to do.
+- **48 h limit:** **2141947** (swap `G1_stack_k12_P2swap_ref0_LN` → 12288, P5) TIMEOUT at 14:07:31, with seeds at 11016 / 11544 / 10824.
+  - Its CPUs went to **2150959** (no-reg `+ES10` → 12288, P5), which started at 14:07:36. It was the oldest pending job in the same tier.
+  - The resume dry run listed `--seeds 0 1 2`. Submitted that line: **2152302**, set to nice 2e8 (P5). It is pending.
+- **Missing checks:** none.
+- **Next limits:**
+  - 2143106 (swap `+ES30`, P5) at 18:59; needs no hold.
+  - Dec 15 holds are armed for 00:07, 01:15, 02:47 and 04:40.
 - **Budget:** 24 of my jobs queued or running.
