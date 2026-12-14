@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-14 07:10, iteration 364; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-14 09:20, iteration 365; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7817,4 +7817,17 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Next limits:**
   - 2136419 (no-reg `+ES30`, P5) at 11:26; 2141947 (swap LN, P5) at 14:07; 2143106 (swap `+ES30`, P5) at 18:59. These need no holds.
   - Dec 15 holds armed for 00:07, 01:15, 02:47 and 04:40 (iteration 363).
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-14, iteration 365 (09:03–09:20): check for swap `+N4_confirm` s22 at 6144
+
+- **Pulled:** nothing new. Iteration 364's commit (c51f90d1a) pushed. The 08:03 wakeup found nothing to do.
+- **Ended:** no training job since 04:53.
+- **Missing check** (dry run, then submitted): swap `+N4_confirm` s22 at 6144 (s21 at 5304 in 2149410): **2151448** (09:05–09:12, COMPLETED).
+  - **s22: 0.004** (s.e. 0.002), down from 0.011 at 3072. Within 0.03 in value, but not CONVERGED: PPO and its best response both farm at true −76, corrected in rounds 0–10, and PPO's final round meets the goal 0.00.
+  - This seed was already among the sixteen swap seeds within 0.03 that miss the goal.
+  - Rule 4 waits for s21.
+- **Next limits:**
+  - 2136419 (no-reg `+ES30`, P5) at 11:26; 2141947 (swap LN, P5) at 14:07; 2143106 (swap `+ES30`, P5) at 18:59. These need no holds.
+  - Dec 15 holds are armed for 00:07, 01:15, 02:47 and 04:40.
 - **Budget:** 24 of my jobs queued or running.
