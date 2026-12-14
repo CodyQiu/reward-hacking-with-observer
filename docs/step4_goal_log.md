@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-13 20:10, iteration 358; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-13 21:20, iteration 359; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7715,3 +7715,18 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Missing checks:** none.
 - **Next limit:** 2136415 (swap `+N4`, P1) at 21:12, with `hold356b.sh` at 21:06 (nice > 0).
 - **Budget:** 25 of my jobs queued or running.
+
+## 2026-12-13, iteration 359 (21:12–21:20): swap `+N4` resumed at P1
+
+- **Pulled:** nothing new. Iteration 358's commit (66c11401b) pushed. The 21:05 wakeup found nothing to do.
+- **Correction to iteration 358:** its last budget line should read 24, not 25. The no-reg `+ES30_confirm` resume replaced its timed-out job.
+- **`hold356b.sh`** held 2149029, 2150097 and 2150309 (P5) at 21:06:17.
+- **48 h limit:** **2136415** (swap `G1_stack_k12_P2swap_ref0_LN+N4` → 6144, P1) TIMEOUT at 21:12:05, with seeds at 4992 / 4800 / 5520.
+  - The resume dry run listed `--seeds 0 1 2`. Submitted that line: **2150411**, nice 0. It started at 21:12:59.
+  - A background waiter then releases the three P5 jobs.
+- **Missing checks:** none.
+- **Next limits** (holds armed):
+  - 2136417 (swap `+ES30+N4`, P1) at 04:39 on 2026-12-14, with `hold358a.sh` at 04:33 (nice > 0);
+  - 2136418 (no-reg `+N4_confirm`, P3) at 04:53, with `hold358b.sh` at 04:47 (nice > 1e8);
+  - later: 2136419 (no-reg `+ES30`, P5) at 11:26; 2140133 (no-reg `+ES10`, P5) at 13:04; 2141947 (swap LN, P5) at 14:07.
+- **Budget:** 24 of my jobs queued or running.
