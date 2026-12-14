@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-13 18:20, iteration 357; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-13 20:10, iteration 358; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7701,3 +7701,17 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - 2134519 (no-reg `+ES30_confirm`, P5) at 20:04;
   - 2136415 (swap `+N4`, P1) at 21:12, with `hold356b.sh` at 21:06.
 - **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-13, iteration 358 (19:33–20:10): no-reg `+N4` resumed at P3; no-reg `+ES30_confirm` resumed (s21, s22)
+
+- **`hold356a.sh`** held 2148902, 2150097 and 2149029 (P5) at 19:27:15.
+- **48 h limit:** **2134431** (no-reg `G1_stack_k12_P1eq1_ref0_LN+N4` → 6144, P3) TIMEOUT at 19:33:29, with seeds at 4224 / 4152 / 4416.
+  - The resume dry run listed `--seeds 0 1 2`. Submitted that line: **2150266**, set to nice 1e8 (P3).
+  - It is pending with reason "Priority": the freed node went to another user. The P5 jobs stay held until it starts.
+  - It started at 19:34:07, about 30 s later. I then released the three P5 jobs.
+- **48 h limit:** **2134519** (no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30_confirm` → 6144, at nice 2.5e8) TIMEOUT at 20:05:00, with seeds at 6144 / 5664 / 5832.
+  - Its CPUs went to **2148902** (swap `+ES30_confirm` → 12288, P5 at 2e8), which started at 20:05:12. That is within the tier order: 2e8 ranks above 2.5e8.
+  - The resume dry run listed `--seeds 21 22` (s20 has finished). Submitted that line: **2150309**, 16 CPUs, set to nice 2.5e8. It is pending.
+- **Missing checks:** none.
+- **Next limit:** 2136415 (swap `+N4`, P1) at 21:12, with `hold356b.sh` at 21:06 (nice > 0).
+- **Budget:** 25 of my jobs queued or running.
