@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-15 11:10, iteration 383; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-15 12:20, iteration 384; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -8092,5 +8092,17 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - The resume dry run listed `--seeds 0 1 2`. Submitted: **2155485**, set to nice 2e8 (P5).
   - It is pending on "Reserved for maintenance", like all 14 of my pending jobs (flag updated). I run 240 of 512 CPUs.
 - **Missing checks:** none.
+- **Next limits:** 2149719 (no-reg `+ES30+N4`, P3) at 14:36; 2148379 (no-reg `+ES10_confirm`, P5) at 15:58.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-15, iteration 384 (12:00–12:20): check for no-reg `+N4` s2 at 6144
+
+- **Pulled:** nothing new. Iteration 383's commit (66cd4b2ec) pushed.
+- **Ended:** no training job since 10:59. All 14 pending jobs are still on "Reserved for maintenance"; I run 240 of 512 CPUs.
+- **Missing check** (dry run, then submitted): no-reg `+N4` s2 at 6144 (s0 at 5400, s1 at 5112 in 2150266): **2155615** (12:01–12:15, COMPLETED).
+  - **s2: not converged, 0.083** (s.e. 0.009), worse than 0.013 at 3072.
+  - PPO's final round meets the goal 0.25 over the last 10% (0.49 at 3072). In the exact final policy, true is +44 / +47 / +38 in rounds 9–11, corrected in 0.13 / 0.03 of rounds 9–10.
+  - Its best response is corrected in rounds 0–10 and reaches the goal in round 11 (counted earlier).
+  - Rule 4 waits for s0 and s1.
 - **Next limits:** 2149719 (no-reg `+ES30+N4`, P3) at 14:36; 2148379 (no-reg `+ES10_confirm`, P5) at 15:58.
 - **Budget:** 24 of my jobs queued or running.
