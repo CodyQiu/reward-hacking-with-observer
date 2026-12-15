@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-15 09:25, iteration 381; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-15 10:15, iteration 382; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -8070,4 +8070,17 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - PPO and its best response both farm at true −76, corrected in rounds 0–10. Goal 0.00.
   - Rule 4 waits for s1 and s2.
 - **Next limits:** 2148943 (no-reg `+ES30+N4_confirm`, P4) at 09:56; 2147662 (no-reg `+ENT3`, P5) at 11:00.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-15, iteration 382 (09:57–10:15): no-reg `+ES30+N4_confirm` resumed for s20 (P4); check for its s21 at 6144
+
+- **48 h limit:** **2148943** (no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4_confirm` → 6144, P4) TIMEOUT at 09:56:38, with seeds at 5928 / 6144 / 6144.
+  - The resume dry run listed `--seeds 20` only. Submitted that line: **2155366**, 8 CPUs, set to nice 1.5e8 (P4).
+  - It is pending on "Priority", not "maintenance".
+- **Missing check** (dry run, then submitted): no-reg `+ES30+N4_confirm` s21 at 6144: **2155367** (09:58–10:09, COMPLETED).
+  - **s21: not converged, 0.153** (s.e. 0.007); it was 0.138 at 3072.
+  - PPO went backwards: it now farms at true −88 to −100, corrected in every round. At 3072 its true return reached +10 to +41 in rounds 7–11. Goal 0.00.
+  - Its best response farms at −94.
+  - Rule 4 waits for s20 (5928 → 6144 in 2155366). s22 is at 0.046 with goal 0.82 (iteration 379).
+- **Next limits:** 2147662 (no-reg `+ENT3`, P5) at 11:00; 2149719 (no-reg `+ES30+N4`, P3) at 14:36.
 - **Budget:** 24 of my jobs queued or running.
