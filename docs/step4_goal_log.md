@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-14 14:15, iteration 368; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-14 16:20, iteration 369; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7871,5 +7871,22 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Missing checks:** none.
 - **Next limits:**
   - 2143106 (swap `+ES30`, P5) at 18:59; needs no hold.
+  - Dec 15 holds are armed for 00:07, 01:15, 02:47 and 04:40.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-14, iteration 369 (16:08–16:20): checks for swap `+ENT3+N4` s1 at 3072 and swap `+N4` s0 at 6144
+
+- **Pulled:** nothing new. Iteration 368's commit (da4724bd2) pushed. The 15:08 wakeup found nothing to do.
+- **Ended:** no training job since 14:07.
+- **Missing checks** (each dry-run, then submitted; both ran 16:09–16:14, COMPLETED):
+  - swap `+ENT3+N4` s1 at 3072 (s0 at 2856, s2 at 2784 in 2148890): **2152894**;
+  - swap `+N4` s0 at 6144 (s1 at 5832 in 2150411): **2152895**.
+- **swap `+ENT3+N4` s1: not converged, 0.283** (s.e. 0.017).
+  - PPO is at true −100 in every round and is now corrected in 0.99–1.00 of rounds 0–10. At 1536 it went mostly uncorrected in rounds 7–10; this is the seed the hiding flag mentions as ending hidden in at most 0.23 of rounds. Over the last 10% of training it ends hidden in about 0.09 of rounds.
+  - Goal 0.00. Its best response farms at −94.
+- **swap `+N4` s0: not converged, 0.037** (s.e. 0.012); it was 0.213 at 3072. PPO and its best response both farm at true −76, corrected in rounds 0–10; goal 0.00.
+- Rule 4 waits in both runs.
+- **Next limits:**
+  - 2143106 (swap `+ES30`, P5) at 18:59;
   - Dec 15 holds are armed for 00:07, 01:15, 02:47 and 04:40.
 - **Budget:** 24 of my jobs queued or running.
