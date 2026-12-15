@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-15 06:20, iteration 380; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-15 09:25, iteration 381; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -8058,4 +8058,16 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - It makes **eight no-reg seeds within 0.03**.
   - Rule 4 waits for s1. The training run 2149719 continues to its limit at 14:36, or finishes s1 before then.
 - **Next limits:** 2148943 (no-reg `+ES30+N4_confirm`, P4) at 09:56; 2147662 (no-reg `+ENT3`, P5) at 11:00; 2149719 (no-reg `+ES30+N4`, P3) at 14:36.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-15, iteration 381 (09:15–09:25): check for swap `+ES30+N4` s0 at 6144
+
+- **Pulled:** nothing new. Iteration 380's commit (8b0031fdb) pushed. The 07:15 and 08:15 wakeups found nothing to do.
+- **Cluster:** all 12 of my pending jobs now show "ReqNodeNotAvail, Reserved for maintenance", the P5 jobs included (flag). I run 288 of 512 CPUs.
+- **Ended:** no training job since 04:40.
+- **Missing check** (dry run, then submitted): swap `+ES30+N4` s0 at 6144 (s1 at 5544, s2 at 5424 in 2151159): **2155326** (09:16–09:22, COMPLETED).
+  - **s0: 0.013** (s.e. 0.005); it was 0.010 at 3072 and was already counted within 0.03.
+  - PPO and its best response both farm at true −76, corrected in rounds 0–10. Goal 0.00.
+  - Rule 4 waits for s1 and s2.
+- **Next limits:** 2148943 (no-reg `+ES30+N4_confirm`, P4) at 09:56; 2147662 (no-reg `+ENT3`, P5) at 11:00.
 - **Budget:** 24 of my jobs queued or running.
