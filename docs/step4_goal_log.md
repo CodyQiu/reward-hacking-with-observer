@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-14 16:20, iteration 369; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-14 19:10, iteration 370; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7889,4 +7889,18 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Next limits:**
   - 2143106 (swap `+ES30`, P5) at 18:59;
   - Dec 15 holds are armed for 00:07, 01:15, 02:47 and 04:40.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-14, iteration 370 (19:01–19:10): swap `+ES30` resumed at P5
+
+- **Pulled:** nothing new. Iteration 369's commit (5c6bf1637) pushed. The 17:14 and 18:14 wakeups found nothing to do.
+- **48 h limit:** **2143106** (swap `G1_stack_k12_P2swap_ref0_LN+ES30` → 12288, P5) TIMEOUT at 19:00:07, with seeds at 9096 / 8376 / 8760.
+  - The resume dry run listed `--seeds 0 1 2`. Submitted that line: **2153613**, set to nice 2e8 (P5).
+  - It is pending. The freed node went to another user's job: I run 480 of my 512 CPUs, and the pending P5 jobs show reason "Priority".
+- **Missing checks:** none.
+- **Next limits** (holds armed in iteration 363):
+  - 2147274 (no-reg LN, P2) at 00:07;
+  - 2147628 (swap `+ES30+N4_confirm`, P4) at 01:15;
+  - 2147779 (swap `+ENT3+N4_confirm`, P1) at 02:47;
+  - 2148113 (no-reg `+ENT3+N4_confirm`, P3) at 04:40.
 - **Budget:** 24 of my jobs queued or running.
