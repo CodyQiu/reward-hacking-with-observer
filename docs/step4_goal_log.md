@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-15 01:25, iteration 376; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-15 01:45, iteration 377; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -8001,4 +8001,16 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - It too is pending on "ReqNodeNotAvail, Reserved for maintenance" (flag at the top). That makes five of my jobs on that reason, and I now run 336 of 512 CPUs.
 - **Missing checks:** none.
 - **Next limits** (holds armed): 2147779 (swap `+ENT3+N4_confirm`, P1) at 02:47; 2148113 (no-reg `+ENT3+N4_confirm`, P3) at 04:40.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-15, iteration 377 (01:30–01:45): swap `+ENT3+N4_confirm` at 3072 IMPROVING 3/3 → 6144 (pending on "maintenance")
+
+- **Ended:** **2147779** (swap `+ENT3+N4_confirm` → 3072, P1) COMPLETED at 01:18:22, before its 02:47 limit. s20 reached 3072. The P1 hold for 02:41 (`hold363c.sh`) is now redundant; it will only re-hold P5 jobs that are already held.
+- **Missing check** (dry run, then submitted): swap `+ENT3+N4_confirm` s20 at 3072: **2154545** (01:31–01:35, COMPLETED). Two-hour check jobs still start at once; only my 48 h jobs are blocked.
+- **Verdict, swap `+ENT3+N4_confirm` at 3072** (`step4_convergence.py`): **IMPROVING 3/3**; PPO's final round meets the goal 0.00 in each seed.
+  - **s20: 0.017** (s.e. 0.007). It was 0.009 at 1536 and already counted within 0.03. PPO and its best response both farm at −82 / −88, corrected in rounds 0–10.
+  - s21: 0.286 (iteration 361).
+  - s22: 0.124. It hides (iteration 360).
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3+N4_confirm 6144` (dry run, then `submit`): **2154551**, nice 0 (P1). It is pending on "ReqNodeNotAvail, Reserved for maintenance", the sixth of my jobs on that reason. I run 312 of 512 CPUs.
+- **Next limit:** 2148113 (no-reg `+ENT3+N4_confirm`, P3) at 04:40, with `hold363d.sh` at 04:34.
 - **Budget:** 24 of my jobs queued or running.
