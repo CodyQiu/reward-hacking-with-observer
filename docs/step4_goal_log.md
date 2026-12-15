@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-15 01:45, iteration 377; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-15 03:55, iteration 378; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -8013,4 +8013,19 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - s22: 0.124. It hides (iteration 360).
   - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3+N4_confirm 6144` (dry run, then `submit`): **2154551**, nice 0 (P1). It is pending on "ReqNodeNotAvail, Reserved for maintenance", the sixth of my jobs on that reason. I run 312 of 512 CPUs.
 - **Next limit:** 2148113 (no-reg `+ENT3+N4_confirm`, P3) at 04:40, with `hold363d.sh` at 04:34.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-15, iteration 378 (03:35–03:55): released two resumes held by a stale P1 hold; check for no-reg `+ES30+N4` s2 at 6144
+
+- **Pulled:** nothing new. Iteration 377's commit (9a390b5c1) pushed. The 02:35 wakeup found nothing to do.
+- **Hold correction:**
+  - `hold363c.sh` (armed for the P1 limit of 2147779, nice > 0) fired at 02:41:21. It held the P2 resume **2154386** and the P4 resume **2154531** together with the five P5 jobs.
+  - 2147779 had already completed at 01:18, so no P1 resume needed the room. I released 2154386 and 2154531 at 03:36. Both remain pending on "Reserved for maintenance".
+- **Ended:** no training job since 01:18.
+- **Missing check** (dry run, then submitted): no-reg `+ES30+N4` s2 at 6144 (s0 at 6048, s1 at 5496 in 2149719): **2154708** (03:36–03:52, COMPLETED).
+  - **s2: not converged, 0.063** (s.e. 0.014); it was 0.115 at 3072.
+    - In the exact final policy, true is +49 / +50 / +50 in rounds 8–10, corrected in 0.02 / 0.00 / 0.00 of them, and +45 in round 11. Over the last 10% of training its final round meets the goal 0.29.
+    - Its best response is corrected in rounds 0–10 (true 32 / 38 in rounds 9–10) and reaches the goal only in round 11. At 3072 it reached the goal in rounds 9–11 (counted).
+  - Rule 4 waits for s0 and s1.
+- **Next limit:** 2148113 (no-reg `+ENT3+N4_confirm`, P3) at 04:40, with `hold363d.sh` at 04:34 (nice > 1e8, which includes the P4 resume 2154531).
 - **Budget:** 24 of my jobs queued or running.
