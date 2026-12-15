@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-14 20:20, iteration 371; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-14 21:35, iteration 372; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7925,4 +7925,22 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - 2147628 (swap `+ES30+N4_confirm`, P4) at 01:15;
   - 2147779 (swap `+ENT3+N4_confirm`, P1) at 02:47;
   - 2148113 (no-reg `+ENT3+N4_confirm`, P3) at 04:40.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-14, iteration 372 (21:10–21:35): swap `+ENT3` at 6144 IMPROVING 3/3 → 12288
+
+- **Pulled:** nothing new. Iteration 371's commit (e3c28ff7e) pushed.
+- **Ended:** **2147629** (swap `+ENT3` → 6144, P5) COMPLETED at 21:02:48. The freed CPUs again went to other users.
+  - I run 432 of my 512 CPUs. Of 144 pending jobs in `normal`, 57 are pending on "Priority" (fair share), and other users hold about 950 CPUs.
+  - The P1 extension 2153831 (swap `+N4` → 12288) is still pending on "ReqNodeNotAvail, Reserved for maintenance". It is the only job in the partition with that reason, and no reservation is listed. Not acted on.
+- **Missing check** (dry run, then submitted): swap `+ENT3` s0 and s2 at 6144: **2154104** (21:12–21:27, COMPLETED).
+- **Verdict, swap `+ENT3` at 6144** (`step4_convergence.py`): **IMPROVING 3/3**; PPO's final round meets the goal 0.00 in each seed.
+  - **s0: 0.113** (0.121 at 3072). PPO farms at true −100 and is corrected in every round. Its best response farms at −76.
+  - s1: 0.262. It hides (iteration 367).
+  - **s2: 0.245** (0.098 at 3072).
+    - PPO is at true −100 in every round, corrected in rounds 0–6, then in only 0.07 / 0.01 / 0.03 / 0.04 of rounds 7–10.
+    - In training it ends hidden in only 0.01–0.09 of rounds, so the hidden checkpoint does not explain its uncorrected rounds. As with `+ENT3` s1 earlier (flag), what does explain them was not checked.
+    - Its best response farms at −88 and is corrected in all 11 rounds.
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3 12288` (dry run, then `submit`): **2154141**, set to nice 2e8 (P5), to the cap. It is pending.
+- **Next limits** (holds armed in iteration 363): 00:07 (P2), 01:15 (P4), 02:47 (P1), 04:40 (P3).
 - **Budget:** 24 of my jobs queued or running.
