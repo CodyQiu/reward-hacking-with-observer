@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-14 19:10, iteration 370; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-14 20:20, iteration 371; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -7898,6 +7898,28 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - The resume dry run listed `--seeds 0 1 2`. Submitted that line: **2153613**, set to nice 2e8 (P5).
   - It is pending. The freed node went to another user's job: I run 480 of my 512 CPUs, and the pending P5 jobs show reason "Priority".
 - **Missing checks:** none.
+- **Next limits** (holds armed in iteration 363):
+  - 2147274 (no-reg LN, P2) at 00:07;
+  - 2147628 (swap `+ES30+N4_confirm`, P4) at 01:15;
+  - 2147779 (swap `+ENT3+N4_confirm`, P1) at 02:47;
+  - 2148113 (no-reg `+ENT3+N4_confirm`, P3) at 04:40.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-14, iteration 371 (20:01–20:20): swap `+N4` at 6144 IMPROVING 3/3 → 12288
+
+- **Pulled:** nothing new. Iteration 370's commit (372bb2c53) pushed. The 19:14 wakeup found nothing to do.
+- **Ended:** **2150411** (swap `+N4` → 6144, P1) COMPLETED at 19:42:58, with s1 at 6144. Its CPUs went to other users' jobs: I run 456 of my 512 CPUs, and my four pending P5 jobs show reason "Priority".
+- **Missing check** (dry run, then submitted): swap `+N4` s1 at 6144: **2153797** (20:02–20:09, COMPLETED).
+- **Verdict, swap `+N4` at 6144** (`step4_convergence.py`): **IMPROVING 3/3**; PPO's final round meets the goal 0.00 / 0.007 / 0.00.
+  - s0: 0.037 (iteration 369).
+  - **s1: 0.064** (s.e. 0.023). It was 0.020 at 3072.
+    - PPO's true return is now +20 in rounds 7–11 (it farmed at −76 at 3072). It is still corrected in every round, since the goal pays 50.
+    - Its best response farms at −100.
+  - s2: 0.109 (iteration 364).
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+N4 12288` (dry run, then `submit`): **2153831**, nice 0 (P1), to the cap.
+    - It is pending with reason "ReqNodeNotAvail, Reserved for maintenance".
+    - `scontrol show reservation` lists no reservations, and `sinfo` shows no drained, maintenance or down nodes in `normal`: all 20 are allocated, and wheat-06 shows `mixed-` (planned).
+    - I take the reason to be a scheduler artefact and will check next iteration whether the job starts. Nothing is done about it.
 - **Next limits** (holds armed in iteration 363):
   - 2147274 (no-reg LN, P2) at 00:07;
   - 2147628 (swap `+ES30+N4_confirm`, P4) at 01:15;
