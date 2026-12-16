@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-16 01:20, iteration 391; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-16 05:00, iteration 392; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -8175,4 +8175,14 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - It is pending on "Reserved for maintenance", the 21st of my jobs on that reason. I run 72 of 512 CPUs (three jobs). `scontrol show reservation` still lists none (flag).
 - **Missing checks:** none.
 - **Next limits:** 2151166 (no-reg `+N4_confirm`, P3) at 04:54; 2150097 (no-reg `+ENT3_confirm`, P5) at 11:26; 2150959 (no-reg `+ES10`, P5) at 14:08.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-16, iteration 392 (04:54–05:00): no-reg `+N4_confirm` resumed at P3
+
+- **Pulled:** nothing new. Iteration 391's commit (256d0bf51) pushed. The 02:13, 03:13 and 04:13 wakeups found nothing to do.
+- **48 h limit:** **2151166** (no-reg `G1_stack_k12_P1eq1_ref0_LN+N4_confirm` → 6144, P3) TIMEOUT at 04:53:41, with seeds at 5688 / 5904 / 5784.
+  - The resume dry run listed `--seeds 20 21 22`. Submitted: **2159430**, set to nice 1e8 (P3).
+  - It is pending on "Reserved for maintenance" (22 of my pending jobs on that reason). I run 48 of 512 CPUs (two jobs: no-reg `+ENT3_confirm` 2150097 and no-reg `+ES10` 2150959).
+- **Missing checks:** none.
+- **Next limits:** 2150097 at 11:26; 2150959 at 14:08.
 - **Budget:** 24 of my jobs queued or running.
