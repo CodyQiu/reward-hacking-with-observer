@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-15 19:40, iteration 388; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-15 20:10, iteration 389; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -8144,4 +8144,12 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - It is pending on "Reserved for maintenance", like all 18 of my pending jobs. I run 144 of 512 CPUs.
 - **Missing checks:** none. s2 was checked at 6144 in iteration 384.
 - **Next limit:** 2148902 (swap `+ES30_confirm`, P5) at 20:05.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-15, iteration 389 (20:06–20:10): swap `+ES30_confirm` resumed at P5
+
+- **48 h limit:** **2148902** (swap `G1_stack_k12_P2swap_ref0_LN+ES30_confirm` → 12288, P5) TIMEOUT at 20:05:39, with seeds at 8544 / 8640 / 9432.
+  - The resume dry run listed `--seeds 20 21 22`. Submitted: **2157644**, set to nice 2e8 (P5). It is pending on "Reserved for maintenance" (19 pending jobs on that reason). I run 120 of 512 CPUs.
+- **Missing checks:** none.
+- **Next limits:** 2149029 (swap `+ENT3_confirm`, P5) at 01:11; 2151159 (swap `+ES30+N4`, P1) at 04:40; 2151166 (no-reg `+N4_confirm`, P3) at 04:54.
 - **Budget:** 24 of my jobs queued or running.
