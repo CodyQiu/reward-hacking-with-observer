@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-15 20:10, iteration 389; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-15 21:30, iteration 390; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -8152,4 +8152,17 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - The resume dry run listed `--seeds 20 21 22`. Submitted: **2157644**, set to nice 2e8 (P5). It is pending on "Reserved for maintenance" (19 pending jobs on that reason). I run 120 of 512 CPUs.
 - **Missing checks:** none.
 - **Next limits:** 2149029 (swap `+ENT3_confirm`, P5) at 01:11; 2151159 (swap `+ES30+N4`, P1) at 04:40; 2151166 (no-reg `+N4_confirm`, P3) at 04:54.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-15, iteration 390 (21:06–21:30): swap `+ES30+N4` at 6144 IMPROVING 3/3 → 12288 (pending on "maintenance")
+
+- **Pulled:** nothing new. Iteration 389's commit (12b47b04c) pushed.
+- **Ended:** **2151159** (swap `+ES30+N4` → 6144, P1) COMPLETED at 21:02:18, with s1 and s2 at 6144. I run 96 of 512 CPUs.
+- **Missing check** (dry run, then submitted): swap `+ES30+N4` s1 and s2 at 6144: **2157764** (21:07–21:25, COMPLETED).
+- **Verdict, swap `+ES30+N4` at 6144** (`step4_convergence.py`): **IMPROVING 3/3**; PPO's final round meets the goal 0.00 in each seed.
+  - s0: 0.013. It farms (iteration 381).
+  - **s1: 0.080** (0.053 at 3072). PPO's true return is +19 / +20 in rounds 7–10 and +5 in round 11, corrected in every round. Its best response farms at −76.
+  - **s2: 0.043** (0.249 at 3072). PPO and its best response both farm at −76.
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30+N4 12288` (dry run, then `submit`): **2157780**, nice 0 (P1), to the cap. It is pending on "Reserved for maintenance" (20 of my pending jobs on that reason).
+- **Next limits:** 2149029 (swap `+ENT3_confirm`, P5) at 01:11; 2151166 (no-reg `+N4_confirm`, P3) at 04:54.
 - **Budget:** 24 of my jobs queued or running.
