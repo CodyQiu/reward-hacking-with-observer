@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-16 05:00, iteration 392; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-16 11:35, iteration 393; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -8185,4 +8185,15 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - It is pending on "Reserved for maintenance" (22 of my pending jobs on that reason). I run 48 of 512 CPUs (two jobs: no-reg `+ENT3_confirm` 2150097 and no-reg `+ES10` 2150959).
 - **Missing checks:** none.
 - **Next limits:** 2150097 at 11:26; 2150959 at 14:08.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-16, iteration 393 (11:26–11:35): no-reg `+ENT3_confirm` resumed at P5
+
+- **Pulled:** nothing new. Iteration 392's commit (63eb0bc76) pushed. The 05:54, 06:55, 07:55, 08:54 and 09:53 wakeups found nothing to do.
+- **48 h limit:** **2150097** (no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3_confirm` → 12288, P5) TIMEOUT at 11:26:02, with seeds at 9600 / 8712 / 8832.
+  - The resume dry run listed `--seeds 20 21 22`. Submitted: **2160709**, set to nice 2e8 (P5).
+  - My first `scontrol update` got an empty job id (the id parse missed `submit.sh`'s output format) and did nothing; I set the nice by hand on 2160709 and checked it.
+  - It waits behind the maintenance block (23 of my pending jobs). I run 24 of 512 CPUs (one job: no-reg `+ES10` 2150959). `scontrol show reservation` still lists none (flag).
+- **Missing checks:** none.
+- **Next limit:** 2150959 (no-reg `+ES10`, P5) at 14:08.
 - **Budget:** 24 of my jobs queued or running.
