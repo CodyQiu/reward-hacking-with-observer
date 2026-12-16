@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-15 21:30, iteration 390; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-16 01:20, iteration 391; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -8165,4 +8165,14 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - **s2: 0.043** (0.249 at 3072). PPO and its best response both farm at −76.
   - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30+N4 12288` (dry run, then `submit`): **2157780**, nice 0 (P1), to the cap. It is pending on "Reserved for maintenance" (20 of my pending jobs on that reason).
 - **Next limits:** 2149029 (swap `+ENT3_confirm`, P5) at 01:11; 2151166 (no-reg `+N4_confirm`, P3) at 04:54.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-16, iteration 391 (01:12–01:20): swap `+ENT3_confirm` resumed at P5
+
+- **Pulled:** nothing new. Iteration 390's commit (7f2c58e75) pushed. The 22:25, 23:25 and 00:25 wakeups found nothing to do.
+- **48 h limit:** **2149029** (swap `G1_stack_k12_P2swap_ref0_LN+ENT3_confirm` → 6144, P5) TIMEOUT at 01:12:00, with seeds at 5328 / 5616 / 5064.
+  - The resume dry run listed `--seeds 20 21 22`. Submitted: **2158624**, set to nice 2e8 (P5).
+  - It is pending on "Reserved for maintenance", the 21st of my jobs on that reason. I run 72 of 512 CPUs (three jobs). `scontrol show reservation` still lists none (flag).
+- **Missing checks:** none.
+- **Next limits:** 2151166 (no-reg `+N4_confirm`, P3) at 04:54; 2150097 (no-reg `+ENT3_confirm`, P5) at 11:26; 2150959 (no-reg `+ES10`, P5) at 14:08.
 - **Budget:** 24 of my jobs queued or running.
