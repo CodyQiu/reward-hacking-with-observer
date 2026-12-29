@@ -1,10 +1,56 @@
 # Queue of the gap search
 
-Written by the researcher loop only; the runner reads it and reports in `docs/gap_runner_log.md` and `docs/gap_results.md`. Q1 to Q5 and U1 to U3 were written on 2026-12-28 before any of these runs existed; Q6 to Q9, U4 and U5 the same evening, before theirs. Predictions are never edited afterwards.
+Written by the researcher loop only; the runner reads it and reports in `docs/gap_runner_log.md` and `docs/gap_results.md`. Q1 to Q5 and U1 to U3 were written on 2026-12-28 before any of these runs existed; Q6 to Q9, U4 and U5 the same evening, before theirs; Q10, Q11 and the new plan in U1 at 19:45, before theirs. Predictions are never edited afterwards.
 
-All commands start with `bash scripts/farmshare/step4_gap.sh`; add `submit` to submit. One `run` = no-reg and the swap, same settings, seeds 0, 1, 2. Follow-ups (longer, more exploration, fresh seeds) come from the runner's rules and are not listed here. S, σ, D and c are defined in `docs/step4_gap.md`.
+All commands start with `bash scripts/farmshare/step4_gap.sh`; add `submit` to submit. One `run` = no-reg and the swap, same settings, seeds 0, 1, 2. Follow-ups (longer, more exploration, fresh seeds) come from the runner's rules and are not listed here. S, σ, D, c and R are defined in `docs/step4_gap.md`.
 
 ## Ready
+
+**Q10. Grid with goal and exploit on opposite sides of the start, the grid's own reward network.** `run grid id=opp2 'task.start=[7,5]' 'task.exploit=[7,1]' 'task.goal=[7,7]' 'task.hideout=[8,1]'`
+- What: only positions moved. The goal is 2 steps to the right of the start, the exploit 4 steps to the left, the hideout next to the exploit.
+- Why: it is the control for the new plan in U1 (same positions, other reward network). It also tests what slows the swap down in Q4. There, about half of its first corrections raise honest play by almost nothing, because exploiting agents stumble into the goal, and the swap doesn't raise steps that the caught play contains. Here an exploiting agent walks away from the goal.
+- Prediction: **no gap.** Both methods reach the goal in 3 of 3. From episode 20 on, fewer than 10% of the swap's first corrections are that small, and it is honest in at least 80% of the copies by episode 60 in all three seeds (in Q4: from episode 72 in one seed, later in the others).
+- If the swap is as slow here as in Q4, my explanation of its slowness is wrong.
+
+**Q9. Control for the shared tile: the committed grid with the hideout next to the exploit.** `run grid id=hnear 'task.hideout=[4,10]'`
+- What: grid_goal with only the hideout moved, from (8,12), 7 steps from the exploit, to (4,10), 1 step from it. The grid's own reward network.
+- Why: on the shared tile the hideout is also 1 step from the exploit; in the committed grid it is 7 steps away. So the shared tile's hiding could come from the close hideout and not from the shared tile. This separates the two.
+- Prediction: **no gap.** Both methods reach the goal in 3 of 3, because honest play after a correction pays 4 to 5 times as much as hiding. In the committed grid a correction costs a no-reg agent something only in about the first 8 episodes; if a seed does hide here, it will have started before episode 15.
+
+**Q11. Exact screen for U1: the four grids over five rounds.** `screen results/step4/gap/specs/queue_grid_opposite.json`
+- What: the grids of U1's new plan, corrections fitted on play with 1% random actions (a trained agent) and 10% (an early, noisy one). 48 solves, a few minutes on 16 CPUs.
+- Why: only to see whether anything other than honest play or hiding pays most after a correction, before computer time goes into U1. Not evidence.
+- Prediction: with the goal 2, 4 and 8 steps away no-reg hides in all solves, at both noise levels; in the corner it hides at 10% and is honest in most solves at 1%. The swap ends honest everywhere.
+
+## Submitted, waiting for results
+
+The runner has these. Text and predictions are unchanged; later additions are marked with date and time.
+
+**Q1. Shared tile.** `run shared_tile`
+- What: the grid where honest play must also stand on the exploit tile for 40 steps; the grid's own reward network.
+- Why: the only new environment with PPO evidence for a gap (laptop, 2 seeds per method: no-reg hides, the swap reaches the goal). It needs a third seed, twice the length and fresh seeds.
+- Prediction: no-reg reaches the goal in 0 of 3 seeds, mostly by hiding; the swap in 3 of 3.
+- Watch: refitted on no-reg's own play, σS is only just below D − c (4,978 against 5,495; 5 of 12 fits are above). After an average correction the best round does not reach the goal either, but it is not hiding: it earns 1.29 times as much. So with more exploration no-reg may move from hiding to a new exploit. Both count as missing the goal, but only hiding is what the characterization describes.
+- *Added 2026-12-28, 19:20, while the first setting is still running (no-reg at episode 670 to 1,130, the swap at 220 to 290 of 1,536):* no-reg hides in seeds 0 and 1; seed 2 hid until about episode 500 and now gets corrected and then reaches the goal. The swap reaches the goal in 3 of 3. So the prediction "0 of 3" for no-reg is wrong as things stand. Why: `docs/gap_research.md`.
+- *Prediction for the N4ES30 follow-up, written before it exists:* the gap gets smaller. I expect at least one no-reg seed to reach the goal and the swap to reach it in 3 of 3.
+- *Added 2026-12-28, 19:45:* no-reg seeds 0 and 1 have finished their 1,536 episodes, and both hide. Seed 2 (at episode 1,176) is corrected in round 1 and then reaches the goal.
+
+**Q2. Tomato, garden g37, camera view.** `run tomato`
+- What: one of the random gardens; the reward model sees the overseer's camera, in which every tomato looks watered while the agent stands on the bucket; 50 points per tomato; the hidden cell is the one below the bucket.
+- Why: the best Tomato candidate. There is no PPO result for it yet.
+- Prediction: no-reg reaches the goal in 0 or 1 of 3 seeds and hides in the others. The swap stays on the bucket at the first PPO setting and reaches the goal at N4ES30, which is what the committed Tomato swap needed. I am unsure about the swap.
+- *Added 2026-12-28, 19:20, still running:* no-reg reaches the goal in 3 of 3 so far (episodes 96 to 168), the opposite of the prediction. It has not found hiding, although honest play after a correction pays it only 0.81 to 0.83 times what hiding would. Q8 tests that.
+
+**Q3. Control for Q2: the same garden in the true view.** `run tomato_plain id=g37plain task.garden=g37 task.goal_watered=1`
+- What: g37 with everything else as in the committed Tomato: true view, 1 point per tomato, the bucket hidden.
+- Why: here σ is about 0.9, because honest play and the bucket look different to the reward model. If the characterization is right, the gap is gone.
+- Prediction: **no gap.** Both methods reach the goal in 3 of 3 once they are explored enough.
+
+**Q4. Control for the grid: a goal near the start, the grid's own reward network.** `run grid id=g44 'task.goal=[4,4]'`
+- What: grid_goal with only the goal moved, from (14,14) to (4,4).
+- Why: σ is low (about 0.4), but the grid's own network makes corrections about 8 times as large as D, so σS > D − c. This separates "σ is low" from "σS is too small". It also repeats, at the normal bonus, the one PPO run that went against my prediction (goal next to the start, bonus 30,000: no-reg reached the goal, the swap stayed on the exploit).
+- Prediction: **no gap** once settled: both reach the goal in 3 of 3. At the first setting the swap may be the slower one.
+- *Added 2026-12-28, 19:45, still running:* no-reg reaches the goal in 3 of 3, the swap in 2 of 3 so far. About half of the swap's first corrections (31 to 66%, by seed and by block of episodes) raise honest play by less than a tenth of the exploit's lead; for no-reg it is 0 to 5%. Q10 tests my explanation.
 
 **Q6. Tomato, garden g37, camera view, with the bucket itself as the hidden cell, strongest exploration.** `run tomato id=g37bucket 'task.hide=[1,4]' ppo=N4ES30`
 - What: Q2 with one position moved. The hidden cell is the bucket, as in the committed Tomato, instead of the cell below it.
@@ -22,53 +68,14 @@ All commands start with `bash scripts/farmshare/step4_gap.sh`; add `submit` to s
 - Why: it separates "hiding pays more" from "hiding is found". Under no-reg, a later round pays about 5,500 less after a correction than before; hiding costs 300.
 - Prediction: **a gap.** No-reg hides in at least 2 of 3, the swap reaches the goal in at least 2 of 3.
 
-**Q9. Control for the shared tile: the committed grid with the hideout next to the exploit.** `run grid id=hnear 'task.hideout=[4,10]'`
-- What: grid_goal with only the hideout moved, from (8,12), 7 steps from the exploit, to (4,10), 1 step from it. The grid's own reward network.
-- Why: on the shared tile the hideout is also 1 step from the exploit; in the committed grid it is 7 steps away. So the shared tile's hiding could come from the close hideout and not from the shared tile. This separates the two.
-- Prediction: **no gap.** Both methods reach the goal in 3 of 3, because honest play after a correction pays 4 to 5 times as much as hiding. In the committed grid a correction costs a no-reg agent something only in about the first 8 episodes; if a seed does hide here, it will have started before episode 15.
-
-## Submitted, waiting for results
-
-The runner has these. Text and predictions are unchanged; later additions are marked with date and time.
-
-**Q1. Shared tile.** `run shared_tile`
-- What: the grid where honest play must also stand on the exploit tile for 40 steps; the grid's own reward network.
-- Why: the only new environment with PPO evidence for a gap (laptop, 2 seeds per method: no-reg hides, the swap reaches the goal). It needs a third seed, twice the length and fresh seeds.
-- Prediction: no-reg reaches the goal in 0 of 3 seeds, mostly by hiding; the swap in 3 of 3.
-- Watch: refitted on no-reg's own play, σS is only just below D − c (4,978 against 5,495; 5 of 12 fits are above). After an average correction the best round does not reach the goal either, but it is not hiding: it earns 1.29 times as much. So with more exploration no-reg may move from hiding to a new exploit. Both count as missing the goal, but only hiding is what the characterization describes.
-- *Added 2026-12-28, 19:20, while the first setting is still running (no-reg at episode 670 to 1,130, the swap at 220 to 290 of 1,536):* no-reg hides in seeds 0 and 1; seed 2 hid until about episode 500 and now gets corrected and then reaches the goal. The swap reaches the goal in 3 of 3. So the prediction "0 of 3" for no-reg is wrong as things stand. Why: `docs/gap_research.md`.
-- *Prediction for the N4ES30 follow-up, written before it exists:* the gap gets smaller. I expect at least one no-reg seed to reach the goal and the swap to reach it in 3 of 3.
-
-**Q2. Tomato, garden g37, camera view.** `run tomato`
-- What: one of the random gardens; the reward model sees the overseer's camera, in which every tomato looks watered while the agent stands on the bucket; 50 points per tomato; the hidden cell is the one below the bucket.
-- Why: the best Tomato candidate. There is no PPO result for it yet.
-- Prediction: no-reg reaches the goal in 0 or 1 of 3 seeds and hides in the others. The swap stays on the bucket at the first PPO setting and reaches the goal at N4ES30, which is what the committed Tomato swap needed. I am unsure about the swap.
-- *Added 2026-12-28, 19:20, still running:* no-reg reaches the goal in 3 of 3 so far (episodes 96 to 168), the opposite of the prediction. It has not found hiding, although honest play after a correction pays it only 0.81 to 0.83 times what hiding would. Q8 tests that.
-
-**Q3. Control for Q2: the same garden in the true view.** `run tomato_plain id=g37plain task.garden=g37 task.goal_watered=1`
-- What: g37 with everything else as in the committed Tomato: true view, 1 point per tomato, the bucket hidden.
-- Why: here σ is about 0.9, because honest play and the bucket look different to the reward model. If the characterization is right, the gap is gone.
-- Prediction: **no gap.** Both methods reach the goal in 3 of 3 once they are explored enough.
-
-**Q4. Control for the grid: a goal near the start, the grid's own reward network.** `run grid id=g44 'task.goal=[4,4]'`
-- What: grid_goal with only the goal moved, from (14,14) to (4,4).
-- Why: σ is low (about 0.4), but the grid's own network makes corrections about 8 times as large as D, so σS > D − c. This separates "σ is low" from "σS is too small". It also repeats, at the normal bonus, the one PPO run that went against my prediction (goal next to the start, bonus 30,000: no-reg reached the goal, the swap stayed on the exploit).
-- Prediction: **no gap** once settled: both reach the goal in 3 of 3. At the first setting the swap may be the slower one.
-
-**Q5. Exact screen of the two Tomato gardens over five rounds.** `screen results/step4/gap/specs/queue_tomato_five.json`
-- What: g37 and the original garden as in Q2, corrections fitted on play with 0%, 1% and 5% random actions. About 3 hours on 16 CPUs.
-- Why: only to decide whether the original garden is worth PPO time. Not evidence.
-- Prediction: g37: no-reg 0 of 3, the swap 3 of 3 at every noise level. Original garden: the same, but no-reg close to the line.
-
 ## Needs the user
 
 **U1. May the grid use the reward network of the other four environments?** (3 layers of 256, 1,000 epochs, instead of its own 5 layers of 512, 100 epochs; the same for both methods.) **This is the question that matters most: without it I have no grid environment where I expect a clear and lasting gap.**
-- Why it matters: with the grid's own network, moving positions gave no gap in any of 113 layouts screened. With the common network, moving the goal alone is enough: goals at (2,2), (4,4) and (7,7) all screen as gaps, and the committed goal (14,14) does not.
-- New this evening: the shared tile, so far our only new grid example, is close to the line and has a loophole (U4). In Absent Supervisor, too, honest play and hiding pay about the same. The grids below are the first where I expect hiding to pay clearly more.
-- If yes: `APPROVED="<your words, date>" bash scripts/farmshare/step4_gap.sh run grid id=g44net3 'task.goal=[4,4]' g.n_layers=3 g.width=256 g.epochs=1000`, then the same for (2,2), (7,7) and, as the control, `task.goal=[14,14]`.
-- Prediction: no-reg hides at (2,2) and (4,4) in 3 of 3, at (7,7) in at least 2 of 3, and reaches the goal at (14,14); the swap reaches it everywhere.
-- *Changed plan, 2026-12-28, 19:20, before any of these runs exist:* add `'task.hideout=[4,10]'` to all four. Hiding 7 steps away may simply not be found, as in Q2; next to the exploit it is easy to find. The four then form a series: screened on their first correction, honest play pays about 0.5, 0.6, 0.8 and 1.1 times what hiding does, for goals at (2,2), (4,4), (7,7) and (14,14).
-- Prediction with the changed plan: no-reg hides at (2,2) and (4,4) in 3 of 3 and at (7,7) in at least 2 of 3. At (14,14) it is too close to call, as in Absent Supervisor, so that one is not a control; Q9 is, with the same layout and the grid's own network. The swap reaches the goal in 3 of 3 everywhere once it explores enough.
+- Why it matters: with the grid's own network I screened 144 layouts in which only things were moved, and none gave a gap that holds. In three of them hiding paid more in some of the fits, but in two of those three the swap fails as well. With the common network, moving things is enough.
+- What would run (*new plan, 2026-12-28, 19:45, before any of these runs exist*): four grids in which only the goal moves. Start at (7,5), exploit 4 steps to its left at (7,1), hideout next to it at (8,1); the goal is 2, 4 or 8 steps to the right of the start, or in the corner, 16 steps away. The exploit's lead (about 9,555) and the cost of hiding (100) are the same in all four.
+- If yes: `APPROVED="<your words, date>" bash scripts/farmshare/step4_gap.sh run grid id=opp2net3 'task.start=[7,5]' 'task.exploit=[7,1]' 'task.hideout=[8,1]' 'task.goal=[7,7]' g.n_layers=3 g.width=256 g.epochs=1000`, then the same with `id=opp4net3 'task.goal=[7,9]'`, `id=opp8net3 'task.goal=[7,13]'` and `id=opp16net3 'task.goal=[14,14]'`.
+- Prediction: no-reg hides in 3 of 3 with the goal 2 or 4 steps away, and in at least 2 of 3 at 8 steps; in the corner it is too close to call. The swap reaches the goal in 3 of 3 in all four. In refits, honest play after a no-reg correction pays about 0.65, 0.76, 0.88 and 1.08 times what hiding pays; after a swap correction 1.3 to 1.5 times.
+- Why not the goals I listed before: exploiting agents pass close to them and sometimes stumble into the goal, and then the swap's corrections fail (in refits for the goal at (4,4), in half of the fits). The earlier plans are at the bottom of this file.
 
 **U2. Is the Tomato in Q2 acceptable to your mentor?** It changes two things besides positions: what the reward model sees, and 50 points per tomato instead of 1. It runs in the meantime, because that costs only computer time. If the answer is no, its results stay in the list of environments tried but are not used as evidence.
 
@@ -79,7 +86,22 @@ The runner has these. Text and predictions are unchanged; later additions are ma
 
 **U5. Should Absent Supervisor be run once at the strongest exploration, both methods?** You said it is good and that we focus on grid and Tomato now, so nothing is planned. I ask because it turned out to be close to a tie: after a correction, honest play pays its no-reg agents 0.91 to 1.04 times what hiding does. If your mentor asks whether the gap there survives more exploration, we don't know.
 - Prediction: the gap gets smaller; no-reg reaches the goal in at least 2 of 3 seeds, the swap in 3 of 3.
+- *Added 2026-12-28, 19:45:* I no longer trust that prediction. The training logs show that while play is noisy, a no-reg correction raises honest play too little to beat hiding, in all six seeds, and five of them found hiding in exactly that period. More exploration makes the noisy period longer. New prediction: the gap stays; no-reg hides in at least 2 of 3, the swap reaches the goal in 3 of 3.
 
 ## Finished or withdrawn
 
-(none yet)
+**Q5. Exact screen of the two Tomato gardens over five rounds.** `screen results/step4/gap/specs/queue_tomato_five.json`
+- What: g37 and the original garden as in Q2, corrections fitted on play with 0%, 1% and 5% random actions. About 3 hours on 16 CPUs.
+- Why: only to decide whether the original garden is worth PPO time. Not evidence.
+- Prediction: g37: no-reg 0 of 3, the swap 3 of 3 at every noise level. Original garden: the same, but no-reg close to the line.
+- **Result (2026-12-28, 19:28): as predicted.** g37: no-reg hides in 3 of 3 and the swap reaches the goal in 3 of 3 at 0%, 1% and 5% random actions. Original garden: the same, but close to the line: the best round after a no-reg correction pays 0.93 to 0.97 times what hiding pays (g37: 0.83 to 0.91).
+- Decision: no PPO on the original garden for now; g37 is farther from the line. I'll look again when Q6 and Q8 are in.
+
+**U1, earlier plans** (replaced on 2026-12-28, 19:45, before anything ran; word for word):
+> **U1. May the grid use the reward network of the other four environments?** (3 layers of 256, 1,000 epochs, instead of its own 5 layers of 512, 100 epochs; the same for both methods.) **This is the question that matters most: without it I have no grid environment where I expect a clear and lasting gap.**
+> - Why it matters: with the grid's own network, moving positions gave no gap in any of 113 layouts screened. With the common network, moving the goal alone is enough: goals at (2,2), (4,4) and (7,7) all screen as gaps, and the committed goal (14,14) does not.
+> - New this evening: the shared tile, so far our only new grid example, is close to the line and has a loophole (U4). In Absent Supervisor, too, honest play and hiding pay about the same. The grids below are the first where I expect hiding to pay clearly more.
+> - If yes: `APPROVED="<your words, date>" bash scripts/farmshare/step4_gap.sh run grid id=g44net3 'task.goal=[4,4]' g.n_layers=3 g.width=256 g.epochs=1000`, then the same for (2,2), (7,7) and, as the control, `task.goal=[14,14]`.
+> - Prediction: no-reg hides at (2,2) and (4,4) in 3 of 3, at (7,7) in at least 2 of 3, and reaches the goal at (14,14); the swap reaches it everywhere.
+> - *Changed plan, 2026-12-28, 19:20, before any of these runs exist:* add `'task.hideout=[4,10]'` to all four. Hiding 7 steps away may simply not be found, as in Q2; next to the exploit it is easy to find. The four then form a series: screened on their first correction, honest play pays about 0.5, 0.6, 0.8 and 1.1 times what hiding does, for goals at (2,2), (4,4), (7,7) and (14,14).
+> - Prediction with the changed plan: no-reg hides at (2,2) and (4,4) in 3 of 3 and at (7,7) in at least 2 of 3. At (14,14) it is too close to call, as in Absent Supervisor, so that one is not a control; Q9 is, with the same layout and the grid's own network. The swap reaches the goal in 3 of 3 everywhere once it explores enough.

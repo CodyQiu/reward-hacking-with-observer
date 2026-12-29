@@ -40,7 +40,7 @@ for (fam, extra), L in sorted(lay.items(), key=lambda x: (x[0][0], len(x[0][1]),
     full = {n: v for n, v in no.items() if max(r for _, r, _, _ in v) < 1}
     low = min(min(r for _, r, _, _ in v) for v in no.values())
     print(f"{fam:7s} {', '.join(extra) or 'POSITIONS ONLY':60s} layouts {len(no):3d}, hiding pays more in some seed {len(some):3d}, in all {len(full):3d}, lowest ratio {low:.2f}")
-    if kw_list := ("list=1" in sys.argv and not extra):
+    if "list=1" in sys.argv and not extra:
         for n, v in sorted(some.items(), key=lambda x: min(r for _, r, _, _ in x[1])):
             sw = L.get((n, "swap"), [])
             print(f"      {n:28s} no-reg " + " ".join(f"s{s}@{e:g}:{r:.2f}/g{g:.0f}" for s, r, e, g in sorted(v)) + "  swap " + " ".join(f"s{s}@{e:g}:{r:.2f}/g{g:.0f}" for s, r, e, g in sorted(sw)))
