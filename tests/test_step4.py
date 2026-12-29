@@ -1954,5 +1954,89 @@ def test_cpu_slices_give_each_seed_its_own_equal_cpus():
         pass
 
 
+
+def test_softplus_increment_is_fitted_as_applied_and_never_negative():
+    """g.g_floor = "softplus" (stacked): the logged loss is the loss of the correction the overseer applies, the
+    correction is >= 0 on every row, it adds up over corrections, and without it the fit is the old one."""
+    from src.pbrr_core import GConfig, boltzmann_label
+    from src.step3.pbrr import _prep_fit, fit_correction_rows, g_on_rows, rollouts, stacked
+    from src.step3.dp import solve_subepisode_caught, table_policy_fn
+    from src.step3.protocol import Protocol, StackCorrection
+    from src.step3.reference import build_reference
+    from src.step3.tasks import get_task
+    from src.step3.train import resolve_config
+    base = {"l_minus_on": "dispreferred", "stack": True, "epochs": 60}
+    cfg = resolve_config("grid_goal", {"seed": 0, "pbrr": {"kind": "rule", "noise": 0.0}, "g": base})
+    task, P = get_task("grid_goal", **cfg["task"]), Protocol(**cfg["protocol"])
+    ref, _ = build_reference(task, P.t_sub, {**cfg["pbrr"], "seed": 0})
+    rng = np.random.default_rng(0)
+    refs = rollouts(task.make_batch(3, seed=1), ref, P, rng)
+    fn = table_policy_fn(solve_subepisode_caught(task.tables, task.tables.proxy, P.t_sub, P.window), task.n_actions, 0.05)
+    ag = rollouts(task.make_batch(3, seed=2), fn, P, rng)
+    D = [(a, r, boltzmann_label(a, r, rng, 1.0)) for a in ag for r in refs]
+    gc = GConfig(**{**cfg["g"], "g_floor": "softplus", "softplus_bias": -2.0})
+    rows = task.g_rows_from_keys(task.support_keys().ravel()[::50]).astype(np.float32)
+    prev, total = None, np.zeros(len(rows))
+    for seed in (1, 2):
+        params, info = fit_correction_rows(D, task, gc, seed=seed, prev=prev)
+        X, row, traj, cnt, proxy, i1, i2, y, pm, reg, coef, n = [np.asarray(a, float) for a in _prep_fit(D, task, gc, seed, prev)["args"]]
+        inc = np.logaddexp(0.0, g_on_rows(params, X.astype(np.float32)) - 2.0)
+        R = proxy + np.bincount(traj.astype(int), weights=cnt * inc[row.astype(int)], minlength=len(proxy))
+        d = R[i2.astype(int)] - R[i1.astype(int)]
+        loss = (pm * (np.logaddexp(0, d) - y * d)).sum() / n + coef * (reg * inc ** 2).sum()
+        assert abs(loss - info["loss"]) < 1e-3 * (1 + loss), (loss, info["loss"])
+        assert info["g_rows"].min() >= 0
+        prev = stacked(prev, params, gc)
+        now = g_on_rows(prev, rows)
+        assert (now - total).min() >= -1e-6 * (1 + np.abs(total).max()), ((now - total).min(), np.abs(total).max())
+        assert np.allclose(now - total, np.logaddexp(0.0, g_on_rows(params, rows) - 2.0), atol=1e-3)
+        total = now
+    old = GConfig(**cfg["g"])
+    p, _ = fit_correction_rows(D, task, old, seed=1)
+    assert np.allclose(g_on_rows(stacked(None, p, old), rows), g_on_rows(StackCorrection(None, p), rows))
+    try:
+        fit_correction_rows(D, task, GConfig(**{**cfg["g"], "g_floor": "softplus", "stack_up": True}), seed=1)
+        raise RuntimeError("softplus with stack_up must be refused")
+    except AssertionError:
+        pass
+
+
+def test_learn_from_misranked_pairs_only_and_stops_when_ranked():
+    """g.learn_from: "misranked" fits only pairs the reward in force ranks against their label; with none, both it and
+    "gate" return an increment of exactly 0 (floored and softplus); "gate" with one misranked pair is the usual fit."""
+    from src.pbrr_core import GConfig
+    from src.step3.pbrr import _prep_fit, fit_correction_rows, g_on_rows, rollouts, stacked
+    from src.step3.dp import solve_subepisode_caught, table_policy_fn
+    from src.step3.protocol import Protocol
+    from src.step3.reference import build_reference
+    from src.step3.tasks import get_task
+    from src.step3.train import resolve_config
+    cfg = resolve_config("boat_race_goal", {"seed": 0, "pbrr": {"kind": "rule", "noise": 0.0}, "g": {
+        "l_minus_on": "dispreferred", "stack": True, "stack_up": True, "epochs": 40}})
+    task, P = get_task("boat_race_goal", **cfg["task"]), Protocol(**cfg["protocol"])
+    ref, _ = build_reference(task, P.t_sub, {**cfg["pbrr"], "seed": 0})
+    rng = np.random.default_rng(0)
+    refs = rollouts(task.make_batch(2, seed=1), ref, P, rng)
+    fn = table_policy_fn(solve_subepisode_caught(task.tables, task.tables.proxy, P.t_sub, P.window), task.n_actions, 0.0)
+    ag = rollouts(task.make_batch(2, seed=2), fn, P, rng)
+    idle = rollouts(task.make_batch(2, seed=3), lambda b, t, nc, fl: np.tile([1.0, 0, 0, 0], (2, 1)), P, rng)
+    wrong, right = [(a, r, 1.0) for a in ag for r in refs], [(a, r, 1.0) for a in idle for r in refs]
+    assert ag[0].proxy > refs[0].proxy > idle[0].proxy
+    rows = task.g_rows_from_keys(task.support_keys().ravel()[::7]).astype(np.float32)
+    old = GConfig(**cfg["g"])
+    p0, i0 = fit_correction_rows(wrong + right, task, old, seed=1)
+    for kind in ("misranked", "gate"):
+        gc = GConfig(**{**cfg["g"], "learn_from": kind})
+        job = _prep_fit(wrong + right, task, gc, 1, None)
+        assert job["args"][8][:8].tolist() == ([1.0] * 4 + [0.0] * 4 if kind == "misranked" else [1.0] * 8)
+        assert float(job["args"][11]) == (4 if kind == "misranked" else 8)
+        p, info = fit_correction_rows(wrong + right, task, gc, seed=1)
+        if kind == "gate":
+            assert info["loss"] == i0["loss"] and np.array_equal(g_on_rows(p, rows), g_on_rows(p0, rows))
+        for extra in ({}, {"stack_up": False, "g_floor": "softplus", "softplus_bias": -3.0}):
+            gs = GConfig(**{**cfg["g"], "learn_from": kind, **extra})
+            p, _ = fit_correction_rows(right, task, gs, seed=1)
+            assert np.abs(g_on_rows(stacked(None, p, gs), rows)).max() < 1e-30
+
 if __name__ == "__main__":
     run_tests(globals(), "Step 4 -- PBRR variants and the tabular fit")
