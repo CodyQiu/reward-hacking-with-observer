@@ -4,11 +4,11 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-28 20:14) 14 of 16 jobs. No pair is finished.
+(2026-12-28 20:27) 14 of 16 jobs. No pair is finished. Nothing new under "Ready" that can be submitted.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
-| Q1 shared tile | grid_charger_goal/c40_LN_* | 2271874, 2271875 | no-reg finished (19:56), swap running |
+| Q1 shared tile | grid_charger_goal/c40_LN_* | 2271874, 2271875 | no-reg finished (19:56), swap running (episode 1,368 to 1,464 of 1,536) |
 | Q2 Tomato g37 camera | tomato_layout_goal/g37cam50_LN_* | 2271876, 2271923 | running |
 | Q3 g37 true view | tomato_layout_goal/g37plain_LN_* | 2271924, 2271925 | running |
 | Q4 grid goal (4,4) | grid_layout_goal/g44_LN_* | 2271880, 2271881 | running |

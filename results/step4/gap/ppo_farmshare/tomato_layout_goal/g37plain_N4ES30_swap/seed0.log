@@ -1,1 +1,2 @@
 An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+  [tomato_layout_goal s0]  3,072,000  win0-3 0.26  off 0.25  corr/ep 0.18  winF 0.25  proxy0-3    237.1  rounds 143  (2001s)
