@@ -4,11 +4,11 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-28 19:55) 15 of 16 jobs. No pair is finished.
+(2026-12-28 20:05) 14 of 16 jobs. No pair is finished.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
-| Q1 shared tile | grid_charger_goal/c40_LN_* | 2271874, 2271875 | running (no-reg seeds 0, 1 finished) |
+| Q1 shared tile | grid_charger_goal/c40_LN_* | 2271874, 2271875 | no-reg finished (19:56), swap running |
 | Q2 Tomato g37 camera | tomato_layout_goal/g37cam50_LN_* | 2271876, 2271923 | running |
 | Q3 g37 true view | tomato_layout_goal/g37plain_LN_* | 2271924, 2271925 | running |
 | Q4 grid goal (4,4) | grid_layout_goal/g44_LN_* | 2271880, 2271881 | running |
@@ -65,4 +65,11 @@ Layouts in progress besides the shared tile and g37 (camera): 3 at most (g37plai
 - **Ended since the last entry:** nothing. No `Traceback` or `Error` in any seed log. No pair has both methods finished (shared tile: no-reg seed 2 and all swap seeds still running), so no rule applies, no check was run and `gap_results.md` is unchanged.
 - **Submitted:** Q11 `screen results/step4/gap/specs/queue_grid_opposite.json`: 2272236 (dry run first). An exact screen, so it is not counted as a layout in progress.
 - **Not submitted:** Q10, then Q9, by the layout limit (g37plain, g44, g37bucket). Q10 goes first when one of them finishes.
+- **Disk:** 195 TB free.
+
+### 2026-12-28 20:05 -- shared tile, no-reg finished
+
+- **Ended since the last entry:** 2271874 (Q1 `c40_LN_noreg`), COMPLETED in 1 h 17 min; seeds 0, 1 and 2 each have `metrics.json`. No `Traceback` or `Error` in the logs of the running jobs.
+- **Pairs:** none finished (the shared tile's swap, 2271875, is still running), so no rule applies, no check was run and `gap_results.md` is unchanged.
+- **Submitted:** nothing. 14 of 16 jobs. Q10, then Q9, still wait on the layout limit (g37plain, g44, g37bucket).
 - **Disk:** 195 TB free.

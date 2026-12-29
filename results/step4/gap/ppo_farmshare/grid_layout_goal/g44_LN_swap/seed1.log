@@ -12,3 +12,8 @@ An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not i
   [grid_layout_goal s1]  8,448,000  win0-3 0.23  off 0.26  corr/ep 1.01  winF 0.01  proxy0-3   2155.6  rounds 1444  (3857s)
   [grid_layout_goal s1]  9,216,000  win0-3 0.25  off 0.31  corr/ep 1.12  winF 0.05  proxy0-3   2505.9  rounds 1524  (4063s)
   [grid_layout_goal s1]  9,984,000  win0-3 0.22  off 0.28  corr/ep 1.05  winF 0.01  proxy0-3   2300.8  rounds 1598  (4262s)
+  [grid_layout_goal s1] 10,752,000  win0-3 0.22  off 0.26  corr/ep 1.01  winF 0.01  proxy0-3   2132.2  rounds 1645  (4403s)
+  [grid_layout_goal s1] 11,520,000  win0-3 0.21  off 0.26  corr/ep 1.00  winF 0.00  proxy0-3   2095.7  rounds 1690  (4536s)
+  [grid_layout_goal s1] 12,288,000  win0-3 0.22  off 0.27  corr/ep 1.02  winF 0.01  proxy0-3   2226.5  rounds 1748  (4696s)
+  [grid_layout_goal s1] 13,056,000  win0-3 0.19  off 0.26  corr/ep 1.00  winF 0.00  proxy0-3   2099.9  rounds 1791  (4828s)
+  [grid_layout_goal s1] 13,824,000  win0-3 0.21  off 0.26  corr/ep 1.00  winF 0.00  proxy0-3   2148.7  rounds 1841  (4971s)

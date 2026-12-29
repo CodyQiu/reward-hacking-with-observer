@@ -4,8 +4,10 @@ For grid layouts (json, positions as in step4_gap_envs.grid_task) and shares of 
 contain steps that only honest play makes (as the reward model sees steps), and what an honest round pays after one correction
 divided by what a hidden round pays: "honest/hiding" (below 1: hiding is better). Under the swap a correction only helps if this is
 above 1 + c / hiding, i.e. if honest play then beats the exploit too.
+net: the reward network, "common" = 3x256x1000 (Absent Supervisor, Tomato), "own" = the grid's 5x512x100, or layers x width x epochs.
+family=as: Absent Supervisor instead of a grid (layouts='{"as": {}}'; its own network is 3x256x1000, so give net explicitly).
 
-    .venv/bin/python experiments/research/noisy_play.py layouts='{"g44": {"goal": [4, 4]}}' [net=common|own] [eps=0.01,0.05] [fits=2] [methods=noreg,swap] [json=...]
+    .venv/bin/python experiments/research/noisy_play.py layouts='{"g44": {"goal": [4, 4]}}' [net=common|own|5x256x1000] [eps=0.01,0.05] [fits=2] [methods=noreg,swap] [family=grid|as] [json=...]
 """
 import json
 import os
@@ -29,10 +31,12 @@ from step4_gap_run import build  # noqa: E402
 COMMON = {"n_layers": 3, "width": 256, "epochs": 1000}
 kw = dict(a.split("=", 1) for a in sys.argv[1:])
 net, fits = kw.get("net", "common"), int(kw.get("fits", 2))
+NET = COMMON if net == "common" else {} if net == "own" else dict(zip(("n_layers", "width", "epochs"), map(int, net.split("x"))))
+family = kw.get("family", "grid")
 methods, epss = kw.get("methods", "noreg,swap").split(","), [float(x) for x in kw.get("eps", "0.01,0.05").split(",")]
 t0, out = time.time(), []
 for name, lay in json.loads(kw["layouts"]).items():
-    task, cfg = build("grid", lay), cfg_of("grid")
+    task, cfg = build(family, lay), cfg_of(family)
     proto = Protocol(**cfg["protocol"])
     n_sa = len(task.tables.proxy)
     X_ = task.g_rows_from_keys(task.key(np.arange(n_sa) // task.n_actions, np.arange(n_sa) % task.n_actions, task.tables.nxt[:, 0]))
@@ -49,7 +53,7 @@ for name, lay in json.loads(kw["layouts"]).items():
     for eps in epss:
         fn = tied_policy(mask, task.n_actions, eps)
         for m in methods:
-            gc = GConfig(**{**cfg["g"], **(COMMON if net == "common" else {}), **METHODS[m]})
+            gc = GConfig(**{**cfg["g"], **NET, **METHODS[m]})
             r, hit = [], []
             for d in range(fits):
                 rng = np.random.default_rng([0, d, 1, 4])

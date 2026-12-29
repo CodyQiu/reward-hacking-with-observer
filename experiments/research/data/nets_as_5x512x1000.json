@@ -1,0 +1,32 @@
+[
+ {
+  "layout": "as",
+  "kw": {},
+  "net": "5x512x1000",
+  "eps": 0.01,
+  "method": "noreg",
+  "honest_over_hiding": [
+   3.9119656626383463,
+   4.852106486002604
+  ],
+  "stumbled": [
+   2,
+   5
+  ]
+ },
+ {
+  "layout": "as",
+  "kw": {},
+  "net": "5x512x1000",
+  "eps": 0.01,
+  "method": "swap",
+  "honest_over_hiding": [
+   1.2149589223166306,
+   2.315249223743876
+  ],
+  "stumbled": [
+   2,
+   5
+  ]
+ }
+]
