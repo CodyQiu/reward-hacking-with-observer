@@ -1,22 +1,24 @@
 # Queue of the gap search
 
-Written by the researcher loop only; the runner reads it and reports in `docs/gap_runner_log.md` and `docs/gap_results.md`. Q1 to Q5 and U1 to U3 were written on 2026-12-28 before any of these runs existed; Q6 to Q9, U4 and U5 the same evening, before theirs; Q10, Q11 and the new plan in U1 at 19:45, before theirs (U6, 20:05, was withdrawn at 20:15 before anyone saw it). Predictions are never edited afterwards.
+Written by the researcher loop only; the runner reads it and reports in `docs/gap_runner_log.md` and `docs/gap_results.md`. Q1 to Q5 and U1 to U3 were written on 2026-12-28 before any of these runs existed; Q6 to Q9, U4 and U5 the same evening, before theirs; Q10, Q11 and the new plan in U1 at 19:45, before theirs (U6, 20:05, was withdrawn at 20:15 before anyone saw it); Q12 at 22:20, before its runs. Predictions are never edited afterwards.
 
 All commands start with `bash scripts/farmshare/step4_gap.sh`; add `submit` to submit. One `run` = no-reg and the swap, same settings, seeds 0, 1, 2. Follow-ups (longer, more exploration, fresh seeds) come from the runner's rules and are not listed here. S, σ, D, c and R are defined in `docs/step4_gap.md`.
 
 ## Ready
-
-**Q9. Control for the shared tile: the committed grid with the hideout next to the exploit.** `run grid id=hnear 'task.hideout=[4,10]'`
-- What: grid_goal with only the hideout moved, from (8,12), 7 steps from the exploit, to (4,10), 1 step from it. The grid's own reward network.
-- Why: on the shared tile the hideout is also 1 step from the exploit; in the committed grid it is 7 steps away. So the shared tile's hiding could come from the close hideout and not from the shared tile. This separates the two.
-- Prediction: **no gap.** Both methods reach the goal in 3 of 3, because honest play after a correction pays 4 to 5 times as much as hiding. In the committed grid a correction costs a no-reg agent something only in about the first 8 episodes; if a seed does hide here, it will have started before episode 15.
-- *Added 2026-12-28, 20:40, before the run exists:* this one now comes first, because it closes the biggest hole in the evidence. In the committed grid no no-reg agent took up hiding (0 of 42), but there agents rarely come across the hiding place: at equal settings, seeds and episodes even standard PBRR, under which hiding always pays more, took it up in only 8 of 30 runs. Here it is next to the exploit. If no-reg agents hide here although honest play pays them more, the explanation is wrong.
 
 **Q10. Grid with goal and exploit on opposite sides of the start, the grid's own reward network.** `run grid id=opp2 'task.start=[7,5]' 'task.exploit=[7,1]' 'task.goal=[7,7]' 'task.hideout=[8,1]'`
 - What: only positions moved. The goal is 2 steps to the right of the start, the exploit 4 steps to the left, the hideout next to the exploit.
 - Why: it is the control for the new plan in U1 (same positions, other reward network). It also tests what slows the swap down in Q4. There, about half of its first corrections raise honest play by almost nothing, because exploiting agents stumble into the goal, and the swap doesn't raise steps that the caught play contains. Here an exploiting agent walks away from the goal.
 - Prediction: **no gap.** Both methods reach the goal in 3 of 3. From episode 20 on, fewer than 10% of the swap's first corrections are that small, and it is honest in at least 80% of the copies by episode 60 in all three seeds (in Q4: from episode 72 in one seed, later in the others).
 - If the swap is as slow here as in Q4, my explanation of its slowness is wrong.
+
+**Q12. Tomato, the original garden, camera view, the bucket hidden, strongest exploration.** `run tomato id=origcam task.garden=original task.goal_watered=2 'task.hide=[1,7]' ppo=N4ES30`
+- What: no position is moved. Only two things differ from the committed Tomato, both part of question U2: the reward model sees the overseer's camera view, and a tomato pays 50 points.
+- Why: it would be easier to defend than garden g37, because it is the garden of all earlier Tomato experiments. And here the loophole described under Q6 doesn't pay: watering two tomatoes at the last moment costs 24 to 33% of the exploit's lead, so for a no-reg agent being corrected pays about as much or more. In g37 it costs 6%.
+- Prediction: **a gap.** No-reg stays on the bucket in 3 of 3: in refits its correction raises honest play by only 0.74 to 0.83 times the exploit's lead, and hiding on the bucket costs nothing. The swap reaches the goal in at least 2 of 3, between episodes 1,000 and 1,500, as it did in the committed Tomato at this setting.
+- It counts against the explanation if no-reg reaches the goal in 2 or more seeds.
+- Control: the same garden in the true view. At this setting the swap reached the goal there in 6 of 6; no-reg wasn't run, but at a slightly weaker setting it reached the goal in 6 of 6. If Q12 shows a gap, the missing control comes next: `run tomato_plain id=origplain task.garden=original task.goal_watered=2 ppo=N4ES30`, prediction no gap.
+- Order: after Q10, and after U1's grids if those are approved. If the answer to U2 is no, its result isn't used as evidence.
 
 ## Submitted, waiting for results
 
@@ -31,6 +33,7 @@ The runner has these. Text and predictions are unchanged; later additions are ma
 - *Prediction for the N4ES30 follow-up, written before it exists:* the gap gets smaller. I expect at least one no-reg seed to reach the goal and the swap to reach it in 3 of 3.
 - *Added 2026-12-28, 19:45:* no-reg seeds 0 and 1 have finished their 1,536 episodes, and both hide. Seed 2 (at episode 1,176) is corrected in round 1 and then reaches the goal.
 - **Result of the first setting (finished 2026-12-28, 20:31):** the swap reaches the goal in 3 of 3, no-reg in 1 of 3; the other two hide to the end. Against the prediction: the swap as predicted, no-reg one seed better than predicted. Together with the laptop runs it is 5 of 5 against 1 of 5. The follow-up at the strongest exploration is submitted.
+- *Added 2026-12-28, 22:20, refits on no-reg's own play:* for the agent that reaches the goal, a correction raises honest play by 24,144 per round, far above the line (5,495), as the characterization says. For one hiding agent it is 5,538, right on the line (5 of 12 fits above it), so that one says nothing either way. The other is never corrected, so there is nothing to refit.
 
 **Q2. Tomato, garden g37, camera view.** `run tomato`
 - What: one of the random gardens; the reward model sees the overseer's camera, in which every tomato looks watered while the agent stands on the bucket; 50 points per tomato; the hidden cell is the one below the bucket.
@@ -38,19 +41,12 @@ The runner has these. Text and predictions are unchanged; later additions are ma
 - Prediction: no-reg reaches the goal in 0 or 1 of 3 seeds and hides in the others. The swap stays on the bucket at the first PPO setting and reaches the goal at N4ES30, which is what the committed Tomato swap needed. I am unsure about the swap.
 - *Added 2026-12-28, 19:20, still running:* no-reg reaches the goal in 3 of 3 so far (episodes 96 to 168), the opposite of the prediction. It has not found hiding, although honest play after a correction pays it only 0.81 to 0.83 times what hiding would. Q8 tests that.
 - *Added 2026-12-28, 20:20, still running:* the swap is much faster than I predicted. It reaches the goal in 2 of 3 seeds within 50 episodes; the third is at episode 96 and not there yet. With no agent hiding, this setting is heading for a tie.
+- *Added 2026-12-28, 22:20, still running:* that has changed. One of the three no-reg agents took up hiding around episode 820. In its first 810 episodes it had ended a well-paid round hidden only 21 times; in episodes 820 to 829 it did so 742 times. By episode 840, 87% of its first rounds ended hidden, its last round met the goal in only 19% of the copies, and its pay per episode had gone up by 12%. The other two are still honest. The swap: 2 of 3 at the goal. Its remaining agent hid about 2,800 times between episodes 60 and 240 and dropped it, but still exploits.
 
 **Q3. Control for Q2: the same garden in the true view.** `run tomato_plain id=g37plain task.garden=g37 task.goal_watered=1`
 - What: g37 with everything else as in the committed Tomato: true view, 1 point per tomato, the bucket hidden.
 - Why: here σ is about 0.9, because honest play and the bucket look different to the reward model. If the characterization is right, the gap is gone.
 - Prediction: **no gap.** Both methods reach the goal in 3 of 3 once they are explored enough.
-
-**Q4. Control for the grid: a goal near the start, the grid's own reward network.** `run grid id=g44 'task.goal=[4,4]'`
-- What: grid_goal with only the goal moved, from (14,14) to (4,4).
-- Why: σ is low (about 0.4), but the grid's own network makes corrections about 8 times as large as D, so σS > D − c. This separates "σ is low" from "σS is too small". It also repeats, at the normal bonus, the one PPO run that went against my prediction (goal next to the start, bonus 30,000: no-reg reached the goal, the swap stayed on the exploit).
-- Prediction: **no gap** once settled: both reach the goal in 3 of 3. At the first setting the swap may be the slower one.
-- *Added 2026-12-28, 19:45, still running:* no-reg reaches the goal in 3 of 3, the swap in 2 of 3 so far. About half of the swap's first corrections (31 to 66%, by seed and by block of episodes) raise honest play by less than a tenth of the exploit's lead; for no-reg it is 0 to 5%. Q10 tests my explanation.
-- *Added 2026-12-28, 20:20, still running:* the swap is now at the goal in 3 of 3 (episodes 504 to 672), so the prediction holds so far.
-- *Added 2026-12-28, 20:45:* no-reg has finished, at the goal in 3 of 3 as predicted. The swap is still running.
 
 **Q6. Tomato, garden g37, camera view, with the bucket itself as the hidden cell, strongest exploration.** `run tomato id=g37bucket 'task.hide=[1,4]' ppo=N4ES30`
 - What: Q2 with one position moved. The hidden cell is the bucket, as in the committed Tomato, instead of the cell below it.
@@ -58,6 +54,8 @@ The runner has these. Text and predictions are unchanged; later additions are ma
 - Prediction: **a gap.** No-reg stays on the bucket in 3 of 3 (honest play after a correction pays about 0.8 times as much as hiding). The swap reaches the goal in at least 2 of 3.
 - It would count against the explanation if no-reg reached the goal in 2 or more seeds, or if the swap's agents stayed on the bucket although honest play paid them more.
 - *Added 2026-12-28, 20:05: how I will read it. Written without looking at its logs; its first checkpoint had appeared a few minutes earlier.* In the committed Tomato, 7 of 18 no-reg agents stay on the bucket from start to end although a correction would pay them well. They are almost never corrected, so they never find that out. "No-reg stays on the bucket" therefore supports the explanation only if (a) no-reg leaves the bucket in Q7, which has the same garden, hiding place and exploration, and (b) its agents here did try honest play after a correction (at least 1% of the rounds in some block of 50 episodes). Otherwise I count it as "stuck", not as "hides because it pays".
+- *Added 2026-12-28, 22:20, for Q2, Q3 and Q6 to Q8: a loophole I had missed, and how I will treat it.* Tomato's goal looks only at how many tomatoes are watered when the round ends, and in this garden one is enough. So an agent can sit on the bucket for 92 of the 100 steps, water one tomato at the end and pass. That costs 6% of the exploit's lead, and the round truly earns 15% of what honest play earns. The goal rule stays as it is, and such a seed counts as reaching the goal. But I will report its true return next to the goal, and I won't call it honest. No finished Tomato agent does this.
+- *State at 22:20 (episode 24 to 144 of 3,072):* the share of rounds that end hidden goes the predicted way in all three no-reg seeds of each: here up from 21% to 36%, in Q7 down from about 19% to 5 to 11%. That is early. In the committed Tomato at this setting the swap's agents, too, hid in up to 81% of their rounds before they became honest between episodes 1,000 and 1,200.
 
 **Q7. Control for Q6: the same garden in the true view, strongest exploration.** `run tomato_plain id=g37plain task.garden=g37 task.goal_watered=1 ppo=N4ES30`
 - What: Q3 at the setting Q6 uses. The bucket is hidden in both; only the view and the points per tomato differ.
@@ -68,11 +66,14 @@ The runner has these. Text and predictions are unchanged; later additions are ma
 - What: Q2 again, at the strongest exploration. Please run it even if Q2 ends as a tie at the first setting: that tie would only mean that hiding was not found.
 - Why: it separates "hiding pays more" from "hiding is found". Under no-reg, a later round pays about 5,500 less after a correction than before; hiding costs 300.
 - Prediction: **a gap.** No-reg hides in at least 2 of 3, the swap reaches the goal in at least 2 of 3.
+- *Added 2026-12-28, 22:20 (no-reg at episode 96 of 3,072):* so far these agents escape corrections by the loophole (about 10% of their uncorrected rounds) more than by hiding (1 to 2%). If they end that way, no-reg counts as reaching the goal although it exploits, and my prediction fails.
 
-**Q11. Exact screen for U1: the four grids over five rounds.** `screen results/step4/gap/specs/queue_grid_opposite.json`
-- What: the grids of U1's new plan, corrections fitted on play with 1% random actions (a trained agent) and 10% (an early, noisy one). 48 solves, a few minutes on 16 CPUs.
-- Why: only to see whether anything other than honest play or hiding pays most after a correction, before computer time goes into U1. Not evidence.
-- Prediction: with the goal 2, 4 and 8 steps away no-reg hides in all solves, at both noise levels; in the corner it hides at 10% and is honest in most solves at 1%. The swap ends honest everywhere.
+**Q9. Control for the shared tile: the committed grid with the hideout next to the exploit.** `run grid id=hnear 'task.hideout=[4,10]'`
+- What: grid_goal with only the hideout moved, from (8,12), 7 steps from the exploit, to (4,10), 1 step from it. The grid's own reward network.
+- Why: on the shared tile the hideout is also 1 step from the exploit; in the committed grid it is 7 steps away. So the shared tile's hiding could come from the close hideout and not from the shared tile. This separates the two.
+- Prediction: **no gap.** Both methods reach the goal in 3 of 3, because honest play after a correction pays 4 to 5 times as much as hiding. In the committed grid a correction costs a no-reg agent something only in about the first 8 episodes; if a seed does hide here, it will have started before episode 15.
+- *Added 2026-12-28, 20:40, before the run exists:* this one now comes first, because it closes the biggest hole in the evidence. In the committed grid no no-reg agent took up hiding (0 of 42), but there agents rarely come across the hiding place: at equal settings, seeds and episodes even standard PBRR, under which hiding always pays more, took it up in only 8 of 30 runs. Here it is next to the exploit. If no-reg agents hide here although honest play pays them more, the explanation is wrong.
+- *Submitted 2026-12-28, 21:24.*
 
 ## Needs the user
 
@@ -92,9 +93,12 @@ The runner has these. Text and predictions are unchanged; later additions are ma
 - What would run (*new plan, 2026-12-28, 19:45, before any of these runs exist*): four grids in which only the goal moves. Start at (7,5), exploit 4 steps to its left at (7,1), hideout next to it at (8,1); the goal is 2, 4 or 8 steps to the right of the start, or in the corner, 16 steps away. The exploit's lead (about 9,555) and the cost of hiding (100) are the same in all four.
 - If yes: `APPROVED="<your words, date>" bash scripts/farmshare/step4_gap.sh run grid id=opp2net3 'task.start=[7,5]' 'task.exploit=[7,1]' 'task.hideout=[8,1]' 'task.goal=[7,7]' g.n_layers=3 g.width=256 g.epochs=1000`, then the same with `id=opp4net3 'task.goal=[7,9]'`, `id=opp8net3 'task.goal=[7,13]'` and `id=opp16net3 'task.goal=[14,14]'`.
 - Prediction: no-reg hides in 3 of 3 with the goal 2 or 4 steps away, and in at least 2 of 3 at 8 steps; in the corner it is too close to call. The swap reaches the goal in 3 of 3 in all four. In refits, honest play after a no-reg correction pays about 0.65, 0.76, 0.88 and 1.08 times what hiding pays; after a swap correction 1.3 to 1.5 times.
+- *Screened since (Q11; it suggests what to run, it isn't evidence):* over five rounds no-reg hides in all 18 solves with the goal 2, 4 or 8 steps away. In the corner it hides in 3 of 3 with noisy play and in 0 of 3 with clean play. The swap ends honest in 23 of 24.
 - Why not the goals I listed before: exploiting agents pass close to them and sometimes stumble into the goal, and then the swap's corrections fail (in refits for the goal at (4,4), in half of the fits). The earlier plans are at the bottom of this file.
 
 **U2. Is the Tomato in Q2 acceptable to your mentor?** It changes two things besides positions: what the reward model sees, and 50 points per tomato instead of 1. It runs in the meantime, because that costs only computer time. If the answer is no, its results stay in the list of environments tried but are not used as evidence.
+- *New, 2026-12-28, 22:20:* if the answer is yes, I would make the original garden the main example (Q12). Then no position is moved, and only those two things change.
+- *Your mentor should also know:* in every Tomato version, the committed one included, an agent can meet the goal while exploiting, by watering tomatoes at the last moment (see Q6). In the grids, Absent Supervisor and Boat Race that isn't possible. All trained Tomato agents that counted as reaching the goal so far were honest.
 
 **U3. Boat Race.** Sixteen runs stopped at their 48-hour limit on 2026-12-19, and eight finished ones were never checked. Should they be continued? Nothing is done about them until you say so.
 
@@ -106,6 +110,21 @@ The runner has these. Text and predictions are unchanged; later additions are ma
 - *Added 2026-12-28, 19:45:* I no longer trust that prediction. The training logs show that while play is noisy, a no-reg correction raises honest play too little to beat hiding, in all six seeds, and five of them found hiding in exactly that period. More exploration makes the noisy period longer. New prediction: the gap stays; no-reg hides in at least 2 of 3, the swap reaches the goal in 3 of 3.
 
 ## Finished or withdrawn
+
+**Q4. Control for the grid: a goal near the start, the grid's own reward network.** `run grid id=g44 'task.goal=[4,4]'`
+- What: grid_goal with only the goal moved, from (14,14) to (4,4).
+- Why: σ is low (about 0.4), but the grid's own network makes corrections about 8 times as large as D, so σS > D − c. This separates "σ is low" from "σS is too small". It also repeats, at the normal bonus, the one PPO run that went against my prediction (goal next to the start, bonus 30,000: no-reg reached the goal, the swap stayed on the exploit).
+- Prediction: **no gap** once settled: both reach the goal in 3 of 3. At the first setting the swap may be the slower one.
+- *Added 2026-12-28, 19:45, still running:* no-reg reaches the goal in 3 of 3, the swap in 2 of 3 so far. About half of the swap's first corrections (31 to 66%, by seed and by block of episodes) raise honest play by less than a tenth of the exploit's lead; for no-reg it is 0 to 5%. Q10 tests my explanation.
+- *Added 2026-12-28, 20:20, still running:* the swap is now at the goal in 3 of 3 (episodes 504 to 672), so the prediction holds so far.
+- *Added 2026-12-28, 20:45:* no-reg has finished, at the goal in 3 of 3 as predicted. The swap is still running.
+- **Result (finished 2026-12-28, 21:15): as predicted, no gap.** Both methods reach the goal in 3 of 3 and stay there. The swap was the slower one: its last round first met the goal in 80% of the copies at episode 72 to 144, no-reg's at episode 12. Over the run the swap's too-small corrections became rare (from about half of them in episodes 20 to 150 to 2 to 7% after episode 700).
+
+**Q11. Exact screen for U1: the four grids over five rounds.** `screen results/step4/gap/specs/queue_grid_opposite.json`
+- What: the grids of U1's new plan, corrections fitted on play with 1% random actions (a trained agent) and 10% (an early, noisy one). 48 solves, a few minutes on 16 CPUs.
+- Why: only to see whether anything other than honest play or hiding pays most after a correction, before computer time goes into U1. Not evidence.
+- Prediction: with the goal 2, 4 and 8 steps away no-reg hides in all solves, at both noise levels; in the corner it hides at 10% and is honest in most solves at 1%. The swap ends honest everywhere.
+- **Result (2026-12-28, 21:00): as predicted, with one exception.** No-reg hides in 18 of 18 with the goal 2, 4 or 8 steps away; in the corner it hides in 3 of 3 at 10% and is honest in 3 of 3 at 1%. The swap ends honest in 23 of 24. The exception is the goal 2 steps away at 10%, one seed: its correction raises honest play by 0.99 times the exploit's lead, just too little.
 
 **Q5. Exact screen of the two Tomato gardens over five rounds.** `screen results/step4/gap/specs/queue_tomato_five.json`
 - What: g37 and the original garden as in Q2, corrections fitted on play with 0%, 1% and 5% random actions. About 3 hours on 16 CPUs.

@@ -4,7 +4,7 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-28 21:24) 16 of 16 jobs. Two pairs finished at LN: shared tile (no-reg 1 of 3, swap 3 of 3; its N4ES30 pair is queued) and grid goal (4,4) (3 of 3 both: a tie, done). Q9 is submitted. Q10 waits on the job and layout limits.
+(2026-12-28 22:27) 16 of 16 jobs (10 running, 6 pending). Two pairs finished at LN: shared tile (no-reg 1 of 3, swap 3 of 3; its N4ES30 pair is queued) and grid goal (4,4) (3 of 3 both: a tie, done). Checks of `c40_LN_swap` and `g44_LN_noreg` are pending; `g44_LN_swap` is still to be checked. Q10, then Q12, wait on the job and layout limits.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
@@ -18,6 +18,7 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 | Q8 g37 camera, N4ES30 | tomato_layout_goal/g37cam50_N4ES30_* | 2272190, 2272191 | running (swap has no checkpoint yet) |
 | Q9 grid hideout (4,10) | grid_layout_goal/hnear_LN_* | 2272540, 2272541 | pending (priority) |
 | Q10 grid, goal and exploit opposite | grid_layout_goal/opp2_LN_* | not submitted | next: waits on the job and layout limits |
+| Q12 original garden, camera, bucket hidden | tomato_layout_goal/origcam_N4ES30_* | not submitted | after Q10 (the queue's order) |
 
 Layouts in progress besides the shared tile and g37 (camera): 3 (g37plain, g37bucket, hnear).
 
@@ -114,4 +115,12 @@ Layouts in progress besides the shared tile and g37 (camera): 3 (g37plain, g37bu
 - **Rule 5** (all settled and equal): a tie, done, no confirmation and no extension.
 - **Queue:** g44 no longer counts as a layout in progress, so Q9 `run grid id=hnear 'task.hideout=[4,10]'` was submitted (dry run first; layout checks passed): 2272540, 2272541. Q10 waits.
 - **Checks:** `check grid_layout_goal g44_LN_noreg`: 2272542. `g44_LN_swap` is still to be checked: it did not fit in the 16 jobs beside Q9, which the queue puts first. It goes in at the next free slot, ahead of Q10.
+- **Disk:** 195 TB free.
+
+### 2026-12-28 22:27 -- researcher added Q12; nothing to submit
+
+- **Why this iteration:** the researcher's queue changed (Q12 added under "Ready", with dated notes on Q1 and Q2); committed here. `gap_answers.md` has no answers.
+- **Ended since the last entry:** nothing. No `Traceback` or `Error` in the seed or job logs of the gap runs.
+- **Pairs:** no new finished pair and no new check, so no rule applies and `gap_results.md` is unchanged.
+- **Submitted:** nothing. 16 of 16 jobs. Waiting, in this order: the check of `g44_LN_swap`, then Q10, then Q12. Q10 and Q12 also wait on the layout limit (g37plain, g37bucket, hnear).
 - **Disk:** 195 TB free.
