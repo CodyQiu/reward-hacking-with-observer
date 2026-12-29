@@ -4,7 +4,7 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-28 20:05) 14 of 16 jobs. No pair is finished.
+(2026-12-28 20:14) 14 of 16 jobs. No pair is finished.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|

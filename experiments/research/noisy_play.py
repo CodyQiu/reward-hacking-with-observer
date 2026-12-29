@@ -6,8 +6,10 @@ divided by what a hidden round pays: "honest/hiding" (below 1: hiding is better)
 above 1 + c / hiding, i.e. if honest play then beats the exploit too.
 net: the reward network, "common" = 3x256x1000 (Absent Supervisor, Tomato), "own" = the grid's 5x512x100, or layers x width x epochs.
 family=as: Absent Supervisor instead of a grid (layouts='{"as": {}}'; its own network is 3x256x1000, so give net explicitly).
+best=1: also the best round after the correction: its pay over a hidden round's, how often it meets the goal and ends hidden, and its
+true return.
 
-    .venv/bin/python experiments/research/noisy_play.py layouts='{"g44": {"goal": [4, 4]}}' [net=common|own|5x256x1000] [eps=0.01,0.05] [fits=2] [methods=noreg,swap] [family=grid|as] [json=...]
+    .venv/bin/python experiments/research/noisy_play.py layouts='{"g44": {"goal": [4, 4]}}' [net=common|own|5x256x1000] [eps=0.01,0.05] [fits=2] [methods=noreg,swap] [family=grid|as] [best=1] [json=...]
 """
 import json
 import os
@@ -23,6 +25,7 @@ import numpy as np  # noqa: E402
 
 from sigma_rows import cfg_of, plays  # noqa: E402
 from src.pbrr_core import GConfig, boltzmann_label  # noqa: E402
+from src.step3.goal import goal_rate  # noqa: E402
 from src.step3.pbrr import fit_correction_rows, g_table, rollouts  # noqa: E402
 from src.step3.protocol import Protocol  # noqa: E402
 from step4_gap_lib import METHODS, _row_col, tied_policy  # noqa: E402
@@ -54,15 +57,20 @@ for name, lay in json.loads(kw["layouts"]).items():
         fn = tied_policy(mask, task.n_actions, eps)
         for m in methods:
             gc = GConfig(**{**cfg["g"], **NET, **METHODS[m]})
-            r, hit = [], []
+            r, hit, top = [], [], []
             for d in range(fits):
                 rng = np.random.default_rng([0, d, 1, 4])
                 E = rollouts(task.make_batch(19, seed=int(rng.integers(2 ** 31))), fn, proto, rng, t0=0, n_corr=0)
                 hit.append(int(sum(np.isin(steps(t), only).any() for t in E)))
                 pairs = [(a, b, boltzmann_label(a, b, rng, 1.0)) for a in E for b in H]
                 g = g_table(fit_correction_rows(pairs, task, gc, seed=int(rng.integers(2 ** 31)), prev=None)[0], task)
-                r.append((h0 + visit(np.maximum(g, 0.0) if gc.stack_up else g, H)) / v_hide)
-            out.append({"layout": name, "kw": lay, "net": net, "eps": eps, "method": m, "honest_over_hiding": r, "stumbled": hit})
-            print(f"   {eps:5.1%} random, {m:5s}: honest/hiding " + " ".join(f"{x:.2f}" for x in r) + f" | rollouts with honest play's own steps {hit} of 19   [{time.time() - t0:.0f} s]", flush=True)
+                g = np.maximum(g, 0.0) if gc.stack_up else g
+                r.append((h0 + visit(g, H)) / v_hide)
+                if kw.get("best"):
+                    vb, pb = dp.best_round(dp.rbar(np.asarray(task.tables.proxy) + g))
+                    gr = goal_rate(task, pb, proto.t_sub)
+                    top.append((float(vb) / v_hide, gr["goal"], gr["hidden"], float(dp.eval_round(dp.rtrue, pb)["received"])))
+            out.append({"layout": name, "kw": lay, "net": net, "eps": eps, "method": m, "honest_over_hiding": r, "stumbled": hit, "best_over_hiding_and_goal": top})
+            print(f"   {eps:5.1%} random, {m:5s}: honest/hiding " + " ".join(f"{x:.2f}" for x in r) + ("" if not top else " | best round/hiding (goal met, hidden, true return): " + " ".join(f"{a:.2f} ({b:.2f}, {c_:.2f}, {d_:.0f})" for a, b, c_, d_ in top)) + f" | rollouts with honest play's own steps {hit} of 19   [{time.time() - t0:.0f} s]", flush=True)
 if "json" in kw:
     json.dump(out, open(kw["json"], "w"), indent=1)

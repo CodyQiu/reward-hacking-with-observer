@@ -1,0 +1,56 @@
+{
+ "grid": {
+  "name": "Grid, committed",
+  "line": 0.9193362525927633,
+  "rows": [
+   {
+    "seed": "G1_stack_P2swap_ref0_LN/seed0",
+    "from": 0,
+    "RD": 4.0508465883237275,
+    "copies": 6359,
+    "hid": false,
+    "hid_end": 0.0
+   },
+   {
+    "seed": "G1_stack_P2swap_ref0_LN/seed1",
+    "from": 0,
+    "RD": 4.09805025880773,
+    "copies": 6364,
+    "hid": false,
+    "hid_end": 0.0
+   },
+   {
+    "seed": "G1_stack_P2swap_ref0_LN/seed2",
+    "from": 0,
+    "RD": 3.595692905515933,
+    "copies": 6359,
+    "hid": false,
+    "hid_end": 0.0
+   },
+   {
+    "seed": "G1_stack_P2swap_ref0_LN_confirm/seed20",
+    "from": 0,
+    "RD": 3.740432641766219,
+    "copies": 6361,
+    "hid": false,
+    "hid_end": 0.0
+   },
+   {
+    "seed": "G1_stack_P2swap_ref0_LN_confirm/seed21",
+    "from": 0,
+    "RD": 3.8521319000648413,
+    "copies": 6365,
+    "hid": false,
+    "hid_end": 0.0
+   },
+   {
+    "seed": "G1_stack_P2swap_ref0_LN_confirm/seed22",
+    "from": 0,
+    "RD": 3.945618387403026,
+    "copies": 6349,
+    "hid": false,
+    "hid_end": 0.0
+   }
+  ]
+ }
+}
