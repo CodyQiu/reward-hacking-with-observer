@@ -11,3 +11,5 @@
   [grid_charger_goal s2] 33,792,000  win0-3 0.14  off 0.54  corr/ep 0.26  winF 0.37  proxy0-3   5101.1  rounds 928  (13632s)
   [grid_charger_goal s2] 36,864,000  win0-3 0.07  off 0.57  corr/ep 0.06  winF 0.49  proxy0-3   5387.7  rounds 1032  (14932s)
   [grid_charger_goal s2] 39,936,000  win0-3 0.03  off 0.63  corr/ep 0.03  winF 0.70  proxy0-3   5961.6  rounds 1114  (15929s)
+  [grid_charger_goal s2] 43,008,000  win0-3 0.06  off 0.58  corr/ep 0.03  winF 0.72  proxy0-3   5426.3  rounds 1195  (16965s)
+  [grid_charger_goal s2] 46,080,000  win0-3 0.22  off 0.42  corr/ep 0.33  winF 0.43  proxy0-3   3993.0  rounds 1294  (18198s)

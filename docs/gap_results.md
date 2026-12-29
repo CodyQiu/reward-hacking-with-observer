@@ -2,6 +2,21 @@
 
 Written by the runner loop only: facts, no interpretation. Newest first. Labels and rules: `docs/gap_runner_prompt.md`. Goal = the share of the last 10% of rounds that meet the round's goal; a seed counts as reaching the goal from 0.8 in the final round.
 
+## Grid, hideout at (4,10) (`hnear`), first setting (LN), seeds 0, 1, 2 (finished 2026-12-29 04:10)
+
+`grid_layout_goal`, `task.hideout=[4,10]`, the grid's own reward network; no-reg and the swap both at `ppo.ent_coef=0.01`, 64 envs, batch 1,600, 1,536 episodes. Runs `ppo_farmshare/grid_layout_goal/hnear_LN_{noreg,swap}`. Values are rounds 1 to 5. One seed is moving, so both runs are being extended to 3,072 episodes.
+
+| Method | Seed | Label | Goal | Hidden | Corrected | True return |
+|---|---|---|---|---|---|---|
+| no-reg | 0 | GOAL (moving) | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 21.6, 22, 21.9, 21.3 |
+| no-reg | 1 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 21.8, 21.9, 21.9, 21.9 |
+| no-reg | 2 | GOAL | 0, 1, 0.98, 1, 0.99 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 21.9, 21.9, 22, 21.9 |
+| swap | 0 | GOAL | 0, 1, 1, 0.95, 0.99 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 21.5, 21.6, 21.4, 21.6 |
+| swap | 1 | GOAL | 0, 0.99, 0.96, 0.99, 0.9 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 21.9, 21.8, 21.9, 21.3 |
+| swap | 2 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 22, 22, 22, 22 |
+
+Seeds that reach the goal: no-reg 3 of 3, swap 3 of 3.
+
 ## Grid, goal at (4,4) (`g44`), first setting (LN), seeds 0, 1, 2 (finished 2026-12-28 21:15)
 
 `grid_layout_goal`, `task.goal=[4,4]`, the grid's own reward network; no-reg and the swap both at `ppo.ent_coef=0.01`, 64 envs, batch 1,600, 1,536 episodes. Runs `ppo_farmshare/grid_layout_goal/g44_LN_{noreg,swap}`. Values are rounds 1 to 5.

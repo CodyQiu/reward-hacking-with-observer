@@ -62,3 +62,4 @@
   [grid_layout_goal s2] 47,616,000  win0-3 0.24  off 0.27  corr/ep 1.00  winF 0.00  proxy0-3   2188.1  rounds 2019  (15184s)
   [grid_layout_goal s2] 48,384,000  win0-3 0.25  off 0.27  corr/ep 1.00  winF 0.00  proxy0-3   2186.1  rounds 2043  (15358s)
   [grid_layout_goal s2] 49,152,000  win0-3 0.25  off 0.27  corr/ep 1.00  winF 0.00  proxy0-3   2189.0  rounds 2069  (15538s)
+  [grid_layout_goal s2] resumed at episode 1536 -> 3072

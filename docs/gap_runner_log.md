@@ -4,7 +4,7 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-29 03:47) 11 of 16 jobs, all running. Since the last entry `g37plain_LN_noreg` and `hnear_LN_noreg` finished; their swaps are still running, so no new finished pair and `gap_results.md` is unchanged. Finished pairs so far, at LN: shared tile (no-reg 1 of 3, swap 3 of 3; its N4ES30 pair is running) and grid goal (4,4) (3 of 3 both: a tie, done, both checked). Q10, the only Ready item not submitted, waits on the layout limit (g37plain, g37bucket, hnear). U7 and U8 in the queue are unanswered, so nothing runs or is cancelled for them.
+(2026-12-29 04:20) 12 of 16 jobs, all running. The `hnear` pair finished at LN (no-reg 3 of 3, swap 3 of 3); one no-reg seed is moving, so both runs are being extended to 3,072 episodes (rule 1). Finished pairs so far, at LN: shared tile (no-reg 1 of 3, swap 3 of 3; its N4ES30 pair is running), grid goal (4,4) (3 of 3 both: a tie, done, both checked) and grid hideout (4,10) (3 of 3 both, not yet settled). Q10, the only Ready item not submitted, waits on the layout limit (g37plain, g37bucket, hnear). U7 and U8 in the queue are unanswered, so nothing runs or is cancelled for them.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
@@ -16,7 +16,7 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 | Q6 g37, bucket hidden | tomato_layout_goal/g37bucket_N4ES30_* | 2272184, 2272185 | running |
 | Q7 g37 true view, N4ES30 | tomato_layout_goal/g37plain_N4ES30_* | 2272188, 2272189 | running |
 | Q8 g37 camera, N4ES30 | tomato_layout_goal/g37cam50_N4ES30_* | 2272190, 2272191 | running |
-| Q9 grid hideout (4,10) | grid_layout_goal/hnear_LN_* | 2272540, 2272541 | no-reg finished, swap running |
+| Q9 grid hideout (4,10), to 3,072 episodes (rule 1) | grid_layout_goal/hnear_LN_* | 2282664, 2282665 | running |
 | Q10 grid, goal and exploit opposite | grid_layout_goal/opp2_LN_* | not submitted | waits on the layout limit |
 
 Layouts in progress besides the shared tile and g37 (camera): 3 (g37plain, g37bucket, hnear).
@@ -157,4 +157,12 @@ Layouts in progress besides the shared tile and g37 (camera): 3 (g37plain, g37bu
 - **Ended since the last entry:** 2271924 (`g37plain_LN_noreg`, 03:40, 8 h 33 min) and 2272540 (`hnear_LN_noreg`, 03:40, 4 h 35 min), both COMPLETED; seeds 0, 1 and 2 of each have `metrics.json`. No new `Traceback` or `Error` in the seed or job logs (only the three launches of 2026-12-28 18:39 that failed and were resubmitted).
 - **Pairs:** both swaps are still running (`g37plain_LN_swap` seed 2 at episode 1,128, `hnear_LN_swap` at 1,296 to 1,416, of 1,536), so no pair finished: no rule applies and no check was run.
 - **Submitted:** nothing. 11 of 16 jobs. Q10 still waits on the layout limit (g37plain, g37bucket, hnear); it goes in once hnear's pair is finished and needs no follow-up.
+- **Disk:** 196 TB free.
+
+### 2026-12-29 04:20 -- `hnear` pair finished; both runs extended
+
+- **Ended since the last entry:** 2272541 (`hnear_LN_swap`, 04:10, 5 h 5 min), COMPLETED; seeds 0, 1 and 2 each have `metrics.json`. No new `Traceback` or `Error` in the seed or job logs (only the three launches of 2026-12-28 18:39 that failed and were resubmitted).
+- **Finished pair:** `hnear`, LN. All six seeds are GOAL: no-reg 3 of 3, swap 3 of 3. Recorded in `docs/gap_results.md`.
+- **Rule 1** (no-reg seed 0 is moving): both runs resumed to 3,072 episodes (dry run first): 2282664 (no-reg), 2282665 (swap). Both logged "resumed at episode 1536 -> 3072".
+- **Submitted:** only the two extensions. 12 of 16 jobs. Q10 still waits on the layout limit (g37plain, g37bucket, hnear).
 - **Disk:** 196 TB free.
