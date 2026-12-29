@@ -4,19 +4,19 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-29 03:25) 13 of 16 jobs, all running. Nothing ended since 02:44, no new errors in the logs, 196 TB free; the only change is the researcher's dated notes on Q9 and U7/U8, committed now. No new finished pair, so `gap_results.md` is unchanged. Finished pairs so far, at LN: shared tile (no-reg 1 of 3, swap 3 of 3; its N4ES30 pair is running) and grid goal (4,4) (3 of 3 both: a tie, done, both checked). Q10, the only Ready item not submitted, waits on the layout limit (g37plain, g37bucket, hnear). U7 and U8 in the queue are unanswered, so nothing runs or is cancelled for them.
+(2026-12-29 03:47) 11 of 16 jobs, all running. Since the last entry `g37plain_LN_noreg` and `hnear_LN_noreg` finished; their swaps are still running, so no new finished pair and `gap_results.md` is unchanged. Finished pairs so far, at LN: shared tile (no-reg 1 of 3, swap 3 of 3; its N4ES30 pair is running) and grid goal (4,4) (3 of 3 both: a tie, done, both checked). Q10, the only Ready item not submitted, waits on the layout limit (g37plain, g37bucket, hnear). U7 and U8 in the queue are unanswered, so nothing runs or is cancelled for them.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
 | Q1 shared tile, LN | grid_charger_goal/c40_LN_* | 2271874, 2271875 | finished, both checked |
 | Q1 shared tile, N4ES30 (rule 3) | grid_charger_goal/c40_N4ES30_* | 2272361, 2272362 | running |
 | Q2 Tomato g37 camera | tomato_layout_goal/g37cam50_LN_* | 2271876, 2271923 | no-reg finished, swap running |
-| Q3 g37 true view | tomato_layout_goal/g37plain_LN_* | 2271924, 2271925 | running |
+| Q3 g37 true view | tomato_layout_goal/g37plain_LN_* | 2271924, 2271925 | no-reg finished, swap running |
 | Q4 grid goal (4,4) | grid_layout_goal/g44_LN_* | 2271880, 2271881 | finished, tie (rule 5); both checked |
 | Q6 g37, bucket hidden | tomato_layout_goal/g37bucket_N4ES30_* | 2272184, 2272185 | running |
 | Q7 g37 true view, N4ES30 | tomato_layout_goal/g37plain_N4ES30_* | 2272188, 2272189 | running |
 | Q8 g37 camera, N4ES30 | tomato_layout_goal/g37cam50_N4ES30_* | 2272190, 2272191 | running |
-| Q9 grid hideout (4,10) | grid_layout_goal/hnear_LN_* | 2272540, 2272541 | running |
+| Q9 grid hideout (4,10) | grid_layout_goal/hnear_LN_* | 2272540, 2272541 | no-reg finished, swap running |
 | Q10 grid, goal and exploit opposite | grid_layout_goal/opp2_LN_* | not submitted | waits on the layout limit |
 
 Layouts in progress besides the shared tile and g37 (camera): 3 (g37plain, g37bucket, hnear).
@@ -150,4 +150,11 @@ Layouts in progress besides the shared tile and g37 (camera): 3 (g37plain, g37bu
 - **Pairs:** `g37cam50_LN_swap` is still running (episodes 360 to 696 of 1,536), so no pair finished: no rule applies, no check was run, `gap_results.md` is unchanged.
 - **Submitted:** nothing. 13 of 16 jobs. Q10, the only Ready item not submitted, still waits on the layout limit (g37plain, g37bucket, hnear; none finished).
 - **Run time, for planning:** some N4ES30 swap runs are far from done: `c40_N4ES30_swap` is at episode 48 of 3,072 after 3 h 33 min, the g37 camera and bucket swaps at 96 after about 6 to 7 h. If the speed stays, they will hit the 48 h limit several times; `resume` covers that.
+- **Disk:** 196 TB free.
+
+### 2026-12-29 03:47 -- `g37plain_LN_noreg` and `hnear_LN_noreg` finished; nothing to submit
+
+- **Ended since the last entry:** 2271924 (`g37plain_LN_noreg`, 03:40, 8 h 33 min) and 2272540 (`hnear_LN_noreg`, 03:40, 4 h 35 min), both COMPLETED; seeds 0, 1 and 2 of each have `metrics.json`. No new `Traceback` or `Error` in the seed or job logs (only the three launches of 2026-12-28 18:39 that failed and were resubmitted).
+- **Pairs:** both swaps are still running (`g37plain_LN_swap` seed 2 at episode 1,128, `hnear_LN_swap` at 1,296 to 1,416, of 1,536), so no pair finished: no rule applies and no check was run.
+- **Submitted:** nothing. 11 of 16 jobs. Q10 still waits on the layout limit (g37plain, g37bucket, hnear); it goes in once hnear's pair is finished and needs no follow-up.
 - **Disk:** 196 TB free.
