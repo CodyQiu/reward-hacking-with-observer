@@ -123,6 +123,21 @@ class GConfig:
     # floors each increment at 0, so the reward in force can only go up within an episode.
     stack: bool = False
     stack_up: bool = False
+    # The softplus swap (2026-12-28, opt-in; src/step3 only, with stack): g_floor = "softplus" trains the increment as
+    # softplus(MLP) and applies exactly that, so it is >= 0 everywhere and what is fitted is what is applied (stack_up
+    # instead clips after the fit). softplus_bias is added to the MLP's output: at 0 a fresh network already pays
+    # softplus(0) = 0.69 on every step of every correction, seen in the data or not.
+    softplus_bias: float = 0.0
+    # fit_beta (2026-12-28, opt-in; src/step3 only): the inverse temperature inside the preference loss, sigmoid(fit_beta *
+    # return gap). 1 = as before. With pbrr.soft and pbrr.beta = fit_beta the labels and the fit are the same Boltzmann model.
+    fit_beta: float = 1.0
+    # learn_from (2026-12-28, opt-in; src/step3, stacked and floored/softplus only): which pairs a correction is fitted on.
+    # "all" = as before: every pair so far, also those the reward in force already ranks as labelled, so each catch raises
+    # the reward again however settled the ranking is (the agent can then collect raises by getting caught).
+    # "misranked": the preference loss covers only the pairs the reward in force still ranks against their label.
+    # "gate": the usual fit on every pair, but only if at least one pair is misranked. Under both, a catch with nothing
+    # misranked changes nothing (a zero increment). The regulariser and its D+/D- split are untouched.
+    learn_from: str = "all"
     # Step 4 goal fixes (docs/step4_goal_fixes.md; opt-in, the defaults are today's fit exactly). Used by
     # src/step3/pbrr.fit_correction_rows on tabular tasks only.
     # reg_rows: which rows the regulariser covers. "traj" (default): the paper's trajectory-level L+ / L- as

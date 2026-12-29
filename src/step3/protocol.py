@@ -137,13 +137,16 @@ class MinCorrection:
 class StackCorrection:
     """The correction in force under GConfig.stack: the previous correction plus an increment fitted on top of it
     (floored at 0 under GConfig.stack_up, so the reward only goes up). ``prev`` is None (the first correction), a
-    network's parameters, or another correction object."""
+    network's parameters, or another correction object. ``softplus`` (GConfig.g_floor = "softplus"): None, or the
+    output bias b; the increment is then softplus(network + b), exactly as it was fitted."""
 
-    def __init__(self, prev, delta, up=False):
-        self.prev, self.delta, self.up = prev, delta, bool(up)
+    def __init__(self, prev, delta, up=False, softplus=None):
+        self.prev, self.delta, self.up, self.softplus = prev, delta, bool(up), softplus
 
     def apply(self, X):
         d = np.asarray(g_apply(self.delta, X), float)
+        if self.softplus is not None:
+            d = np.logaddexp(0.0, d + self.softplus)
         if self.up:
             d = np.maximum(d, 0.0)
         if self.prev is None:

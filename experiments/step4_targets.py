@@ -292,6 +292,7 @@ def target(cfg, n_draws=6, max_iter=5, eps=0.05, per_draw=True, log=print, on_it
                 corr_old = corr[d]
                 if gcfg.stack:                                   # stacked: the increment on top of the correction in force
                     inc = g_table(params, task)
+                    assert gcfg.g_floor == "none", "softplus increments: use the PPO best-response check"
                     if gcfg.stack_up:
                         inc = np.maximum(inc, 0.0)
                     G_st[d] = (G_st[d] + inc).astype(np.float32)

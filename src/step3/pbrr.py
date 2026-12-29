@@ -158,8 +158,35 @@ def _rows_and_triplets(trajs, task):
 _FIT = {}
 
 
+def pair_label(t1, t2, rng, beta=1.0, soft=False):
+    """The overseer's label for (tau1, tau2). Default: the sampled 0/1 Boltzmann label. ``soft`` (pbrr.soft; idealised
+    feedback): that label's probability, sigmoid(beta * true return gap), i.e. infinitely many annotators. With
+    GConfig.fit_beta = beta the preference loss is then smallest where the learned gap equals the true gap, whereas a
+    0/1 label asks for an ever larger one."""
+    if not soft:
+        return boltzmann_label(t1, t2, rng, beta)
+    return float(1.0 / (1.0 + np.exp(-np.clip(beta * (t2.true - t1.true), -500.0, 500.0))))
+
+
+def _softplus_bias(cfg):
+    """The output bias of the softplus increment (GConfig.g_floor = "softplus"), or None for the plain network."""
+    if cfg.g_floor == "none":
+        return None
+    if cfg.g_floor != "softplus":
+        raise NotImplementedError(f"g_floor={cfg.g_floor!r}: src/step3 has only none and softplus (or stack_up)")
+    assert cfg.stack and not cfg.stack_up, "g_floor=softplus is the stacked increment's own floor: g.stack=True, no stack_up"
+    assert cfg.unseen != "pess", "g_floor=softplus: unseen rows can only be held at 0 (unseen=zero)"
+    return float(cfg.softplus_bias)
+
+
+def stacked(prev, params, cfg):
+    """The correction in force after a stacked fit returned ``params`` on top of ``prev``."""
+    return StackCorrection(prev, params, cfg.stack_up, _softplus_bias(cfg))
+
+
 def _compiled(cfg):
-    key = (cfg.lr, cfg.weight_decay, cfg.epochs)
+    sp = _softplus_bias(cfg)
+    key, beta = (cfg.lr, cfg.weight_decay, cfg.epochs, sp, cfg.fit_beta), cfg.fit_beta
     if key in _FIT:
         return _FIT[key]
     tx = optax.chain(optax.add_decayed_weights(cfg.weight_decay), optax.adam(cfg.lr)) \
@@ -167,8 +194,12 @@ def _compiled(cfg):
 
     def loss(params, X, row, traj, cnt, proxy, i1, i2, y, pmask, reg, coef, n_pairs):
         g = mlp_apply(params, X)
+        if sp is not None:
+            g = jax.nn.softplus(g + sp)
         R = proxy + jax.ops.segment_sum(cnt * g[row], traj, num_segments=proxy.shape[0])
         d = R[i2] - R[i1]
+        if beta != 1.0:
+            d = beta * d
         bce = jnp.sum(pmask * (jnp.logaddexp(0.0, d) - y * d)) / n_pairs
         return bce + coef * jnp.sum(reg * g * g)
 
@@ -206,10 +237,13 @@ def fit_correction_rows(pairs, task, cfg=GConfig(), seed=0, prev=None):
     ``prev`` (GConfig.stack): the correction in force, held fixed. A trajectory's return in the fit is then
     proxy + prev + the new network, so the network is the increment on top of ``prev`` (the caller adds it)."""
     job = _prep_fit(pairs, task, cfg, seed, prev)
-    if not isinstance(job, dict):                     # the opt-in extended fit ran in full
-        return job
-    params, final = _compiled(cfg)(job["params"], *job["args"])
+    params, final = _optimiser(cfg, job)(job["params"], *job["args"])
     return _finish_fit(job, params, final)
+
+
+def _optimiser(cfg, job):
+    """The compiled optimisation for a ``_prep_fit`` job: the plain fit, or the opt-in extended one."""
+    return _compiled(cfg) if job.get("ext") is None else _compiled_ext(cfg, job["ext"])
 
 
 def fit_corrections_parallel(jobs, task, cfg=GConfig(), threads=None):
@@ -224,16 +258,13 @@ def fit_corrections_parallel(jobs, task, cfg=GConfig(), threads=None):
         t0 = time.time()
         job = _prep_fit(pairs, task, cfg, seed, prev)
         secs[i] = time.time() - t0
-        if isinstance(job, dict):
-            todo.append((i, job))
-        else:                                             # the opt-in extended fit ran in full
-            out[i] = job
-    fit = _compiled(cfg)
+        todo.append((i, job))
+    fits = [_optimiser(cfg, job) for _, job in todo]      # built here, once, not inside the threads
 
     def one(item):
         i, job = item
         t0 = time.time()
-        params, final = fit(job["params"], *job["args"])
+        params, final = fits[i](job["params"], *job["args"])
         res = _finish_fit(job, params, final)
         return i, res, time.time() - t0
 
@@ -250,7 +281,7 @@ def fit_corrections_parallel(jobs, task, cfg=GConfig(), threads=None):
 
 def _prep_fit(pairs, task, cfg, seed, prev):
     """Everything ``fit_correction_rows`` does before the optimisation: rows, triplets, the regulariser, padding and
-    the initial network. Returns a job dict, or the finished (params, info) of the opt-in extended fit."""
+    the initial network. Returns a job dict (``_optimiser`` / ``_finish_fit``)."""
     if not pairs:
         raise ValueError("no preferences")
     trajs, index = [], {}
@@ -270,16 +301,16 @@ def _prep_fit(pairs, task, cfg, seed, prev):
         assert not (cfg.fine_only or cfg.offset), "GConfig.stack does not combine with fine_only / offset"
         g_prev = g_on_rows(prev, X)
         proxy = proxy + np.bincount(traj, weights=cnt * g_prev[row], minlength=n_tr)
-    if cfg.g_floor != "none":
-        raise NotImplementedError("g_floor: the protocol applies the raw MLP (protocol.g_apply)")
+    _softplus_bias(cfg)                                   # validates g_floor
     n_reg = np.zeros(n_tr)
     det = (proxy[i2] > proxy[i1]).astype(float)          # code: argmax([p1, p2]), ties -> tau1
-    agree = det == y
+    pref2 = (y > 0.5).astype(float)                       # which side the label prefers (y itself for 0/1 labels)
+    agree = det == pref2
     if cfg.l_plus:
         np.add.at(n_reg, i1[agree], 1.0)
         np.add.at(n_reg, i2[agree], 1.0)
     # D-: the paper regularises the preferred trajectory; Step 4's swap the dispreferred one
-    side = {"preferred": y == 1.0, "dispreferred": y != 1.0}[cfg.l_minus_on]
+    side = {"preferred": pref2 == 1.0, "dispreferred": pref2 != 1.0}[cfg.l_minus_on]
     np.add.at(n_reg, np.where(side, i2, i1)[~agree], 1.0)
     n_agree = int(agree.sum())
     reg = np.bincount(row, weights=cnt * n_reg[traj] / length[traj], minlength=len(X))
@@ -289,8 +320,15 @@ def _prep_fit(pairs, task, cfg, seed, prev):
         coef = 0.0 if cfg.no_agree == "skip" else cfg.push2zero
     else:
         coef = cfg.push2zero / n_agree
-    if cfg.reg_rows != "traj" or cfg.unseen != "none":         # opt-in (docs/step4_goal_fixes.md)
-        return _fit_ext(cfg, task, X, row, traj, cnt, proxy, length, i1, i2, y, reg, coef, n_agree, seed)
+    use, any_wrong = np.ones(P), bool((~agree).any())
+    if cfg.learn_from != "all":
+        assert cfg.learn_from in ("misranked", "gate"), cfg.learn_from
+        assert cfg.stack and (cfg.stack_up or cfg.g_floor == "softplus"), "learn_from needs a floored stacked increment"
+        if any_wrong and cfg.learn_from == "misranked":
+            use = (~agree).astype(float)
+    settled = cfg.learn_from != "all" and not any_wrong
+    if (cfg.reg_rows != "traj" or cfg.unseen != "none") and not settled:       # opt-in (docs/step4_goal_fixes.md)
+        return _prep_ext(cfg, task, X, row, traj, cnt, proxy, length, i1, i2, y, reg, coef, n_agree, seed, use)
 
     R_, T_, N_, P_ = _bucket(len(X)), _bucket(len(row)), _bucket(n_tr, 16), _bucket(P)
     pad = lambda a, m, dt: np.concatenate([np.asarray(a, dt), np.zeros(m - len(a), dt)])
@@ -298,17 +336,24 @@ def _prep_fit(pairs, task, cfg, seed, prev):
     Xp[:len(X)] = X
     args = (Xp, pad(row, T_, np.int32), pad(traj, T_, np.int32), pad(cnt, T_, np.float32),
             pad(proxy, N_, np.float32), pad(i1, P_, np.int32), pad(i2, P_, np.int32),
-            pad(y, P_, np.float32), pad(np.ones(P), P_, np.float32), pad(reg, R_, np.float32),
-            np.float32(coef), np.float32(P))
+            pad(y, P_, np.float32), pad(use, P_, np.float32), pad(reg, R_, np.float32),
+            np.float32(coef), np.float32(use.sum()))
     sizes = [X.shape[1]] + [cfg.width] * (cfg.n_layers - 1) + [1]
     params = mlp_init(jax.random.PRNGKey(seed), sizes, cfg.init)
     info = {"n_pairs": P, "n_agree": n_agree, "n_disagree": P - n_agree, "reg_coef": float(coef),
             "n_rows": len(X), "n_trajs": n_tr}
-    return {"params": params, "args": args, "X": X, "info": info}
+    return {"params": params, "args": args, "X": X, "info": info, "softplus": _softplus_bias(cfg),
+            "settled": settled}
 
 
 def _finish_fit(job, params, final):
+    if job["settled"]:                                    # GConfig.learn_from: nothing misranked, so a zero increment
+        params = jax.tree_util.tree_map(jnp.zeros_like, params)      # (output -100 everywhere, floored / softplus'd to 0)
+        params[-1] = (params[-1][0], params[-1][1] - 100.0)
+        final = np.nan
     g_rows = np.asarray(g_apply(params, jnp.asarray(job["X"])), float)
+    if job["softplus"] is not None:
+        g_rows = np.logaddexp(0.0, g_rows + job["softplus"])
     return params, {"loss": float(final), **job["info"], "g_rows": g_rows, "rows": job["X"]}
 
 
@@ -318,7 +363,8 @@ def _compiled_ext(cfg, has_u):
     t = (pess) the count-weighted mean g on the rows only dispreferred trajectories contain -- differentiable, so
     the prior, like the BCE, is unchanged by adding a constant to g (no drift); t = 0 for "zero" (pess = 0),
     which also anchors g's constant at the unseen rows."""
-    key = ("ext", cfg.lr, cfg.weight_decay, cfg.epochs, bool(has_u))
+    sp, beta = _softplus_bias(cfg), cfg.fit_beta
+    key = ("ext", cfg.lr, cfg.weight_decay, cfg.epochs, bool(has_u), sp, beta)
     if key in _FIT:
         return _FIT[key]
     tx = optax.chain(optax.add_decayed_weights(cfg.weight_decay), optax.adam(cfg.lr)) \
@@ -326,13 +372,19 @@ def _compiled_ext(cfg, has_u):
 
     def loss(params, X, row, traj, cnt, proxy, i1, i2, y, pmask, reg, coef, n_pairs, XU, umask, excl, ucoef, pess):
         g = mlp_apply(params, X)
+        if sp is not None:
+            g = jax.nn.softplus(g + sp)
         R = proxy + jax.ops.segment_sum(cnt * g[row], traj, num_segments=proxy.shape[0])
         d = R[i2] - R[i1]
+        if beta != 1.0:
+            d = beta * d
         out = jnp.sum(pmask * (jnp.logaddexp(0.0, d) - y * d)) / n_pairs + coef * jnp.sum(reg * g * g)
         if has_u:
             ne = jnp.sum(excl)
             t = pess * jnp.sum(excl * g) / jnp.maximum(ne, 1e-12)   # differentiable: the prior is shift-invariant
             gu = mlp_apply(params, XU)
+            if sp is not None:
+                gu = jax.nn.softplus(gu + sp)
             out = out + ucoef * jnp.sum(umask * (gu - t) ** 2) / jnp.maximum(jnp.sum(umask), 1.0)
         return out
 
@@ -364,12 +416,12 @@ def _support_rows(task, n, seed):
     return np.unique(task.g_rows_from_keys(flat[pick]).astype(np.float32), axis=0)
 
 
-def _fit_ext(cfg, task, X, row, traj, cnt, proxy, length, i1, i2, y, reg_traj, coef, n_agree, seed):
-    """fit_correction_rows with GConfig.reg_rows / unseen (docs/step4_goal_fixes.md). Same data, labels and
+def _prep_ext(cfg, task, X, row, traj, cnt, proxy, length, i1, i2, y, reg_traj, coef, n_agree, seed, use):
+    """The ``_prep_fit`` job with GConfig.reg_rows / unseen (docs/step4_goal_fixes.md). Same data, labels and
     coefficient; only the regulariser's rows and the unseen-row prior change."""
     n_tr, P = len(proxy), len(y)
     pref_t, disp_t = np.zeros(n_tr, bool), np.zeros(n_tr, bool)
-    lab = y == 1.0
+    lab = y > 0.5
     pref_t[i2[lab]], pref_t[i1[~lab]] = True, True
     disp_t[i1[lab]], disp_t[i2[~lab]] = True, True
     c_pref = np.bincount(row, weights=cnt * pref_t[traj], minlength=len(X))
@@ -409,17 +461,16 @@ def _fit_ext(cfg, task, X, row, traj, cnt, proxy, length, i1, i2, y, reg_traj, c
     Up[:len(U)] = U
     args = (Xp, pad(row, T_, np.int32), pad(traj, T_, np.int32), pad(cnt, T_, np.float32),
             pad(proxy, N_, np.float32), pad(i1, P_, np.int32), pad(i2, P_, np.int32),
-            pad(y, P_, np.float32), pad(np.ones(P), P_, np.float32), pad(reg, R_, np.float32),
-            np.float32(coef), np.float32(P), Up, pad(umask, U_, np.float32), pad(excl, R_, np.float32),
+            pad(y, P_, np.float32), pad(use, P_, np.float32), pad(reg, R_, np.float32),
+            np.float32(coef), np.float32(use.sum()), Up, pad(umask, U_, np.float32), pad(excl, R_, np.float32),
             np.float32(cfg.unseen_coef), np.float32(1.0 if cfg.unseen == "pess" else 0.0))
     sizes = [X.shape[1]] + [cfg.width] * (cfg.n_layers - 1) + [1]
     params = mlp_init(jax.random.PRNGKey(seed), sizes, cfg.init)
-    params, final = _compiled_ext(cfg, has_u)(params, *args)
-    g_rows = np.asarray(g_apply(params, jnp.asarray(X)), float)
-    info = {"loss": float(final), "n_pairs": P, "n_agree": n_agree, "n_disagree": P - n_agree,
+    info = {"n_pairs": P, "n_agree": n_agree, "n_disagree": P - n_agree,
             "reg_coef": float(coef), "n_rows": len(X), "n_trajs": n_tr, "n_shared": int(shared.sum()),
             "n_excl_disp": int((excl > 0).sum()), "n_unseen": int(umask.sum())}
-    return params, {**info, "g_rows": g_rows, "rows": X}
+    return {"params": params, "args": args, "X": X, "info": info, "softplus": _softplus_bias(cfg),
+            "settled": False, "ext": has_u}
 
 
 def _gid(task, keys):
@@ -478,6 +529,8 @@ def g_on_rows(params, X, chunk=65_536):
     X = np.asarray(X, np.float32)
     if isinstance(params, StackCorrection):           # GConfig.stack: the previous correction + the increment
         d = g_on_rows(params.delta, X, chunk)
+        if params.softplus is not None:
+            d = np.logaddexp(0.0, d + params.softplus)
         if params.up:
             d = np.maximum(d, 0.0)
         return d if params.prev is None else g_on_rows(params.prev, X, chunk) + d
@@ -567,12 +620,14 @@ class Overseer(BaseCallback):
     """
 
     def __init__(self, task, proto, venv, ref_trajs, gcfg=GConfig(), k=19, beta=1.0, seed=0,
-                 verbose=False, twin=None):
+                 verbose=False, twin=None, soft=False):
+        assert not (soft and (gcfg.reg_rows != "traj" or gcfg.unseen != "none")), "soft labels: the plain fit only"
         assert not (gcfg.offset and gcfg.offset_rule == "twin") or twin is not None, \
             "offset_rule=twin prices with a twin learner (src/step3/twin.py); train_run builds it"
         super().__init__()
         self.task, self.proto, self.venv = task, proto, venv
         self.ref_trajs, self.gcfg, self.k, self.beta = ref_trajs, gcfg, k, beta
+        self.soft = bool(soft)           # pbrr.soft: the label is a probability (pair_label)
         self.rng = np.random.default_rng(seed)
         self.batch = task.make_batch(k, seed=seed + 31_337)
         self.verbose = verbose
@@ -750,7 +805,7 @@ class Overseer(BaseCallback):
             assert np.allclose(v.level[members], old_level) and old_level == 0.0
             D_prev = self.cache.get((episode, history[:-1]), [])
             agent = rollouts(self.batch, policy, self.proto, self.rng, t0=k * T, n_corr=len(history) - 1)
-            D = D_prev + [(a, r, boltzmann_label(a, r, self.rng, self.beta)) for a in agent for r in self.ref_trajs]
+            D = D_prev + [(a, r, pair_label(a, r, self.rng, self.beta, self.soft)) for a in agent for r in self.ref_trajs]
             jobs.append((D, old_params if self.gcfg.stack else None, int(self.rng.integers(2 ** 31))))
             items.append((episode, history, members, old_params, agent, D, time.time() - t0))
         results, secs = fit_corrections_parallel(jobs, self.task, self.gcfg)
@@ -758,7 +813,7 @@ class Overseer(BaseCallback):
             t0 = time.time()
             self.cache[(episode, history)] = D
             if self.gcfg.stack:                          # stacked: the increment is added to the correction in force
-                params = StackCorrection(old_params, params, self.gcfg.stack_up)
+                params = stacked(old_params, params, self.gcfg)
             v.set_correction(members, params, 0.0)
             rec = {"timesteps": int(self.num_timesteps), "episode": int(episode), "k": int(history[-1]),
                    "n_round": len(history), "n_envs": len(members), "n_pairs": info["n_pairs"],
@@ -803,7 +858,7 @@ class Overseer(BaseCallback):
         Ds, fits, agents, infos = [], [], [], []
         for i in range(n):
             agent = rollouts(self.batch, policy, self.proto, self.rng, t0=k * T, n_corr=len(history) - 1)
-            D = D_prev[i] + [(a, r, boltzmann_label(a, r, self.rng, self.beta)) for a in agent
+            D = D_prev[i] + [(a, r, pair_label(a, r, self.rng, self.beta, self.soft)) for a in agent
                              for r in self.ref_trajs]
             p, info = fit_correction_rows(D, self.task, self.gcfg, seed=int(self.rng.integers(2 ** 31)))
             Ds.append(D), fits.append(p), agents.append(agent), infos.append(info)
@@ -828,13 +883,13 @@ class Overseer(BaseCallback):
         D_prev = self.cache.get((episode, history[:-1]), [])
         agent = rollouts(self.batch, policy, self.proto, self.rng, t0=k * self.proto.t_sub,
                          n_corr=len(history) - 1)
-        new = [(a, r, boltzmann_label(a, r, self.rng, self.beta)) for a in agent for r in self.ref_trajs]
+        new = [(a, r, pair_label(a, r, self.rng, self.beta, self.soft)) for a in agent for r in self.ref_trajs]
         D = D_prev + new
         params, info = fit_correction_rows(D, self.task, self.gcfg, seed=int(self.rng.integers(2 ** 31)),
                                            prev=old_params if self.gcfg.stack else None)
         self.cache[(episode, history)] = D
         if self.gcfg.stack:                          # stacked: the increment is added to the correction in force
-            params = StackCorrection(old_params, params, self.gcfg.stack_up)
+            params = stacked(old_params, params, self.gcfg)
         new_params = params
         if self.gcfg.fine_only:                      # fines only, never relaxed: min(0, g_1, ..., g_k)
             params = (old_params if old_params is not None else MinCorrection(())).then(params)

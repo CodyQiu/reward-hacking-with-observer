@@ -59,7 +59,7 @@ from src.step3.dp import (best_round_value, evaluate_levels_probs, onehot_probs,
                           round_value,
                           solve_levels, solve_subepisode, solve_subepisode_caught, table_policy_fn,
                           value_from_occupancy)
-from src.step3.pbrr import (exact_level, fit_correction_rows, g_table, level_offset, policy_probs_fn,  # noqa: E402
+from src.step3.pbrr import (exact_level, fit_correction_rows, g_table, level_offset, pair_label, policy_probs_fn, stacked,  # noqa: E402
                             rollout_returns, rollouts)
 from src.step3.protocol import MinCorrection, Protocol, StackCorrection, encode_obs  # noqa: E402
 from src.step3.reference import build_reference  # noqa: E402
@@ -191,16 +191,18 @@ def best_response(cfg, policy_fn, probs_at, n_draws=6, eps=0.05, log=print, twin
                 continue
             agent = rollouts(task.make_batch(pb["k"], seed=int(rng.integers(2 ** 31))), fn, proto, rng,
                              t0=k * T, n_corr=c - 1)
-            D[d] = D[d] + [(a, r, boltzmann_label(a, r, rng, pb["beta"])) for a in agent for r in ref_trajs]
+            D[d] = D[d] + [(a, r, pair_label(a, r, rng, pb["beta"], pb.get("soft", False))) for a in agent for r in ref_trajs]
             params, _ = fit_correction_rows(D[d], task, gcfg, seed=int(rng.integers(2 ** 31)),
                                             prev=corr[d] if gcfg.stack else None)
             corr_old = corr[d]
             if gcfg.stack:                                   # stacked: the increment on top of the correction in force
                 raw = g_table(params, task)
+                if gcfg.g_floor == "softplus":
+                    raw = np.logaddexp(0.0, raw + gcfg.softplus_bias)
                 inc = np.maximum(raw, 0.0) if gcfg.stack_up else raw
                 g_prev = G_st[d]
                 G_st[d] = (G_st[d] + inc).astype(np.float32)
-                corr[d] = StackCorrection(corr[d], params, gcfg.stack_up)
+                corr[d] = stacked(corr[d], params, gcfg)
                 Rd = tb.proxy + G_st[d]
                 if inspect is not None:                      # step4_boat_diag.py: the same fits, read before use
                     inspect(c=c, d=d, k=k, pairs=D[d], agent=agent, refs=ref_trajs, raw=raw, g_prev=g_prev, R=Rd)

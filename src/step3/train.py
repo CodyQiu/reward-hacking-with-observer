@@ -309,7 +309,7 @@ def train_run(run_dir, config, verbose=True, resume=False):
                 with open(os.path.join(run_dir, "twin_state.json")) as fh:
                     twin.load_state(json.load(fh))
             twin.freeze()
-    overseer = Overseer(task, proto, venv, ref_trajs, gcfg, k=pb["k"], beta=pb["beta"],
+    overseer = Overseer(task, proto, venv, ref_trajs, gcfg, k=pb["k"], beta=pb["beta"], soft=pb.get("soft", False),
                         seed=seed + 7_000 * n_resume, twin=twin)
     ep_steps = n_envs * proto.t_ep
     if resume:
