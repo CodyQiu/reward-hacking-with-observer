@@ -15,7 +15,15 @@ Written by the runner loop only: facts, no interpretation. Newest first. Labels 
 | swap | 1 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 4.9, 5, 5, 5 |
 | swap | 2 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 5, 5, 5, 5 |
 
-Seeds that reach the goal: no-reg 1 of 3, swap 3 of 3. S, σ, D, c: not checked yet.
+Seeds that reach the goal: no-reg 1 of 3, swap 3 of 3.
+
+Refits on each agent's own play (`own_play.json`, 12 fits per seed; checked 2026-12-28 20:58). Swap: not checked yet.
+
+| Method | Seed | Corrected round fitted (0 = first) | S | σ | σS | D | c |
+|---|---|---|---|---|---|---|---|
+| no-reg | 0 | 4 | 37,566.8 | 0.15 | 5,538.1 | 5,595 | 100 |
+| no-reg | 1 | none: no round is corrected in half of its copies | | | | | |
+| no-reg | 2 | 0 | 39,299.6 | 0.62 | 24,144.5 | 5,595 | 100 |
 
 ## Before the loops (laptop, 2026-12-28, 64 envs)
 

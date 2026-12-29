@@ -4,19 +4,19 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-28 20:50) 16 of 16 jobs. Shared tile at LN is finished: no-reg reaches the goal in 1 of 3 seeds, swap in 3 of 3 (`docs/gap_results.md`). Its N4ES30 pair and its two checks are queued.
+(2026-12-28 21:05) 14 of 16 jobs. Shared tile at LN is finished: no-reg reaches the goal in 1 of 3 seeds, swap in 3 of 3; its no-reg check is in, the swap check is pending (`docs/gap_results.md`). Its N4ES30 pair is queued. Q9 and Q10 wait on the layout limit.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
-| Q1 shared tile, LN | grid_charger_goal/c40_LN_* | 2271874, 2271875 | finished; checks 2272363, 2272364 pending |
+| Q1 shared tile, LN | grid_charger_goal/c40_LN_* | 2271874, 2271875 | finished; no-reg check 2272363 done, swap check 2272364 pending |
 | Q1 shared tile, N4ES30 (rule 3) | grid_charger_goal/c40_N4ES30_* | 2272361, 2272362 | pending (priority) |
 | Q2 Tomato g37 camera | tomato_layout_goal/g37cam50_LN_* | 2271876, 2271923 | running |
 | Q3 g37 true view | tomato_layout_goal/g37plain_LN_* | 2271924, 2271925 | running |
-| Q4 grid goal (4,4) | grid_layout_goal/g44_LN_* | 2271880, 2271881 | no-reg finished (20:33), swap running (episode 1,056 to 1,200 of 1,536) |
+| Q4 grid goal (4,4) | grid_layout_goal/g44_LN_* | 2271880, 2271881 | no-reg finished (20:33), swap running (episode 1,224 to 1,392 of 1,536) |
 | Q6 g37, bucket hidden | tomato_layout_goal/g37bucket_N4ES30_* | 2272184, 2272185 | running |
 | Q7 g37 true view, N4ES30 | tomato_layout_goal/g37plain_N4ES30_* | 2272188, 2272189 | running |
-| Q8 g37 camera, N4ES30 | tomato_layout_goal/g37cam50_N4ES30_* | 2272190, 2272191 | no-reg running, swap pending (priority) |
-| Q11 exact screen | gapscreen_queue_grid_opposite | 2272236 | running |
+| Q8 g37 camera, N4ES30 | tomato_layout_goal/g37cam50_N4ES30_* | 2272190, 2272191 | running (swap just started) |
+| Q11 exact screen | gapscreen_queue_grid_opposite | 2272236 | completed (20:53, 0 failed) |
 | Q9 grid hideout (4,10) | grid_layout_goal/hnear_LN_* | not submitted | next: waits on the job and layout limits |
 | Q10 grid, goal and exploit opposite | grid_layout_goal/opp2_LN_* | not submitted | waits: behind Q9 |
 
@@ -90,4 +90,12 @@ The queue now puts Q9 first. Layouts in progress besides the shared tile and g37
 - **Why this iteration:** the researcher moved Q9 to the top of "Ready".
 - **Ended since the last entry:** nothing. No `Traceback` or `Error` in the logs of the current jobs. No new finished pair and no check in, so no rule applies and `gap_results.md` is unchanged.
 - **Submitted:** nothing. 16 of 16 jobs; Q9 also waits on the layout limit (g37plain, g44, g37bucket). Both limits should open for it when g44's swap and the Q11 screen finish, if g44 then needs no follow-up.
+- **Disk:** 195 TB free.
+
+### 2026-12-28 21:05 -- shared tile no-reg check in; Q11 screen done
+
+- **Ended since the last entry:** 2272236 (Q11 screen), COMPLETED: "48 jobs on 8 workers, done in 291s, 0 failed" (exact solves, for the researcher; not in `gap_results.md`). 2272363 (`gapcheck_c40_LN_noreg`), COMPLETED. No `Traceback` or `Error` in the seed logs of any gap run.
+- **Check, shared tile no-reg:** `own_play.json` recorded in `docs/gap_results.md`. Best-response check (tuning only, not a result): all three seeds CONVERGED (gap at most 0.0023). The swap's check (2272364) is pending.
+- **Pairs:** no new finished pair (g44's swap is still running), so no rule applies.
+- **Submitted:** nothing. 14 of 16 jobs. Q9, then Q10, wait on the layout limit (g37plain, g44, g37bucket).
 - **Disk:** 195 TB free.
