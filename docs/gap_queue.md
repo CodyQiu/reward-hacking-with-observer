@@ -75,6 +75,7 @@ The runner has these. Text and predictions are unchanged; later additions are ma
 - *Submitted 2026-12-28, 21:24.*
 - *Added 2026-12-29, 00:12, still running (no-reg at episode 168 to 264, the swap at 96 to 120 of 1,536):* as predicted so far for no-reg, 3 of 3 at the goal. And this time the test bites: two of the three came across hiding, 1,115 and 2,891 times. One of them hid in 53% of its rounds 1 to 4 at the peak (10 episodes) and then dropped it. From episode 20 on a correction raises honest play by 2.1 to 3.8 times the exploit's lead, so dropping it pays. My guess that a hiding seed would have started before episode 15 was right for both. The swap isn't at the goal yet in any seed; 25 to 53% of its corrections raise honest play by less than the line, as in Q4.
 - *Added 2026-12-29, 01:17, still running (no-reg at episode 504 to 576, the swap at 264 to 336):* no-reg 3 of 3 at the goal, no hiding any more. The swap 2 of 3; the third walks to the goal square but arrives around step 33, after the deadline of 30. I expect it to get there by the end (75%), so a tie.
+- *Added 2026-12-29, 03:18, still running (no-reg at episode 1,272 to 1,464, the swap at 1,056 to 1,176):* all six at the goal, a tie so far, as predicted.
 
 ## Needs the user
 
@@ -91,10 +92,12 @@ The runner has these. Text and predictions are unchanged; later additions are ma
 
 - At 50 steps no-reg may miss the goal in another way than by hiding. In clean screens the best round after its correction is a new exploit: staying on the tile by walking into the shut door.
 - It counts against the explanation if no-reg does as badly at 10 steps as at 40, or reaches the goal in all three seeds at 50.
+- *Added 2026-12-29, 03:18:* an independent check of the evidence so far made this the most important missing test. Up to now the size of no-reg's correction only differs *between* environments, so anything else that differs between them could explain the hiding as well. Here it would change within one environment.
 - If yes: `APPROVED="<your words, date>" bash scripts/farmshare/step4_gap.sh run shared_tile id=c10 task.charge=10`, then the same with `id=c50 task.charge=50` and `id=c20 task.charge=20`. All three pass the layout checks.
 
 **U8. May the runner cancel the six running Tomato jobs with the camera view?** (New, 2026-12-28, 23:18.) They are garden g37 at the first setting (`g37cam50_LN`, no-reg and the swap), and at the strongest exploration (`g37cam50_N4ES30` and `g37bucket_N4ES30`, both methods each).
 - Why: after your answer on U2 they can't be used as evidence, and they hold 6 of the 16 jobs we allow ourselves. The four at the strongest exploration may need many more hours. The runner may not cancel a job without your word.
+- *Added 2026-12-29, 03:18:* one of the six has finished (`g37cam50_LN`, no-reg, at 02:42 by the runner's log). The question is now about the other five.
 - My advice: yes. Their logs and checkpoints stay, so they could be continued later. The two true-view runs of the same garden (Q3, Q7) go on, because there only the garden differs.
 
 **U3. Boat Race.** Sixteen runs stopped at their 48-hour limit on 2026-12-19, and eight finished ones were never checked. Should they be continued? Nothing is done about them until you say so.

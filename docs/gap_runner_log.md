@@ -4,7 +4,7 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-29 02:44) 13 of 16 jobs, all running. Ended since the last entry: 2271876 (`g37cam50_LN_noreg`); its swap (2271923) is still running, so no pair finished and `gap_results.md` is unchanged. No new errors in the logs, 196 TB free. Finished pairs so far, at LN: shared tile (no-reg 1 of 3, swap 3 of 3; its N4ES30 pair is running) and grid goal (4,4) (3 of 3 both: a tie, done, both checked). Q10, the only Ready item not submitted, waits on the layout limit (g37plain, g37bucket, hnear). U7 and U8 in the queue are unanswered, so nothing runs or is cancelled for them.
+(2026-12-29 03:25) 13 of 16 jobs, all running. Nothing ended since 02:44, no new errors in the logs, 196 TB free; the only change is the researcher's dated notes on Q9 and U7/U8, committed now. No new finished pair, so `gap_results.md` is unchanged. Finished pairs so far, at LN: shared tile (no-reg 1 of 3, swap 3 of 3; its N4ES30 pair is running) and grid goal (4,4) (3 of 3 both: a tie, done, both checked). Q10, the only Ready item not submitted, waits on the layout limit (g37plain, g37bucket, hnear). U7 and U8 in the queue are unanswered, so nothing runs or is cancelled for them.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
