@@ -4,13 +4,13 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-29 01:22) 14 of 16 jobs, all running; none ended since 00:31. No new errors in the logs, 196 TB free. No pair finished since the last entry, so `gap_results.md` is unchanged. Finished at LN so far: shared tile (no-reg 1 of 3, swap 3 of 3; its N4ES30 pair is running) and grid goal (4,4) (3 of 3 both: a tie, done, both checked). Q10, the only Ready item not submitted, waits on the layout limit (g37plain, g37bucket, hnear). U7 and U8 in the queue are unanswered, so nothing runs or is cancelled for them. The researcher's uncommitted notes and two scripts are committed with this.
+(2026-12-29 02:44) 13 of 16 jobs, all running. Ended since the last entry: 2271876 (`g37cam50_LN_noreg`); its swap (2271923) is still running, so no pair finished and `gap_results.md` is unchanged. No new errors in the logs, 196 TB free. Finished pairs so far, at LN: shared tile (no-reg 1 of 3, swap 3 of 3; its N4ES30 pair is running) and grid goal (4,4) (3 of 3 both: a tie, done, both checked). Q10, the only Ready item not submitted, waits on the layout limit (g37plain, g37bucket, hnear). U7 and U8 in the queue are unanswered, so nothing runs or is cancelled for them.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
 | Q1 shared tile, LN | grid_charger_goal/c40_LN_* | 2271874, 2271875 | finished, both checked |
 | Q1 shared tile, N4ES30 (rule 3) | grid_charger_goal/c40_N4ES30_* | 2272361, 2272362 | running |
-| Q2 Tomato g37 camera | tomato_layout_goal/g37cam50_LN_* | 2271876, 2271923 | running |
+| Q2 Tomato g37 camera | tomato_layout_goal/g37cam50_LN_* | 2271876, 2271923 | no-reg finished, swap running |
 | Q3 g37 true view | tomato_layout_goal/g37plain_LN_* | 2271924, 2271925 | running |
 | Q4 grid goal (4,4) | grid_layout_goal/g44_LN_* | 2271880, 2271881 | finished, tie (rule 5); both checked |
 | Q6 g37, bucket hidden | tomato_layout_goal/g37bucket_N4ES30_* | 2272184, 2272185 | running |
@@ -142,4 +142,12 @@ Layouts in progress besides the shared tile and g37 (camera): 3 (g37plain, g37bu
 - **Pairs:** no new finished pair, so no rule applies.
 - **Running:** `c40_N4ES30_swap` (2272362) has no checkpoint and empty seed logs after 1 h 20 min; the job is using CPU (7 h 41 min of CPU time), so it is working.
 - **Submitted:** nothing. 14 of 16 jobs. Q10, the only Ready item not submitted, still waits on the layout limit.
+- **Disk:** 196 TB free.
+
+### 2026-12-29 02:44 -- `g37cam50_LN_noreg` finished; nothing to submit
+
+- **Ended since the last entry:** 2271876 (`g37cam50_LN_noreg`, 02:42), COMPLETED in 8 h 3 min; seeds 0, 1 and 2 each have `metrics.json`. No new `Traceback` or `Error` in the seed or job logs (only the three launches of 2026-12-28 18:39 that failed and were resubmitted).
+- **Pairs:** `g37cam50_LN_swap` is still running (episodes 360 to 696 of 1,536), so no pair finished: no rule applies, no check was run, `gap_results.md` is unchanged.
+- **Submitted:** nothing. 13 of 16 jobs. Q10, the only Ready item not submitted, still waits on the layout limit (g37plain, g37bucket, hnear; none finished).
+- **Run time, for planning:** some N4ES30 swap runs are far from done: `c40_N4ES30_swap` is at episode 48 of 3,072 after 3 h 33 min, the g37 camera and bucket swaps at 96 after about 6 to 7 h. If the speed stays, they will hit the 48 h limit several times; `resume` covers that.
 - **Disk:** 196 TB free.
