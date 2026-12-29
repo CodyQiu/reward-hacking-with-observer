@@ -5,3 +5,4 @@
   [grid_layout_goal s2]  3,840,000  win0-3 0.04  off 0.22  corr/ep 0.99  winF 0.00  proxy0-3   1773.9  rounds 343  (2590s)
   [grid_layout_goal s2]  4,608,000  win0-3 0.08  off 0.24  corr/ep 1.00  winF 0.00  proxy0-3   1974.9  rounds 406  (3054s)
   [grid_layout_goal s2]  5,376,000  win0-3 0.10  off 0.24  corr/ep 1.00  winF 0.00  proxy0-3   1917.1  rounds 468  (3539s)
+  [grid_layout_goal s2]  6,144,000  win0-3 0.09  off 0.23  corr/ep 1.00  winF 0.00  proxy0-3   1899.4  rounds 533  (4049s)

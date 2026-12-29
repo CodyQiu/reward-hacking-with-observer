@@ -4,7 +4,7 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-29 00:10) 15 of 16 jobs. Two pairs finished at LN: shared tile (no-reg 1 of 3, swap 3 of 3; its N4ES30 pair is running) and grid goal (4,4) (3 of 3 both: a tie, done). The check of `g44_LN_swap` is submitted. Q10 waits on the layout limit (g37plain, g37bucket, hnear). U7 and U8 in the queue are unanswered, so nothing runs or is cancelled for them.
+(2026-12-29 00:19) 15 of 16 jobs, none ended since 00:10, no errors in their logs, 196 TB free. Two pairs finished at LN: shared tile (no-reg 1 of 3, swap 3 of 3; its N4ES30 pair is running) and grid goal (4,4) (3 of 3 both: a tie, done). The check of `g44_LN_swap` is submitted. Q10 waits on the layout limit (g37plain, g37bucket, hnear). U7 and U8 in the queue are unanswered, so nothing runs or is cancelled for them.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|

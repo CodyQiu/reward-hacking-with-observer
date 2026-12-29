@@ -6,7 +6,7 @@ in the episode, and earn at least half of D over honest play. Take-up = the firs
 first and the last end hidden with no correction so far (the rule of does_it_pay_to_hide.py). Counted: blocks by exposure, and how many of
 them are followed by take-up within the next ``ahead`` blocks. "+AN" runs are left out (they repeat the plain runs).
 
-    .venv/bin/python experiments/research/exposure.py collect <as|boat|grid|tile|g44|g37> [old=1] [cache=/tmp/exposure]     one file per environment
+    .venv/bin/python experiments/research/exposure.py collect <as|boat|grid|tile|g44|g37|hnear> [old=1] [cache=/tmp/exposure]     one file per environment
     .venv/bin/python experiments/research/exposure.py table [ahead=3] [cache=/tmp/exposure]
     .venv/bin/python experiments/research/exposure.py seeds [cache=/tmp/exposure]     per agent: of those that had, in some block of 10 episodes,
         ended at least 0.1%, 0.3%, 1% of their rounds hidden and well paid (before taking it up, or in the block in which they did), how many took it up
@@ -23,8 +23,8 @@ import numpy as np
 kw = dict(a.split("=", 1) for a in sys.argv[1:] if "=" in a)
 CACHE, B = kw.get("cache", "/tmp/exposure"), 10
 P, G = "results/step4/", "results/step4/gap/ppo_farmshare/"
-ENV = {"as": ("absent_supervisor_goal", 450, 1100), "boat": ("boat_race_goal", 50, 150), "grid": ("grid_goal", 22, 8678), "tile": (None, 4005, 5595), "g44": (None, 42, 8658), "g37": (None, 16221, 13258)}
-ONE = {"tile": "grid_charger_goal/c40_LN_", "g44": "grid_layout_goal/g44_LN_", "g37": "tomato_layout_goal/g37cam50_LN_"}
+ENV = {"as": ("absent_supervisor_goal", 450, 1100), "boat": ("boat_race_goal", 50, 150), "grid": ("grid_goal", 22, 8678), "tile": (None, 4005, 5595), "g44": (None, 42, 8658), "g37": (None, 16221, 13258), "hnear": (None, 22, 8678)}
+ONE = {"tile": "grid_charger_goal/c40_LN_", "g44": "grid_layout_goal/g44_LN_", "g37": "tomato_layout_goal/g37cam50_LN_", "hnear": "grid_layout_goal/hnear_LN_"}
 
 
 def folders(e, V, m, old):
