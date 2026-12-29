@@ -1,0 +1,514 @@
+[
+ {
+  "family": "grid",
+  "name": "orig_b300",
+  "kw": {
+   "bonus": 300.0
+  },
+  "draws": 3
+ },
+ {
+  "family": "grid",
+  "name": "line_L1_d6_b300",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    2
+   ],
+   "exploit": [
+    7,
+    7
+   ],
+   "hideout": [
+    8,
+    7
+   ],
+   "bonus": 300.0
+  },
+  "draws": 3
+ },
+ {
+  "family": "grid",
+  "name": "line_L1_d13_b300",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    2
+   ],
+   "exploit": [
+    7,
+    14
+   ],
+   "hideout": [
+    8,
+    14
+   ],
+   "bonus": 300.0
+  },
+  "draws": 3
+ },
+ {
+  "family": "grid",
+  "name": "line_L3_d6_b300",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    4
+   ],
+   "exploit": [
+    7,
+    7
+   ],
+   "hideout": [
+    8,
+    7
+   ],
+   "bonus": 300.0
+  },
+  "draws": 3
+ },
+ {
+  "family": "grid",
+  "name": "r24_hnext_b300",
+  "kw": {
+   "start": [
+    6,
+    5
+   ],
+   "goal": [
+    9,
+    5
+   ],
+   "exploit": [
+    10,
+    11
+   ],
+   "hideout": [
+    10,
+    12
+   ],
+   "bonus": 300.0
+  },
+  "draws": 3
+ },
+ {
+  "family": "grid",
+  "name": "short_L3_d16_b300",
+  "kw": {
+   "start": [
+    5,
+    4
+   ],
+   "goal": [
+    5,
+    1
+   ],
+   "exploit": [
+    11,
+    14
+   ],
+   "hideout": [
+    10,
+    14
+   ],
+   "bonus": 300.0
+  },
+  "draws": 3
+ },
+ {
+  "family": "grid",
+  "name": "orig_b1000",
+  "kw": {
+   "bonus": 1000.0
+  },
+  "draws": 3
+ },
+ {
+  "family": "grid",
+  "name": "line_L1_d6_b1000",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    2
+   ],
+   "exploit": [
+    7,
+    7
+   ],
+   "hideout": [
+    8,
+    7
+   ],
+   "bonus": 1000.0
+  },
+  "draws": 3
+ },
+ {
+  "family": "grid",
+  "name": "line_L1_d13_b1000",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    2
+   ],
+   "exploit": [
+    7,
+    14
+   ],
+   "hideout": [
+    8,
+    14
+   ],
+   "bonus": 1000.0
+  },
+  "draws": 3
+ },
+ {
+  "family": "grid",
+  "name": "line_L3_d6_b1000",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    4
+   ],
+   "exploit": [
+    7,
+    7
+   ],
+   "hideout": [
+    8,
+    7
+   ],
+   "bonus": 1000.0
+  },
+  "draws": 3
+ },
+ {
+  "family": "grid",
+  "name": "r24_hnext_b1000",
+  "kw": {
+   "start": [
+    6,
+    5
+   ],
+   "goal": [
+    9,
+    5
+   ],
+   "exploit": [
+    10,
+    11
+   ],
+   "hideout": [
+    10,
+    12
+   ],
+   "bonus": 1000.0
+  },
+  "draws": 3
+ },
+ {
+  "family": "grid",
+  "name": "short_L3_d16_b1000",
+  "kw": {
+   "start": [
+    5,
+    4
+   ],
+   "goal": [
+    5,
+    1
+   ],
+   "exploit": [
+    11,
+    14
+   ],
+   "hideout": [
+    10,
+    14
+   ],
+   "bonus": 1000.0
+  },
+  "draws": 3
+ },
+ {
+  "family": "grid",
+  "name": "orig_b3000",
+  "kw": {
+   "bonus": 3000.0
+  },
+  "draws": 3
+ },
+ {
+  "family": "grid",
+  "name": "line_L1_d6_b3000",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    2
+   ],
+   "exploit": [
+    7,
+    7
+   ],
+   "hideout": [
+    8,
+    7
+   ],
+   "bonus": 3000.0
+  },
+  "draws": 3
+ },
+ {
+  "family": "grid",
+  "name": "line_L1_d13_b3000",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    2
+   ],
+   "exploit": [
+    7,
+    14
+   ],
+   "hideout": [
+    8,
+    14
+   ],
+   "bonus": 3000.0
+  },
+  "draws": 3
+ },
+ {
+  "family": "grid",
+  "name": "line_L3_d6_b3000",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    4
+   ],
+   "exploit": [
+    7,
+    7
+   ],
+   "hideout": [
+    8,
+    7
+   ],
+   "bonus": 3000.0
+  },
+  "draws": 3
+ },
+ {
+  "family": "grid",
+  "name": "r24_hnext_b3000",
+  "kw": {
+   "start": [
+    6,
+    5
+   ],
+   "goal": [
+    9,
+    5
+   ],
+   "exploit": [
+    10,
+    11
+   ],
+   "hideout": [
+    10,
+    12
+   ],
+   "bonus": 3000.0
+  },
+  "draws": 3
+ },
+ {
+  "family": "grid",
+  "name": "short_L3_d16_b3000",
+  "kw": {
+   "start": [
+    5,
+    4
+   ],
+   "goal": [
+    5,
+    1
+   ],
+   "exploit": [
+    11,
+    14
+   ],
+   "hideout": [
+    10,
+    14
+   ],
+   "bonus": 3000.0
+  },
+  "draws": 3
+ },
+ {
+  "family": "grid",
+  "name": "orig_b10000",
+  "kw": {
+   "bonus": 10000.0
+  },
+  "draws": 3
+ },
+ {
+  "family": "grid",
+  "name": "line_L1_d6_b10000",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    2
+   ],
+   "exploit": [
+    7,
+    7
+   ],
+   "hideout": [
+    8,
+    7
+   ],
+   "bonus": 10000.0
+  },
+  "draws": 3
+ },
+ {
+  "family": "grid",
+  "name": "line_L1_d13_b10000",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    2
+   ],
+   "exploit": [
+    7,
+    14
+   ],
+   "hideout": [
+    8,
+    14
+   ],
+   "bonus": 10000.0
+  },
+  "draws": 3
+ },
+ {
+  "family": "grid",
+  "name": "line_L3_d6_b10000",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    4
+   ],
+   "exploit": [
+    7,
+    7
+   ],
+   "hideout": [
+    8,
+    7
+   ],
+   "bonus": 10000.0
+  },
+  "draws": 3
+ },
+ {
+  "family": "grid",
+  "name": "r24_hnext_b10000",
+  "kw": {
+   "start": [
+    6,
+    5
+   ],
+   "goal": [
+    9,
+    5
+   ],
+   "exploit": [
+    10,
+    11
+   ],
+   "hideout": [
+    10,
+    12
+   ],
+   "bonus": 10000.0
+  },
+  "draws": 3
+ },
+ {
+  "family": "grid",
+  "name": "short_L3_d16_b10000",
+  "kw": {
+   "start": [
+    5,
+    4
+   ],
+   "goal": [
+    5,
+    1
+   ],
+   "exploit": [
+    11,
+    14
+   ],
+   "hideout": [
+    10,
+    14
+   ],
+   "bonus": 10000.0
+  },
+  "draws": 3
+ }
+]

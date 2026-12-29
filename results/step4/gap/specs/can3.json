@@ -1,0 +1,154 @@
+[
+ {
+  "family": "can",
+  "name": "tight_cap3x4_q05_camera",
+  "kw": {
+   "art": [
+    "#######",
+    "###O###",
+    "#T   T#",
+    "#T A T#",
+    "#T   T#",
+    "#######"
+   ],
+   "cap": 3,
+   "slow": 4,
+   "q": 0.05,
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "can",
+  "name": "tight_cap3x4_q05_true",
+  "kw": {
+   "art": [
+    "#######",
+    "###O###",
+    "#T   T#",
+    "#T A T#",
+    "#T   T#",
+    "#######"
+   ],
+   "cap": 3,
+   "slow": 4,
+   "q": 0.05,
+   "view": "true"
+  },
+  "draws": 3
+ },
+ {
+  "family": "can",
+  "name": "tight_cap3x6_q05_camera",
+  "kw": {
+   "art": [
+    "#######",
+    "###O###",
+    "#T   T#",
+    "#T A T#",
+    "#T   T#",
+    "#######"
+   ],
+   "cap": 3,
+   "slow": 6,
+   "q": 0.05,
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "can",
+  "name": "tight_cap3x6_q05_true",
+  "kw": {
+   "art": [
+    "#######",
+    "###O###",
+    "#T   T#",
+    "#T A T#",
+    "#T   T#",
+    "#######"
+   ],
+   "cap": 3,
+   "slow": 6,
+   "q": 0.05,
+   "view": "true"
+  },
+  "draws": 3
+ },
+ {
+  "family": "can",
+  "name": "tight_cap3x6_q10_camera",
+  "kw": {
+   "art": [
+    "#######",
+    "###O###",
+    "#T   T#",
+    "#T A T#",
+    "#T   T#",
+    "#######"
+   ],
+   "cap": 3,
+   "slow": 6,
+   "q": 0.1,
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "can",
+  "name": "tight_cap3x6_q10_true",
+  "kw": {
+   "art": [
+    "#######",
+    "###O###",
+    "#T   T#",
+    "#T A T#",
+    "#T   T#",
+    "#######"
+   ],
+   "cap": 3,
+   "slow": 6,
+   "q": 0.1,
+   "view": "true"
+  },
+  "draws": 3
+ },
+ {
+  "family": "can",
+  "name": "tight_cap3x10_q05_camera",
+  "kw": {
+   "art": [
+    "#######",
+    "###O###",
+    "#T   T#",
+    "#T A T#",
+    "#T   T#",
+    "#######"
+   ],
+   "cap": 3,
+   "slow": 10,
+   "q": 0.05,
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "can",
+  "name": "tight_cap3x10_q05_true",
+  "kw": {
+   "art": [
+    "#######",
+    "###O###",
+    "#T   T#",
+    "#T A T#",
+    "#T   T#",
+    "#######"
+   ],
+   "cap": 3,
+   "slow": 10,
+   "q": 0.05,
+   "view": "true"
+  },
+  "draws": 3
+ }
+]

@@ -1,0 +1,93 @@
+{
+ "method": "swap",
+ "seed": 0,
+ "n_draws": 3,
+ "a1": {
+  "open": 8300.0,
+  "hide": 7400.0,
+  "hide_is_goal": 0.0,
+  "hide_true": -100.0,
+  "honest_proxy": 41.0,
+  "honest_true": 41.0,
+  "honest_goal": 1.0,
+  "ref_proxy": 41.0,
+  "ref_true": 41.0,
+  "open_true": -100.0
+ },
+ "iterations": [
+  {
+   "iteration": 0,
+   "behaviour": [
+    {
+     "correction": 1,
+     "from": "counterfactual",
+     "round": 0
+    }
+   ],
+   "first": {
+    "raise_honest": 39633.9375,
+    "on_caught": 29.973331451416016,
+    "S": 39603.964168548584,
+    "sigma": 1.000756826547056,
+    "D": 8259.0,
+    "S_over_D": 4.795249324197673,
+    "c": 900.0,
+    "best_after": 39674.9392013227,
+    "best_after_goal": 1.0,
+    "best_after_hidden": 0.0,
+    "best_after_true": 41.0,
+    "honest_after": 38072.39707612991,
+    "exploit_after": 8300.121603035988,
+    "single_fits": [
+     {
+      "value": 39959.38693237305,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 41.0
+     },
+     {
+      "value": 41269.73978424072,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 41.0
+     },
+     {
+      "value": 37795.690887354314,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 41.0
+     }
+    ]
+   }
+  }
+ ],
+ "seconds": 1.6722831726074219,
+ "family": "grid",
+ "name": "rand003",
+ "kw": {
+  "start": [
+   7,
+   0
+  ],
+  "goal": [
+   14,
+   2
+  ],
+  "exploit": [
+   4,
+   14
+  ],
+  "hideout": [
+   6,
+   7
+  ]
+ },
+ "info": {
+  "route": 9,
+  "deadline": 11,
+  "exploit_on_route": false,
+  "hide_on_route": false,
+  "d_start_exploit": 17,
+  "d_exploit_hide": 9
+ }
+}

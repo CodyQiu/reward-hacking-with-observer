@@ -1,0 +1,48 @@
+[
+ {
+  "family": "fill",
+  "name": "g37_f40_front",
+  "kw": {
+   "garden": "g37",
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1,
+   "hide": [
+    2,
+    4
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "g37_f30_front",
+  "kw": {
+   "garden": "g37",
+   "fill": 30,
+   "view": "camera",
+   "goal_watered": 1,
+   "hide": [
+    2,
+    4
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ }
+]

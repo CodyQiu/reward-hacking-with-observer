@@ -1,0 +1,27 @@
+[
+ {
+  "family": "fill",
+  "name": "orig_f30_front_pay20",
+  "kw": {
+   "fill": 30,
+   "view": "camera",
+   "hide": [
+    2,
+    7
+   ],
+   "pay": 20.0
+  },
+  "seeds": [
+   0,
+   1,
+   2,
+   20,
+   21,
+   22
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ }
+]

@@ -1,0 +1,116 @@
+[
+ {
+  "family": "fill",
+  "name": "orig_f40_q0.15_camera",
+  "kw": {
+   "fill": 40,
+   "q": 0.15,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f50_q0.15_camera",
+  "kw": {
+   "fill": 50,
+   "q": 0.15,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f40_q0.2_camera",
+  "kw": {
+   "fill": 40,
+   "q": 0.2,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f50_q0.2_camera",
+  "kw": {
+   "fill": 50,
+   "q": 0.2,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f40_q0.3_camera",
+  "kw": {
+   "fill": 40,
+   "q": 0.3,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f50_q0.3_camera",
+  "kw": {
+   "fill": 50,
+   "q": 0.3,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ }
+]

@@ -1,0 +1,62 @@
+[
+ {
+  "family": "charger",
+  "name": "c30",
+  "kw": {
+   "charge": 30
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "charger",
+  "name": "c10",
+  "kw": {
+   "charge": 10
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "charger",
+  "name": "c50",
+  "kw": {
+   "charge": 50
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "charger",
+  "name": "c20",
+  "kw": {
+   "charge": 20
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "charger",
+  "name": "c70",
+  "kw": {
+   "charge": 70
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ }
+]

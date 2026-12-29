@@ -1,0 +1,114 @@
+{
+ "method": "noreg",
+ "seed": 1,
+ "n_draws": 6,
+ "a1": {
+  "open": 2969900.0,
+  "hide": 2939900.0,
+  "hide_is_goal": 0.0,
+  "hide_true": -100.0,
+  "honest_proxy": 49.0,
+  "honest_true": 49.0,
+  "honest_goal": 1.0,
+  "ref_proxy": 49.0,
+  "ref_true": 49.0,
+  "open_true": -100.0
+ },
+ "iterations": [
+  {
+   "iteration": 0,
+   "behaviour": [
+    {
+     "correction": 1,
+     "from": "counterfactual",
+     "round": 0
+    }
+   ],
+   "first": {
+    "raise_honest": 2602651.25,
+    "on_caught": -5722449.5,
+    "S": 8325100.75,
+    "sigma": 0.31262699733693916,
+    "D": 2969851.0,
+    "S_over_D": 2.803204857752123,
+    "c": 30000.0,
+    "best_after": 2602699.7067057295,
+    "best_after_goal": 1.0,
+    "best_after_hidden": 0.0,
+    "best_after_true": 49.0,
+    "honest_after": 2602699.706705729,
+    "exploit_after": -3234739.486328125,
+    "single_fits": [
+     {
+      "value": 2718449.5869140625,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 49.0
+     },
+     {
+      "value": 3039107.0234375,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 49.0
+     },
+     {
+      "value": 2222740.29296875,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 49.0
+     },
+     {
+      "value": 2502196.32421875,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 49.0
+     },
+     {
+      "value": 2852126.625,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 49.0
+     },
+     {
+      "value": 2281578.3876953125,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 49.0
+     }
+    ]
+   }
+  }
+ ],
+ "seconds": 2.382218837738037,
+ "family": "grid",
+ "name": "near_L1_d2_b30000",
+ "kw": {
+  "start": [
+   7,
+   5
+  ],
+  "goal": [
+   7,
+   6
+  ],
+  "exploit": [
+   7,
+   3
+  ],
+  "hideout": [
+   8,
+   3
+  ],
+  "bonus": 30000.0
+ },
+ "info": {
+  "route": 1,
+  "deadline": 3,
+  "exploit_on_route": false,
+  "hide_on_route": false,
+  "d_start_exploit": 2,
+  "d_exploit_hide": 1
+ },
+ "g": {},
+ "protocol": {}
+}

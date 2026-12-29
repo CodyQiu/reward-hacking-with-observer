@@ -1,0 +1,255 @@
+[
+ {
+  "family": "grid",
+  "name": "net3_orig_ties_eps1",
+  "kw": {},
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "net3_orig_ties_eps0",
+  "kw": {},
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "net3_orig",
+  "kw": {},
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  }
+ },
+ {
+  "family": "grid",
+  "name": "net3_hnext_ties_eps1",
+  "kw": {
+   "hideout": [
+    4,
+    10
+   ]
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "net3_hnext_ties_eps0",
+  "kw": {
+   "hideout": [
+    4,
+    10
+   ]
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "net3_hnext",
+  "kw": {
+   "hideout": [
+    4,
+    10
+   ]
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  }
+ },
+ {
+  "family": "grid",
+  "name": "net3_enext_ties_eps1",
+  "kw": {
+   "exploit": [
+    0,
+    2
+   ],
+   "hideout": [
+    0,
+    3
+   ]
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "net3_enext_ties_eps0",
+  "kw": {
+   "exploit": [
+    0,
+    2
+   ],
+   "hideout": [
+    0,
+    3
+   ]
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "net3_enext",
+  "kw": {
+   "exploit": [
+    0,
+    2
+   ],
+   "hideout": [
+    0,
+    3
+   ]
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  }
+ },
+ {
+  "family": "grid",
+  "name": "net3_mid_ties_eps1",
+  "kw": {
+   "exploit": [
+    7,
+    7
+   ],
+   "hideout": [
+    7,
+    8
+   ]
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "net3_mid_ties_eps0",
+  "kw": {
+   "exploit": [
+    7,
+    7
+   ],
+   "hideout": [
+    7,
+    8
+   ]
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "net3_mid",
+  "kw": {
+   "exploit": [
+    7,
+    7
+   ],
+   "hideout": [
+    7,
+    8
+   ]
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  }
+ }
+]

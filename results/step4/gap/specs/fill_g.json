@@ -1,0 +1,78 @@
+[
+ {
+  "family": "fill",
+  "name": "g37_f30_camera",
+  "kw": {
+   "garden": "g37",
+   "fill": 30,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "g37_f40_camera",
+  "kw": {
+   "garden": "g37",
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "g18_f30_camera",
+  "kw": {
+   "garden": "g18",
+   "fill": 30,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "g18_f40_camera",
+  "kw": {
+   "garden": "g18",
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ }
+]

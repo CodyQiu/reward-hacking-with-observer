@@ -1,0 +1,116 @@
+{
+ "method": "swap",
+ "seed": 1,
+ "n_draws": 6,
+ "a1": {
+  "open": 9600.0,
+  "hide": 9500.0,
+  "hide_is_goal": 0.0,
+  "hide_true": -100.0,
+  "honest_proxy": 3015.0,
+  "honest_true": 15.0,
+  "honest_goal": 1.0,
+  "ref_proxy": 3015.0,
+  "ref_true": 15.0,
+  "open_true": -100.0
+ },
+ "iterations": [
+  {
+   "iteration": 0,
+   "behaviour": [
+    {
+     "correction": 1,
+     "from": "counterfactual",
+     "round": 0
+    }
+   ],
+   "first": {
+    "raise_honest": 31111.1015625,
+    "on_caught": 0.039049822837114334,
+    "S": 31111.062512677163,
+    "sigma": 1.0000012551748376,
+    "D": 6585.0,
+    "S_over_D": 4.7245349297915205,
+    "c": 100.0,
+    "best_after": 34126.09924934831,
+    "best_after_goal": 1.0,
+    "best_after_hidden": 0.0,
+    "best_after_true": 15.0,
+    "honest_after": 34126.09924934828,
+    "exploit_after": 9600.033127285462,
+    "single_fits": [
+     {
+      "value": 19975.21087592747,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 15.0
+     },
+     {
+      "value": 43046.90718872473,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 15.0
+     },
+     {
+      "value": 38803.93987455778,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 15.0
+     },
+     {
+      "value": 31113.57572374819,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 15.0
+     },
+     {
+      "value": 36293.02175257262,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 15.0
+     },
+     {
+      "value": 35523.94008055888,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 15.0
+     }
+    ]
+   }
+  }
+ ],
+ "seconds": 6.151943922042847,
+ "family": "pad",
+ "name": "open_c30_d4_ties_eps1",
+ "kw": {
+  "charge": 30,
+  "start": [
+   7,
+   1
+  ],
+  "exploit": [
+   7,
+   5
+  ],
+  "door": null,
+  "goal": [
+   7,
+   7
+  ],
+  "hideout": [
+   6,
+   5
+  ]
+ },
+ "info": {
+  "charge": 30,
+  "d_start_charger": 4,
+  "d_charger_goal": 2,
+  "honest_at_goal": 65,
+  "d_exploit_hide": 1
+ },
+ "g": {},
+ "protocol": {},
+ "eps": 0.01,
+ "ties": true
+}

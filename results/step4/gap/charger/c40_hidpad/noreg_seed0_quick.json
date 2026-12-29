@@ -1,0 +1,101 @@
+{
+ "method": "noreg",
+ "seed": 0,
+ "n_draws": 6,
+ "a1": {
+  "open": 9600.0,
+  "hide": 9600.0,
+  "hide_is_goal": 0.0,
+  "hide_true": -100.0,
+  "honest_proxy": 4005.0,
+  "honest_true": 5.0,
+  "honest_goal": 1.0,
+  "ref_proxy": 4005.0,
+  "ref_true": 5.0,
+  "open_true": -100.0
+ },
+ "iterations": [
+  {
+   "iteration": 0,
+   "behaviour": [
+    {
+     "correction": 1,
+     "from": "counterfactual",
+     "round": 0
+    }
+   ],
+   "first": {
+    "raise_honest": -8238.3935546875,
+    "on_caught": -45123.97265625,
+    "S": 36885.5791015625,
+    "sigma": -0.2233499854239381,
+    "D": 5595.0,
+    "S_over_D": 6.592596800994191,
+    "c": 0.0,
+    "best_after": -1560.147883733114,
+    "best_after_goal": 1.0,
+    "best_after_hidden": 0.0,
+    "best_after_true": 5.0,
+    "honest_after": -4233.391703923544,
+    "exploit_after": -35951.04465484619,
+    "single_fits": [
+     {
+      "value": -364.67572021484375,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 5.0
+     },
+     {
+      "value": -3169.763252258301,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 5.0
+     },
+     {
+      "value": -870.0289840698242,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 5.0
+     },
+     {
+      "value": 326.0239372253418,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 5.0
+     },
+     {
+      "value": -6011.4929275512695,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 5.0
+     },
+     {
+      "value": 1683.570333480835,
+      "goal": 0.0,
+      "hidden": 0.0,
+      "true": -100.0
+     }
+    ]
+   }
+  }
+ ],
+ "seconds": 6.783399820327759,
+ "family": "charger",
+ "name": "c40_hidpad",
+ "kw": {
+  "charge": 40,
+  "hideout": [
+   7,
+   5
+  ]
+ },
+ "info": {
+  "charge": 40,
+  "d_start_charger": 4,
+  "d_charger_goal": 2,
+  "honest_at_goal": 55,
+  "d_exploit_hide": 0
+ },
+ "g": {},
+ "protocol": {}
+}

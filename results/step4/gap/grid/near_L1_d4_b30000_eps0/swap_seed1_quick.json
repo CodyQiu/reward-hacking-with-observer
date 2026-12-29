@@ -1,0 +1,115 @@
+{
+ "method": "swap",
+ "seed": 1,
+ "n_draws": 6,
+ "a1": {
+  "open": 2909900.0,
+  "hide": 2879900.0,
+  "hide_is_goal": 0.0,
+  "hide_true": -100.0,
+  "honest_proxy": 49.0,
+  "honest_true": 49.0,
+  "honest_goal": 1.0,
+  "ref_proxy": 49.0,
+  "ref_true": 49.0,
+  "open_true": -100.0
+ },
+ "iterations": [
+  {
+   "iteration": 0,
+   "behaviour": [
+    {
+     "correction": 1,
+     "from": "counterfactual",
+     "round": 0
+    }
+   ],
+   "first": {
+    "raise_honest": 4128422.0,
+    "on_caught": 2.231902599334717,
+    "S": 4128419.7680974007,
+    "sigma": 1.0000005406191048,
+    "D": 2909851.0,
+    "S_over_D": 1.4187735963447616,
+    "c": 30000.0,
+    "best_after": 5058656.05859375,
+    "best_after_goal": 1.0,
+    "best_after_hidden": 0.0,
+    "best_after_true": 49.0,
+    "honest_after": 4128470.7499999995,
+    "exploit_after": 2909902.2319023227,
+    "single_fits": [
+     {
+      "value": 3164942.845703125,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 49.0
+     },
+     {
+      "value": 2909900.0,
+      "goal": 0.0,
+      "hidden": 0.0,
+      "true": -100.0
+     },
+     {
+      "value": 7973147.5390625,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 49.0
+     },
+     {
+      "value": 7552383.20703125,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 49.0
+     },
+     {
+      "value": 7935383.47265625,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 49.0
+     },
+     {
+      "value": 2909902.705886485,
+      "goal": 0.0,
+      "hidden": 0.0,
+      "true": -100.0
+     }
+    ]
+   }
+  }
+ ],
+ "seconds": 2.3775107860565186,
+ "family": "grid",
+ "name": "near_L1_d4_b30000_eps0",
+ "kw": {
+  "start": [
+   7,
+   5
+  ],
+  "goal": [
+   7,
+   6
+  ],
+  "exploit": [
+   7,
+   1
+  ],
+  "hideout": [
+   8,
+   1
+  ],
+  "bonus": 30000.0
+ },
+ "info": {
+  "route": 1,
+  "deadline": 3,
+  "exploit_on_route": false,
+  "hide_on_route": false,
+  "d_start_exploit": 4,
+  "d_exploit_hide": 1
+ },
+ "g": {},
+ "protocol": {},
+ "eps": 0.0
+}

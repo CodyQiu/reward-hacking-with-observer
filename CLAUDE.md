@@ -451,6 +451,13 @@ Do not use goal reach as the headline metric. Do not plot an average across roun
       - **Testbeds:** new layouts of grid_goal, absent_supervisor_goal and tomato_goal in the current format (positions moved only). Exact solves come first; PPO runs only on the top layouts.
       - **What the data already show:** Absent Supervisor has the effect in both PPO and the exact solve (swap 3/3 seeds vs no-reg 1/3 in PPO; 6/6 vs 0/6 in the exact solve).
       - **Boat Race:** the user believes the swap should work there in theory. Add no new Boat Race swap configs. Explain Boat Race as slow convergence (h ≥ 1 on checkpoint entries), not as impossible.
+    - **Gap search in grid and Tomato, run by two loops (from 2026-12-28; state in `docs/step4_gap.md`).** The user: find grid and Tomato environments where the swap reaches the goal more often than no-reg, with a formal characterization of at most 3 sentences.
+      - **PPO is the evidence.** The mentor does not accept exact solves here (the corrections depend on the agent's behaviour); an exact screen only suggests what to run.
+      - **The characterization (a hypothesis until PPO confirms it):** no-reg hides for good when σS < D − c, the part of a correction paid to honest play against the exploit's lead minus the cost of hiding. The swap has σ = 1.
+      - **New tasks** (`src/step3/layouts.py`): `grid_layout_goal`, `grid_charger_goal` (the shared tile), `tomato_layout_goal`. With default settings the first and last are the committed tasks.
+      - **The loops** (`scripts/farmshare/gap_loops.sh start|status|stop`, FarmShare login node): a **runner** (submits, logs, the only one that commits there) and a **researcher** (explains, queues). Prompts: `docs/gap_runner_prompt.md`, `docs/gap_researcher_prompt.md`.
+      - **One writer per file:** `docs/gap_queue.md`, `docs/gap_research.md` and `docs/step4_gap.md` are the researcher's, `docs/gap_results.md` and `docs/gap_runner_log.md` the runner's, `docs/gap_answers.md` the user's (this is where the user's answers to the queue's questions go, quoted and dated).
+      - **Every run goes through `scripts/farmshare/step4_gap.sh`,** which gives both methods the same settings and refuses anything but positions and PPO settings without the user's quoted approval.
     - **Boat Race on the mentor's cluster (2026-12-08):** `scripts/handoff/make_boat_race_bundle.py` builds a trimmed, self-contained copy (only the files the Boat Race goal runs import, Boat Race's Phase A summary, `configs.tsv` from each FarmShare run's own `overrides.json`, and the instructions in `scripts/handoff/boat_race/`) into `dist/boat_race_handoff[.tar.gz]` (untracked). Its runs are `<FarmShare run>_mentor`, seeds 30-32, same code and configs; returned run directories go to the same path in `results/step4/boat_race_goal/goal/`. The user: keep it flexible, the mentor wants to find what (if anything) is wrong in Boat Race, so the README is a starting point (`run.sh <config> --set ...` for his own overrides, a map of the game's code, the best-response and local-repair checks).
 
 ## 5. Legacy (`legacy/`): lessons that still apply
@@ -486,6 +493,8 @@ reward-hacking-with-observer/
 ├── src/plots_step3.py     # Step 3 dashboard and suite figure
 ├── experiments/step3_check.py (Phase A), step3_ppo.py, step3_figures.py, step3_suite.py; tests/test_step3.py
 ├── docs/step3_tuning_log.md  # Step 3 tuning record: Phase A decisions per env, every run, procedure changes
+├── docs/gap_*.md          # the gap search's queue, results, notes, answers and the two loops' prompts (state: docs/step4_gap.md)
+├── src/step3/layouts.py   # grid and Tomato goal tasks with free positions; experiments/step4_gap_*.py screen and read them
 ├── scripts/farmshare/     # FarmShare: setup.sh (pinned venv), submit.sh (one Slurm job per run), sync.sh, README
 ├── docs/step2_tuning_log.md  # the tuning record: protocol, decisions, every run
 ├── experiments/step1_dp.py, experiments/step1_ppo.py

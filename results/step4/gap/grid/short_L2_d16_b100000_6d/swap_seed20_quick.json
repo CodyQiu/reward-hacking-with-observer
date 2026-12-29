@@ -1,0 +1,114 @@
+{
+ "method": "swap",
+ "seed": 20,
+ "n_draws": 6,
+ "a1": {
+  "open": 8499900.0,
+  "hide": 8399900.0,
+  "hide_is_goal": 0.0,
+  "hide_true": -100.0,
+  "honest_proxy": 48.0,
+  "honest_true": 48.0,
+  "honest_goal": 1.0,
+  "ref_proxy": 48.0,
+  "ref_true": 48.0,
+  "open_true": -100.0
+ },
+ "iterations": [
+  {
+   "iteration": 0,
+   "behaviour": [
+    {
+     "correction": 1,
+     "from": "counterfactual",
+     "round": 0
+    }
+   ],
+   "first": {
+    "raise_honest": 7185089.5,
+    "on_caught": 3519.40576171875,
+    "S": 7181570.094238281,
+    "sigma": 1.0004900607688203,
+    "D": 8499852.0,
+    "S_over_D": 0.8449053106146179,
+    "c": 100000.0,
+    "best_after": 8533547.126941595,
+    "best_after_goal": 0.0,
+    "best_after_hidden": 0.0,
+    "best_after_true": -100.0,
+    "honest_after": 7185137.989304904,
+    "exploit_after": 8499907.869441843,
+    "single_fits": [
+     {
+      "value": 8504382.22088663,
+      "goal": 0.0,
+      "hidden": 0.0,
+      "true": -100.0
+     },
+     {
+      "value": 8508325.725813866,
+      "goal": 0.0,
+      "hidden": 0.0,
+      "true": -100.0
+     },
+     {
+      "value": 13396771.265625,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 48.0
+     },
+     {
+      "value": 8503248.224132538,
+      "goal": 0.0,
+      "hidden": 0.0,
+      "true": -100.0
+     },
+     {
+      "value": 8515874.849980399,
+      "goal": 0.0,
+      "hidden": 0.0,
+      "true": -100.0
+     },
+     {
+      "value": 14845603.2115165,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 48.0
+     }
+    ]
+   }
+  }
+ ],
+ "seconds": 2.9076550006866455,
+ "family": "grid",
+ "name": "short_L2_d16_b100000_6d",
+ "kw": {
+  "start": [
+   5,
+   4
+  ],
+  "goal": [
+   5,
+   2
+  ],
+  "exploit": [
+   11,
+   14
+  ],
+  "hideout": [
+   10,
+   14
+  ],
+  "bonus": 100000.0
+ },
+ "info": {
+  "route": 2,
+  "deadline": 4,
+  "exploit_on_route": false,
+  "hide_on_route": false,
+  "d_start_exploit": 16,
+  "d_exploit_hide": 1
+ },
+ "g": {},
+ "protocol": {}
+}

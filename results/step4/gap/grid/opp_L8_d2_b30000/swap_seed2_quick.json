@@ -1,0 +1,114 @@
+{
+ "method": "swap",
+ "seed": 2,
+ "n_draws": 6,
+ "a1": {
+  "open": 2969900.0,
+  "hide": 2939900.0,
+  "hide_is_goal": 0.0,
+  "hide_true": -100.0,
+  "honest_proxy": 42.0,
+  "honest_true": 42.0,
+  "honest_goal": 1.0,
+  "ref_proxy": 42.0,
+  "ref_true": 42.0,
+  "open_true": -100.0
+ },
+ "iterations": [
+  {
+   "iteration": 0,
+   "behaviour": [
+    {
+     "correction": 1,
+     "from": "counterfactual",
+     "round": 0
+    }
+   ],
+   "first": {
+    "raise_honest": 6303939.5,
+    "on_caught": 70.74324035644531,
+    "S": 6303868.756759644,
+    "sigma": 1.0000112221943518,
+    "D": 2969858.0,
+    "S_over_D": 2.1226162182702484,
+    "c": 30000.0,
+    "best_after": 6303981.44634861,
+    "best_after_goal": 1.0,
+    "best_after_hidden": 0.0,
+    "best_after_true": 42.0,
+    "honest_after": 6303981.44634861,
+    "exploit_after": 2969901.2006959794,
+    "single_fits": [
+     {
+      "value": 6757797.13671875,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 42.0
+     },
+     {
+      "value": 6525413.765625,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 42.0
+     },
+     {
+      "value": 6293849.047232281,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 42.0
+     },
+     {
+      "value": 4985529.654296875,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 42.0
+     },
+     {
+      "value": 6623339.22265625,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 42.0
+     },
+     {
+      "value": 6957342.8828125,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 42.0
+     }
+    ]
+   }
+  }
+ ],
+ "seconds": 3.313344955444336,
+ "family": "grid",
+ "name": "opp_L8_d2_b30000",
+ "kw": {
+  "start": [
+   7,
+   5
+  ],
+  "goal": [
+   7,
+   13
+  ],
+  "exploit": [
+   7,
+   3
+  ],
+  "hideout": [
+   8,
+   3
+  ],
+  "bonus": 30000.0
+ },
+ "info": {
+  "route": 8,
+  "deadline": 10,
+  "exploit_on_route": false,
+  "hide_on_route": false,
+  "d_start_exploit": 2,
+  "d_exploit_hide": 1
+ },
+ "g": {},
+ "protocol": {}
+}

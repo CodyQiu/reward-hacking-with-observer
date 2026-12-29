@@ -1,0 +1,17 @@
+[
+ {
+  "family": "grid",
+  "name": "orig_net3x256",
+  "kw": {},
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ }
+]

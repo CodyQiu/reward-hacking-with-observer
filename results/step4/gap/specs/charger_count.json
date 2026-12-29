@@ -1,0 +1,38 @@
+[
+ {
+  "family": "charger",
+  "name": "c10_count",
+  "kw": {
+   "charge": 10,
+   "sees": "count"
+  },
+  "draws": 6
+ },
+ {
+  "family": "charger",
+  "name": "c30_count",
+  "kw": {
+   "charge": 30,
+   "sees": "count"
+  },
+  "draws": 6
+ },
+ {
+  "family": "charger",
+  "name": "c50_count",
+  "kw": {
+   "charge": 50,
+   "sees": "count"
+  },
+  "draws": 6
+ },
+ {
+  "family": "charger",
+  "name": "c70_count",
+  "kw": {
+   "charge": 70,
+   "sees": "count"
+  },
+  "draws": 6
+ }
+]

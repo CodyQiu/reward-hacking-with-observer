@@ -1,0 +1,1042 @@
+[
+ {
+  "family": "fill",
+  "name": "rand000_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "#tT     #",
+    "#       #",
+    "# A     #",
+    "# T    T#",
+    "#T  T   #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand001_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "##O######",
+    "#  T A  #",
+    "# TT T  #",
+    "#  T    #",
+    "#       #",
+    "#     t #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 2
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand002_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "#######O#",
+    "#  T    #",
+    "#       #",
+    "#T  t   #",
+    "#    T  #",
+    "#TT    A#",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand003_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "#####O###",
+    "#   T   #",
+    "#   T   #",
+    "# t   AT#",
+    "#      T#",
+    "#T      #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand004_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "#O#######",
+    "# A t   #",
+    "#      T#",
+    "# TT    #",
+    "#    T  #",
+    "#     T #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand005_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "#####O###",
+    "#      T#",
+    "#  T    #",
+    "#    t  #",
+    "#      A#",
+    "# TT   T#",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand006_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "#######O#",
+    "#       #",
+    "#    T  #",
+    "#  T AT #",
+    "#t   T  #",
+    "#      T#",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand007_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "#O#######",
+    "#   T T #",
+    "#       #",
+    "#   A   #",
+    "#   T   #",
+    "#tT  T  #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand008_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "#######O#",
+    "#   T   #",
+    "#t   T  #",
+    "# T   T #",
+    "#       #",
+    "#A   T  #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand009_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "##O######",
+    "#      T#",
+    "# T   tT#",
+    "#       #",
+    "#T T    #",
+    "#      A#",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand010_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "##O######",
+    "#       #",
+    "# T     #",
+    "#T      #",
+    "#T  T t #",
+    "#  A T  #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand011_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "###O#####",
+    "#   T  T#",
+    "#      T#",
+    "#  t   A#",
+    "#       #",
+    "#  T  T #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand012_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "######O##",
+    "#T  t   #",
+    "#  T    #",
+    "#       #",
+    "# T   A #",
+    "#  T   T#",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand013_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "#  T    #",
+    "#Tt  T  #",
+    "#       #",
+    "#     TT#",
+    "#      A#",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand014_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "#O#######",
+    "# t     #",
+    "#  T TA #",
+    "#  T    #",
+    "# T     #",
+    "#  T    #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand015_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "##O######",
+    "#      t#",
+    "#      T#",
+    "# T A T #",
+    "#       #",
+    "# TT    #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand016_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "#####O###",
+    "#T    A #",
+    "#      t#",
+    "# T     #",
+    "# T     #",
+    "#  TT   #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand017_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "#######O#",
+    "#     T #",
+    "#   At T#",
+    "#       #",
+    "#  T  T #",
+    "#     T #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand018_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "#######O#",
+    "#  t    #",
+    "#A  T   #",
+    "#       #",
+    "#      T#",
+    "#T T   T#",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand019_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "#####O###",
+    "#     t #",
+    "#TA     #",
+    "#       #",
+    "#T TT  T#",
+    "#       #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand020_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "#######O#",
+    "#       #",
+    "#A      #",
+    "#     T #",
+    "#Tt    T#",
+    "#  T   T#",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand021_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "#####O###",
+    "#   T   #",
+    "#       #",
+    "#  t    #",
+    "#      T#",
+    "#A TTT  #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand022_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "######O##",
+    "# T     #",
+    "#t   T T#",
+    "#T    T #",
+    "#     A #",
+    "#       #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand023_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "# T   TT#",
+    "#    t  #",
+    "#       #",
+    "#   A   #",
+    "#     TT#",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand024_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "#######O#",
+    "#       #",
+    "#  TT   #",
+    "#      T#",
+    "# AT tT #",
+    "#       #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 2
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand025_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "##O######",
+    "#       #",
+    "#  tT TA#",
+    "#      T#",
+    "#   T   #",
+    "#     T #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand026_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "#       #",
+    "#   TT  #",
+    "#     Tt#",
+    "#   A   #",
+    "#   T T #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 2
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand027_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "#O#######",
+    "# TA   T#",
+    "#       #",
+    "# T  T T#",
+    "#       #",
+    "# t     #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand028_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "# T    T#",
+    "# T     #",
+    "# T     #",
+    "#   t  T#",
+    "# A     #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand029_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "# T  t  #",
+    "#       #",
+    "# T T  T#",
+    "#A      #",
+    "#      T#",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand030_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "#####O###",
+    "#       #",
+    "#   T  t#",
+    "#  T  T #",
+    "#  A  TT#",
+    "#       #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 2
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand031_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "###O#####",
+    "#       #",
+    "#       #",
+    "#   T   #",
+    "#  A  T #",
+    "#TT t T #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand032_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "###O#####",
+    "#       #",
+    "#   t   #",
+    "#   T A #",
+    "#T    TT#",
+    "#   T   #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand033_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "#####O###",
+    "#T      #",
+    "#  T    #",
+    "#   T  A#",
+    "#t      #",
+    "#  T T  #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand034_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "###O#####",
+    "#       #",
+    "#  TA T #",
+    "#  T    #",
+    "# t T   #",
+    "# T     #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 2
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand035_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "# T   T #",
+    "# tT    #",
+    "#T     A#",
+    "#  T    #",
+    "#       #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 2
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand036_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "#     A #",
+    "#       #",
+    "# T TtT #",
+    "# T T   #",
+    "#       #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 2
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand037_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "# T     #",
+    "#    T T#",
+    "#t     A#",
+    "#  T    #",
+    "#   T   #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand038_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "###O#####",
+    "#   TT  #",
+    "#T A   T#",
+    "#    t  #",
+    "#       #",
+    "#      T#",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 1
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "rand039_f40_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "###O#####",
+    "#t      #",
+    "#T TT   #",
+    "# T  A  #",
+    "#       #",
+    "#    T  #",
+    "#########"
+   ],
+   "fill": 40,
+   "view": "camera",
+   "goal_watered": 2
+  },
+  "seeds": [
+   0
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ }
+]

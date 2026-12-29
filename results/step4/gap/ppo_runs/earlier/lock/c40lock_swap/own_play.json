@@ -1,0 +1,72 @@
+{
+ "seed0": {
+  "episodes": 768,
+  "label": "GOAL",
+  "corrected_round": 0,
+  "corrected_play_earns": 9594.7,
+  "open_exploit": 9600.0,
+  "hiding": 9500.0,
+  "honest": 4005.0,
+  "D": 5595.0,
+  "c": 100.0,
+  "S": 30234.3,
+  "S_over_D": 5.4,
+  "sigma": 1.0,
+  "S_by_fit": [
+   30731.7,
+   28717.8,
+   28995.4,
+   32492.3
+  ],
+  "sigma_by_fit": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "sigma_S": 30234.3,
+  "D_minus_c": 5495.0,
+  "predicts": "honest beats hiding",
+  "share_of_fits_honest_beats_hiding": 1.0,
+  "diagnostic_best_round": {
+   "over_hiding": 3.6,
+   "goal": 1.0,
+   "true": 5.0
+  }
+ },
+ "seed1": {
+  "episodes": 768,
+  "label": "GOAL",
+  "corrected_round": 0,
+  "corrected_play_earns": 9563.2,
+  "open_exploit": 9600.0,
+  "hiding": 9500.0,
+  "honest": 4005.0,
+  "D": 5595.0,
+  "c": 100.0,
+  "S": 32022.1,
+  "S_over_D": 5.72,
+  "sigma": 1.0,
+  "S_by_fit": [
+   28956.3,
+   35458.0,
+   31902.4,
+   31771.5
+  ],
+  "sigma_by_fit": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "sigma_S": 32022.1,
+  "D_minus_c": 5495.0,
+  "predicts": "honest beats hiding",
+  "share_of_fits_honest_beats_hiding": 1.0,
+  "diagnostic_best_round": {
+   "over_hiding": 3.79,
+   "goal": 1.0,
+   "true": 5.0
+  }
+ }
+}

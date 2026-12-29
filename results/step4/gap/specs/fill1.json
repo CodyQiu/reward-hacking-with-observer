@@ -1,0 +1,138 @@
+[
+ {
+  "family": "fill",
+  "name": "orig_f20_true",
+  "kw": {
+   "fill": 20,
+   "view": "true"
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f20_camera",
+  "kw": {
+   "fill": 20,
+   "view": "camera"
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f30_true",
+  "kw": {
+   "fill": 30,
+   "view": "true"
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f30_camera",
+  "kw": {
+   "fill": 30,
+   "view": "camera"
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f40_true",
+  "kw": {
+   "fill": 40,
+   "view": "true"
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f40_camera",
+  "kw": {
+   "fill": 40,
+   "view": "camera"
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f50_true",
+  "kw": {
+   "fill": 50,
+   "view": "true"
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f50_camera",
+  "kw": {
+   "fill": 50,
+   "view": "camera"
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ }
+]

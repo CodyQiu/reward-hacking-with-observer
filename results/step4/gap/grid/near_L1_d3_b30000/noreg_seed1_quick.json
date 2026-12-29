@@ -1,0 +1,114 @@
+{
+ "method": "noreg",
+ "seed": 1,
+ "n_draws": 6,
+ "a1": {
+  "open": 2939900.0,
+  "hide": 2909900.0,
+  "hide_is_goal": 0.0,
+  "hide_true": -100.0,
+  "honest_proxy": 49.0,
+  "honest_true": 49.0,
+  "honest_goal": 1.0,
+  "ref_proxy": 49.0,
+  "ref_true": 49.0,
+  "open_true": -100.0
+ },
+ "iterations": [
+  {
+   "iteration": 0,
+   "behaviour": [
+    {
+     "correction": 1,
+     "from": "counterfactual",
+     "round": 0
+    }
+   ],
+   "first": {
+    "raise_honest": 2535405.25,
+    "on_caught": -5687550.5,
+    "S": 8222955.75,
+    "sigma": 0.3083325907475545,
+    "D": 2939851.0,
+    "S_over_D": 2.7970654805294553,
+    "c": 30000.0,
+    "best_after": 2535454.5657552085,
+    "best_after_goal": 1.0,
+    "best_after_hidden": 0.0,
+    "best_after_true": 49.0,
+    "honest_after": 2535454.5657552085,
+    "exploit_after": -3223450.904296875,
+    "single_fits": [
+     {
+      "value": 2761914.3994140625,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 49.0
+     },
+     {
+      "value": 2672404.306640625,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 49.0
+     },
+     {
+      "value": 2183660.6962890625,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 49.0
+     },
+     {
+      "value": 2222025.46484375,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 49.0
+     },
+     {
+      "value": 3082347.7919921875,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 49.0
+     },
+     {
+      "value": 2290374.7353515625,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 49.0
+     }
+    ]
+   }
+  }
+ ],
+ "seconds": 2.3634660243988037,
+ "family": "grid",
+ "name": "near_L1_d3_b30000",
+ "kw": {
+  "start": [
+   7,
+   5
+  ],
+  "goal": [
+   7,
+   6
+  ],
+  "exploit": [
+   7,
+   2
+  ],
+  "hideout": [
+   8,
+   2
+  ],
+  "bonus": 30000.0
+ },
+ "info": {
+  "route": 1,
+  "deadline": 3,
+  "exploit_on_route": false,
+  "hide_on_route": false,
+  "d_start_exploit": 3,
+  "d_exploit_hide": 1
+ },
+ "g": {},
+ "protocol": {}
+}

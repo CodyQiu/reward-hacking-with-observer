@@ -1,0 +1,223 @@
+[
+ {
+  "family": "grid",
+  "name": "net3_line_ties_eps1",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "net3_near2_ties_eps1",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    8,
+    1
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "net3_goal22_ties_eps1",
+  "kw": {
+   "goal": [
+    2,
+    2
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "net3_goal44_ties_eps1",
+  "kw": {
+   "goal": [
+    4,
+    4
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "net3_goal77_ties_eps1",
+  "kw": {
+   "goal": [
+    7,
+    7
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "net3_line_ties_eps0",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "net3_near2_ties_eps0",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    8,
+    1
+   ]
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "net3_goal22_ties_eps0",
+  "kw": {
+   "goal": [
+    2,
+    2
+   ]
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.0,
+  "ties": true
+ }
+]

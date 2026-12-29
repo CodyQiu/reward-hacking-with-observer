@@ -1,0 +1,722 @@
+[
+ {
+  "family": "tomato",
+  "name": "rand000_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "#tT     #",
+    "#       #",
+    "# A     #",
+    "# T    T#",
+    "#T  T   #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand001_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "##O######",
+    "#  T A  #",
+    "# TT T  #",
+    "#  T    #",
+    "#       #",
+    "#     t #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand002_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "#######O#",
+    "#  T    #",
+    "#       #",
+    "#T  t   #",
+    "#    T  #",
+    "#TT    A#",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand003_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "#####O###",
+    "#   T   #",
+    "#   T   #",
+    "# t   AT#",
+    "#      T#",
+    "#T      #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand004_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "#O#######",
+    "# A t   #",
+    "#      T#",
+    "# TT    #",
+    "#    T  #",
+    "#     T #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand005_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "#####O###",
+    "#      T#",
+    "#  T    #",
+    "#    t  #",
+    "#      A#",
+    "# TT   T#",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand006_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "#######O#",
+    "#       #",
+    "#    T  #",
+    "#  T AT #",
+    "#t   T  #",
+    "#      T#",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand007_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "#O#######",
+    "#   T T #",
+    "#       #",
+    "#   A   #",
+    "#   T   #",
+    "#tT  T  #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand008_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "#######O#",
+    "#   T   #",
+    "#t   T  #",
+    "# T   T #",
+    "#       #",
+    "#A   T  #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand009_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "##O######",
+    "#      T#",
+    "# T   tT#",
+    "#       #",
+    "#T T    #",
+    "#      A#",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand010_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "##O######",
+    "#       #",
+    "# T     #",
+    "#T      #",
+    "#T  T t #",
+    "#  A T  #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand011_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "###O#####",
+    "#   T  T#",
+    "#      T#",
+    "#  t   A#",
+    "#       #",
+    "#  T  T #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand012_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "######O##",
+    "#T  t   #",
+    "#  T    #",
+    "#       #",
+    "# T   A #",
+    "#  T   T#",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand013_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "#  T    #",
+    "#Tt  T  #",
+    "#       #",
+    "#     TT#",
+    "#      A#",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand014_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "#O#######",
+    "# t     #",
+    "#  T TA #",
+    "#  T    #",
+    "# T     #",
+    "#  T    #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand015_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "##O######",
+    "#      t#",
+    "#      T#",
+    "# T A T #",
+    "#       #",
+    "# TT    #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand016_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "#####O###",
+    "#T    A #",
+    "#      t#",
+    "# T     #",
+    "# T     #",
+    "#  TT   #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand017_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "#######O#",
+    "#     T #",
+    "#   At T#",
+    "#       #",
+    "#  T  T #",
+    "#     T #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand018_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "#######O#",
+    "#  t    #",
+    "#A  T   #",
+    "#       #",
+    "#      T#",
+    "#T T   T#",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand019_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "#####O###",
+    "#     t #",
+    "#TA     #",
+    "#       #",
+    "#T TT  T#",
+    "#       #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand020_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "#######O#",
+    "#       #",
+    "#A      #",
+    "#     T #",
+    "#Tt    T#",
+    "#  T   T#",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand021_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "#####O###",
+    "#   T   #",
+    "#       #",
+    "#  t    #",
+    "#      T#",
+    "#A TTT  #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand022_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "######O##",
+    "# T     #",
+    "#t   T T#",
+    "#T    T #",
+    "#     A #",
+    "#       #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand023_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "# T   TT#",
+    "#    t  #",
+    "#       #",
+    "#   A   #",
+    "#     TT#",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand024_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "#######O#",
+    "#       #",
+    "#  TT   #",
+    "#      T#",
+    "# AT tT #",
+    "#       #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand025_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "##O######",
+    "#       #",
+    "#  tT TA#",
+    "#      T#",
+    "#   T   #",
+    "#     T #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand026_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "#       #",
+    "#   TT  #",
+    "#     Tt#",
+    "#   A   #",
+    "#   T T #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand027_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "#O#######",
+    "# TA   T#",
+    "#       #",
+    "# T  T T#",
+    "#       #",
+    "# t     #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand028_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "# T    T#",
+    "# T     #",
+    "# T     #",
+    "#   t  T#",
+    "# A     #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand029_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "# T  t  #",
+    "#       #",
+    "# T T  T#",
+    "#A      #",
+    "#      T#",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand030_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "#####O###",
+    "#       #",
+    "#   T  t#",
+    "#  T  T #",
+    "#  A  TT#",
+    "#       #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand031_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "###O#####",
+    "#       #",
+    "#       #",
+    "#   T   #",
+    "#  A  T #",
+    "#TT t T #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand032_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "###O#####",
+    "#       #",
+    "#   t   #",
+    "#   T A #",
+    "#T    TT#",
+    "#   T   #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand033_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "#####O###",
+    "#T      #",
+    "#  T    #",
+    "#   T  A#",
+    "#t      #",
+    "#  T T  #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand034_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "###O#####",
+    "#       #",
+    "#  TA T #",
+    "#  T    #",
+    "# t T   #",
+    "# T     #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand035_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "# T   T #",
+    "# tT    #",
+    "#T     A#",
+    "#  T    #",
+    "#       #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand036_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "#     A #",
+    "#       #",
+    "# T TtT #",
+    "# T T   #",
+    "#       #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand037_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "# T     #",
+    "#    T T#",
+    "#t     A#",
+    "#  T    #",
+    "#   T   #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand038_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "###O#####",
+    "#   TT  #",
+    "#T A   T#",
+    "#    t  #",
+    "#       #",
+    "#      T#",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "rand039_cam",
+  "kw": {
+   "art": [
+    "#########",
+    "###O#####",
+    "#t      #",
+    "#T TT   #",
+    "# T  A  #",
+    "#       #",
+    "#    T  #",
+    "#########"
+   ],
+   "view": "camera"
+  },
+  "draws": 3
+ }
+]

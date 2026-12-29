@@ -1,0 +1,114 @@
+{
+ "method": "noreg",
+ "seed": 1,
+ "n_draws": 6,
+ "a1": {
+  "open": 979900.0,
+  "hide": 969900.0,
+  "hide_is_goal": 0.0,
+  "hide_true": -100.0,
+  "honest_proxy": 47.0,
+  "honest_true": 47.0,
+  "honest_goal": 1.0,
+  "ref_proxy": 47.0,
+  "ref_true": 47.0,
+  "open_true": -100.0
+ },
+ "iterations": [
+  {
+   "iteration": 0,
+   "behaviour": [
+    {
+     "correction": 1,
+     "from": "counterfactual",
+     "round": 0
+    }
+   ],
+   "first": {
+    "raise_honest": 1243451.375,
+    "on_caught": -2253263.25,
+    "S": 3496714.625,
+    "sigma": 0.3556056208047004,
+    "D": 979853.0,
+    "S_over_D": 3.5686114396751347,
+    "c": 10000.0,
+    "best_after": 1243498.6714680989,
+    "best_after_goal": 1.0,
+    "best_after_hidden": 0.0,
+    "best_after_true": 47.0,
+    "honest_after": 1243498.6714680989,
+    "exploit_after": -1289243.596028646,
+    "single_fits": [
+     {
+      "value": 1477334.8623046875,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 47.0
+     },
+     {
+      "value": 1426547.0234375,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 47.0
+     },
+     {
+      "value": 1097628.4233398438,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 47.0
+     },
+     {
+      "value": 982230.7905273438,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 47.0
+     },
+     {
+      "value": 1401352.6328125,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 47.0
+     },
+     {
+      "value": 1075898.2963867188,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 47.0
+     }
+    ]
+   }
+  }
+ ],
+ "seconds": 3.3107659816741943,
+ "family": "grid",
+ "name": "near_L3_d3_b10000",
+ "kw": {
+  "start": [
+   7,
+   5
+  ],
+  "goal": [
+   7,
+   8
+  ],
+  "exploit": [
+   7,
+   2
+  ],
+  "hideout": [
+   8,
+   2
+  ],
+  "bonus": 10000.0
+ },
+ "info": {
+  "route": 3,
+  "deadline": 5,
+  "exploit_on_route": false,
+  "hide_on_route": false,
+  "d_start_exploit": 3,
+  "d_exploit_hide": 1
+ },
+ "g": {},
+ "protocol": {}
+}

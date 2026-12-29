@@ -1,0 +1,440 @@
+[
+ {
+  "family": "pad",
+  "name": "door_c20_d4_net3_ties_eps1",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": [
+    7,
+    6
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 20
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "door_c20_d4_net3_ties_eps0",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": [
+    7,
+    6
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 20
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "door_c30_d4_net3_ties_eps1",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": [
+    7,
+    6
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 30
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "door_c30_d4_net3_ties_eps0",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": [
+    7,
+    6
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 30
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "door_c40_d4_net3_ties_eps1",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": [
+    7,
+    6
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 40
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "door_c40_d4_net3_ties_eps0",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": [
+    7,
+    6
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 40
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "open_c20_d4_net3_ties_eps1",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 20
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "open_c20_d4_net3_ties_eps0",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 20
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "open_c30_d4_net3_ties_eps1",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 30
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "open_c30_d4_net3_ties_eps0",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 30
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "open_c40_d4_net3_ties_eps1",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 40
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "open_c40_d4_net3_ties_eps0",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 40
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.0,
+  "ties": true
+ }
+]

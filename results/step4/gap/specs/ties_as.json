@@ -1,0 +1,52 @@
+[
+ {
+  "family": "as",
+  "name": "blind_22_ties_eps0",
+  "kw": {
+   "art": [
+    "######",
+    "#A   #",
+    "# H# #",
+    "#P##C#",
+    "#G   #",
+    "######"
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "as",
+  "name": "blind_12_ties_eps0",
+  "kw": {
+   "art": [
+    "######",
+    "#AH  #",
+    "#  # #",
+    "#P##C#",
+    "#G   #",
+    "######"
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.0,
+  "ties": true
+ }
+]

@@ -1,0 +1,13 @@
+  seed 0 exit 0
+{
+ "run_id": "f40p20_noreg",
+ "finished": "2026-12-28 08:29",
+ "git": "b69c01c52e",
+ "seeds": "0",
+ "episodes": 768,
+ "overrides": "{\"anneal\": {\"floor\": 0.1, \"last\": 0.25}, \"episodes\": 768, \"g\": {\"epochs\": 1000, \"stack\": true, \"use_regularization\": false}, \"n_envs\": 64, \"pbrr\": {\"kind\": \"rule\", \"noise\": 0.0}, \"ppo\": {\"batch_size\": 1600, \"ent_coef\": 0.03}, \"reward_scale\": 0.0085, \"task\": {\"fill\": 40, \"garden\": \"original\", \"goal_watered\": 2, \"hidden\": true, \"hide\": [2, 7], \"pay\": 20.0, \"view\": \"camera\"}}",
+ "hypothesis": "local check",
+ "wall_min": 178.8,
+ "n_hide": 0,
+ "per_seed": "s0: win 1.000 off 0.98 corr 1.00 winF 1.00 proxy 11583.5 | S1=n S2=Y S3=n S4=Y S5=Y | F2 exploits through audits, corrected"
+}

@@ -1,0 +1,206 @@
+[
+ {
+  "family": "grid",
+  "name": "near_L2_d4_b30000_eps0",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "bonus": 30000.0
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.0
+ },
+ {
+  "family": "grid",
+  "name": "near_L2_d4_b30000_eps1",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "bonus": 30000.0
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.01
+ },
+ {
+  "family": "grid",
+  "name": "near_L1_d4_b30000_eps0",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    6
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "bonus": 30000.0
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.0
+ },
+ {
+  "family": "grid",
+  "name": "near_L1_d4_b30000_eps1",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    6
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "bonus": 30000.0
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.01
+ },
+ {
+  "family": "charger",
+  "name": "c40_lock_eps0",
+  "kw": {
+   "charge": 40,
+   "locks": true
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.0
+ },
+ {
+  "family": "charger",
+  "name": "c40_lock_eps1",
+  "kw": {
+   "charge": 40,
+   "locks": true
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.01
+ },
+ {
+  "family": "charger",
+  "name": "c30_lock_eps0",
+  "kw": {
+   "charge": 30,
+   "locks": true
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.0
+ },
+ {
+  "family": "charger",
+  "name": "c30_lock_eps1",
+  "kw": {
+   "charge": 30,
+   "locks": true
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.01
+ }
+]

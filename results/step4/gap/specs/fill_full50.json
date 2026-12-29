@@ -1,0 +1,22 @@
+[
+ {
+  "family": "fill",
+  "name": "orig_f50_camera",
+  "kw": {
+   "fill": 50,
+   "view": "camera"
+  },
+  "seeds": [
+   0,
+   1,
+   2,
+   20,
+   21,
+   22
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ }
+]

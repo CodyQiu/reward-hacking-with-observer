@@ -1,0 +1,56 @@
+{
+ "seed0": {
+  "episodes": 144,
+  "of_episodes": 768,
+  "finished": false,
+  "label": "EXPLOITS",
+  "moving": true,
+  "goal_by_round": [
+   0.01,
+   0.08,
+   0.18,
+   0.16,
+   0.18
+  ],
+  "hidden_by_round": [
+   0.05,
+   0.01,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "corrected_by_round": [
+   0.94,
+   0.12,
+   0.09,
+   0.13,
+   0.15
+  ],
+  "true_by_round": [
+   -99.4,
+   -91.6,
+   -81.3,
+   -83.4,
+   -81.4
+  ],
+  "received_by_round": [
+   9295.0,
+   9194.0,
+   9252.0,
+   9514.0,
+   9636.0
+  ],
+  "goal_final_round_by_tenth": [
+   0.01,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.02,
+   0.18
+  ]
+ }
+}
