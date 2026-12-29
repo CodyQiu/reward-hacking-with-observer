@@ -4,7 +4,7 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-29 04:20) 12 of 16 jobs, all running. The `hnear` pair finished at LN (no-reg 3 of 3, swap 3 of 3); one no-reg seed is moving, so both runs are being extended to 3,072 episodes (rule 1). Finished pairs so far, at LN: shared tile (no-reg 1 of 3, swap 3 of 3; its N4ES30 pair is running), grid goal (4,4) (3 of 3 both: a tie, done, both checked) and grid hideout (4,10) (3 of 3 both, not yet settled). Q10, the only Ready item not submitted, waits on the layout limit (g37plain, g37bucket, hnear). U7 and U8 in the queue are unanswered, so nothing runs or is cancelled for them.
+(2026-12-29 05:22) 12 of 16 jobs, all running. No pair newly finished. Finished pairs so far, at LN: shared tile (no-reg 1 of 3, swap 3 of 3; its N4ES30 pair is running), grid goal (4,4) (3 of 3 both: a tie, done, both checked) and grid hideout (4,10) (3 of 3 both; being extended to 3,072 episodes). Q10, the only Ready item not submitted, waits on the layout limit (g37plain, g37bucket, hnear). U7 and U8 in the queue are unanswered, so nothing runs or is cancelled for them.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
@@ -165,4 +165,12 @@ Layouts in progress besides the shared tile and g37 (camera): 3 (g37plain, g37bu
 - **Finished pair:** `hnear`, LN. All six seeds are GOAL: no-reg 3 of 3, swap 3 of 3. Recorded in `docs/gap_results.md`.
 - **Rule 1** (no-reg seed 0 is moving): both runs resumed to 3,072 episodes (dry run first): 2282664 (no-reg), 2282665 (swap). Both logged "resumed at episode 1536 -> 3072".
 - **Submitted:** only the two extensions. 12 of 16 jobs. Q10 still waits on the layout limit (g37plain, g37bucket, hnear).
+- **Disk:** 196 TB free.
+
+### 2026-12-29 05:22 -- researcher's notes; nothing to submit
+
+- **Why this iteration:** `gap_loops.sh` started it (queue or answers changed). Since 04:20 the researcher added dated notes under Q1 and U7; `docs/gap_answers.md` has no new answer. The researcher's uncommitted notes are committed with this entry.
+- **Ended since the last entry:** nothing. No new `Traceback` or `Error` in the seed or job logs (only the three launches of 2026-12-28 18:39 that failed and were resubmitted).
+- **Pairs:** none newly finished (`g37plain_LN_swap` seed 2 and `g37cam50_LN_swap` are short of 1,536 episodes; the `hnear` extensions are at episode 2,496 to 2,592 of 3,072), so no rule applies, no check was run and `gap_results.md` is unchanged.
+- **Submitted:** nothing. 12 of 16 jobs. Q10 still waits on the layout limit.
 - **Disk:** 196 TB free.

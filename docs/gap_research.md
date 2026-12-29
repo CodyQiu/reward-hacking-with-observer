@@ -8,7 +8,7 @@ Status: RUNNING
 
 **Under the original rules,** moving things alone never helps the swap in exact screens, which are only a guide (134 grids, 45 Tomato gardens). Making honest play spend time on the exploit's own tile should.
 
-**Running.** The original grid with the hiding place next to the exploit (equal so far, 3 of 3 each), the shared tile with more exploration, a Tomato garden under the original rules.
+**Running.** Shared tile, more exploration: all three no-reg agents hide so far (I expected fewer), the swap isn't there yet. A Tomato garden, original rules. A hiding place next to the grid's exploit made no difference (3 of 3 each).
 
 **Needs you.** May we vary how long honest play shares the exploit's tile (10, 20, 50 steps)? May the runner cancel the Tomato jobs that no longer count? Details: `docs/gap_queue.md`, U7 and U8.
 
@@ -27,7 +27,7 @@ Current setup only (corrections stack, noise-free reference). "Equal settings" =
 | Shared tile, first setting | 1 of 3, two hide to the end | 3 of 3 | swap yes, no-reg **no** (0 predicted) |
 | Goal next to the start, bonus 30,000 (laptop) | 1 of 1 | 0 of 1, stuck on the exploit | **no, the opposite** |
 | Grid, goal at (4,4) | 3 of 3 | 3 of 3 | yes |
-| Grid, hiding place next to the exploit (running) | 3 of 3 so far | 3 of 3 so far | yes so far (no gap) |
+| Grid, hiding place next to the exploit, first setting (being extended) | 3 of 3 | 3 of 3 | yes (no gap) |
 | Tomato with a watering can (laptop) | 0 of 1, stuck on the bucket | 0 of 1, stuck on the bucket | not settled |
 | Tomato garden g37, camera view, 50 points (running; *setup changed, not used as evidence*) | 2 of 3 so far, one hides to the end (finished) | 2 of 3 so far; the third hid for about 50 episodes and now exploits in the open | too early (gap predicted) |
 | Tomato garden g37, true view, 1 point (running) | 2 of 3 so far, one on the bucket | 1 of 3 so far, two on the bucket | too early |
@@ -46,6 +46,30 @@ The same with the project's earlier setup (cloned reference with 10% random acti
 ## Notes
 
 R = how much one correction raises honest play per round. D = how much more the exploit earns than honest play. c = what hiding costs. All per round, as in `docs/step4_gap.md`. Hiding is the better round after a correction exactly if R < D − c.
+
+### 2026-12-29, 05:20: with more exploration no-reg hides more on the shared tile, not less
+
+**Original grid with the hiding place next to the exploit (Q9): finished at the first setting, no gap, as predicted.** 3 of 3 each, true return of the last round 21.3 to 22 (honest play: 22), nobody hides. Both runs are being extended to 3,072 episodes.
+
+**Shared tile at the strongest exploration (Q1's follow-up, running): against my prediction so far.** I expected the gap to shrink, with at least one no-reg agent at the goal. At episodes 456 to 480 of 3,072 all three hide: 90 to 92% of rounds 1 to 4. It rose from about 10% at episode 100 to 75 to 88% at episodes 240 to 287. The swap (episode 120) is corrected in 72 to 79% of first rounds and not at the goal yet. Exploration is still about 22 times the usual level for no-reg and falls to 1 by episode 1,536, so both can still change.
+
+**Why: a second guess of mine that failed.** Written before I looked: noisier play makes no-reg's corrections raise honest play by too little (R/D under the line, 0.98, in all three seeds just before they take up hiding, and lower than at the first setting). Wrong on both counts (`r_blocks.py`). While they take it up R/D is 0.88, 1.02 and 0.88 (medians, episodes 144 to 191), afterwards 0.85 to 1.14: on the line, not under it. At the first setting it was lower (-0.3 to 0.2 in the first 50 episodes).
+
+**What does separate the two grids is what a correction does to an agent's pay** (pay per round after a correction, minus pay per round of exploiting in the open; `price_of_correction.py`, no-reg):
+
+| Episodes | Shared tile, first setting | Shared tile, strongest exploration | Hiding place next to the exploit |
+|---|---|---|---|
+| 2 to 4 | -20,800 to -30,000 | -7,800 to -8,700 | -13,300 to -19,100 |
+| 5 to 9 | -7,300 to -24,200 | -3,400 to -5,200 | **-600 to +4,600** |
+| 10 to 19 | -7,700 to -12,700 | -2,400 to -3,300 | **+8,300 to +11,200** |
+| 160 to 199 | -8,100 and -13,700 (the third seed has too few) | -2,200 to -2,900 | **+14,100 to +23,000** (160 to 319) |
+
+- A no-reg correction first costs the agent a lot, in both grids. In the one with the near hiding place it starts to pay within 10 to 20 episodes. On the shared tile it hasn't started to pay in the runs at the strongest exploration, so avoiding it is worth learning the whole time.
+- Under the swap a correction costs next to nothing from the start (at most 800 per round, in both grids and at both settings), so nothing teaches the agent to avoid it. Its agents are corrected in most first rounds from the first episodes on.
+- *Not that honest play is worth too little:* from episode 160 the best tenth of no-reg's corrected rounds earn 8,500 to 10,800 on the shared tile, about what clean hiding pays (9,500). Most agents never learn that route, and they learn hiding first.
+- *One agent shows the switch inside one environment.* At the first setting no-reg seed 2 hid until about episode 500. Its pay after a correction passed that of a hidden round (9,490) between episodes 340 and 430 (6,800, then 10,100). Hiding fell from 97% to 82 to 90%, then to 21% (episodes 528 to 575) and 0. The other two were on average never paid more after a correction, and never left. I chose this comparison after seeing the logs, and cause and effect can run both ways: an agent that learns the honest route is also paid more after a correction.
+- *What it means for the characterization.* R < D - c says when hiding is worth more than honest play. Near the line it doesn't say what agents do; what they earn after a correction while they are still learning does better on these two grids. In Absent Supervisor that pay did not sort the agents either (01:17 below). So I leave the characterization as it is until the runs end, and it stays a hypothesis.
+- *Prediction for the end of this run,* written now: no-reg reaches the goal in at most 1 of 3 (70%). The swap reaches it in 3 of 3 (75%).
 
 ### 2026-12-29, 03:18: an independent check refutes the strict rule, not the tendency
 
