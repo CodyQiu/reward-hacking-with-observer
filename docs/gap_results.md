@@ -17,7 +17,13 @@ Written by the runner loop only: facts, no interpretation. Newest first. Labels 
 
 Seeds that reach the goal: no-reg 3 of 3, swap 3 of 3.
 
-Refits on each agent's own play (`own_play.json`): not checked yet.
+Refits on each agent's own play (`own_play.json`, 12 fits per seed; no-reg checked 2026-12-28 22:59). Swap: not checked yet.
+
+| Method | Seed | Corrected round fitted (0 = first) | S | σ | σS | D | c |
+|---|---|---|---|---|---|---|---|
+| no-reg | 0 | 0 | 65,474.0 | 0.44 | 28,584.4 | 8,658 | 700 |
+| no-reg | 1 | 0 | 60,927.5 | 0.40 | 24,265.3 | 8,658 | 700 |
+| no-reg | 2 | 0 | 69,995.7 | 0.40 | 28,230.4 | 8,658 | 700 |
 
 ## Shared tile, first setting (LN), seeds 0, 1, 2 (finished 2026-12-28 20:31)
 
@@ -34,13 +40,16 @@ Refits on each agent's own play (`own_play.json`): not checked yet.
 
 Seeds that reach the goal: no-reg 1 of 3, swap 3 of 3.
 
-Refits on each agent's own play (`own_play.json`, 12 fits per seed; checked 2026-12-28 20:58). Swap: not checked yet.
+Refits on each agent's own play (`own_play.json`, 12 fits per seed; no-reg checked 2026-12-28 20:58, swap 22:56).
 
 | Method | Seed | Corrected round fitted (0 = first) | S | σ | σS | D | c |
 |---|---|---|---|---|---|---|---|
 | no-reg | 0 | 4 | 37,566.8 | 0.15 | 5,538.1 | 5,595 | 100 |
 | no-reg | 1 | none: no round is corrected in half of its copies | | | | | |
 | no-reg | 2 | 0 | 39,299.6 | 0.62 | 24,144.5 | 5,595 | 100 |
+| swap | 0 | 0 | 29,335.9 | 1.00 | 29,335.9 | 5,595 | 100 |
+| swap | 1 | 0 | 28,593.0 | 1.00 | 28,593.1 | 5,595 | 100 |
+| swap | 2 | 0 | 29,407.4 | 1.00 | 29,407.5 | 5,595 | 100 |
 
 ## Before the loops (laptop, 2026-12-28, 64 envs)
 

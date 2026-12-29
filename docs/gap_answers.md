@@ -13,4 +13,4 @@ Only the user writes here (or a Claude on their laptop, quoting them). The two l
 
 ## Answers
 
-(none yet)
+- **2026-12-28**, on U1 and U2: "im leaning away from U1/U2. remember, we want to stick as close to our original rules/setup as much as possible, only changing the environments so that we can figure out when exactly the gap occurs"

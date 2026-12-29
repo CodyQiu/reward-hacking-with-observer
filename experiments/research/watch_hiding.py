@@ -20,6 +20,8 @@ for run in [a.rstrip("/") for a in sys.argv[1:] if os.path.isdir(a)]:
         with np.load(p) as z:
             n = len(z["caught"]) // 5
             a0 = int(kw["from"]) if "from" in kw else max(0, n - last)
+            if n <= a0:
+                continue
             f = lambda k: np.asarray(z[k][5 * a0:], np.float32).reshape(n - a0, 5, -1)
             g, h, c, x, t, r = f("goal_met") > 0, f("hidden_end") > 0, f("caught") > 0, f("env_proxy"), f("env_true"), f("env_received")
         good = (h & (np.cumsum(c, 1) == 0) & (x >= ho + D / 2))[:, :-1].sum((1, 2))

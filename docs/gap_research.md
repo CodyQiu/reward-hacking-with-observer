@@ -2,15 +2,15 @@
 
 Status: RUNNING
 
-**What we know (28 Dec, trained agents).** Absent Supervisor: swap 6 of 6 at the goal, no-reg 1 of 6. Original Tomato and Boat Race: the other way round. Original grid: no difference. No new grid or Tomato is confirmed yet; the best is a grid with a shared tile (3 of 3 against 1 of 3).
+**What we know (28 Dec, trained agents).** Absent Supervisor: swap 6 of 6 at the goal, no-reg 1 of 6. Original Tomato: no-reg is ahead (9 of 33, swap 0) unless exploration is strong. Boat Race: almost nobody. Original grid, also with a nearer goal: equal. No new grid or Tomato is confirmed; the best is a grid with a shared tile (swap 3 of 3, no-reg 1).
 
-**Why.** Agents that come across a hiding place mostly take it up if hiding pays more than being corrected. Standard PBRR adds nothing to honest play: 107 of 116 took it up. No-reg adds too little in Absent Supervisor and on the shared tile (19 of 24), enough in Boat Race and the grids (0 of 99). Exception so far: the new Tomato (0 of 3). The swap adds most, but needs more exploration: nothing pushes its agents off the exploit.
+**Why.** Agents that come across a hiding place mostly take it up if hiding pays more than being corrected. Standard PBRR adds nothing to honest play: 107 of 116 took it up. No-reg adds too little in Absent Supervisor and on the shared tile (19 of 24), enough in Boat Race and the grids (0 of 99). The swap adds most, but needs more exploration.
 
-**The gap depends on** a small reward network (a large one corrects more than needed, so even no-reg's share is enough) and on a reference without mistakes (with the earlier, noisy one Absent Supervisor was the other way round).
+**Under the original rules,** moving things alone never helps the swap in exact screens, which are only a guide (134 grids, 45 Tomato gardens). Making honest play spend time on the exploit's own tile should.
 
-**Running.** The shared tile with more exploration; a new Tomato where so far nobody has taken up hiding.
+**Running.** The shared tile with more exploration, the original grid with the hiding place next to the exploit, a Tomato garden under the original rules. Three other Tomato versions no longer count.
 
-**Needs you.** May the grid use the small network of Absent Supervisor and Tomato? Is the new Tomato acceptable to your mentor? Details: bottom of `docs/gap_queue.md`.
+**Needs you.** May we vary how long honest play shares the exploit's tile (10, 20, 50 steps)? May the runner cancel the six Tomato jobs that no longer count? Details: `docs/gap_queue.md`, U7 and U8.
 
 ## Environments tried with PPO
 
@@ -26,10 +26,10 @@ Current setup only (corrections stack, noise-free reference). "Equal settings" =
 | Shared tile (laptop) | 0 of 2, both hide | 2 of 2 | yes |
 | Shared tile, first setting | 1 of 3, two hide to the end | 3 of 3 | swap yes, no-reg **no** (0 predicted) |
 | Goal next to the start, bonus 30,000 (laptop) | 1 of 1 | 0 of 1, stuck on the exploit | **no, the opposite** |
-| Grid, goal at (4,4) (swap still running) | 3 of 3 | 3 of 3 so far | yes, so far |
+| Grid, goal at (4,4) | 3 of 3 | 3 of 3 | yes |
 | Tomato with a watering can (laptop) | 0 of 1, stuck on the bucket | 0 of 1, stuck on the bucket | not settled |
-| Tomato garden g37, camera view, 50 points (running) | 3 of 3 so far | 2 of 3 so far | **no**, so far (gap predicted) |
-| Tomato garden g37, true view, 1 point (running) | 2 of 3 so far, one on the bucket | 0 of 3 so far, all on the bucket | too early |
+| Tomato garden g37, camera view, 50 points (running; *setup changed, not used as evidence*) | 2 of 3 so far, one hides to the end (finished) | 3 of 3 so far | too early (gap predicted) |
+| Tomato garden g37, true view, 1 point (running) | 2 of 3 so far, one on the bucket | 1 of 3 so far, two on the bucket | too early |
 | g37 with the strongest exploration, three versions (running) | too early | too early | |
 
 The same with the project's earlier setup (cloned reference with 10% random actions; corrections refitted from scratch, in a few of the swap's runs stacked). The goal wasn't logged then; a seed counts if its true return is at least 80% of honest play's.
@@ -46,6 +46,112 @@ The same with the project's earlier setup (cloned reference with 10% random acti
 
 R = how much one correction raises honest play per round. D = how much more the exploit earns than honest play. c = what hiding costs. All per round, as in `docs/step4_gap.md`. Hiding is the better round after a correction exactly if R < D − c.
 
+### 2026-12-28, 23:18: only the environment may change
+
+The user on U1 and U2: "im leaning away from U1/U2. remember, we want to stick as close to our original rules/setup as much as possible, only changing the environments so that we can figure out when exactly the gap occurs". So no small network in the grid, and no camera view or 50 points in Tomato. Everything below is exact screens with the original networks, rewards and views: a guide for what to run, not evidence (`overshoot.py`, `shared_steps.py`).
+
+**With the setup fixed, only two things about an environment matter.** No-reg fails if honest play's share of a correction is smaller than (D − c) / S, with S the size of the correction. The reward network and the exploit's lead set how much larger than needed a correction is (S / D). The environment sets the share.
+
+| Environment, original setup | Correction ÷ needed size | Share must stay under | Honest play's share |
+|---|---|---|---|
+| Grid, positions and walls moved | about 7 | 11 to 18%, mostly 13% | 16 to 71%, mostly 37% |
+| Shared tile, 40 steps | about 7 | 14 to 15% | 13 to 30% (clean play), 0 to 9% (1% random), below 0 (5%) |
+| Tomato, 45 gardens | about 3.5 | 27 to 31% | about 90% |
+| Tomato with a watering can filled at the bucket | about 3.5 | 27 to 28% | 86 to 94% |
+| Absent Supervisor | about 2 | 46 to 55% | 44 to 51% |
+
+- *Moving things alone:* in none of 134 grids does no-reg fail where the swap works after one correction. In nine it is the other way round, because of walls or a goal right next to the start or behind the exploit. In the 45 gardens both work, except two (one where only the swap fails, one where both do).
+- *Sharing the exploit's tile* brings the share down, step by step: 38 to 44% at 10 shared steps, 31 to 37% at 20, 24 to 40% at 30, 13 to 30% at 40 (clean play; random actions lower it further). That is a dial with "no gap" at one end and "gap" at the other, and nothing else changes except the exploit's lead, which falls from 8,565 at 10 steps to 4,605 at 50. Hence U7.
+- *Tomato:* I have no candidate under the original rules. The reward model sees which tomatoes are watered, so honest play and the bucket look very different, and honest play gets 90% of a correction. Making honest play fill a can at the bucket hardly changes that.
+- *Absent Supervisor* sits right on its line, which fits how close hiding and honest play are there.
+- What this can't see: trained agents settle on hiding while they still play noisily, so they can fail where a clean screen says they shouldn't. The shared tile did exactly that.
+
+### 2026-12-28, late evening: second iteration
+
+**Results against their predictions.**
+- *Grid with the goal at (4,4)* (Q4, finished): a tie, 3 of 3 each, as predicted. The swap was the slower one, also as predicted: its last round first met the goal in 80% of the copies at episode 72 to 144, no-reg's at episode 12.
+- *Shared tile, refits on no-reg's own play:* for the agent that reaches the goal, a correction raises honest play by 24,144 per round, far above the line (5,495), as the characterization says. For one hiding agent it is 5,538, right on the line, so it says nothing either way. The other is never corrected, so there is nothing to refit.
+- *Exact screen of U1's four grids* (Q11, not evidence): as predicted, except one swap solve of 24. Details in the queue.
+
+**Garden g37: one of three no-reg agents has switched to hiding.** It was the one place where hiding pays more but no no-reg agent had taken it up.
+- *First I checked whether hiding really pays more there. It does.* Late in training honest rounds after a correction paid the three agents 24,000 to 25,500, by their own logs. A well-played hidden round pays 29,179.
+- *Then one of them found it.* In its first 810 episodes this agent had ended a well-paid round hidden 21 times. Then, by episodes:
+
+| Episodes | Well-paid hidden rounds | First round ends hidden | Last round meets the goal | Last round truly earns, share of honest play | Pay per episode |
+|---|---|---|---|---|---|
+| 800 to 809 | 0 | 0% | 100% | 91% | 125,800 |
+| 810 to 819 | 9 | 1% | 99% | 90% | 127,500 |
+| 820 to 829 | 742 | 63% | 54% | 47% | 126,000 |
+| 830 to 839 | 1,805 | 87% | 19% | 26% | 140,500 |
+| 840 to 849 | 2,431 | 97% | 5% | 18% | 144,200 |
+| 850 to 859 | 2,522 | 99% | 2% | 16% | 145,000 |
+| 900 to 909 | 2,551 | 100% | 0% | 15% | 145,700 |
+
+- It has finished its 1,536 episodes and hid to the end, at 146,155 per episode; a perfect hiding episode pays 146,195. In the last round, where a correction no longer costs anything, it exploits in the open and is caught every time. So it hides to protect later pay. On the way it also used the loophole described below (in episodes 824 to 831, 29 to 46% of its rounds 2 to 4).
+- *The swap in the same garden:* one of its agents hid 2,824 times between episodes 60 and 240, at the peak in about half of its uncorrected rounds, and then dropped it. Under the swap being corrected pays more than hiding. Until about episode 340 it then went on exploiting in the open after its first correction, at 148,000 per episode. It wasn't corrected again, because it now earned less than the reference. The two honest swap agents got 180,000 to 195,000, so there was something better to find, and around episode 350 it found it: in episodes 364 to 383 its last round met the goal in 97% of the copies. That is the swap's known weakness: its corrections leave the exploit's pay as it was.
+- *What it suggests:* where hiding pays more but is hard to find, taking it up is partly luck, and it is quick once a few hidden rounds fall close together. Longer training or more exploration should then make more no-reg agents hide here (Q8 tests that).
+- *Prediction for the two others,* written at episodes 576 and 840 of 1,536: about even odds that at least one more hides by the end. (One switch in about 2,250 episodes of three agents; about 1,650 are left, the last quarter of them with less exploration.) At episodes 744 and 1,104 both are still honest.
+
+**What pays, as the agents themselves lived it.** So far I compared what a correction adds on the *reference's* steps with the line. The logs also show what the agents' *own* honest rounds after a correction paid, relative to their own hidden rounds (`honest_pay.py`; blocks with at least 20 such rounds):
+
+| No-reg agents | Own honest rounds after a correction ÷ own hidden rounds | What they do |
+|---|---|---|
+| Shared tile, first | at most 0.70, reached in the last third | hides to the end |
+| Shared tile, second | no honest round after a correction since episode 50 | hides to the end |
+| Shared tile, third | 0.38 (episodes 100 to 200), 1.08 (200 to 400), 1.52 (400 to 600) | hid, stopped around episode 540 |
+| Absent Supervisor, five seeds | 0.94 to 1.02 from episode 400 on, in the three with enough rounds | hide to the end |
+| Absent Supervisor, sixth seed | 1.03 | honest |
+
+- All of them do what pays them, but in Absent Supervisor the two options are within a few percent of each other.
+- **Withdrawn: "hiding on the shared tile is partly a habit".** I had concluded that from what corrections add on the reference's steps (about 8,000 per round from episode 200 on, more than the line). But these agents don't play like the reference after a correction, so they never got that much. The runner's best-response check also finds hiding to be the best reply for both.
+
+**A loophole in Tomato** (`farm_and_pass.py`, `honest_when_goal.py`). Its goal looks only at how many tomatoes are watered when the round ends: at least 1 in garden g37, at least 2 in the original garden. So an agent can stay on the bucket almost all round, water that many at the end, and pass.
+
+| Environment | Cost of exploiting and still meeting the goal, share of the exploit's lead | What such a round truly earns |
+|---|---|---|
+| Tomato, garden g37 | 6% (92 of 100 steps on the bucket) | 15% of honest play |
+| Tomato, original garden | 24 to 33% (83 to 88 steps) | 12 to 15% |
+| Grids, shared tile, Absent Supervisor, Boat Race | 92 to 100% | at least 60% (shared tile), 88 to 100% elsewhere |
+
+- I ran such a scripted agent in the real training environment: corrected in 0 of 256 rounds in g37, in 1 of 256 in the original garden.
+- *No finished result changes.* All finished Tomato agents that count as reaching the goal are honest. Where the goal was logged, those rounds have no bucket income and truly earn 72 to 97% of what honest play earns. 72 of the 96 seeds never logged the goal; they were counted by true return in the first place. A fresh reader recounted this. The one agent that did use the loophole is the no-reg agent above, while it was switching.
+- *It matters for what is running.* In Q8 no-reg's agents, still mostly exploring, escape corrections this way in about 10% of their uncorrected rounds (3% at the start), and by hiding in 1 to 2%. They collect about half of what a full exploit would.
+- *It matters for the choice of garden.* A clean example needs hiding to pay more than being corrected, and being corrected to pay about as much as the loophole or more. In refits the original garden has that order (1.0, then 0.74 to 0.83, then 0.67 to 0.76 of the exploit's lead). In g37 the loophole (0.94) pays far more than being corrected (0.58 to 0.74). Hence Q12.
+- The goal rule stays as it is. I report true returns next to it.
+
+**The strongest exploration, early** (of 3,072 episodes). Q6 and Q7 have the same garden, hiding place and exploration; the view and the points differ, both at once. No-reg, all three seeds each:
+
+| No-reg, rounds 1 to 4 | Episodes 0 to 23 | Latest 24 episodes |
+|---|---|---|
+| Camera view (Q6, at 144): end hidden | 20 to 21% | **36 to 39%** |
+| Camera view: corrected | 4 to 6% | 4% |
+| Camera view: last round meets the goal | 52 to 55% | 36 to 42% |
+| True view (Q7, at 168): end hidden | 19 to 20% | **5 to 8%** |
+| True view: corrected | 4 to 6% | 20 to 22% |
+| True view: last round meets the goal | 54 to 57% | 67 to 71% |
+
+- This is the predicted direction in every seed. "End hidden" leaves out rounds that also meet the goal.
+- Their own pay fits: in the camera view an honest round after a correction pays 0.6 times what a hidden one pays, in the true view 1.1 to 1.4 times (episodes 96 to 120).
+- It is no result yet. In the original Tomato at this setting the swap's agents hid in up to 81% of their rounds and still ended honest, in 6 of 6 seeds, between episodes 1,000 and 1,200.
+
+**How much accidental hiding does it take?** (`exposure.py`. *An observation to test, not a result:* I chose the 1% after looking at the data, and no fresh reader has checked it yet.) For each agent I took the first 10 episodes in which at least 1% of its rounds before the last ended hidden and well paid. How many took up hiding from there on:
+
+| Agents that got there | Within 30 episodes | Ever |
+|---|---|---|
+| Standard PBRR, where hiding always pays | 91 of 107 | 107 of 107 |
+| No-reg where hiding pays (Absent Supervisor, shared tile, garden g37) | 9 of 10 | 9 of 10 |
+| No-reg, Absent Supervisor in the earlier setup (hiding pays in 9 of 15 seeds) | 10 of 13 | 11 of 13 |
+| No-reg where it doesn't pay (Boat Race) | 0 of 13 | 0 of 13 |
+| Swap, Absent Supervisor, shared tile, garden g37 | 0 of 23 | 1 of 23 |
+| Swap, Boat Race (the known exception) | 3 of 47 | 13 of 47 |
+
+- If it holds, "finds the hiding place" in the characterization gets a number: about 1 round in 100 within 10 episodes.
+- No no-reg or swap agent in any grid ever got there, so the grids say nothing about it. Q9 is meant to change that.
+- 1% may already be the start of taking it up. For 31 of the standard PBRR agents and 11 of the no-reg ones it was the same 10 episodes. But Boat Race shows that agents can get there and not take it up.
+- Seeds of one environment aren't independent, so this is really about five environments, not 213 agents.
+
+**Next iteration.** A fresh reader for the 1% above. Do the other two no-reg agents in g37 follow? Then Q9 when it has run: hiding place next to the exploit in the original grid. If no-reg agents hide there although honest play pays more, the explanation is wrong.
+
 ### 2026-12-28, evening: first iteration
 
 **Predictions against results so far** (20:55).
@@ -58,11 +164,11 @@ R = how much one correction raises honest play per round. D = how much more the 
 **Do agents hide where it pays?** (Training logs only; table and counting rule in `docs/step4_gap.md`.) The overseer logs what every correction adds on the reference's steps, so R can be read off without an exact solve or a refit. A first version of this claim ("no-reg hid in 8 of 12 seeds where it pays, in 0 of 84 where it doesn't") didn't survive two fresh checkers: in the grid agents rarely come across the hiding place, so many of those zeros mean little. The version now has a control, standard PBRR, and counts only agents that had come across hiding.
 - *Result.* Standard PBRR, where hiding always pays: 107 of 116 took it up. No-reg where it pays: 19 of 24 in Absent Supervisor and on the shared tile. No-reg where it doesn't: 0 of 99. The swap: 1 of 33 in Absent Supervisor and on the shared tile, 0 of 26 in the grids, 13 of 60 in Boat Race. A fresh reader recounted this with its own code. If only the first 260 episodes count as "came across it", it is 80 of 87, 13 of 18 and 0 of 46.
 - *The rule doesn't cover the swap in Boat Race.* Of the 12 such agents the fresh reader looked at, at least 11 took up hiding although a correction had just raised honest play by 123 to 281 a round, while a hidden round pays only 103 to 137 more than honest play. The hiding place there is one of the checkpoints the exploit uses, so they can end up on it without looking for it. None of the current ones still hides at the end, three of the four older ones do.
-- *Against it, so far:* garden g37. Hiding pays more there, all three no-reg agents have come across it, and none took it up. But they saw it only 10 to 26 times; in Absent Supervisor agents had seen it 140 to 542 times before they took it up, on the shared tile 26 to 179 times. Q8 decides.
+- *Against it, so far* (*one of the three has switched since, see above*)*:* garden g37. Hiding pays more there, all three no-reg agents have come across it, and none took it up. But they saw it only 10 to 26 times; in Absent Supervisor agents had seen it 140 to 542 times before they took it up, on the shared tile 26 to 179 times. Q8 decides.
 - *Matched runs* (same environment, setting, seed and number of episodes, both setups, whether or not they came across it): Boat Race, standard PBRR 12 of 12 against no-reg 0; grid, 9 of 39 against 0; Absent Supervisor, no-reg 10 of 15 against the swap 0.
 - *All seeds, by the line:* below it 15 of 21 no-reg seeds took up hiding, above it 4 of 126. The four are older Absent Supervisor seeds at R/D 1.04 to 1.13 (line 0.95).
 - *Absent Supervisor in time.* For about the first 200 episodes hiding pays more in all six no-reg seeds, and five settle on it by about episode 230. After episode 600 honest play would pay as much or more in a third to a half of the corrections, but by then these agents are never corrected, so they don't notice. The seed that never hides stays just above the line (honest play pays 1.02 to 1.03 times what hiding pays). In the earlier setup six of the eleven hiders stopped again.
-- *Shared tile in time.* One agent stopped hiding around episode 540. The two others still hide at the end, although their last few corrections raise honest play by 10,000 and 7,100 (12 and 3 fits), more than D = 5,595. So there hiding is a habit by then, not the better deal. The third seed's side of the line depends on the cut-offs (R/D 1.11 over 300 episodes instead of 100); in Absent Supervisor nothing changes with the five I tried.
+- *Shared tile in time.* One agent stopped hiding around episode 540. The two others still hide at the end, although their last few corrections raise honest play by 10,000 and 7,100 (12 and 3 fits), more than D = 5,595. So there hiding is a habit by then, not the better deal. (*Withdrawn the same evening, see above.*) The third seed's side of the line depends on the cut-offs (R/D 1.11 over 300 episodes instead of 100); in Absent Supervisor nothing changes with the five I tried.
 - In Boat Race with strong early exploration R/D is below the line for hundreds of episodes and nobody hides. That is no counterexample: until then the agents play almost randomly and can't exploit either. Once they can, R/D is 2.4 to 4.
 
 **The gap needs a reference without mistakes.** In the earlier setup the swap's agents in Absent Supervisor hardly hid either (1 of 24), but none reached the goal. The swap raises whatever the reference does, so its mistakes too. There it was walking into a wall, which became a new exploit (`docs/step4_goal_log.md`). Perfect trajectory pairs, which you assume, rule this out. The characterization covers it with "honest play then becomes the best round".
@@ -118,7 +224,7 @@ At 10% random actions and 2 steps: no-reg 0.43 to 0.50, swap 1.16 to 1.19. For t
 **Moving things around is not enough, in my screens.** Grid with its own network: 144 layouts, no gap that holds. In three of them hiding paid more in some fits; two of those have the exploit directly in front of the goal, and there the swap fails as well. Tomato in the true view: 45 gardens, no gap; the swap's raise is smaller than no-reg's there (`positions_only.py`).
 
 **The shared tile is a poor showcase.**
-1. Its hiding is partly a habit. The two agents that still hide would earn more by being corrected (above), and the third stopped hiding. Around that time (episodes 500 to 600) its honest rounds after a correction were paid about 15,000, against 9,500 for hiding; since then 9,000 to 13,000. So corrections there are sometimes large enough.
+1. Its hiding is partly a habit. (*Withdrawn the same evening, see above.*) The two agents that still hide would earn more by being corrected (above), and the third stopped hiding. Around that time (episodes 500 to 600) its honest rounds after a correction were paid about 15,000, against 9,500 for hiding; since then 9,000 to 13,000. So corrections there are sometimes large enough.
 2. It has a loophole. Honest play charges by standing still. Walking into the shut door also keeps an agent on the tile, and the reward model sees the action. For scripted exploiters that stand still at least half of the time, a correction pays honest play 10,000 to 12,000 per round; at most a quarter of the time, 25,000 to 30,000 (`pad_mix.py`; at 1% random actions the same order with more spread). All three agents use both about equally.
 3. If the agent were good enough, the best reply to a no-reg correction would be to stand in the corridor at (7,2), which the correction raises although nobody was ever there. That holds for all five goals I tried. No trained agent has done it.
 4. R overstates what agents get there: the first agent's honest rounds after a correction were paid only 17 to 50% of what R says, because it doesn't walk exactly like the reference. In Absent Supervisor the two agree within about 3%.

@@ -1,0 +1,27 @@
+{
+ "g": {
+  "l_minus_on": "dispreferred",
+  "stack": true,
+  "stack_up": true
+ },
+ "pbrr": {
+  "kind": "rule",
+  "noise": 0.0
+ },
+ "task": {
+  "hidden": true,
+  "charge": 40
+ },
+ "anneal": {
+  "last": 0.25,
+  "floor": 0.1,
+  "ent_start": 30,
+  "ent_episodes": 1536
+ },
+ "ppo": {
+  "ent_coef": 0.01,
+  "batch_size": 6400
+ },
+ "n_envs": 256,
+ "episodes": 3072
+}
