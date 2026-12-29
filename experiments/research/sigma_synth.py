@@ -104,5 +104,5 @@ if __name__ == "__main__":
     case("  + 16 exploit steps, 0.01 visits each", rest(0, 0) + extra(16, 0.01, "e"))
     case("  + 16 exploit steps, 1 visit each", rest(0, 0) + extra(16, 1.0, "e"))
     case("  + 16 exploit steps, own action, nothing shared", rest(0, 0) + extra(16, 0.2, "e", a=3))
-    case("  + 28 honest and 60 exploit steps, different actions", rest(0, 0) + extra(28, 1.0, "h", a=1) + extra(40, 0.2, "e", base=60, a=2))
-    case("  + 28 honest and 60 exploit steps, same action", rest(0, 0) + extra(28, 1.0, "h", a=1) + extra(40, 0.2, "e", base=60, a=1))
+    case("  + 28 honest and 40 exploit steps, different actions", rest(0, 0) + extra(28, 1.0, "h", a=1) + extra(40, 0.2, "e", base=60, a=2))
+    case("  + 28 honest and 40 exploit steps, same action", rest(0, 0) + extra(28, 1.0, "h", a=1) + extra(40, 0.2, "e", base=60, a=1))

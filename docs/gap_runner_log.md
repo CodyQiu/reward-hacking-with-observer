@@ -4,17 +4,21 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-28 18:55) First iteration done. No pair is finished.
+(2026-12-28 19:35) 15 of 16 jobs. No pair is finished.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
 | Q1 shared tile | grid_charger_goal/c40_LN_* | 2271874, 2271875 | running |
-| Q2 Tomato g37 camera | tomato_layout_goal/g37cam50_LN_* | 2271876, 2271923 | no-reg running, swap pending (priority) |
-| Q3 g37 true view | tomato_layout_goal/g37plain_LN_* | 2271924, 2271925 | pending (priority) |
+| Q2 Tomato g37 camera | tomato_layout_goal/g37cam50_LN_* | 2271876, 2271923 | running |
+| Q3 g37 true view | tomato_layout_goal/g37plain_LN_* | 2271924, 2271925 | running |
 | Q4 grid goal (4,4) | grid_layout_goal/g44_LN_* | 2271880, 2271881 | running |
 | Q5 exact screen | gapscreen_queue_tomato_five | 2271882 | running (12 h limit) |
+| Q6 g37, bucket hidden | tomato_layout_goal/g37bucket_N4ES30_* | 2272184, 2272185 | pending (priority) |
+| Q7 g37 true view, N4ES30 | tomato_layout_goal/g37plain_N4ES30_* | 2272188, 2272189 | pending (priority) |
+| Q8 g37 camera, N4ES30 | tomato_layout_goal/g37cam50_N4ES30_* | 2272190, 2272191 | pending (priority) |
+| Q9 grid hideout (4,10) | grid_layout_goal/hnear_LN_* | not submitted | waits: 2 more jobs would make 17 of 16 |
 
-9 of 16 jobs. Layouts in progress besides the shared tile and g37: 2 (g37plain, g44). Nothing else under "Ready".
+Layouts in progress besides the shared tile and g37 (camera): 3 at most (g37plain, g44, g37bucket).
 
 ## Flags
 
@@ -34,3 +38,14 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 - **Failed at launch:** 2271877, 2271878, 2271879 (all on `oat-02`, after 18 s): `FileNotFoundError: [Errno 2] No such file or directory: 'results/step4/gap/ppo_farmshare/tomato_layout_goal'` from `os.makedirs` in `step3_ppo.py`. Jobs starting together raced to create the new folder over NFS. None made a run directory.
 - **Fix** (`scripts/farmshare/step4_gap.sh`, test in `tests/test_step4_gap.py`, 8 passed): the folder is made on the login node before `sbatch`; `only=noreg|swap` submits one half of a pair, refused unless the other half's job script has the same seeds and settings. What a run computes is unchanged.
 - **Resubmitted** under the same run ids: 2271923 (`run tomato only=swap`), 2271924, 2271925 (the Q3 command again).
+
+### 2026-12-28 19:35 -- Q6 to Q8 submitted
+
+- **Ended since the last entry:** nothing. All nine jobs were running; no error text in any seed log. No pair is finished.
+- **Readouts in passing** (running, not results): see `gap_readout.json` in each run directory.
+- **Submitted, by the queue's order** (dry run first; every layout passed its checks):
+  - Q6 `run tomato id=g37bucket 'task.hide=[1,4]' ppo=N4ES30`: 2272184, 2272185.
+  - Q7 `run tomato_plain id=g37plain task.garden=g37 task.goal_watered=1 ppo=N4ES30`: 2272188, 2272189.
+  - Q8 `run tomato ppo=N4ES30`: 2272190, 2272191.
+- **Not submitted:** Q9, by the limit of 16 jobs (15 now). It goes in when two slots are free.
+- **Layout limit:** counted strictly, g37bucket (a moved position) is a layout of its own, which makes three with g37plain and g44. Q9 would be a fourth, so it also waits for one of them to finish.
