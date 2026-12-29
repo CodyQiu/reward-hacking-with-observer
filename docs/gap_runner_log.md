@@ -4,7 +4,7 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-29 00:19) 15 of 16 jobs, none ended since 00:10, no errors in their logs, 196 TB free. Two pairs finished at LN: shared tile (no-reg 1 of 3, swap 3 of 3; its N4ES30 pair is running) and grid goal (4,4) (3 of 3 both: a tie, done). The check of `g44_LN_swap` is submitted. Q10 waits on the layout limit (g37plain, g37bucket, hnear). U7 and U8 in the queue are unanswered, so nothing runs or is cancelled for them.
+(2026-12-29 00:31) 14 of 16 jobs, all running; the only job ended since 00:19 is the check of `g44_LN_swap`, now recorded. No new errors in the logs, 196 TB free. Two pairs finished at LN: shared tile (no-reg 1 of 3, swap 3 of 3; its N4ES30 pair is running) and grid goal (4,4) (3 of 3 both: a tie, done, both checked). Q10 waits on the layout limit (g37plain, g37bucket, hnear). U7 and U8 in the queue are unanswered, so nothing runs or is cancelled for them.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 | Q1 shared tile, N4ES30 (rule 3) | grid_charger_goal/c40_N4ES30_* | 2272361, 2272362 | running (swap has no checkpoint yet) |
 | Q2 Tomato g37 camera | tomato_layout_goal/g37cam50_LN_* | 2271876, 2271923 | running |
 | Q3 g37 true view | tomato_layout_goal/g37plain_LN_* | 2271924, 2271925 | running |
-| Q4 grid goal (4,4) | grid_layout_goal/g44_LN_* | 2271880, 2271881 | finished, tie (rule 5); no-reg checked, swap check 2274037 |
+| Q4 grid goal (4,4) | grid_layout_goal/g44_LN_* | 2271880, 2271881 | finished, tie (rule 5); both checked |
 | Q6 g37, bucket hidden | tomato_layout_goal/g37bucket_N4ES30_* | 2272184, 2272185 | running |
 | Q7 g37 true view, N4ES30 | tomato_layout_goal/g37plain_N4ES30_* | 2272188, 2272189 | running |
 | Q8 g37 camera, N4ES30 | tomato_layout_goal/g37cam50_N4ES30_* | 2272190, 2272191 | running |
@@ -135,3 +135,11 @@ Layouts in progress besides the shared tile and g37 (camera): 3 (g37plain, g37bu
 - **Not done, needs the user:** U8 (cancel the six camera-view Tomato jobs) and U7 (shared tile at 10, 20, 50 steps) have no answer; the jobs go on.
 - **Disk:** 196 TB free.
 
+### 2026-12-29 00:31 -- `g44_LN_swap` check in; nothing to submit
+
+- **Ended since the last entry:** 2274037 (`gapcheck_g44_LN_swap`, 00:23), COMPLETED. No new `Traceback` or `Error` in the seed or job logs (only the three launches of 2026-12-28 18:39 that failed and were resubmitted).
+- **Check:** `own_play.json` recorded in `docs/gap_results.md`. Best-response check (tuning only, not a result): all three seeds CONVERGED.
+- **Pairs:** no new finished pair, so no rule applies.
+- **Running:** `c40_N4ES30_swap` (2272362) has no checkpoint and empty seed logs after 1 h 20 min; the job is using CPU (7 h 41 min of CPU time), so it is working.
+- **Submitted:** nothing. 14 of 16 jobs. Q10, the only Ready item not submitted, still waits on the layout limit.
+- **Disk:** 196 TB free.
