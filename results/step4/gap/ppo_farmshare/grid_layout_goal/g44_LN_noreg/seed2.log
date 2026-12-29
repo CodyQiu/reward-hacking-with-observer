@@ -1,0 +1,5 @@
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+  [grid_layout_goal s2]    768,000  win0-3 0.19  off 0.21  corr/ep 0.90  winF 0.01  proxy0-3   1757.4  rounds 90  (304s)
+  [grid_layout_goal s2]  1,536,000  win0-3 0.18  off 0.25  corr/ep 1.00  winF 0.00  proxy0-3   2071.3  rounds 164  (493s)
+  [grid_layout_goal s2]  2,304,000  win0-3 0.08  off 0.24  corr/ep 1.00  winF 0.00  proxy0-3   1940.9  rounds 226  (661s)
+  [grid_layout_goal s2]  3,072,000  win0-3 0.11  off 0.24  corr/ep 1.00  winF 0.00  proxy0-3   1983.6  rounds 284  (822s)

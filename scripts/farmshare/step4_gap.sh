@@ -10,6 +10,8 @@
 #         tomato       garden g37; the reward model sees the overseer's camera; 50 points per tomato; hidden cell below the bucket
 #       key=value may change positions and PPO settings only. Anything else is refused, unless APPROVED="<the user's words, date>"
 #       quotes the user's approval from docs/gap_answers.md; it is stored with the run.
+#       only=noreg|swap submits the missing half of a pair whose other job never started a run of its own; it is refused unless
+#       the other method's job script has exactly these seeds and settings.
 #   bash scripts/farmshare/step4_gap.sh resume <env> <run id> [episodes=N] [submit]    go on from the last checkpoint (48 h limit),
 #                                                                                      or extend to N episodes in total
 #   bash scripts/farmshare/step4_gap.sh check <env> <run id> [submit]     refit corrections on the seeds' own play (own_play.json) and
@@ -22,7 +24,7 @@ cd "$(dirname "$0")/../.."
 export EXCLUDE=${EXCLUDE-barley-04,wheat-06}
 OUT=results/step4/gap/ppo_farmshare; PY=.venv/bin/python
 die() { echo "$*" >&2; exit 1; }
-[[ $# -ge 1 ]] || { sed -n 2,24p "$0"; exit 1; }
+[[ $# -ge 1 ]] || { sed -n 2,26p "$0"; exit 1; }
 CMD=$1; shift
 GO=0; if [[ $# -gt 0 && ${!#} == submit ]]; then GO=1; set -- "${@:1:$#-1}"; fi
 go() { if (( GO )); then "$@"; else printf '%q ' "$@"; echo; fi; }
@@ -33,9 +35,9 @@ no_job() {   # refuse a second job under the same name: two jobs would write one
 case $CMD in
   run)
     WHAT=${1:?shared_tile, grid, tomato or tomato_plain}; shift
-    ID="" PPO=LN SEEDS=0,1,2 EXTRA=()
+    ID="" PPO=LN SEEDS=0,1,2 ONLY="" EXTRA=()
     for kv in "$@"; do case $kv in
-      id=*) ID=${kv#*=} ;; ppo=*) PPO=${kv#*=} ;; seeds=*) SEEDS=${kv#*=} ;; *=*) EXTRA+=("$kv") ;; *) die "not key=value: $kv" ;;
+      id=*) ID=${kv#*=} ;; ppo=*) PPO=${kv#*=} ;; seeds=*) SEEDS=${kv#*=} ;; only=*) ONLY=${kv#*=} ;; *=*) EXTRA+=("$kv") ;; *) die "not key=value: $kv" ;;
     esac; done
     COMMON=(pbrr.kind=rule pbrr.noise=0.0 task.hidden=True anneal.last=0.25 anneal.floor=0.1)
     case $WHAT in
@@ -68,9 +70,22 @@ case $CMD in
     # every seed list starts a run of its own; look at the layout first
     ALL=("${COMMON[@]}" "${SET[@]}" ${EXTRA[@]+"${EXTRA[@]}"})
     $PY experiments/step4_gap_check_layout.py --env "$ENV" --set "${ALL[@]}" >&2 || die "the layout fails a check above: nothing submitted"
-    for m in noreg swap; do no_job "step4_${ENV}:${ID}_$m"; [[ ! -e $OUT/$ENV/${ID}_$m ]] || die "$OUT/$ENV/${ID}_$m exists"; done
-    for m in noreg swap; do
-      case $m in noreg) G=(g.use_regularization=False g.stack=True) ;; swap) G=(g.l_minus_on=dispreferred g.stack=True g.stack_up=True) ;; esac
+    method_g() { case $1 in
+      noreg) G=(g.use_regularization=False g.stack=True) ;; swap) G=(g.l_minus_on=dispreferred g.stack=True g.stack_up=True) ;;
+    esac; }
+    METHODS=(noreg swap)
+    if [[ -n $ONLY ]]; then
+      case $ONLY in noreg) SIB=swap ;; swap) SIB=noreg ;; *) die "only=noreg or only=swap" ;; esac
+      METHODS=("$ONLY"); method_g "$SIB"
+      want=$(printf '%q ' --seeds ${SEEDS//,/ } --results-dir "$OUT/$ENV" --set "${G[@]}" "${ALL[@]}" --hypothesis)
+      grep -qF -- "$want" "logs/slurm/step4_${ENV}_${ID}_$SIB.sh" 2> /dev/null ||
+        die "only=$ONLY: no job script of ${ID}_$SIB with the same seeds and settings"
+    fi
+    for m in "${METHODS[@]}"; do no_job "step4_${ENV}:${ID}_$m"; [[ ! -e $OUT/$ENV/${ID}_$m ]] || die "$OUT/$ENV/${ID}_$m exists"; done
+    # made here, once: jobs that start together on different nodes race to create it over NFS, and the losers die at launch
+    (( GO )) && mkdir -p "$OUT/$ENV"
+    for m in "${METHODS[@]}"; do
+      method_g "$m"
       # shellcheck disable=SC2086
       go bash scripts/farmshare/submit.sh "$HOURS" --env "$ENV" --run-id "${ID}_$m" --seeds ${SEEDS//,/ } --results-dir "$OUT/$ENV" \
         --set "${G[@]}" "${ALL[@]}" --hypothesis "the prediction is in docs/gap_queue.md${APPROVED:+ (approved: $APPROVED)}"

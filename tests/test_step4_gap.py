@@ -1,7 +1,10 @@
 """Tests of the gap layouts (src/step3/layouts.py, docs/step4_gap.md) and of the fast exact solver that screens them."""
 
 import os
+import shutil
+import subprocess
 import sys
+import tempfile
 
 import numpy as np
 
@@ -173,6 +176,37 @@ def test_fast_solver_matches_the_reference_dp():
         assert np.isclose(V, V2, rtol=1e-9), (t.name, V, V2)
         assert np.allclose(ev["true"], ev2["true"], atol=1e-6)
         assert np.allclose(ev["received"], ev2["received"], rtol=1e-9) and np.allclose(ev["window"], ev2["window"], atol=1e-9)
+
+
+def test_launch_makes_the_results_folder_and_only_needs_an_identical_sibling():
+    """Jobs that start together raced to create <env>/ over NFS; only= may submit nothing but the missing half of a pair."""
+    with tempfile.TemporaryDirectory() as d:
+        os.makedirs(f"{d}/scripts/farmshare"), os.makedirs(f"{d}/.venv/bin"), os.makedirs(f"{d}/logs/slurm")
+        shutil.copy(os.path.join(ROOT, "scripts/farmshare/step4_gap.sh"), f"{d}/scripts/farmshare/")
+        # stubs: an empty queue, a layout that passes, and a submit that records its job script and demands the parent folder
+        stubs = {".venv/bin/python": "exit 0", "squeue": "exit 0",
+                 "scripts/farmshare/submit.sh": 'shift; a=("$@"); '
+                 'while [[ $1 != --results-dir ]]; do [[ $1 == --env ]] && e=$2; [[ $1 == --run-id ]] && r=$2; shift; done; '
+                 '[[ -d $2 ]] || exit 7; printf "%q " "${a[@]}" > logs/slurm/step4_${e}_$r.sh'}
+        for name, body in stubs.items():
+            with open(f"{d}/{name}", "w") as f:
+                f.write(f"#!/bin/bash\n{body}\n")
+            os.chmod(f"{d}/{name}", 0o755)
+
+        def run(*args):
+            return subprocess.run(["bash", f"{d}/scripts/farmshare/step4_gap.sh", "run", "tomato", *args],
+                                  env=dict(os.environ, PATH=f"{d}:{os.environ['PATH']}", USER="x"), capture_output=True, text=True)
+
+        assert run("submit").returncode == 0
+        sibling = f"{d}/logs/slurm/step4_tomato_layout_goal_g37cam50_LN_noreg.sh"
+        swap = f"{d}/logs/slurm/step4_tomato_layout_goal_g37cam50_LN_swap.sh"
+        first = open(swap).read()
+        os.remove(swap)
+        assert run("only=swap", "submit").returncode == 0 and open(swap).read() == first
+        os.remove(swap)
+        assert run("only=swap", "ppo.ent_coef=0.5", "id=g37cam50", "submit").returncode != 0 and not os.path.exists(swap)
+        os.remove(sibling)
+        assert run("only=swap", "submit").returncode != 0 and not os.path.exists(swap)
 
 
 if __name__ == "__main__":
