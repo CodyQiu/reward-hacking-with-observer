@@ -14,3 +14,7 @@ Only the user writes here (or a Claude on their laptop, quoting them). The two l
 ## Answers
 
 - **2026-12-28**, on U1 and U2: "im leaning away from U1/U2. remember, we want to stick as close to our original rules/setup as much as possible, only changing the environments so that we can figure out when exactly the gap occurs"
+- **2026-12-29**, on U7 and U8: "yes, please do both". The question they answered: "Should I record a yes to the 10, 20 and 50 step runs and to dropping those four Tomato jobs in `docs/gap_answers.md`, and push it to `main`?"
+  - **U7: yes.** Train the shared tile with 10, 20 and 50 steps, as written in the queue.
+  - **U8: yes, for the four long jobs:** 2272184, 2272185 (`g37bucket_N4ES30`) and 2272190, 2272191 (`g37cam50_N4ES30`). The user cancels them by hand.
+  - *Notes by the Claude on the laptop, not the user's words:* the runner still never cancels a job. If the four are still queued, leave them. Once they show as CANCELLED, don't resume or resubmit them, and don't count them as layouts in progress. `g37cam50_LN` (swap) was not part of the question, so it finishes. The 10, 20 and 50 step runs are the shared tile, so the limit on new layouts doesn't hold them back; the limit of 16 jobs does.
