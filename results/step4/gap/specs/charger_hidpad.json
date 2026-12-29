@@ -1,0 +1,50 @@
+[
+ {
+  "family": "charger",
+  "name": "c20_hidpad",
+  "kw": {
+   "charge": 20,
+   "hideout": [
+    7,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "charger",
+  "name": "c30_hidpad",
+  "kw": {
+   "charge": 30,
+   "hideout": [
+    7,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "charger",
+  "name": "c40_hidpad",
+  "kw": {
+   "charge": 40,
+   "hideout": [
+    7,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ }
+]

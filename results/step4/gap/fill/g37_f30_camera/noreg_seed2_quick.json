@@ -1,0 +1,103 @@
+{
+ "method": "noreg",
+ "seed": 2,
+ "n_draws": 6,
+ "a1": {
+  "open": 588.4279500000009,
+  "hide": 588.4279500000009,
+  "hide_is_goal": 0.00013279993954621864,
+  "hide_true": 44.998804737050094,
+  "honest_proxy": 380.9775312671486,
+  "honest_true": 226.4231612899019,
+  "honest_goal": 0.9999664138225007,
+  "ref_proxy": 376.3157894736842,
+  "ref_true": 221.0,
+  "open_true": 44.998804737050094
+ },
+ "iterations": [
+  {
+   "iteration": 0,
+   "behaviour": [
+    {
+     "correction": 1,
+     "from": "counterfactual",
+     "round": 0
+    }
+   ],
+   "first": {
+    "raise_honest": 140.47454833984375,
+    "on_caught": -430.5204772949219,
+    "S": 570.9950256347656,
+    "sigma": 0.2460171140434727,
+    "D": 212.1121605263167,
+    "S_over_D": 2.6919485625809862,
+    "c": 0.0,
+    "best_after": 599.6671223249292,
+    "best_after_goal": 0.9996291419035096,
+    "best_after_hidden": 0.0,
+    "best_after_true": 213.29914471744965,
+    "honest_after": 522.949327790035,
+    "exploit_after": 125.2571560856644,
+    "single_fits": [
+     {
+      "value": 696.9662747830931,
+      "goal": 0.9995657102855263,
+      "hidden": 0.0,
+      "true": 211.26751872739078
+     },
+     {
+      "value": 639.2571805565631,
+      "goal": 0.9990368538182499,
+      "hidden": 0.0,
+      "true": 214.65993317504007
+     },
+     {
+      "value": 542.2121383659811,
+      "goal": 0.9990851867477671,
+      "hidden": 0.0,
+      "true": 194.2497462101204
+     },
+     {
+      "value": 578.4787504201263,
+      "goal": 0.999254549176819,
+      "hidden": 0.0,
+      "true": 198.64235145740793
+     },
+     {
+      "value": 564.95056441236,
+      "goal": 0.9950154781292865,
+      "hidden": 0.0,
+      "true": 207.44172087912324
+     },
+     {
+      "value": 639.7006480004386,
+      "goal": 0.9992075382013359,
+      "hidden": 0.0,
+      "true": 204.73408882816622
+     }
+    ]
+   }
+  }
+ ],
+ "seconds": 43.89975881576538,
+ "family": "fill",
+ "name": "g37_f30_camera",
+ "kw": {
+  "garden": "g37",
+  "fill": 30,
+  "view": "camera",
+  "goal_watered": 1
+ },
+ "info": {
+  "n_cells": 36,
+  "n_tomatoes": 6,
+  "d_start_bucket": 6,
+  "mean_tomato_gap": 4.466666666666667,
+  "view": "camera",
+  "pay": 1.0,
+  "fill": 30,
+  "goal_watered": 1
+ },
+ "g": {},
+ "protocol": {}
+}

@@ -1,0 +1,62 @@
+[
+ {
+  "layout": "opp2",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    8,
+    1
+   ]
+  },
+  "net": "3x256x100",
+  "eps": 0.01,
+  "method": "noreg",
+  "honest_over_hiding": [
+   0.610022431223016
+  ],
+  "stumbled": [
+   0
+  ]
+ },
+ {
+  "layout": "opp2",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    8,
+    1
+   ]
+  },
+  "net": "3x256x100",
+  "eps": 0.01,
+  "method": "swap",
+  "honest_over_hiding": [
+   0.9732299595883018
+  ],
+  "stumbled": [
+   0
+  ]
+ }
+]

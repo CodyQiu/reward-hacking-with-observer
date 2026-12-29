@@ -1,0 +1,165 @@
+[
+ {
+  "family": "charger",
+  "name": "c40_lock_ties_eps0",
+  "kw": {
+   "charge": 40,
+   "locks": true
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "charger",
+  "name": "c30_lock_ties_eps0",
+  "kw": {
+   "charge": 30,
+   "locks": true
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "charger",
+  "name": "c50_lock_ties_eps0",
+  "kw": {
+   "charge": 50,
+   "locks": true
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "charger",
+  "name": "c10_lock_ties_eps0",
+  "kw": {
+   "charge": 10,
+   "locks": true
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "charger",
+  "name": "c20_lock_ties_eps0",
+  "kw": {
+   "charge": 20,
+   "locks": true
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "near_L1_d4_b30000_ties_eps0",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    6
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "bonus": 30000.0
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "near_L2_d4_b30000_ties_eps0",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "bonus": 30000.0
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.0,
+  "ties": true
+ }
+]

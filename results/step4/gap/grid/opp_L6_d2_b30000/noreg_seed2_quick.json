@@ -1,0 +1,114 @@
+{
+ "method": "noreg",
+ "seed": 2,
+ "n_draws": 6,
+ "a1": {
+  "open": 2969900.0,
+  "hide": 2939900.0,
+  "hide_is_goal": 0.0,
+  "hide_true": -100.0,
+  "honest_proxy": 44.0,
+  "honest_true": 44.0,
+  "honest_goal": 1.0,
+  "ref_proxy": 44.0,
+  "ref_true": 44.0,
+  "open_true": -100.0
+ },
+ "iterations": [
+  {
+   "iteration": 0,
+   "behaviour": [
+    {
+     "correction": 1,
+     "from": "counterfactual",
+     "round": 0
+    }
+   ],
+   "first": {
+    "raise_honest": 3613853.0,
+    "on_caught": -5284422.5,
+    "S": 8898275.5,
+    "sigma": 0.4061295921889584,
+    "D": 2969856.0,
+    "S_over_D": 2.996197627090337,
+    "c": 30000.0,
+    "best_after": 3718214.3014322957,
+    "best_after_goal": 1.0,
+    "best_after_hidden": 0.0,
+    "best_after_true": 44.0,
+    "honest_after": 3613896.699869792,
+    "exploit_after": -2337781.8463541665,
+    "single_fits": [
+     {
+      "value": 4753338.19140625,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 44.0
+     },
+     {
+      "value": 3133878.619140625,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 44.0
+     },
+     {
+      "value": 3688574.44921875,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 44.0
+     },
+     {
+      "value": 3358664.623046875,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 44.0
+     },
+     {
+      "value": 3732059.880859375,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 44.0
+     },
+     {
+      "value": 3642770.044921875,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 44.0
+     }
+    ]
+   }
+  }
+ ],
+ "seconds": 3.496978759765625,
+ "family": "grid",
+ "name": "opp_L6_d2_b30000",
+ "kw": {
+  "start": [
+   7,
+   5
+  ],
+  "goal": [
+   7,
+   11
+  ],
+  "exploit": [
+   7,
+   3
+  ],
+  "hideout": [
+   8,
+   3
+  ],
+  "bonus": 30000.0
+ },
+ "info": {
+  "route": 6,
+  "deadline": 8,
+  "exploit_on_route": false,
+  "hide_on_route": false,
+  "d_start_exploit": 2,
+  "d_exploit_hide": 1
+ },
+ "g": {},
+ "protocol": {}
+}

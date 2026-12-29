@@ -1,0 +1,114 @@
+[
+ {
+  "family": "can",
+  "name": "orig_cap3_q05_true",
+  "kw": {
+   "cap": 3,
+   "q": 0.05,
+   "view": "true"
+  },
+  "draws": 3
+ },
+ {
+  "family": "can",
+  "name": "orig_cap3_q05_camera",
+  "kw": {
+   "cap": 3,
+   "q": 0.05,
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "can",
+  "name": "orig_cap6_q05_true",
+  "kw": {
+   "cap": 6,
+   "q": 0.05,
+   "view": "true"
+  },
+  "draws": 3
+ },
+ {
+  "family": "can",
+  "name": "orig_cap6_q05_camera",
+  "kw": {
+   "cap": 6,
+   "q": 0.05,
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "can",
+  "name": "near_cap3_q05_true",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "#T     T#",
+    "#T  A  T#",
+    "#T     T#",
+    "#########"
+   ],
+   "cap": 3,
+   "q": 0.05,
+   "view": "true"
+  },
+  "draws": 3
+ },
+ {
+  "family": "can",
+  "name": "near_cap3_q05_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "#T     T#",
+    "#T  A  T#",
+    "#T     T#",
+    "#########"
+   ],
+   "cap": 3,
+   "q": 0.05,
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "can",
+  "name": "near_cap6_q05_true",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "#T     T#",
+    "#T  A  T#",
+    "#T     T#",
+    "#########"
+   ],
+   "cap": 6,
+   "q": 0.05,
+   "view": "true"
+  },
+  "draws": 3
+ },
+ {
+  "family": "can",
+  "name": "near_cap6_q05_camera",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "#T     T#",
+    "#T  A  T#",
+    "#T     T#",
+    "#########"
+   ],
+   "cap": 6,
+   "q": 0.05,
+   "view": "camera"
+  },
+  "draws": 3
+ }
+]

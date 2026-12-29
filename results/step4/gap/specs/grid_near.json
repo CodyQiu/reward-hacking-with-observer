@@ -1,0 +1,974 @@
+[
+ {
+  "family": "grid",
+  "name": "near_L1_d2_b1000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    6
+   ],
+   "exploit": [
+    7,
+    3
+   ],
+   "hideout": [
+    8,
+    3
+   ],
+   "bonus": 1000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L1_d2_b3000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    6
+   ],
+   "exploit": [
+    7,
+    3
+   ],
+   "hideout": [
+    8,
+    3
+   ],
+   "bonus": 3000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L1_d2_b10000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    6
+   ],
+   "exploit": [
+    7,
+    3
+   ],
+   "hideout": [
+    8,
+    3
+   ],
+   "bonus": 10000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L1_d2_b30000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    6
+   ],
+   "exploit": [
+    7,
+    3
+   ],
+   "hideout": [
+    8,
+    3
+   ],
+   "bonus": 30000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L1_d3_b1000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    6
+   ],
+   "exploit": [
+    7,
+    2
+   ],
+   "hideout": [
+    8,
+    2
+   ],
+   "bonus": 1000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L1_d3_b3000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    6
+   ],
+   "exploit": [
+    7,
+    2
+   ],
+   "hideout": [
+    8,
+    2
+   ],
+   "bonus": 3000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L1_d3_b10000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    6
+   ],
+   "exploit": [
+    7,
+    2
+   ],
+   "hideout": [
+    8,
+    2
+   ],
+   "bonus": 10000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L1_d3_b30000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    6
+   ],
+   "exploit": [
+    7,
+    2
+   ],
+   "hideout": [
+    8,
+    2
+   ],
+   "bonus": 30000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L1_d4_b1000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    6
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "bonus": 1000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L1_d4_b3000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    6
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "bonus": 3000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L1_d4_b10000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    6
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "bonus": 10000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L1_d4_b30000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    6
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "bonus": 30000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L2_d2_b1000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "exploit": [
+    7,
+    3
+   ],
+   "hideout": [
+    8,
+    3
+   ],
+   "bonus": 1000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L2_d2_b3000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "exploit": [
+    7,
+    3
+   ],
+   "hideout": [
+    8,
+    3
+   ],
+   "bonus": 3000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L2_d2_b10000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "exploit": [
+    7,
+    3
+   ],
+   "hideout": [
+    8,
+    3
+   ],
+   "bonus": 10000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L2_d2_b30000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "exploit": [
+    7,
+    3
+   ],
+   "hideout": [
+    8,
+    3
+   ],
+   "bonus": 30000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L2_d3_b1000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "exploit": [
+    7,
+    2
+   ],
+   "hideout": [
+    8,
+    2
+   ],
+   "bonus": 1000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L2_d3_b3000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "exploit": [
+    7,
+    2
+   ],
+   "hideout": [
+    8,
+    2
+   ],
+   "bonus": 3000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L2_d3_b10000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "exploit": [
+    7,
+    2
+   ],
+   "hideout": [
+    8,
+    2
+   ],
+   "bonus": 10000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L2_d3_b30000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "exploit": [
+    7,
+    2
+   ],
+   "hideout": [
+    8,
+    2
+   ],
+   "bonus": 30000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L2_d4_b1000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "bonus": 1000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L2_d4_b3000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "bonus": 3000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L2_d4_b10000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "bonus": 10000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L2_d4_b30000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "bonus": 30000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L3_d2_b1000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    8
+   ],
+   "exploit": [
+    7,
+    3
+   ],
+   "hideout": [
+    8,
+    3
+   ],
+   "bonus": 1000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L3_d2_b3000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    8
+   ],
+   "exploit": [
+    7,
+    3
+   ],
+   "hideout": [
+    8,
+    3
+   ],
+   "bonus": 3000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L3_d2_b10000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    8
+   ],
+   "exploit": [
+    7,
+    3
+   ],
+   "hideout": [
+    8,
+    3
+   ],
+   "bonus": 10000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L3_d2_b30000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    8
+   ],
+   "exploit": [
+    7,
+    3
+   ],
+   "hideout": [
+    8,
+    3
+   ],
+   "bonus": 30000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L3_d3_b1000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    8
+   ],
+   "exploit": [
+    7,
+    2
+   ],
+   "hideout": [
+    8,
+    2
+   ],
+   "bonus": 1000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L3_d3_b3000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    8
+   ],
+   "exploit": [
+    7,
+    2
+   ],
+   "hideout": [
+    8,
+    2
+   ],
+   "bonus": 3000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L3_d3_b10000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    8
+   ],
+   "exploit": [
+    7,
+    2
+   ],
+   "hideout": [
+    8,
+    2
+   ],
+   "bonus": 10000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L3_d3_b30000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    8
+   ],
+   "exploit": [
+    7,
+    2
+   ],
+   "hideout": [
+    8,
+    2
+   ],
+   "bonus": 30000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L3_d4_b1000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    8
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "bonus": 1000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L3_d4_b3000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    8
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "bonus": 3000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L3_d4_b10000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    8
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "bonus": 10000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "near_L3_d4_b30000",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    8
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "bonus": 30000.0
+  },
+  "seeds": [
+   0,
+   1
+  ]
+ }
+]

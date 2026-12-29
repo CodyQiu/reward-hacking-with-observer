@@ -1,0 +1,34 @@
+{
+ "g": {
+  "use_regularization": false,
+  "stack": true,
+  "epochs": 1000
+ },
+ "pbrr": {
+  "kind": "rule",
+  "noise": 0.0
+ },
+ "task": {
+  "hidden": true,
+  "garden": "original",
+  "fill": 40,
+  "view": "camera",
+  "goal_watered": 2,
+  "hide": [
+   2,
+   7
+  ],
+  "pay": 20.0
+ },
+ "anneal": {
+  "last": 0.25,
+  "floor": 0.1
+ },
+ "n_envs": 64,
+ "ppo": {
+  "batch_size": 1600,
+  "ent_coef": 0.03
+ },
+ "episodes": 768,
+ "reward_scale": 0.0085
+}

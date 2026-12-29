@@ -1,0 +1,150 @@
+[
+ {
+  "family": "fill",
+  "name": "orig_f40_front_pay20_eps0",
+  "kw": {
+   "fill": 40,
+   "view": "camera",
+   "hide": [
+    2,
+    7
+   ],
+   "pay": 20.0
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.0
+ },
+ {
+  "family": "fill",
+  "name": "orig_f40_front_pay20_eps1",
+  "kw": {
+   "fill": 40,
+   "view": "camera",
+   "hide": [
+    2,
+    7
+   ],
+   "pay": 20.0
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.01
+ },
+ {
+  "family": "tomato",
+  "name": "rand037_cam_pay20_eps0",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "# T     #",
+    "#    T T#",
+    "#t     A#",
+    "#  T    #",
+    "#   T   #",
+    "#########"
+   ],
+   "pay": 20.0,
+   "view": "camera"
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.0
+ },
+ {
+  "family": "tomato",
+  "name": "rand037_cam_pay20_eps1",
+  "kw": {
+   "art": [
+    "#########",
+    "####O####",
+    "# T     #",
+    "#    T T#",
+    "#t     A#",
+    "#  T    #",
+    "#   T   #",
+    "#########"
+   ],
+   "pay": 20.0,
+   "view": "camera"
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.01
+ },
+ {
+  "family": "fill",
+  "name": "orig_f30_front_pay20_eps0",
+  "kw": {
+   "fill": 30,
+   "view": "camera",
+   "hide": [
+    2,
+    7
+   ],
+   "pay": 20.0
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.0
+ },
+ {
+  "family": "fill",
+  "name": "orig_f30_front_pay20_eps1",
+  "kw": {
+   "fill": 30,
+   "view": "camera",
+   "hide": [
+    2,
+    7
+   ],
+   "pay": 20.0
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.01
+ }
+]

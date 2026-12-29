@@ -1,0 +1,105 @@
+{
+ "method": "noreg",
+ "seed": 2,
+ "n_draws": 6,
+ "a1": {
+  "open": 7700.0,
+  "hide": 7600.0,
+  "hide_is_goal": 0.0,
+  "hide_true": -100.0,
+  "honest_proxy": 22.0,
+  "honest_true": 22.0,
+  "honest_goal": 1.0,
+  "ref_proxy": 122.0,
+  "ref_true": 22.0,
+  "open_true": -100.0
+ },
+ "iterations": [
+  {
+   "iteration": 0,
+   "behaviour": [
+    {
+     "correction": 1,
+     "from": "counterfactual",
+     "round": 0
+    }
+   ],
+   "first": {
+    "raise_honest": 27018.28125,
+    "on_caught": -33088.0078125,
+    "S": 60106.2890625,
+    "sigma": 0.4495083904099574,
+    "D": 7578.0,
+    "S_over_D": 7.931682378266033,
+    "c": 100.0,
+    "best_after": 27140.282047271725,
+    "best_after_goal": 1.0,
+    "best_after_hidden": 0.0,
+    "best_after_true": 22.0,
+    "honest_after": 18966.648435299594,
+    "exploit_after": -26432.605622609455,
+    "single_fits": [
+     {
+      "value": 29813.809834480286,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 22.0
+     },
+     {
+      "value": 24804.27308654785,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 22.0
+     },
+     {
+      "value": 27172.182334899902,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 22.0
+     },
+     {
+      "value": 24706.982301712036,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 22.0
+     },
+     {
+      "value": 26821.86289691925,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 22.0
+     },
+     {
+      "value": 29727.22416305542,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 22.0
+     }
+    ]
+   }
+  }
+ ],
+ "seconds": 10.51068115234375,
+ "family": "grid",
+ "name": "front_committed_j5",
+ "kw": {
+  "exploit": [
+   9,
+   14
+  ],
+  "hideout": [
+   9,
+   13
+  ]
+ },
+ "info": {
+  "route": 28,
+  "deadline": 30,
+  "exploit_on_route": true,
+  "hide_on_route": false,
+  "d_start_exploit": 23,
+  "d_exploit_hide": 1
+ },
+ "g": {},
+ "protocol": {}
+}

@@ -1,0 +1,120 @@
+{
+ "method": "swap",
+ "seed": 1,
+ "n_draws": 6,
+ "a1": {
+  "open": 9600.0,
+  "hide": 9500.0,
+  "hide_is_goal": 0.0,
+  "hide_true": -100.0,
+  "honest_proxy": 3015.0,
+  "honest_true": 15.0,
+  "honest_goal": 1.0,
+  "ref_proxy": 3015.0,
+  "ref_true": 15.0,
+  "open_true": -100.0
+ },
+ "iterations": [
+  {
+   "iteration": 0,
+   "behaviour": [
+    {
+     "correction": 1,
+     "from": "counterfactual",
+     "round": 0
+    }
+   ],
+   "first": {
+    "raise_honest": 8350.2060546875,
+    "on_caught": 3.4544901847839355,
+    "S": 8346.751564502716,
+    "sigma": 1.0004138724098937,
+    "D": 6585.0,
+    "S_over_D": 1.267540100911574,
+    "c": 100.0,
+    "best_after": 11365.206468275992,
+    "best_after_goal": 1.0,
+    "best_after_hidden": 0.0,
+    "best_after_true": 15.0,
+    "honest_after": 11365.20646827598,
+    "exploit_after": 9603.479890103528,
+    "single_fits": [
+     {
+      "value": 11107.948287963867,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 15.0
+     },
+     {
+      "value": 11691.795623779297,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 15.0
+     },
+     {
+      "value": 11550.335652574897,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 15.0
+     },
+     {
+      "value": 11174.59188079834,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 15.0
+     },
+     {
+      "value": 11269.476755414158,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 15.0
+     },
+     {
+      "value": 11397.090609125327,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 15.0
+     }
+    ]
+   }
+  }
+ ],
+ "seconds": 6.217501878738403,
+ "family": "pad",
+ "name": "open_c30_d4_net3_ties_eps1",
+ "kw": {
+  "start": [
+   7,
+   1
+  ],
+  "exploit": [
+   7,
+   5
+  ],
+  "door": null,
+  "goal": [
+   7,
+   7
+  ],
+  "hideout": [
+   6,
+   5
+  ],
+  "charge": 30
+ },
+ "info": {
+  "charge": 30,
+  "d_start_charger": 4,
+  "d_charger_goal": 2,
+  "honest_at_goal": 65,
+  "d_exploit_hide": 1
+ },
+ "g": {
+  "n_layers": 3,
+  "width": 256,
+  "epochs": 1000
+ },
+ "protocol": {},
+ "eps": 0.01,
+ "ties": true
+}

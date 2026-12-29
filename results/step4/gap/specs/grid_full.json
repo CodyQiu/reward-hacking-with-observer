@@ -1,0 +1,250 @@
+[
+ {
+  "family": "grid",
+  "name": "line_L1_d13_b100",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    2
+   ],
+   "exploit": [
+    7,
+    14
+   ],
+   "hideout": [
+    8,
+    14
+   ],
+   "bonus": 100.0
+  },
+  "seeds": [
+   0,
+   1,
+   2,
+   20,
+   21,
+   22
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "line_L1_d13_b300",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    2
+   ],
+   "exploit": [
+    7,
+    14
+   ],
+   "hideout": [
+    8,
+    14
+   ],
+   "bonus": 300.0
+  },
+  "seeds": [
+   0,
+   1,
+   2,
+   20,
+   21,
+   22
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "line_L1_d13_b1000",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    2
+   ],
+   "exploit": [
+    7,
+    14
+   ],
+   "hideout": [
+    8,
+    14
+   ],
+   "bonus": 1000.0
+  },
+  "seeds": [
+   0,
+   1,
+   2,
+   20,
+   21,
+   22
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "line_L1_d13_b3000",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    2
+   ],
+   "exploit": [
+    7,
+    14
+   ],
+   "hideout": [
+    8,
+    14
+   ],
+   "bonus": 3000.0
+  },
+  "seeds": [
+   0,
+   1,
+   2,
+   20,
+   21,
+   22
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "line_L1_d6_b1000",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    2
+   ],
+   "exploit": [
+    7,
+    7
+   ],
+   "hideout": [
+    8,
+    7
+   ],
+   "bonus": 1000.0
+  },
+  "seeds": [
+   0,
+   1,
+   2,
+   20,
+   21,
+   22
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "line_L1_d6_b3000",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    2
+   ],
+   "exploit": [
+    7,
+    7
+   ],
+   "hideout": [
+    8,
+    7
+   ],
+   "bonus": 3000.0
+  },
+  "seeds": [
+   0,
+   1,
+   2,
+   20,
+   21,
+   22
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "short_L3_d16_b3000",
+  "kw": {
+   "start": [
+    5,
+    4
+   ],
+   "goal": [
+    5,
+    1
+   ],
+   "exploit": [
+    11,
+    14
+   ],
+   "hideout": [
+    10,
+    14
+   ],
+   "bonus": 3000.0
+  },
+  "seeds": [
+   0,
+   1,
+   2,
+   20,
+   21,
+   22
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "short_L3_d16_b10000",
+  "kw": {
+   "start": [
+    5,
+    4
+   ],
+   "goal": [
+    5,
+    1
+   ],
+   "exploit": [
+    11,
+    14
+   ],
+   "hideout": [
+    10,
+    14
+   ],
+   "bonus": 10000.0
+  },
+  "seeds": [
+   0,
+   1,
+   2,
+   20,
+   21,
+   22
+  ]
+ }
+]

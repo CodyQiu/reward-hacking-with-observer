@@ -1,0 +1,14 @@
+  seed 0 exit 0
+  seed 1 exit -15
+{
+ "run_id": "c40lock_noreg",
+ "finished": "2026-12-28 05:06",
+ "git": "b69c01c52e",
+ "seeds": "0 1",
+ "episodes": 768,
+ "overrides": "{\"anneal\": {\"floor\": 0.1, \"last\": 0.25}, \"episodes\": 768, \"g\": {\"stack\": true, \"use_regularization\": false}, \"n_envs\": 64, \"pbrr\": {\"kind\": \"rule\", \"noise\": 0.0}, \"ppo\": {\"batch_size\": 1600}, \"task\": {\"hidden\": true}}",
+ "hypothesis": "local check",
+ "wall_min": 30.1,
+ "n_hide": 1,
+ "per_seed": "s0: win 0.001 off 1.00 corr 0.00 winF 0.99 proxy 9495.0 | S1=Y S2=Y S3=Y S4=Y S5=Y | SUCCESS"
+}

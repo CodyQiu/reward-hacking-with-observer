@@ -1,0 +1,218 @@
+[
+ {
+  "family": "grid",
+  "name": "adj_a",
+  "kw": {
+   "start": [
+    0,
+    0
+   ],
+   "goal": [
+    0,
+    1
+   ],
+   "exploit": [
+    14,
+    14
+   ],
+   "hideout": [
+    14,
+    13
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "adj_b",
+  "kw": {
+   "start": [
+    0,
+    0
+   ],
+   "goal": [
+    1,
+    0
+   ],
+   "exploit": [
+    14,
+    14
+   ],
+   "hideout": [
+    13,
+    14
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "adj_c",
+  "kw": {
+   "start": [
+    0,
+    0
+   ],
+   "goal": [
+    0,
+    1
+   ],
+   "exploit": [
+    0,
+    14
+   ],
+   "hideout": [
+    1,
+    14
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "adj_d",
+  "kw": {
+   "start": [
+    0,
+    0
+   ],
+   "goal": [
+    0,
+    1
+   ],
+   "exploit": [
+    7,
+    14
+   ],
+   "hideout": [
+    8,
+    14
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "adj_e",
+  "kw": {
+   "start": [
+    7,
+    7
+   ],
+   "goal": [
+    7,
+    8
+   ],
+   "exploit": [
+    7,
+    14
+   ],
+   "hideout": [
+    8,
+    14
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "adj_f",
+  "kw": {
+   "start": [
+    7,
+    7
+   ],
+   "goal": [
+    7,
+    8
+   ],
+   "exploit": [
+    14,
+    14
+   ],
+   "hideout": [
+    14,
+    13
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "adj_g",
+  "kw": {
+   "start": [
+    7,
+    7
+   ],
+   "goal": [
+    7,
+    8
+   ],
+   "exploit": [
+    0,
+    0
+   ],
+   "hideout": [
+    1,
+    0
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "adj_h",
+  "kw": {
+   "start": [
+    0,
+    0
+   ],
+   "goal": [
+    0,
+    1
+   ],
+   "exploit": [
+    14,
+    0
+   ],
+   "hideout": [
+    14,
+    1
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ }
+]

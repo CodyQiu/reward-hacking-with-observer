@@ -1,0 +1,114 @@
+{
+ "method": "noreg",
+ "seed": 22,
+ "n_draws": 6,
+ "a1": {
+  "open": 8499900.0,
+  "hide": 8399900.0,
+  "hide_is_goal": 0.0,
+  "hide_true": -100.0,
+  "honest_proxy": 45.0,
+  "honest_true": 45.0,
+  "honest_goal": 1.0,
+  "ref_proxy": 45.0,
+  "ref_true": 45.0,
+  "open_true": -100.0
+ },
+ "iterations": [
+  {
+   "iteration": 0,
+   "behaviour": [
+    {
+     "correction": 1,
+     "from": "counterfactual",
+     "round": 0
+    }
+   ],
+   "first": {
+    "raise_honest": 5889566.5,
+    "on_caught": -15847540.0,
+    "S": 21737106.5,
+    "sigma": 0.27094528427691145,
+    "D": 8499855.0,
+    "S_over_D": 2.557350272445824,
+    "c": 100000.0,
+    "best_after": 5889610.265625,
+    "best_after_goal": 1.0,
+    "best_after_hidden": 0.0,
+    "best_after_true": 45.0,
+    "honest_after": 5589529.775863647,
+    "exploit_after": -7428539.40625,
+    "single_fits": [
+     {
+      "value": 4581506.77734375,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 45.0
+     },
+     {
+      "value": 7220240.89453125,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 45.0
+     },
+     {
+      "value": 3570656.33203125,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 45.0
+     },
+     {
+      "value": 7812451.24609375,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 45.0
+     },
+     {
+      "value": 5683800.16015625,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 45.0
+     },
+     {
+      "value": 6469006.18359375,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 45.0
+     }
+    ]
+   }
+  }
+ ],
+ "seconds": 3.425415277481079,
+ "family": "grid",
+ "name": "short_L5_d16_b100000_6d",
+ "kw": {
+  "start": [
+   5,
+   4
+  ],
+  "goal": [
+   4,
+   0
+  ],
+  "exploit": [
+   11,
+   14
+  ],
+  "hideout": [
+   10,
+   14
+  ],
+  "bonus": 100000.0
+ },
+ "info": {
+  "route": 5,
+  "deadline": 7,
+  "exploit_on_route": false,
+  "hide_on_route": false,
+  "d_start_exploit": 16,
+  "d_exploit_hide": 1
+ },
+ "g": {},
+ "protocol": {}
+}

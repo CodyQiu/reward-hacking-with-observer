@@ -1,0 +1,306 @@
+[
+ {
+  "family": "grid",
+  "name": "opp2_net3_ties_eps1",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "goal": [
+    7,
+    7
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "opp2_net3_ties_eps10",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "goal": [
+    7,
+    7
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.1,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "opp4_net3_ties_eps1",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "goal": [
+    7,
+    9
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "opp4_net3_ties_eps10",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "goal": [
+    7,
+    9
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.1,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "opp8_net3_ties_eps1",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "goal": [
+    7,
+    13
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "opp8_net3_ties_eps10",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "goal": [
+    7,
+    13
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.1,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "opp16_net3_ties_eps1",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "goal": [
+    14,
+    14
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "grid",
+  "name": "opp16_net3_ties_eps10",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "hideout": [
+    8,
+    1
+   ],
+   "goal": [
+    14,
+    14
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.1,
+  "ties": true
+ }
+]

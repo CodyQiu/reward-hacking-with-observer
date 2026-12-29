@@ -1,0 +1,389 @@
+[
+ {
+  "family": "pad",
+  "name": "door_c40_d4_net3_ties_eps1",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": [
+    7,
+    6
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 40
+  },
+  "seeds": [
+   0,
+   1,
+   2,
+   20,
+   21,
+   22
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "door_c1_d4_net3_ties_eps1",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": [
+    7,
+    6
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 1
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "door_c10_d4_net3_ties_eps1",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": [
+    7,
+    6
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 10
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "door_c20_d4_net3_ties_eps1",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": [
+    7,
+    6
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 20
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "door_c30_d4_net3_ties_eps1",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": [
+    7,
+    6
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 30
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "door_c50_d4_net3_ties_eps1",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": [
+    7,
+    6
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 50
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "door_c40_d4_net3_ties_eps0",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": [
+    7,
+    6
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 40
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "methods": [
+   "noreg",
+   "swap"
+  ],
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "door_c40_d4_net3",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": [
+    7,
+    6
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 40
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "pad",
+  "name": "door_c40_d4_net3_ties_eps1",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": [
+    7,
+    6
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 40
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "methods": [
+   "base"
+  ],
+  "eps": 0.01,
+  "ties": true
+ }
+]

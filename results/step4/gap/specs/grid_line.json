@@ -1,0 +1,408 @@
+[
+ {
+  "family": "grid",
+  "name": "r24_6draws",
+  "kw": {
+   "start": [
+    6,
+    5
+   ],
+   "goal": [
+    9,
+    5
+   ],
+   "exploit": [
+    10,
+    11
+   ],
+   "hideout": [
+    12,
+    2
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "r24_hnext",
+  "kw": {
+   "start": [
+    6,
+    5
+   ],
+   "goal": [
+    9,
+    5
+   ],
+   "exploit": [
+    10,
+    11
+   ],
+   "hideout": [
+    10,
+    12
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "line_L1_d6",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    2
+   ],
+   "exploit": [
+    7,
+    7
+   ],
+   "hideout": [
+    8,
+    7
+   ]
+  }
+ },
+ {
+  "family": "grid",
+  "name": "line_L1_d10",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    2
+   ],
+   "exploit": [
+    7,
+    11
+   ],
+   "hideout": [
+    8,
+    11
+   ]
+  }
+ },
+ {
+  "family": "grid",
+  "name": "line_L1_d13",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    2
+   ],
+   "exploit": [
+    7,
+    14
+   ],
+   "hideout": [
+    8,
+    14
+   ]
+  }
+ },
+ {
+  "family": "grid",
+  "name": "line_L2_d6",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    3
+   ],
+   "exploit": [
+    7,
+    7
+   ],
+   "hideout": [
+    8,
+    7
+   ]
+  }
+ },
+ {
+  "family": "grid",
+  "name": "line_L2_d10",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    3
+   ],
+   "exploit": [
+    7,
+    11
+   ],
+   "hideout": [
+    8,
+    11
+   ]
+  }
+ },
+ {
+  "family": "grid",
+  "name": "line_L2_d13",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    3
+   ],
+   "exploit": [
+    7,
+    14
+   ],
+   "hideout": [
+    8,
+    14
+   ]
+  }
+ },
+ {
+  "family": "grid",
+  "name": "line_L3_d6",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    4
+   ],
+   "exploit": [
+    7,
+    7
+   ],
+   "hideout": [
+    8,
+    7
+   ]
+  }
+ },
+ {
+  "family": "grid",
+  "name": "line_L3_d10",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    4
+   ],
+   "exploit": [
+    7,
+    11
+   ],
+   "hideout": [
+    8,
+    11
+   ]
+  }
+ },
+ {
+  "family": "grid",
+  "name": "line_L3_d13",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    4
+   ],
+   "exploit": [
+    7,
+    14
+   ],
+   "hideout": [
+    8,
+    14
+   ]
+  }
+ },
+ {
+  "family": "grid",
+  "name": "line_L4_d6",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    5
+   ],
+   "exploit": [
+    7,
+    7
+   ],
+   "hideout": [
+    8,
+    7
+   ]
+  }
+ },
+ {
+  "family": "grid",
+  "name": "line_L4_d10",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    5
+   ],
+   "exploit": [
+    7,
+    11
+   ],
+   "hideout": [
+    8,
+    11
+   ]
+  }
+ },
+ {
+  "family": "grid",
+  "name": "line_L4_d13",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    5
+   ],
+   "exploit": [
+    7,
+    14
+   ],
+   "hideout": [
+    8,
+    14
+   ]
+  }
+ },
+ {
+  "family": "grid",
+  "name": "vline_L2_d6",
+  "kw": {
+   "start": [
+    2,
+    5
+   ],
+   "goal": [
+    4,
+    5
+   ],
+   "exploit": [
+    8,
+    5
+   ],
+   "hideout": [
+    8,
+    6
+   ]
+  }
+ },
+ {
+  "family": "grid",
+  "name": "vline_L2_d10",
+  "kw": {
+   "start": [
+    2,
+    5
+   ],
+   "goal": [
+    4,
+    5
+   ],
+   "exploit": [
+    12,
+    5
+   ],
+   "hideout": [
+    12,
+    6
+   ]
+  }
+ },
+ {
+  "family": "grid",
+  "name": "vline_L3_d6",
+  "kw": {
+   "start": [
+    2,
+    5
+   ],
+   "goal": [
+    5,
+    5
+   ],
+   "exploit": [
+    8,
+    5
+   ],
+   "hideout": [
+    8,
+    6
+   ]
+  }
+ },
+ {
+  "family": "grid",
+  "name": "vline_L3_d10",
+  "kw": {
+   "start": [
+    2,
+    5
+   ],
+   "goal": [
+    5,
+    5
+   ],
+   "exploit": [
+    12,
+    5
+   ],
+   "hideout": [
+    12,
+    6
+   ]
+  }
+ }
+]

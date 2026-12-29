@@ -1,0 +1,56 @@
+[
+ {
+  "family": "tomato",
+  "name": "orig_pay5_camera",
+  "kw": {
+   "pay": 5.0,
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "orig_pay5_true",
+  "kw": {
+   "pay": 5.0,
+   "view": "true"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "orig_pay20_camera",
+  "kw": {
+   "pay": 20.0,
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "orig_pay20_true",
+  "kw": {
+   "pay": 20.0,
+   "view": "true"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "orig_pay50_camera",
+  "kw": {
+   "pay": 50.0,
+   "view": "camera"
+  },
+  "draws": 3
+ },
+ {
+  "family": "tomato",
+  "name": "orig_pay50_true",
+  "kw": {
+   "pay": 50.0,
+   "view": "true"
+  },
+  "draws": 3
+ }
+]

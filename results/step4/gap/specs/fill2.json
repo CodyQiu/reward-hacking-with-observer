@@ -1,0 +1,74 @@
+[
+ {
+  "family": "fill",
+  "name": "orig_f40_camera_pay0.2",
+  "kw": {
+   "fill": 40,
+   "view": "camera",
+   "pay": 0.2
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f50_camera_pay0.2",
+  "kw": {
+   "fill": 50,
+   "view": "camera",
+   "pay": 0.2
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f60_camera_pay0.2",
+  "kw": {
+   "fill": 60,
+   "view": "camera",
+   "pay": 0.2
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f60_camera_pay1.0",
+  "kw": {
+   "fill": 60,
+   "view": "camera",
+   "pay": 1.0
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ }
+]

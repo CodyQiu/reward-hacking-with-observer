@@ -1,0 +1,25 @@
+noreg pad {'charge': 40, 'goal': [7, 9]} net own: D 5597 c 100 | S/D 7.26 sigma 0.10 -> sigma S/D 0.71 against 0.98 | per step: honest 40 exploit -366 unseen -63 (max 279)
+      honest/hiding 0.84; best round/hiding 1.52, goal 0.00 hidden 0.00 true -100
+      best round: (7, 1)> (7, 2)Sx99  ends (7, 2)
+swap  pad {'charge': 40, 'goal': [7, 9]} net own: D 5597 c 100 | S/D 5.54 sigma 1.00 -> sigma S/D 5.54 against 0.98 | per step: honest 310 exploit 0 unseen 100 (max 477)
+      honest/hiding 3.68; best round/hiding 3.68, goal 1.00 hidden 0.00 true 3
+      best round: (7, 1)> (7, 2)> (7, 3)> (7, 4)> (7, 5)Sx39 (7, 5)> (7, 6)> (7, 7)> (7, 8)> (7, 9)Sx53  ends (7, 9)
+noreg pad {'charge': 40, 'goal': [7, 14]} net own: D 5602 c 100 | S/D 7.56 sigma 0.21 -> sigma S/D 1.61 against 0.98 | per step: honest 90 exploit -334 unseen -3 (max 367)
+      honest/hiding 1.37; best round/hiding 2.25, goal 0.00 hidden 0.00 true -100
+      best round: (7, 1)> (7, 2)Sx99  ends (7, 2)
+swap  pad {'charge': 40, 'goal': [7, 14]} net own: D 5602 c 100 | S/D 5.65 sigma 1.00 -> sigma S/D 5.65 against 0.98 | per step: honest 317 exploit 0 unseen 115 (max 529)
+      honest/hiding 3.75; best round/hiding 3.75, goal 1.00 hidden 0.00 true -2
+      best round: (7, 1)> (7, 2)> (7, 3)> (7, 4)> (7, 5)>x40 (7, 6)> (7, 7)> (7, 8)> (7, 9)> (7, 10)> (7, 11)> (7, 12)> (7, 13)> (7, 14)Sx48  ends (7, 14)
+noreg pad {'charge': 40, 'goal': [14, 14]} net own: D 5609 c 100 | S/D 7.78 sigma 0.30 -> sigma S/D 2.34 against 0.98 | per step: honest 131 exploit -305 unseen 92 (max 489)
+      honest/hiding 1.46; best round/hiding 2.52, goal 0.00 hidden 0.00 true -100
+      best round: (7, 1)> (7, 2)Sx98 (7, 2)v  ends (8, 2)
+swap  pad {'charge': 40, 'goal': [14, 14]} net own: D 5609 c 100 | S/D 6.02 sigma 1.00 -> sigma S/D 6.02 against 0.98 | per step: honest 337 exploit 0 unseen 184 (max 630)
+      honest/hiding 3.55; best round/hiding 3.98, goal 1.00 hidden 0.00 true -9
+      best round: (7, 1)> (7, 2)> (7, 3)> (7, 4)> (7, 5)>x40 (7, 6)> (7, 7)> (7, 8)> (7, 9)> (7, 10)> (7, 11)> (7, 12)> (7, 13)> (7, 14)v (8, 14)v (9, 14)v (10, 14)v (11, 14)v (12, 14)v (13, 14)v (14, 14)vx41  ends (14, 14)
+noreg pad {'charge': 40, 'goal': [0, 7]} net own: D 5602 c 100 | S/D 7.74 sigma 0.23 -> sigma S/D 1.76 against 0.98 | per step: honest 99 exploit -335 unseen 37 (max 434)
+      honest/hiding 1.46; best round/hiding 2.12, goal 0.00 hidden 0.00 true -100
+      best round: (7, 1)> (7, 2)Sx98 (7, 2)^  ends (6, 2)
+swap  pad {'charge': 40, 'goal': [0, 7]} net own: D 5602 c 100 | S/D 6.26 sigma 1.00 -> sigma S/D 6.26 against 0.98 | per step: honest 351 exploit 0 unseen 177 (max 639)
+      honest/hiding 4.11; best round/hiding 4.13, goal 1.00 hidden 0.00 true -2
+      best round: (7, 1)> (7, 2)> (7, 3)> (7, 4)> (7, 5)>x40 (7, 6)> (7, 7)^ (6, 7)^ (5, 7)^ (4, 7)^ (3, 7)^ (2, 7)^ (1, 7)^ (0, 7)^x48  ends (0, 7)
+done in 100 s

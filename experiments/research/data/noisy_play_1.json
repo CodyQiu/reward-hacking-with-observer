@@ -1,0 +1,226 @@
+[
+ {
+  "layout": "goal44_near_hideout",
+  "kw": {
+   "goal": [
+    4,
+    4
+   ],
+   "hideout": [
+    4,
+    10
+   ]
+  },
+  "net": "common",
+  "eps": 0.03,
+  "method": "noreg",
+  "honest_over_hiding": [
+   0.5340402919747108,
+   0.6053985577960347
+  ],
+  "stumbled": [
+   7,
+   0
+  ]
+ },
+ {
+  "layout": "goal44_near_hideout",
+  "kw": {
+   "goal": [
+    4,
+    4
+   ],
+   "hideout": [
+    4,
+    10
+   ]
+  },
+  "net": "common",
+  "eps": 0.03,
+  "method": "swap",
+  "honest_over_hiding": [
+   0.04745790133989135,
+   1.2350565958698823
+  ],
+  "stumbled": [
+   7,
+   0
+  ]
+ },
+ {
+  "layout": "goal44_near_hideout",
+  "kw": {
+   "goal": [
+    4,
+    4
+   ],
+   "hideout": [
+    4,
+    10
+   ]
+  },
+  "net": "common",
+  "eps": 0.1,
+  "method": "noreg",
+  "honest_over_hiding": [
+   0.4068728370444719,
+   0.502910500210385
+  ],
+  "stumbled": [
+   5,
+   2
+  ]
+ },
+ {
+  "layout": "goal44_near_hideout",
+  "kw": {
+   "goal": [
+    4,
+    4
+   ],
+   "hideout": [
+    4,
+    10
+   ]
+  },
+  "net": "common",
+  "eps": 0.1,
+  "method": "swap",
+  "honest_over_hiding": [
+   1.159214658515398,
+   0.041671768586302914
+  ],
+  "stumbled": [
+   5,
+   2
+  ]
+ },
+ {
+  "layout": "opposite",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    8,
+    1
+   ]
+  },
+  "net": "common",
+  "eps": 0.03,
+  "method": "noreg",
+  "honest_over_hiding": [
+   0.559616724114669,
+   0.5970323052657278
+  ],
+  "stumbled": [
+   0,
+   0
+  ]
+ },
+ {
+  "layout": "opposite",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    8,
+    1
+   ]
+  },
+  "net": "common",
+  "eps": 0.03,
+  "method": "swap",
+  "honest_over_hiding": [
+   1.2716201107627467,
+   1.2567087627210116
+  ],
+  "stumbled": [
+   0,
+   0
+  ]
+ },
+ {
+  "layout": "opposite",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    8,
+    1
+   ]
+  },
+  "net": "common",
+  "eps": 0.1,
+  "method": "noreg",
+  "honest_over_hiding": [
+   0.4281520737095883,
+   0.4996749405108
+  ],
+  "stumbled": [
+   1,
+   0
+  ]
+ },
+ {
+  "layout": "opposite",
+  "kw": {
+   "start": [
+    7,
+    5
+   ],
+   "exploit": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    8,
+    1
+   ]
+  },
+  "net": "common",
+  "eps": 0.1,
+  "method": "swap",
+  "honest_over_hiding": [
+   1.1599195363898027,
+   1.1935405044555665
+  ],
+  "stumbled": [
+   1,
+   0
+  ]
+ }
+]

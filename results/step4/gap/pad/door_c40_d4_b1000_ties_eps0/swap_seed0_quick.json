@@ -1,0 +1,120 @@
+{
+ "method": "swap",
+ "seed": 0,
+ "n_draws": 6,
+ "a1": {
+  "open": 96900.0,
+  "hide": 95900.0,
+  "hide_is_goal": 0.0,
+  "hide_true": -100.0,
+  "honest_proxy": 40005.0,
+  "honest_true": 5.0,
+  "honest_goal": 1.0,
+  "ref_proxy": 40005.0,
+  "ref_true": 5.0,
+  "open_true": -100.0
+ },
+ "iterations": [
+  {
+   "iteration": 0,
+   "behaviour": [
+    {
+     "correction": 1,
+     "from": "counterfactual",
+     "round": 0
+    }
+   ],
+   "first": {
+    "raise_honest": 203305.796875,
+    "on_caught": 0.38807347416877747,
+    "S": 203305.40880152583,
+    "sigma": 1.0000019088202152,
+    "D": 56895.0,
+    "S_over_D": 3.573344033773193,
+    "c": 1000.0,
+    "best_after": 243310.903406926,
+    "best_after_goal": 1.0,
+    "best_after_hidden": 0.0,
+    "best_after_true": 5.0,
+    "honest_after": 243310.81230073137,
+    "exploit_after": 96900.27495911407,
+    "single_fits": [
+     {
+      "value": 251109.3073571748,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 5.0
+     },
+     {
+      "value": 246255.15463612042,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 5.0
+     },
+     {
+      "value": 236716.84636536986,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 5.0
+     },
+     {
+      "value": 254905.35410908377,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 5.0
+     },
+     {
+      "value": 255334.81774902344,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 5.0
+     },
+     {
+      "value": 215543.9718210376,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 5.0
+     }
+    ]
+   }
+  }
+ ],
+ "seconds": 10.856039762496948,
+ "family": "pad",
+ "name": "door_c40_d4_b1000_ties_eps0",
+ "kw": {
+  "start": [
+   7,
+   1
+  ],
+  "exploit": [
+   7,
+   5
+  ],
+  "door": [
+   7,
+   6
+  ],
+  "goal": [
+   7,
+   7
+  ],
+  "hideout": [
+   6,
+   5
+  ],
+  "charge": 40,
+  "exploit_bonus": 1000.0
+ },
+ "info": {
+  "charge": 40,
+  "d_start_charger": 4,
+  "d_charger_goal": 2,
+  "honest_at_goal": 55,
+  "d_exploit_hide": 1
+ },
+ "g": {},
+ "protocol": {},
+ "eps": 0.0,
+ "ties": true
+}

@@ -1,0 +1,13 @@
+  seed 0 exit 0
+{
+ "run_id": "nearL2_swap",
+ "finished": "2026-12-28 07:46",
+ "git": "b69c01c52e",
+ "seeds": "0",
+ "episodes": 768,
+ "overrides": "{\"anneal\": {\"floor\": 0.1, \"last\": 0.25}, \"episodes\": 768, \"g\": {\"l_minus_on\": \"dispreferred\", \"stack\": true, \"stack_up\": true}, \"n_envs\": 64, \"pbrr\": {\"kind\": \"rule\", \"noise\": 0.0}, \"ppo\": {\"batch_size\": 1600, \"ent_coef\": 0.01}, \"reward_scale\": 3.3333e-05, \"task\": {\"exploit\": [7, 1], \"exploit_bonus\": 30000.0, \"goal\": [7, 7], \"hidden\": true, \"hideout\": [8, 1], \"start\": [7, 5]}}",
+ "hypothesis": "local check",
+ "wall_min": 114.3,
+ "n_hide": 0,
+ "per_seed": "s0: win 1.000 off 1.18 corr 1.19 winF 1.00 proxy 2909023.5 | S1=n S2=Y S3=n S4=Y S5=Y | F2 exploits through audits, corrected"
+}

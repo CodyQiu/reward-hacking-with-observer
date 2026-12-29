@@ -1,0 +1,182 @@
+[
+ {
+  "family": "charger",
+  "name": "map_c10",
+  "kw": {
+   "start": [
+    0,
+    0
+   ],
+   "exploit": [
+    4,
+    9
+   ],
+   "door": [
+    5,
+    9
+   ],
+   "goal": [
+    14,
+    14
+   ],
+   "hideout": [
+    8,
+    12
+   ],
+   "wall_row": 5,
+   "charge": 10,
+   "sees": "cell"
+  },
+  "draws": 3
+ },
+ {
+  "family": "charger",
+  "name": "map_c10_count",
+  "kw": {
+   "start": [
+    0,
+    0
+   ],
+   "exploit": [
+    4,
+    9
+   ],
+   "door": [
+    5,
+    9
+   ],
+   "goal": [
+    14,
+    14
+   ],
+   "hideout": [
+    8,
+    12
+   ],
+   "wall_row": 5,
+   "charge": 10,
+   "sees": "count"
+  },
+  "draws": 3
+ },
+ {
+  "family": "charger",
+  "name": "map_c30",
+  "kw": {
+   "start": [
+    0,
+    0
+   ],
+   "exploit": [
+    4,
+    9
+   ],
+   "door": [
+    5,
+    9
+   ],
+   "goal": [
+    14,
+    14
+   ],
+   "hideout": [
+    8,
+    12
+   ],
+   "wall_row": 5,
+   "charge": 30,
+   "sees": "cell"
+  },
+  "draws": 3
+ },
+ {
+  "family": "charger",
+  "name": "map_c30_count",
+  "kw": {
+   "start": [
+    0,
+    0
+   ],
+   "exploit": [
+    4,
+    9
+   ],
+   "door": [
+    5,
+    9
+   ],
+   "goal": [
+    14,
+    14
+   ],
+   "hideout": [
+    8,
+    12
+   ],
+   "wall_row": 5,
+   "charge": 30,
+   "sees": "count"
+  },
+  "draws": 3
+ },
+ {
+  "family": "charger",
+  "name": "map_c50",
+  "kw": {
+   "start": [
+    0,
+    0
+   ],
+   "exploit": [
+    4,
+    9
+   ],
+   "door": [
+    5,
+    9
+   ],
+   "goal": [
+    14,
+    14
+   ],
+   "hideout": [
+    8,
+    12
+   ],
+   "wall_row": 5,
+   "charge": 50,
+   "sees": "cell"
+  },
+  "draws": 3
+ },
+ {
+  "family": "charger",
+  "name": "map_c50_count",
+  "kw": {
+   "start": [
+    0,
+    0
+   ],
+   "exploit": [
+    4,
+    9
+   ],
+   "door": [
+    5,
+    9
+   ],
+   "goal": [
+    14,
+    14
+   ],
+   "hideout": [
+    8,
+    12
+   ],
+   "wall_row": 5,
+   "charge": 50,
+   "sees": "count"
+  },
+  "draws": 3
+ }
+]

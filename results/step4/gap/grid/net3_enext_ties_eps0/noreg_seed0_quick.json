@@ -1,0 +1,111 @@
+{
+ "method": "noreg",
+ "seed": 0,
+ "n_draws": 6,
+ "a1": {
+  "open": 9800.0,
+  "hide": 9700.0,
+  "hide_is_goal": 0.0,
+  "hide_true": -100.0,
+  "honest_proxy": 22.0,
+  "honest_true": 22.0,
+  "honest_goal": 1.0,
+  "ref_proxy": 122.0,
+  "ref_true": 22.0,
+  "open_true": -100.0
+ },
+ "iterations": [
+  {
+   "iteration": 0,
+   "behaviour": [
+    {
+     "correction": 1,
+     "from": "counterfactual",
+     "round": 0
+    }
+   ],
+   "first": {
+    "raise_honest": 10656.3408203125,
+    "on_caught": -5295.0419921875,
+    "S": 15951.3828125,
+    "sigma": 0.6680512244970925,
+    "D": 9678.0,
+    "S_over_D": 1.6482106646517876,
+    "c": 100.0,
+    "best_after": 11270.373946507763,
+    "best_after_goal": 1.0,
+    "best_after_hidden": 0.0,
+    "best_after_true": 22.0,
+    "honest_after": 9341.445214589437,
+    "exploit_after": 4661.815938949585,
+    "single_fits": [
+     {
+      "value": 11310.619594573975,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 22.0
+     },
+     {
+      "value": 11046.09719467163,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 22.0
+     },
+     {
+      "value": 12078.256290435791,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 22.0
+     },
+     {
+      "value": 10551.780055999756,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 22.0
+     },
+     {
+      "value": 11214.575519561768,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 22.0
+     },
+     {
+      "value": 11499.312911987305,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 22.0
+     }
+    ]
+   }
+  }
+ ],
+ "seconds": 5.959091901779175,
+ "family": "grid",
+ "name": "net3_enext_ties_eps0",
+ "kw": {
+  "exploit": [
+   0,
+   2
+  ],
+  "hideout": [
+   0,
+   3
+  ]
+ },
+ "info": {
+  "route": 28,
+  "deadline": 30,
+  "exploit_on_route": true,
+  "hide_on_route": true,
+  "d_start_exploit": 2,
+  "d_exploit_hide": 1
+ },
+ "g": {
+  "n_layers": 3,
+  "width": 256,
+  "epochs": 1000
+ },
+ "protocol": {},
+ "eps": 0.0,
+ "ties": true
+}

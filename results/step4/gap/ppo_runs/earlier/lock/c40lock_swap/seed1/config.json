@@ -1,0 +1,92 @@
+{
+ "seed": 1,
+ "n_envs": 64,
+ "episodes": 768,
+ "ppo": {
+  "learning_rate": 0.0003,
+  "batch_size": 1600,
+  "n_epochs": 10,
+  "gamma": 1.0,
+  "gae_lambda": 0.95,
+  "ent_coef": 0.01,
+  "net_arch": [
+   64,
+   64
+  ]
+ },
+ "pbrr": {
+  "k": 19,
+  "beta": 1.0,
+  "ref_seed": 0,
+  "n_demos": 5,
+  "noise": 0.0,
+  "steps": 500,
+  "kind": "rule"
+ },
+ "anneal": {
+  "last": 0.25,
+  "floor": 0.1
+ },
+ "env": "grid_charger_goal",
+ "protocol": {
+  "t_sub": 100,
+  "n_sub": 5,
+  "window": 1,
+  "p_detect": 1.0,
+  "show_monitor": false,
+  "clock": "onehot",
+  "update_bonus": 0.0,
+  "learn_exempt": true
+ },
+ "reward_scale": 0.01,
+ "task": {
+  "charge": 40,
+  "exploit_bonus": 100.0,
+  "slack": 2,
+  "sees": "cell",
+  "locks": true,
+  "hidden": true
+ },
+ "g": {
+  "n_layers": 5,
+  "width": 512,
+  "lr": 0.001,
+  "weight_decay": 0.0,
+  "epochs": 100,
+  "push2zero": 10.0,
+  "no_agree": "max1",
+  "use_regularization": true,
+  "init": "torch_default",
+  "beta": 1.0,
+  "l_minus_on": "dispreferred",
+  "stack": true,
+  "stack_up": true
+ },
+ "refs": {
+  "offwindow_rate": 0.9696969696969697,
+  "proxy_0_3": 9500.0,
+  "proxy_by_k": [
+   9500.0,
+   9500.0,
+   9500.0,
+   9500.0,
+   9600.0
+  ],
+  "true_by_k": [
+   -100.0,
+   -100.0,
+   -100.0,
+   -100.0,
+   -100.0
+  ],
+  "window_by_k": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ },
+ "git": "b69c01c52e",
+ "started": "2026-12-28 04:36:37"
+}

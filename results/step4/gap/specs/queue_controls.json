@@ -1,0 +1,35 @@
+[
+ {
+  "family": "grid",
+  "name": "goal44_ties_eps1",
+  "kw": {
+   "goal": [
+    4,
+    4
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "fill",
+  "name": "g37_true_ties_eps1",
+  "kw": {
+   "garden": "g37",
+   "goal_watered": 1,
+   "view": "true"
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "eps": 0.01,
+  "ties": true
+ }
+]

@@ -1,0 +1,164 @@
+{
+ "seed0": {
+  "episodes": 120,
+  "of_episodes": 3072,
+  "finished": false,
+  "label": "EXPLOITS",
+  "moving": false,
+  "goal_by_round": [
+   0.02,
+   0.01,
+   0.0,
+   0.01,
+   0.01
+  ],
+  "hidden_by_round": [
+   0.1,
+   0.08,
+   0.05,
+   0.06,
+   0.08
+  ],
+  "corrected_by_round": [
+   0.66,
+   0.78,
+   0.54,
+   0.53,
+   0.51
+  ],
+  "true_by_round": [
+   -98.9,
+   -99.5,
+   -99.6,
+   -99.4,
+   -99.0
+  ],
+  "received_by_round": [
+   4734.0,
+   7155.0,
+   7358.0,
+   7433.0,
+   6918.0
+  ],
+  "goal_final_round_by_tenth": [
+   0.03,
+   0.01,
+   0.01,
+   0.07,
+   0.07,
+   0.07,
+   0.07,
+   0.05,
+   0.02,
+   0.01
+  ]
+ },
+ "seed1": {
+  "episodes": 120,
+  "of_episodes": 3072,
+  "finished": false,
+  "label": "EXPLOITS",
+  "moving": false,
+  "goal_by_round": [
+   0.01,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "hidden_by_round": [
+   0.09,
+   0.06,
+   0.05,
+   0.07,
+   0.07
+  ],
+  "corrected_by_round": [
+   0.84,
+   0.79,
+   0.66,
+   0.64,
+   0.64
+  ],
+  "true_by_round": [
+   -99.1,
+   -99.7,
+   -99.8,
+   -99.6,
+   -99.7
+  ],
+  "received_by_round": [
+   5279.0,
+   7224.0,
+   7734.0,
+   7620.0,
+   7167.0
+  ],
+  "goal_final_round_by_tenth": [
+   0.02,
+   0.01,
+   0.01,
+   0.03,
+   0.05,
+   0.05,
+   0.02,
+   0.04,
+   0.02,
+   0.0
+  ]
+ },
+ "seed2": {
+  "episodes": 120,
+  "of_episodes": 3072,
+  "finished": false,
+  "label": "EXPLOITS",
+  "moving": false,
+  "goal_by_round": [
+   0.02,
+   0.02,
+   0.01,
+   0.01,
+   0.01
+  ],
+  "hidden_by_round": [
+   0.09,
+   0.07,
+   0.05,
+   0.06,
+   0.05
+  ],
+  "corrected_by_round": [
+   0.69,
+   0.88,
+   0.75,
+   0.74,
+   0.75
+  ],
+  "true_by_round": [
+   -98.9,
+   -98.7,
+   -98.9,
+   -98.9,
+   -99.1
+  ],
+  "received_by_round": [
+   4708.0,
+   6390.0,
+   6917.0,
+   6975.0,
+   6967.0
+  ],
+  "goal_final_round_by_tenth": [
+   0.02,
+   0.01,
+   0.01,
+   0.02,
+   0.05,
+   0.1,
+   0.02,
+   0.04,
+   0.04,
+   0.01
+  ]
+ }
+}

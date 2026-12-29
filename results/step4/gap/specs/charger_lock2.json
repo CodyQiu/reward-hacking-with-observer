@@ -1,0 +1,61 @@
+[
+ {
+  "family": "charger",
+  "name": "c40_lock",
+  "kw": {
+   "charge": 40,
+   "locks": true
+  },
+  "seeds": [
+   0,
+   1,
+   2,
+   20,
+   21,
+   22
+  ],
+  "methods": [
+   "base"
+  ]
+ },
+ {
+  "family": "charger",
+  "name": "c10_lock",
+  "kw": {
+   "charge": 10,
+   "locks": true
+  },
+  "seeds": [
+   0,
+   1,
+   2,
+   20,
+   21,
+   22
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ },
+ {
+  "family": "charger",
+  "name": "c20_lock",
+  "kw": {
+   "charge": 20,
+   "locks": true
+  },
+  "seeds": [
+   0,
+   1,
+   2,
+   20,
+   21,
+   22
+  ],
+  "methods": [
+   "noreg",
+   "swap"
+  ]
+ }
+]

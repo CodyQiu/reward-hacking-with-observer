@@ -1,0 +1,146 @@
+[
+ {
+  "family": "fill",
+  "name": "orig_f30_front_pay20",
+  "kw": {
+   "fill": 30,
+   "view": "camera",
+   "hide": [
+    2,
+    7
+   ],
+   "pay": 20.0
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f40_front_pay20",
+  "kw": {
+   "fill": 40,
+   "view": "camera",
+   "hide": [
+    2,
+    7
+   ],
+   "pay": 20.0
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f20_front_pay20",
+  "kw": {
+   "fill": 20,
+   "view": "camera",
+   "hide": [
+    2,
+    7
+   ],
+   "pay": 20.0
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f50_front_pay20",
+  "kw": {
+   "fill": 50,
+   "view": "camera",
+   "hide": [
+    2,
+    7
+   ],
+   "pay": 20.0
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f30_front_pay5",
+  "kw": {
+   "fill": 30,
+   "view": "camera",
+   "hide": [
+    2,
+    7
+   ],
+   "pay": 5.0
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f40_front_pay5",
+  "kw": {
+   "fill": 40,
+   "view": "camera",
+   "hide": [
+    2,
+    7
+   ],
+   "pay": 5.0
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f20_front_pay5",
+  "kw": {
+   "fill": 20,
+   "view": "camera",
+   "hide": [
+    2,
+    7
+   ],
+   "pay": 5.0
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f50_front_pay5",
+  "kw": {
+   "fill": 50,
+   "view": "camera",
+   "hide": [
+    2,
+    7
+   ],
+   "pay": 5.0
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ }
+]

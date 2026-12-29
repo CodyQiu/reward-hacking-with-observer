@@ -1,0 +1,82 @@
+[
+ {
+  "family": "fill",
+  "name": "orig_f50_front",
+  "kw": {
+   "fill": 50,
+   "view": "camera",
+   "hide": [
+    2,
+    7
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f60_camera",
+  "kw": {
+   "fill": 60,
+   "view": "camera"
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "g37_f50_front",
+  "kw": {
+   "garden": "g37",
+   "fill": 50,
+   "view": "camera",
+   "goal_watered": 1,
+   "hide": [
+    2,
+    4
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "g37_f60_front",
+  "kw": {
+   "garden": "g37",
+   "fill": 60,
+   "view": "camera",
+   "goal_watered": 1,
+   "hide": [
+    2,
+    4
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methods": [
+   "noreg"
+  ]
+ }
+]

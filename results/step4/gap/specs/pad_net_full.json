@@ -1,0 +1,113 @@
+[
+ {
+  "family": "pad",
+  "name": "door_c40_d4_net3_ties_eps1",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": [
+    7,
+    6
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 40
+  },
+  "seeds": [
+   0
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "door_c40_d4_net3_ties_eps1",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": [
+    7,
+    6
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 40
+  },
+  "seeds": [
+   1
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "door_c40_d4_net3_ties_eps1",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": [
+    7,
+    6
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ],
+   "charge": 40
+  },
+  "seeds": [
+   2
+  ],
+  "g": {
+   "n_layers": 3,
+   "width": 256,
+   "epochs": 1000
+  },
+  "eps": 0.01,
+  "ties": true
+ }
+]

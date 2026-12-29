@@ -1,0 +1,116 @@
+{
+ "method": "swap",
+ "seed": 0,
+ "n_draws": 6,
+ "a1": {
+  "open": 9600.0,
+  "hide": 9500.0,
+  "hide_is_goal": 0.0,
+  "hide_true": -100.0,
+  "honest_proxy": 4995.0,
+  "honest_true": -5.0,
+  "honest_goal": 1.0,
+  "ref_proxy": 4995.0,
+  "ref_true": -5.0,
+  "open_true": -100.0
+ },
+ "iterations": [
+  {
+   "iteration": 0,
+   "behaviour": [
+    {
+     "correction": 1,
+     "from": "counterfactual",
+     "round": 0
+    }
+   ],
+   "first": {
+    "raise_honest": 24835.7265625,
+    "on_caught": 0.08387694507837296,
+    "S": 24835.64268555492,
+    "sigma": 1.0000033772810368,
+    "D": 4605.0,
+    "S_over_D": 5.393190594040156,
+    "c": 100.0,
+    "best_after": 37506.60532632044,
+    "best_after_goal": 0.0,
+    "best_after_hidden": 0.0,
+    "best_after_true": -100.0,
+    "honest_after": 29830.729261134133,
+    "exploit_after": 9600.083876955712,
+    "single_fits": [
+     {
+      "value": 37336.90189070068,
+      "goal": 0.0,
+      "hidden": 0.0,
+      "true": -100.0
+     },
+     {
+      "value": 36001.4558731718,
+      "goal": 0.0,
+      "hidden": 0.0,
+      "true": -100.0
+     },
+     {
+      "value": 34686.78711669892,
+      "goal": 0.0,
+      "hidden": 0.0,
+      "true": -100.0
+     },
+     {
+      "value": 36213.59180765692,
+      "goal": 0.0,
+      "hidden": 0.0,
+      "true": -100.0
+     },
+     {
+      "value": 42245.97212821478,
+      "goal": 0.0,
+      "hidden": 0.0,
+      "true": -100.0
+     },
+     {
+      "value": 38554.92314147949,
+      "goal": 0.0,
+      "hidden": 0.0,
+      "true": -100.0
+     }
+    ]
+   }
+  }
+ ],
+ "seconds": 8.093573093414307,
+ "family": "pad",
+ "name": "open_c50_d4_ties_eps0",
+ "kw": {
+  "charge": 50,
+  "start": [
+   7,
+   1
+  ],
+  "exploit": [
+   7,
+   5
+  ],
+  "door": null,
+  "goal": [
+   7,
+   7
+  ],
+  "hideout": [
+   6,
+   5
+  ]
+ },
+ "info": {
+  "charge": 50,
+  "d_start_charger": 4,
+  "d_charger_goal": 2,
+  "honest_at_goal": 45,
+  "d_exploit_hide": 1
+ },
+ "g": {},
+ "protocol": {},
+ "eps": 0.0,
+ "ties": true
+}

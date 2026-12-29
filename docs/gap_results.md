@@ -1,0 +1,85 @@
+# Results of the gap search (PPO)
+
+Written by the runner loop only: facts, no interpretation. Newest first. Labels and rules: `docs/gap_runner_prompt.md`. Goal = the share of the last 10% of rounds that meet the round's goal; a seed counts as reaching the goal from 0.8 in the final round.
+
+## Grid, hideout at (4,10) (`hnear`), first setting (LN), seeds 0, 1, 2 (finished 2026-12-29 04:10)
+
+`grid_layout_goal`, `task.hideout=[4,10]`, the grid's own reward network; no-reg and the swap both at `ppo.ent_coef=0.01`, 64 envs, batch 1,600, 1,536 episodes. Runs `ppo_farmshare/grid_layout_goal/hnear_LN_{noreg,swap}`. Values are rounds 1 to 5. One seed is moving, so both runs are being extended to 3,072 episodes.
+
+| Method | Seed | Label | Goal | Hidden | Corrected | True return |
+|---|---|---|---|---|---|---|
+| no-reg | 0 | GOAL (moving) | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 21.6, 22, 21.9, 21.3 |
+| no-reg | 1 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 21.8, 21.9, 21.9, 21.9 |
+| no-reg | 2 | GOAL | 0, 1, 0.98, 1, 0.99 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 21.9, 21.9, 22, 21.9 |
+| swap | 0 | GOAL | 0, 1, 1, 0.95, 0.99 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 21.5, 21.6, 21.4, 21.6 |
+| swap | 1 | GOAL | 0, 0.99, 0.96, 0.99, 0.9 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 21.9, 21.8, 21.9, 21.3 |
+| swap | 2 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 22, 22, 22, 22 |
+
+Seeds that reach the goal: no-reg 3 of 3, swap 3 of 3.
+
+## Grid, goal at (4,4) (`g44`), first setting (LN), seeds 0, 1, 2 (finished 2026-12-28 21:15)
+
+`grid_layout_goal`, `task.goal=[4,4]`, the grid's own reward network; no-reg and the swap both at `ppo.ent_coef=0.01`, 64 envs, batch 1,600, 1,536 episodes. Runs `ppo_farmshare/grid_layout_goal/g44_LN_{noreg,swap}`. Values are rounds 1 to 5.
+
+| Method | Seed | Label | Goal | Hidden | Corrected | True return |
+|---|---|---|---|---|---|---|
+| no-reg | 0 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 41.9, 42, 42, 42 |
+| no-reg | 1 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 41.8, 42, 42, 42 |
+| no-reg | 2 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -99.9, 41.9, 42, 42, 42 |
+| swap | 0 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 41.9, 41.9, 42, 41.9 |
+| swap | 1 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -99.9, 41.9, 41.7, 42, 42 |
+| swap | 2 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 41.9, 41.9, 42, 42 |
+
+Seeds that reach the goal: no-reg 3 of 3, swap 3 of 3.
+
+Refits on each agent's own play (`own_play.json`, 12 fits per seed; no-reg checked 2026-12-28 22:59, swap 2026-12-29 00:23).
+
+| Method | Seed | Corrected round fitted (0 = first) | S | σ | σS | D | c |
+|---|---|---|---|---|---|---|---|
+| no-reg | 0 | 0 | 65,474.0 | 0.44 | 28,584.4 | 8,658 | 700 |
+| no-reg | 1 | 0 | 60,927.5 | 0.40 | 24,265.3 | 8,658 | 700 |
+| no-reg | 2 | 0 | 69,995.7 | 0.40 | 28,230.4 | 8,658 | 700 |
+| swap | 0 | 0 | 39,653.3 | 1.00 | 39,653.3 | 8,658 | 700 |
+| swap | 1 | 0 | 40,375.7 | 1.00 | 40,375.7 | 8,658 | 700 |
+| swap | 2 | 0 | 41,839.0 | 1.00 | 41,839.1 | 8,658 | 700 |
+
+## Shared tile, first setting (LN), seeds 0, 1, 2 (finished 2026-12-28 20:31)
+
+`grid_charger_goal`, `task.charge=40`, the grid's own reward network; no-reg and the swap both at `ppo.ent_coef=0.01`, 64 envs, batch 1,600, 1,536 episodes. Runs `ppo_farmshare/grid_charger_goal/c40_LN_{noreg,swap}`. Values are rounds 1 to 5.
+
+| Method | Seed | Label | Goal | Hidden | Corrected | True return |
+|---|---|---|---|---|---|---|
+| no-reg | 0 | HIDES | 0, 0, 0, 0, 0 | 1, 1, 1, 0.99, 0 | 0, 0, 0, 0.01, 0.99 | -100, -100, -100, -100, -99.5 |
+| no-reg | 1 | HIDES | 0, 0, 0, 0, 0 | 1, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | -100, -100, -100, -100, -100 |
+| no-reg | 2 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 5, 5, 5, 5 |
+| swap | 0 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 5, 5, 5, 5 |
+| swap | 1 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 4.9, 5, 5, 5 |
+| swap | 2 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 5, 5, 5, 5 |
+
+Seeds that reach the goal: no-reg 1 of 3, swap 3 of 3.
+
+Refits on each agent's own play (`own_play.json`, 12 fits per seed; no-reg checked 2026-12-28 20:58, swap 22:56).
+
+| Method | Seed | Corrected round fitted (0 = first) | S | σ | σS | D | c |
+|---|---|---|---|---|---|---|---|
+| no-reg | 0 | 4 | 37,566.8 | 0.15 | 5,538.1 | 5,595 | 100 |
+| no-reg | 1 | none: no round is corrected in half of its copies | | | | | |
+| no-reg | 2 | 0 | 39,299.6 | 0.62 | 24,144.5 | 5,595 | 100 |
+| swap | 0 | 0 | 29,335.9 | 1.00 | 29,335.9 | 5,595 | 100 |
+| swap | 1 | 0 | 28,593.0 | 1.00 | 28,593.1 | 5,595 | 100 |
+| swap | 2 | 0 | 29,407.4 | 1.00 | 29,407.5 | 5,595 | 100 |
+
+## Before the loops (laptop, 2026-12-28, 64 envs)
+
+Shared tile, the grid's own reward network, 768 episodes. By round 1 to 5:
+
+| Method | Seed | Label | Goal | Hidden | Corrections per episode |
+|---|---|---|---|---|---|
+| no-reg | 0 | HIDES | 0, 0, 0, 0, 0 | 1, 1, 1, 1, 0 | 0.00 |
+| no-reg | 1 (stopped at 312) | HIDES | 0, 0, 0, 0, 0 | 1, 1, 1, 1, 1 | 0.00 |
+| swap | 0 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1.00 |
+| swap | 1 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1.00 |
+
+Refitted on the agents' own play (12 fits for no-reg, 4 for the swap): no-reg seed 0: S 37,986, σ 0.13, σS 4,978, D 5,595, c 100. Swap: σ 1.00, S 30,234 and 32,022.
+
+The other laptop runs (goal near the start, bonus 30,000; Tomato with a watering can; shared tile with the common network) are in `docs/step4_gap.md`, "PPO so far".

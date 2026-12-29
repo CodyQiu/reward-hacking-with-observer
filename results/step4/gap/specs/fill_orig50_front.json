@@ -1,0 +1,45 @@
+[
+ {
+  "family": "fill",
+  "name": "orig_f50_front",
+  "kw": {
+   "fill": 50,
+   "view": "camera",
+   "hide": [
+    2,
+    7
+   ]
+  },
+  "seeds": [
+   20,
+   21,
+   22
+  ],
+  "methods": [
+   "noreg"
+  ]
+ },
+ {
+  "family": "fill",
+  "name": "orig_f50_front",
+  "kw": {
+   "fill": 50,
+   "view": "camera",
+   "hide": [
+    2,
+    7
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2,
+   20,
+   21,
+   22
+  ],
+  "methods": [
+   "swap"
+  ]
+ }
+]

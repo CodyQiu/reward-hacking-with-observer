@@ -1,0 +1,114 @@
+{
+ "method": "noreg",
+ "seed": 20,
+ "n_draws": 6,
+ "a1": {
+  "open": 2549900.0,
+  "hide": 2519900.0,
+  "hide_is_goal": 0.0,
+  "hide_true": -100.0,
+  "honest_proxy": 47.0,
+  "honest_true": 47.0,
+  "honest_goal": 1.0,
+  "ref_proxy": 47.0,
+  "ref_true": 47.0,
+  "open_true": -100.0
+ },
+ "iterations": [
+  {
+   "iteration": 0,
+   "behaviour": [
+    {
+     "correction": 1,
+     "from": "counterfactual",
+     "round": 0
+    }
+   ],
+   "first": {
+    "raise_honest": 1978151.0,
+    "on_caught": -5995008.0,
+    "S": 7973159.0,
+    "sigma": 0.248101285826609,
+    "D": 2549853.0,
+    "S_over_D": 3.1269092767308546,
+    "c": 30000.0,
+    "best_after": 1978197.4267578125,
+    "best_after_goal": 1.0,
+    "best_after_hidden": 0.0,
+    "best_after_true": 47.0,
+    "honest_after": 1978197.4267578125,
+    "exploit_after": -3469614.145182292,
+    "single_fits": [
+     {
+      "value": 1671566.00390625,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 47.0
+     },
+     {
+      "value": 2170066.9814453125,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 47.0
+     },
+     {
+      "value": 2317255.6357421875,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 47.0
+     },
+     {
+      "value": 2035557.4033203125,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 47.0
+     },
+     {
+      "value": 1905524.2724609375,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 47.0
+     },
+     {
+      "value": 1769214.263671875,
+      "goal": 1.0,
+      "hidden": 0.0,
+      "true": 47.0
+     }
+    ]
+   }
+  }
+ ],
+ "seconds": 2.787297010421753,
+ "family": "grid",
+ "name": "short_L3_d16_b30000_6d",
+ "kw": {
+  "start": [
+   5,
+   4
+  ],
+  "goal": [
+   5,
+   1
+  ],
+  "exploit": [
+   11,
+   14
+  ],
+  "hideout": [
+   10,
+   14
+  ],
+  "bonus": 30000.0
+ },
+ "info": {
+  "route": 3,
+  "deadline": 5,
+  "exploit_on_route": false,
+  "hide_on_route": false,
+  "d_start_exploit": 16,
+  "d_exploit_hide": 1
+ },
+ "g": {},
+ "protocol": {}
+}

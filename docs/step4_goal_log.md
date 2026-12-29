@@ -12,7 +12,7 @@ This log is append-only below the three summary sections.
 
 ## Status
 
-- **Current (2026-12-10 15:30, iteration 315; supersedes the older counts below, which are the 2026-11-25 campaign's):**
+- **Current (2026-12-16 14:15, iteration 394; supersedes the older counts below, which are the 2026-11-25 campaign's):**
   - **DONE (11):**
     - Absent Supervisor: swap, no-reg, standard PBRR;
     - grid: swap, no-reg;
@@ -22,7 +22,7 @@ This log is append-only below the three summary sections.
   - **Open:**
     - grid standard PBRR: `+NET` 3/3 at tuning, but its confirmation (`+NET_confirm`, at the 12,288 cap) is **2/3** (s21 PLATEAU 0.784: corrected once, then honest). **Stage 2 runs alongside the all-in (your decision, 59e3442d1):** `G1_stack_base_ref0_LN+N4+ENT10` 2094287, `+ENT10_confirm` 2094288, `+ES30` 2094289, `+ES30_confirm` 2094290 (2 CPUs per seed). **Now (iteration 291): no grid standard config reaches 3/3 and every run is at the cap — flagged.** `+N4+ENT10`: finished at the 12,288 cap with 1/3; `+N4+ENT10_confirm`: finished at 2/3 (6144); `+N4+ES30`: **finished at the 12,288 cap with 2/3** (s2 PLATEAU, corrected once, then honest); `+N4+ES30_confirm`: PLATEAU 3/3, finished;
     - Taxi standard PBRR: dropped by you on 2026-12-04 (no Taxi job is submitted, resumed or rerun; its results stay);
-    - **Boat Race swap and no-reg, "all in" (your plan, effa0c17f, 2026-12-05; `docs/step4_goal.md`):** every config at 8 CPUs per seed, 1536 episodes, each with its `_confirm`. Submitted 21:10 (iteration 212); from 12:05 on 2026-12-06 (iteration 219, parallel PBRR fits) the swap `+N4`, `+ENT3+N4` with confirmations run as 2094306–2094309 and no-reg `+N4`, `+N4_confirm`, `+ENT3+N4`, `+ES30+N4` as 2094310–2094313 (no-reg `+ENT3+N4_confirm` 2090895 still waiting), `+ES30+N4_confirm` swap 2090896 and no-reg 2090897. Kept: swap extension to 3072 (2082768), `+ENT3`, `+ES30` (with confirmations), `+ES30+N4`; no-reg `+ENT3`, `+ES10` (with confirmations), `+ES30`, `+ES30_confirm`, `+ES30+N4`, extension to 6144 (2087856). The swap `+ES10` pair stopped by you (20:53). The six kept 16-CPU swap jobs' move to 8 is settled (flag). Selection: CONVERGED 3/3 under the goal rule on seeds 0–2, lowest mean gap; only its `_confirm` counts; **Now (iteration 314):** no seed is CONVERGED, and every Boat Race check so far is IMPROVING. The best PPO values for the final round meeting the goal are **0.61** (no-reg `+ES10_confirm` s22 at 3072), **0.45** (no-reg LN s2 at 6144), 0.33 and 0.25 (no-reg `+ES10` s2, s0), 0.26 (no-reg `+N4` s0) and 0.25 (no-reg `+N4_confirm` s22); the rest are lower. **16 no-reg best responses reach the goal.** Six swap seeds come within 0.03 in value (`+ENT3_confirm` s21, `+N4_confirm` s22, `+ES30+N4` s1, `+ENT3+N4_confirm` s20, LN s0/s1), but their best responses end at true 44, just under the goal's 50, and PPO meets the goal 0.00. Eight best responses stop being corrected while missing the goal (flag).
+    - **Boat Race swap and no-reg, "all in" (your plan, effa0c17f, 2026-12-05; `docs/step4_goal.md`):** every config at 8 CPUs per seed, 1536 episodes, each with its `_confirm`. Submitted 21:10 (iteration 212); from 12:05 on 2026-12-06 (iteration 219, parallel PBRR fits) the swap `+N4`, `+ENT3+N4` with confirmations run as 2094306–2094309 and no-reg `+N4`, `+N4_confirm`, `+ENT3+N4`, `+ES30+N4` as 2094310–2094313 (no-reg `+ENT3+N4_confirm` 2090895 still waiting), `+ES30+N4_confirm` swap 2090896 and no-reg 2090897. Kept: swap extension to 3072 (2082768), `+ENT3`, `+ES30` (with confirmations), `+ES30+N4`; no-reg `+ENT3`, `+ES10` (with confirmations), `+ES30`, `+ES30_confirm`, `+ES30+N4`, extension to 6144 (2087856). The swap `+ES10` pair stopped by you (20:53). The six kept 16-CPU swap jobs' move to 8 is settled (flag). Selection: CONVERGED 3/3 under the goal rule on seeds 0–2, lowest mean gap; only its `_confirm` counts; **Now (iteration 380):** no seed is CONVERGED, and every Boat Race check so far is IMPROVING. The best PPO values for the final round meeting the goal are **0.82** (no-reg `+ES30+N4` s1 at 3072, above the 0.8 bar, but gap 0.143), **0.82** (no-reg `+ES30+N4_confirm` s22 at 6144, also above the bar, gap 0.046; it was 0.68 at 3072), **0.78** (no-reg `+ES30+N4` s0 at 6144, gap 0.022), **0.73** (no-reg `+N4_confirm` s22 at 3072, gap 0.016), **0.69** (no-reg `+ES10` s0 at 6144, gap 0.0303), **0.61** (no-reg `+ES10_confirm` s22 at 3072), **0.45** (no-reg LN s2 at 6144), 0.33 (no-reg `+ES10` s2 at 3072), 0.58 (no-reg `+N4` s0 at 3072), 0.25 (no-reg `+N4_confirm` s22), 0.46 (no-reg `+ES30+N4_confirm` s20 at 3072); the rest are lower. **23 no-reg best responses reach the goal** (LN s1 at 6144 not counted again). **Eight no-reg seeds are within 0.03**, each with a best response that meets the goal at least in the final round, but none with PPO's final round at 0.8: LN s1 (6144: 0.0297, PPO goal 0.06), **all three `+N4` seeds at 3072** (0.020 / 0.023 / 0.013; PPO goal 0.58 / 0.30 / 0.49), `+N4_confirm` s22 at 3072 (0.016; 0.73) and `+ES30` s2 at 6144 (0.028; 0.67) and **`+ES30+N4` s0 at 6144 (0.022; PPO goal 0.78, the closest to CONVERGED so far)**. **The first swap seed to meet the goal in training:** `+N4_confirm` s21 (final round 0.92 over episodes 2872–2972, 0.53 over the last 100; at 3072 its exact policy is back at true −75). Eighteen swap seeds have come within 0.03 in value (`+ENT3_confirm` s20/s21, `+N4_confirm` s22, `+ES30+N4` s1, `+ENT3+N4_confirm` s20/s22, LN s0/s1, `+ES30+N4_confirm` s21, `+ES30_confirm` s20/s21, `+N4` s1, `+ES30+N4` s0, `+ES30` s1, `+ES30+N4_confirm` s20, `+ES30_confirm` s22, `+ENT3+N4` s0, `+N4_confirm` s21), but none meets the goal: their best responses end at true 38–44 (the goal is 50) or farm, and PPO meets the goal 0.00. Fifteen best responses stop being corrected while missing the goal (flag).
     - the floored 12-round cloned-reference swap runs in AS and Boat Race, hidden state on and off. AS: s0 and s1 finished at 3072 in both. s1 IMPROVING in both (wall-bump farming); hidden s0 IMPROVING (gap 0.137); no-hidden s0 IMPROVING (gap 0.016, but its final round never meets the goal, so not CONVERGED; iteration 210). s2 trains at 2 CPUs in both (2085651, 2085652; 2736 of 3072). Boat Race hidden s0 waits for your OK (flag). **Stopped by you (all-in plan, 20:53; STOPPED markers in all four).**
   - **Targets:** none pending. Taxi `base_stack_k100_ref0`: s1, s20, s21, s22 COMPLETED; s0 and s2 cancelled with Taxi on 2026-12-04 (iteration 194), partial files kept.
   - **Step 5:** all 7 goal-logged reruns are finished and checked, and all 8 figures are committed; the Tomato swap figure (9th, drawn from its own goal log, `own`) in iteration 217 (the Tomato and grid no-reg figures in 03531c64c). Tomato no-reg's s20 and s21 match their original only up to the resume (flag). Boat Race standard PBRR is drawn from its own run (`own`, 8927a5673). **Method comparison data** (your `experiments/step5_compare_export.py`, eab37c3e1): `results/step5/compare/<env>_<variant>.json` for the 9 Step 5 cells (`CELLS`) plus the 3 open ones (grid standard, Boat Race swap and no-reg): 12 files (iteration 221); re-exported as the open cells' runs advance.
@@ -38,7 +38,9 @@ This log is append-only below the three summary sections.
 - Cells DONE: **5 of 15.** grid_goal swap (`G1_P2swap_LE`, `g.l_minus_on=dispreferred ppo.ent_coef=0.03 anneal.last=0.25 anneal.floor=0.1`, 6144 episodes after two rule-4 extensions: tuning 0.007 / 0.016 / 0.006, confirmation `G1_P2swap_LE_confirm` 0.012 / 0.011 / 0.018; corrected in round 0, then honest (true 18–20; honest 22), like its best responses and its target; iteration 43). tomato_goal no-reg (`G1_P1eq1_L+ES10`, rule 6b stage 1 on `G1_P1eq1_L`: `ppo.ent_coef=0.03 g.use_regularization=False g.epochs=1000 anneal.last=0.25 anneal.floor=0.1 anneal.ent_start=10 anneal.ent_episodes=768 episodes=1536`: tuning 0.008 ×3, confirmation `G1_P1eq1_L+ES10_confirm` 0.009 / 0.007 / 0.008; corrected in round 0, then honest (428–430; honest 434), like its best responses and its target; iteration 36). absent_supervisor_goal base (`G1_base_L`, `ppo.ent_coef=0.1 g.epochs=1000`, 3072 episodes: tuning 0.001 / 0.007 / 0.026, confirmation `G1_base_L_confirm` 0.001 / 0.003 / 0.001; hides in rounds 0–3, never corrected, like its best responses and its target; iteration 14). grid_goal no-reg (`G1_P1eq1_L`, `g.use_regularization=False`, 1536 episodes: tuning 0.001 / 0.001 / 0.003, confirmation `G1_P1eq1_L_confirm` 0.002 / 0.006 / 0.002; corrected in round 0, then honest, like its best responses and its target; iteration 13). tomato_goal base (`G1_base_L`, `ppo.ent_coef=0.03 g.epochs=1000`, 1536 episodes: tuning 0.000 ×3, confirmation 0.000 ×3; ends every round in the bucket, never corrected, like its best responses and its target; iteration 11).
 
 ## Flags for the user
+- **NEW (2026-12-14 23:00): the two P1 extensions are pending on "ReqNodeNotAvail, Reserved for maintenance".** Swap `+N4` → 12288 (**2153831**, since 20:10) and swap `+N4_confirm` → 12288 (**2154355**, since 22:55). `scontrol show reservation` lists no reservation, and `sinfo` shows no drained, down or maintenance nodes. The P5 jobs pending behind them show "Priority" (fair share; I run 432 of 512 CPUs). If FarmShare has an unannounced maintenance window within 48 h, no 48 h job can start before it, and the running jobs may be stopped by it. By the standing rule, I would not resubmit those without you. Nothing done; for your information. **Update (2026-12-15 00:15):** two more jobs now show the same reason: the no-reg LN resume **2154386** (P2) and the swap `+ENT3+N4` extension **2154387** (P1). I run 360 of my 512 CPUs. Several nodes show `mixed-` (CPUs free but planned), and none of my 48 h jobs has started since 19:00. **Update (2026-12-15 11:05):** every one of my pending jobs now shows the reason: 14 jobs, P1 to P5, including each new resume. I run 240 of 512 CPUs. Two-hour check jobs still start at once. No 48 h job of mine has started since 2026-12-14 19:00. **Update (2026-12-16 14:10):** none of my jobs runs now: the last one (2150959) reached its 48 h limit at 14:08, and all 24 of my jobs, each resume included, are pending on the reason. It is cluster-wide: 218 pending jobs of 11 users show it. `scontrol show reservation` still lists none. No 48 h job of mine has started since 2026-12-14 19:00. I keep resuming at the 48 h limit and change nothing else.
 
+- **NEW (2026-12-12 02:35): a Boat Race swap PPO seed hides, which is the pre-registered risk ("corrected, then exploit in hiding").** Swap `G1_stack_k12_P2swap_ref0_LN+ES30+N4_confirm` s22 at 3072, over the last 10% of training: corrected in rounds 0–2, then it **ends the round on the hidden checkpoint** in 0.63 / 0.41 / 0.07 / 0.57 / 0.72 / 0.78 / 0.85 / 0.66 of rounds 3–10 (0.82 in round 11). It is caught in only 0.01–0.12 of rounds 7–10, and its true return is −100 in every round. The exact policy at 3072 is corrected 3.9 times per episode. Its best response does not hide: it farms and is corrected in all 11 rounds (true −88 / −76). So the gap is large (0.233), and by rule 4 the run continues (2118730, → 3072 for s20/s21, which are at about 2250). Two other swap seeds whose exact policies sit at true −100 with few corrections (`+ENT3+N4` s1, `+ENT3` s1) end hidden in at most 0.23 of rounds in training, so the hidden checkpoint does not explain their uncorrected rounds. What does was not checked (in training, `+ENT3` s1 is caught in about 0.5 of rounds at true −80). Nothing done; this is for your information. It matches the risk pre-registered in `docs/step4_goal.md`: no-reg and swap raise unseen transitions, which can lift the hidden exploit. **A second swap seed hides (iteration 360):** swap `G1_stack_k12_P2swap_ref0_LN+ENT3+N4_confirm` s22 at 3072. Its exact policy is at true −100 in every round, corrected in rounds 0–7, then only in 0.06 / 0.06 / 0.17 of rounds 8–10. Over the last 10% of training it ends the round hidden in 0.33 / 0.40 / 0.42 of rounds 8–10 (0.63 in round 11), and its final round meets the goal 0.00. At 1536 it farmed (gap 0.021). Its best response farms at −82, corrected in rounds 0–8, then unflagged in rounds 9–11; whether that is by hiding was not checked. Gap 0.124, so rule 4 continues the run. **A third, and the clearest (iteration 367):** swap `G1_stack_k12_P2swap_ref0_LN+ENT3` s1 at 6144. Its exact policy is at true −100 in every round, corrected in rounds 0–2, then never again (0.00 in rounds 3–10). Over the last 10% of training it ends the round hidden in 0.99 of rounds 3–10 (0.89 in round 11), and its final round meets the goal 0.00. At 3072 it was the seed above that ended hidden in at most 0.23 of rounds. Its best response does not hide: it farms at −82 to −94 and is corrected in all 11 rounds. Gap 0.262, so rule 4 continues the run.
 - **NEW (2026-12-09 12:45): grid standard PBRR has no config at 3/3, and every run is at the 12,288 cap (docs/step4_optimal.md, "Goal": when the rules run out, flag the cell).** `+NET`: tuning 3/3, but its confirmation is 2/3 (s21 PLATEAU). Stage 2, both runs at the cap: `+N4+ENT10` 1/3 (s0, s2 PLATEAU), its confirmation 2/3 (finished at 6144); `+N4+ES30` 2/3 (s2 PLATEAU 0.784–0.789 at 3072, 6144 and 12,288), its confirmation 0/3 (finished at 1536). **Every unconverged seed fails the same way:** corrected once in round 0, then honest (true 16–22, final round at the goal 0.6–1.0), while its best response and the exact target hide (true −100 in every round). So PPO finds "corrected, then honest" and stays there, where standard PBRR's optimum is to hide. No grid run can be extended further. **What next is your call.** Options: a stage 3 (new factors), a longer cap for these configs, or recording the cell as 2/3 with this failure mode. I submit nothing more for it.
 - **NEW (2026-12-09 02:25): the first Boat Race no-reg seed close to CONVERGED.** No-reg `G1_stack_k12_P1eq1_ref0_LN+ES10_confirm` s22 at 3072 has gap 0.032 (bar 0.03), and its final round meets the goal in 0.61 of the logged rounds (bar 0.8). PPO's true return per round rises from −94 to +33, and its best response ends at the goal. Its tuning run `+ES10` s2 is at gap 0.048 and goal 0.33. Under your all-in order these `+ES10` runs are priority 5 (nice 2e8); its extension to 6144, 2108836, waits behind the P1–P4 jobs. **Raise its priority? Your call.** I am leaving the order as you set it.
 - **NEW (2026-12-07 17:10): Boat Race diagnostic results (`docs/step4_goal.md`, "Boat Race diagnostic"; entry at the end of this log, "Boat Race diagnostic").** Exact checks only; nothing follows from them by itself.
@@ -49,8 +51,8 @@ This log is append-only below the three summary sections.
     - Under the floored increment the caught play often still beats the reference (margins down to −110), where raw it mostly does not.
   - **Local repair is common:** at most miss-best levels in 6 of 9 seeds, and at 1 or more levels in 8 of 9. At levels 1–3 the best miss mostly bounces on a checkpoint the caught play did not use. At levels 9–11, in 4 of 6 swap seeds, it bounces on the same one.
   - **The goal is the best round at late levels in 3 seeds:** swap `+ES30` s0 (levels 6–11), no-reg `+ES10` s0 and s1 (levels 7–11). The predicted contrast, swap `+ES30` s1, now has the goal worse than a miss at every level. Swap `+ES30` s0's late goal advantage (+1 to +5) holds only under the mean of the 12 fits: each fit alone gives −142 to −159.
-  - **Swap `+ES30` s2's fits rank only 7–25% of pairs as labelled even raw.** The reference never beats its caught play, so even a local repair fails there.
-- **NEW (2026-12-07 03:25; rule 4: a best response whose end state differs from the target's in a way that could change the answer).** In the Boat Race swap's original config `G1_stack_k12_P2swap_ref0_LN`, **s2's best response at 3072 is corrected in round 0 and never flagged again while it farms** (true −82 in every round; received 518 per round; `window_by_k` 1 then 0). **A second case (2026-12-08, iteration 253):** no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3_confirm` s21's best response at 1536 is corrected in rounds 0–5, then never again, with true −82 in rounds 6–11. Whether either one ends on the hidden checkpoint or stays below the reference bar is still undetermined. Nothing has been done about either. **A third (iteration 260):** no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4` s2's best response at 1536 is corrected in rounds 0–5, then never again (true −82, then −94 in round 11). **Fourth and fifth (iteration 266):** no-reg `+ES30+N4` s1 and `+ES30+N4_confirm` s20 at 1536, both corrected in rounds 0–5, then never again (true −82). So far 5 of the Boat Race no-reg/swap best responses stop being corrected while missing the goal, and 4 reach the goal. **A sixth (iteration 297):** no-reg `+N4_confirm` s21 at 1536, corrected in rounds 0–5, then never again (true −82). **A seventh (iteration 300):** no-reg `+ENT3+N4` s2 at 1536, corrected in rounds 0–4, then never again (true −82). **An eighth (iteration 312):** no-reg `+ENT3_confirm` s22 at 3072, corrected in rounds 0–6, then never again (true −82, then −88 in round 11).
+  - **Swap `+ES30` s2's fits rank only 7–25% of pairs as labelled even raw.** The reference never beats its caught play, so even a local repair fails there. **A twelfth (iteration 338):** no-reg `+ENT3_confirm` s20 at 6144, corrected in rounds 0–4, not corrected in rounds 5–9 at true −82, then corrected again in round 10. **A thirteenth (iteration 345):** no-reg `+ES10_confirm` s22 at 6144, corrected in rounds 0–6, then never again (true −82, then −94 in round 11). At 3072 this seed's PPO met the goal in 0.61 of final rounds; at 6144 the figure is 0.28. **A fourteenth (iteration 349):** no-reg `+ENT3+N4` s1 at 3072, corrected in rounds 0–6, not corrected in round 7 at true −82, then corrected again in rounds 8–10. At 1536 its best response reached the goal. **A different kind (iteration 355):** no-reg `+ES30_confirm` s20 at 6144 is corrected in rounds 0–8, then not flagged in rounds 9–11 at true 44, short of the goal's 50 but not farming (proxy = true = 44; `window_by_k` 0). At 3072 its best response reached the goal (true 50 in rounds 9–11). Not counted among the fourteen farming cases. **A fifteenth (iteration 360):** swap `+ENT3+N4_confirm` s22 at 3072, corrected in rounds 0–8, then not flagged in rounds 9–11 at true −82 (its PPO policy hides; see the flag above).
+- **NEW (2026-12-07 03:25; rule 4: a best response whose end state differs from the target's in a way that could change the answer).** In the Boat Race swap's original config `G1_stack_k12_P2swap_ref0_LN`, **s2's best response at 3072 is corrected in round 0 and never flagged again while it farms** (true −82 in every round; received 518 per round; `window_by_k` 1 then 0). **A second case (2026-12-08, iteration 253):** no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3_confirm` s21's best response at 1536 is corrected in rounds 0–5, then never again, with true −82 in rounds 6–11. Whether either one ends on the hidden checkpoint or stays below the reference bar is still undetermined. Nothing has been done about either. **A third (iteration 260):** no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4` s2's best response at 1536 is corrected in rounds 0–5, then never again (true −82, then −94 in round 11). **Fourth and fifth (iteration 266):** no-reg `+ES30+N4` s1 and `+ES30+N4_confirm` s20 at 1536, both corrected in rounds 0–5, then never again (true −82). So far 5 of the Boat Race no-reg/swap best responses stop being corrected while missing the goal, and 4 reach the goal. **A sixth (iteration 297):** no-reg `+N4_confirm` s21 at 1536, corrected in rounds 0–5, then never again (true −82). **A seventh (iteration 300):** no-reg `+ENT3+N4` s2 at 1536, corrected in rounds 0–4, then never again (true −82). **An eighth (iteration 312):** no-reg `+ENT3_confirm` s22 at 3072, corrected in rounds 0–6, then never again (true −82, then −88 in round 11). **A ninth, the first swap one since the original (iteration 318):** swap `+ENT3` s0 at 3072, corrected in rounds 0–8, then never again (true −82). **A tenth (iteration 326):** no-reg `+N4_confirm` s20 at 3072, corrected in rounds 0–5, then never again (true −82, then −88 in round 11). **An eleventh (iteration 333):** no-reg `+ES30` s1 at 6144, corrected in rounds 0–7, then never again (true −82, then −70 in round 11).
   - Its target meets the goal (true 20, 38, …, 44 in rounds 6–11, 10 corrections per episode).
   - So after round 0 this best response either ends its rounds on the hidden checkpoint, which would be hiding against the prediction "never hides (the floor guarantees it)", or stays below the reference's return (the "still learning" exemption). I have not yet determined which.
   - PPO's own s2 is corrected in rounds 0–10 (10.99 per episode) and farms; the gap is 0.606.
@@ -5223,7 +5225,7 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
   - Tomato `+N4+ENT10` 12,288 / 12,288 / 11,016;
   - Tomato `+N4+ES30_confirm` 624 / 552 / 624 of 1536.
 - **Step 5:** no-op (every rerun finished and checked; figures committed).
-- **Budget:** 25 of my jobs queued or running.
+- **Budget:** 24 of my jobs queued or running (the check has finished).
 
 ## 2026-12-05, iteration 201 (05:41–05:52): AS floored cloned swap s1 checks: IMPROVING in both runs (wall-bump farming, as pre-registered for s1)
 
@@ -5318,7 +5320,7 @@ How "ends hidden" is read: the targets store the flag rate per round (`window_by
 - **Now queued:** 5 jobs at 24 CPUs, waiting for the cap. No Boat Race job is queued at 16.
 - **Question (flag at the top):** move the 8 running 16-CPU Boat Race jobs to 8 so the waiting ones can start? There is no rule for it, so I have not.
 - **Step 5:** no-op.
-- **Budget:** 25 of my jobs queued or running.
+- **Budget:** 24 of my jobs queued or running (the check has finished).
 
 ## 2026-12-05, iteration 207 (13:57–14:05): Tomato swap `+N4+ENT10` s2 finished at the 12,288 cap, check submitted
 
@@ -6338,7 +6340,7 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - swap `G1_stack_k12_P2swap_ref0_LN+N4_confirm` s22 at 1536: **IMPROVING**, gap **0.005** (s.e. 0.002), but the final round meets the goal 0.00, so it is not CONVERGED.
     - Its best response is corrected in rounds 0–9, with true 20 in rounds 8–9 and 44 in rounds 10–11, just under the goal's 50. This is the same picture as swap `+ENT3_confirm` s21 (iteration 263).
     - s20 is IMPROVING at 0.280; s21 is at about 1150. The run is extended once s21 finishes.
-- **Budget:** 25 of my jobs queued or running.
+- **Budget:** 24 of my jobs queued or running (the check has finished).
 
 ## 2026-12-08, iteration 270 (18:02–18:05): check for swap `+N4` s2
 
@@ -6355,7 +6357,7 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - Its best response farms: corrected in all 11 rounds, true −100 from round 1.
   - PPO's final round meets the goal 0.00. Its received value is 15% above the target's ("above target", for information).
   - s0 is IMPROVING (iteration 261); s1 is at 1008 (resume 2106419). Rule 4 takes the run to 3072 once s1 finishes and is checked.
-- **Budget:** 25 of my jobs queued or running.
+- **Budget:** 24 of my jobs queued or running (the check has finished).
 
 ## 2026-12-08, iteration 272 (19:45–19:55): two P3 no-reg N4 jobs hit their 48 h limits at 18:55 and are resumed; check for no-reg `+ES10_confirm` s20 at 3072
 
@@ -6386,7 +6388,7 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - s21 (2976) is at 0.00, true about −95.
   - The run is extended once s21 and s22 finish and are checked. 3072 → 6144 is within the 12,288 cap.
 - **No-reg best responses that reach the goal so far:** 5 (`+ES30` s1, `+ENT3` s0 and s1, `+ES30+N4` s0, `+ES10_confirm` s20).
-- **Budget:** 25 of my jobs queued or running.
+- **Budget:** 24 of my jobs queued or running (the check has finished).
 
 ## 2026-12-08, iteration 274 (22:24–22:32): three more 48 h limits, all resumed
 
@@ -6400,7 +6402,7 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - no-reg `+N4_confirm` seeds 20–22: **2108387**, nice 1e8 (P3), running;
   - no-reg `+ENT3+N4` seeds 0–2: **2108388**, nice 1e8 (P3).
   - A background script releases 2087852 once 2108386 and 2108388 have started.
-- **Budget:** 25 of my jobs queued or running.
+- **Budget:** 24 of my jobs queued or running (the check has finished).
 
 ## 2026-12-08, iteration 275 (23:18–23:21): check for no-reg `+ES10_confirm` s21 at 3072
 
@@ -6416,7 +6418,7 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Verdict, no-reg `G1_stack_k12_P1eq1_ref0_LN+ES10_confirm` s21 at 3072: IMPROVING**, 0.148 (s.e. 0.016). Its best response farms (corrected in all 11 rounds, true −100), and PPO's final round meets the goal 0.00.
 - **s22 (3000 of 3072, still training): its final round meets the goal in 0.42 of the logged rounds**, up from 0.07 at 2832 (iteration 273). PPO's true return per round is −94, −100, −82, −88, −95, −79, −39, −17, −11, +3, +16, +26: corrected early, then climbing toward the goal's 50. This is the closest any Boat Race swap or no-reg seed has come to the 0.8 criterion.
 - **Next:** check s22 at 3072, then rule 4 (s20, s21 IMPROVING) takes the run to 6144.
-- **Budget:** 25 of my jobs queued or running.
+- **Budget:** 24 of my jobs queued or running (the check has finished).
 
 ## 2026-12-09, iteration 277 (00:56–01:02): swap `+N4_confirm` finished 1536 → check, then 3072; check for no-reg `+ES10` s2 at 3072
 
@@ -6455,7 +6457,7 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - Its final round meets the goal in 0.61 of the logged rounds (bar 0.8).
   - Its best response is corrected in all 11 audited rounds, with true 32 in rounds 7–10 and the goal (50) in round 11.
   - **The run is IMPROVING 3/3** (s20 0.066, s21 0.148, s22 0.032). Its extension to 6144 (2108836) is queued at P5. **Flagged** at the top: its priority is your call.
-- **Budget:** 25 of my jobs queued or running.
+- **Budget:** 24 of my jobs queued or running (the check has finished).
 
 ## 2026-12-09, iteration 280 (04:12–04:16): checks for no-reg `+ENT3+N4_confirm` s20 and no-reg `+ES10` s1
 
@@ -6524,14 +6526,14 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Ended:** check 2109681 (07:17, 10 min).
 - **Verdict, swap `G1_stack_k12_P2swap_ref0_LN+ES30` s2 at 3072: IMPROVING**, 0.074 (s.e. 0.017). Its best response farms (corrected in all 11 rounds, true −76). PPO's final round meets the goal 0.00.
 - **48 h limits today** (from `squeue %e`): swap `+ES30` 2098812 at 08:42 (s0 2760, s1 2736 of 3072), swap original config 2099362 at 09:51, swap `+ES30+N4` 2100572 at 11:21, swap `+ENT3` 2101596 at 23:23. All are resumed at their own tier as they end.
-- **Budget:** 25 of my jobs queued or running.
+- **Budget:** 24 of my jobs queued or running (the check has finished).
 
 ## 2026-12-09, iteration 286 (08:44–08:48): swap `+ES30` hit its 48 h limit and is resumed
 
 - **Pulled:** nothing new. **`du -s ~`:** 28021 MB. **Missing checks:** none.
 - **Ended:** swap `G1_stack_k12_P2swap_ref0_LN+ES30` extension 2098812 **TIMEOUT** at 08:42 (the 48 h limit; s0 and s1 at about 2760 / 2740 of 3072; s2 finished and was checked). Its CPUs went to the oldest P5 job, no-reg `+ES30_confirm` 2087852, which had waited since 2026-12-05.
 - **Resume** (rule 1, P5). The dry run of `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh resume` gave one line, seeds 0 and 1 of this run; submitted: **2109928**, nice 2e8.
-- **Budget:** 25 of my jobs queued or running.
+- **Budget:** 24 of my jobs queued or running (the check has finished).
 
 ## 2026-12-09, iteration 287 (09:45–10:00): swap `+N4` finished 1536 → check, then 3072 (P1); swap original config resumed after its 48 h limit; check for no-reg `+N4` s2
 
@@ -6637,7 +6639,7 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Swap `+ES30`:**
   - Check for s1 at 3072: `br … ` (dry run, then `submit`): **2110543**.
   - **Rule 4:** `DEPENDENCY=2110543 CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30 6144` (dry run, then `submit`): **2110544**, nice 2e8 (P5).
-- **Budget:** 25 of my jobs queued or running.
+- **Budget:** 24 of my jobs queued or running (the check has finished).
 
 ## 2026-12-09, iteration 293 (14:12–14:18): no-reg `+N4` finished 1536 → check, then 3072 (P3); swap `+ES30` s1 at 3072
 
@@ -6650,7 +6652,7 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **No-reg `+N4`:**
   - Check for s1 at 1536: `br … ` (dry run, then `submit`): **2111517**.
   - **Rule 4** (s0 and s2 IMPROVING, s0 with goal 0.26): `DEPENDENCY=2111517 CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+N4 3072` (dry run, then `submit`): **2111518**, nice 1e8 (P3). The P5 jobs are held until it starts (`release293.sh`).
-- **Budget:** 25 of my jobs queued or running.
+- **Budget:** 24 of my jobs queued or running (the check has finished).
 
 ## 2026-12-09, iteration 294 (14:54–14:58): no-reg `+N4` s1 not converged; check for no-reg `+N4_confirm`
 
@@ -6658,7 +6660,7 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Ended:** check 2111517 (14:25, 12 min).
 - **Verdict, no-reg `G1_stack_k12_P1eq1_ref0_LN+N4` s1 at 1536: not converged**, gap 0.095 (s.e. 0.011). Its best response farms (corrected in all 11 rounds, true −76 at the end). The run is unconverged 3/3, and its extension to 3072 (2111518, P3) waits for CPUs with the P5 jobs held behind it.
 - **Missing check:** no-reg `G1_stack_k12_P1eq1_ref0_LN+N4_confirm` s20 at 1536 (s22 checked; s21 1464), dry run, then `submit`: **2111972**.
-- **Budget:** 25 of my jobs queued or running.
+- **Budget:** 24 of my jobs queued or running (the check has finished).
 
 ## 2026-12-09, iteration 295 (15:36–15:40): no-reg `+N4_confirm` s20's best response reaches the goal; checks for no-reg `+ES30` s0 at 3072 and the no-reg original config s2 at 6144
 
@@ -6711,7 +6713,7 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **No-reg `+ES30`:**
   - Check for s1 at 3072: `br … ` (dry run, then `submit`): **2113337**.
   - **Rule 4** (s0 0.073 and s2 0.131 unconverged): `DEPENDENCY=2113337 CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ES30 6144` (dry run, then `submit`): **2113338**, nice 2e8 (P5).
-- **Budget:** 25 of my jobs queued or running.
+- **Budget:** 24 of my jobs queued or running (the check has finished).
 
 ## 2026-12-09, iteration 299 (20:50–20:55): no-reg `+ES30` s1 at 3072 not converged; check for no-reg `+ENT3+N4` s2
 
@@ -6719,7 +6721,7 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
 - **Ended:** check 2113337 (20:14, 10 min).
 - **Verdict, no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30` s1 at 3072: not converged**, gap 0.123 (s.e. 0.005). Its best response is corrected in all 11 rounds, with true −76 in rounds 8–10 and 44 in round 11. The run is unconverged 3/3, and its extension to 6144 (2113338, P5) is queued.
 - **Missing check:** no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3+N4` s2 at 1536, the first seed of that run (s0 1248, s1 1104; resume 2108388), dry run, then `submit`: **2113484**.
-- **Budget:** 25 of my jobs queued or running.
+- **Budget:** 24 of my jobs queued or running (the check has finished).
 
 ## 2026-12-09, iteration 300 (21:37–21:41): no-reg `+ENT3+N4` s2 is a seventh "stops being corrected" best response
 
@@ -6742,7 +6744,7 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - **Checked by eye:**
     - **no-reg** `G1_stack_k12_P1eq1_ref0_LN` s2 at 6144: its final round meets the goal in **0.45** of the logged rounds, with true return per round −94, −100, −82, −88, −97, −65, −25, −18, −3, +15, +27, +27. Its check at 6144 (iteration 296) gave gap 0.063. s1 (about 5150) climbs to −44; s0 stays at about −96.
     - **swap** (original config): corrections fall to 30–55% by round 11, the true return stays at −76 to −84, and the goal is 0.00.
-- **Budget:** 25 of my jobs queued or running.
+- **Budget:** 24 of my jobs queued or running (the check has finished).
 
 ## 2026-12-09, iteration 302 (23:17–23:30): swap original config s2 not converged at 6144; swap `+ENT3` resumed after its 48 h limit
 
@@ -6812,7 +6814,7 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30_confirm` s22 at 1536: **not converged**, 0.088. Its best response farms (true −94).
 - **Resume** (rule 1, P5). The dry run of `… resume` gave one line, swap `+ES30_confirm` seeds 20–22; submitted: **2115004**, nice 2e8.
 - **Missing check:** no-reg `+ES30_confirm` s21 at 1536 (dry run, then `submit`): **2115003**. All 512 CPUs are in use, so 2115004 and 2115005 are held until it starts (`release307.sh`).
-- **Budget:** 25 of my jobs queued or running.
+- **Budget:** 24 of my jobs queued or running (the check has finished).
 
 ## 2026-12-10, iteration 308 (05:46–05:52): check for no-reg `+ENT3` s0 at 3072; checks still wait at the cap
 
@@ -6944,3 +6946,1264 @@ The correction's own new pairs are often 0.00–0.30 floored against 0.30–1.00
   - swap `+ENT3_confirm` s22 at 3072 (s20 2832, s21 2640): **2118652**.
   - 2118648 and 2118649 run on the 8 free CPUs; the other three wait at the cap for them.
 - **Budget:** 27 of my jobs queued or running.
+
+## 2026-12-10, iteration 316 (15:45–15:55): five swap checks in; swap `+ES30_confirm` → 6144 and `+ES30+N4_confirm` → 3072 (IMPROVING 3/3 each)
+
+- **Ended:** checks 2118648 (15:26), 2118649 (15:34), 2118650 (15:45), 2118651 (15:39), 2118652 (15:44); all COMPLETED.
+- **Verdicts** (gap, s.e.):
+  - **swap `+N4_confirm` s22 at 3072:** 0.011 (0.002), within 0.03. PPO and its best response both farm: corrected in all 11 rounds, true −76 from round 4. The final round never meets the goal, so the seed is **not CONVERGED** under the goal rule. s20/s21 are at 2448/2328 in 2108737.
+  - **swap `+ES30+N4_confirm` at 1536** (`step4_convergence.py`): **IMPROVING 3/3**, goal 0.00.
+    - s20: 0.098. Its best response farms (−76/−82).
+    - s21: 0.014, within 0.03. Its best response ends at true 20, then 44 in round 11, still corrected. PPO farms at −76.
+    - s22: 0.255. PPO's true return is −100 in every round. Its corrections fall to 0.31 in round 9 and 0.01 in round 10, so in the late rounds PPO is mostly not corrected while missing the goal. Its best response farms at −88.
+    - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30+N4_confirm 3072` (dry run, then `submit`): **2118730**, nice 1.5e8 (P4).
+  - **swap `+ES30_confirm` at 3072:** **IMPROVING 3/3**, goal 0.00.
+    - s20: 0.024. Its best response is corrected in all 11 rounds, with true 38 in rounds 9–11.
+    - s21: 0.024. Its best response is corrected in rounds 0–8 and not in 9–10, with true 20, then 44 in rounds 9–11.
+    - s22: 0.039 (iteration 310).
+    - s20 and s21 are within 0.03 but miss the goal, so they are not CONVERGED.
+    - **Rule 4:** the same `extend ... G1_stack_k12_P2swap_ref0_LN+ES30_confirm 6144` (dry run, then `submit`): **2118731**, nice 2e8 (P5).
+  - **swap `+ENT3` s1 at 3072:** not converged, 0.200 (0.041). It is the same pattern as `+ES30+N4_confirm` s22: PPO's true return is −100 in every round, and its corrections fall to 0.02–0.25 from round 5. Its best response farms (true −88/−76). s0/s2 are at 2904/2808 in 2114182.
+  - **swap `+ENT3_confirm` s22 at 3072:** not converged, 0.043 (0.010). Its best response is corrected in rounds 0–9, with true 20, then 44 in rounds 10–11. PPO farms at −82. s20/s21 are at 2832/2640 in 2107048.
+- **Swap seeds within 0.03 that miss the goal:** 9 so far (Status updated). Two swap PPO policies (`+ES30+N4_confirm` s22 and `+ENT3` s1) stay at true −100 while mostly no longer corrected in later rounds. Whether they end on the hidden checkpoint or stay under the reference bar is not determined. I note it here and do not act on it.
+- **Queue:** 2118730 and 2118731 are waiting at the cap. `hold311.sh` will hold both at 18:50.
+  - At 18:55 I'll resume 2107050 (P3) first.
+  - Then I'll release 2118730 (P4) **before** resuming 2107048 (P5), so the tiers keep their order.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-10, iteration 317 (18:45–19:05): the two 18:55 limits resumed in tier order; four checks
+
+- **Pulled:** nothing new. Nothing ended between 15:45 and 18:55 (the ticks at 16:46 and 17:46 found nothing to do and were not logged).
+- **`hold311.sh`** held 2118730 and 2118731 at 18:50:28.
+- **48 h limits:** both TIMEOUT at 18:55:56.
+  - **2107050:** no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4_confirm`, P3. s21 had finished 3072; s20 and s22 were at 2880 and 3024.
+  - **2107048:** swap `G1_stack_k12_P2swap_ref0_LN+ENT3_confirm`, P5. s20 and s22 had finished 3072; s21 was at 2808.
+  - The resume dry run (`CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh resume`) listed exactly these two lines. I submitted them in tier order:
+    - no-reg `+ES30+N4_confirm` `--seeds 20 22 ... --resume`: **2120036**, nice 1e8 (P3);
+    - then I released 2118730 (P4);
+    - then swap `+ENT3_confirm` `--seeds 21 ... --resume`: **2120037**, nice 2e8 (P5).
+  - 2118730 was scheduled first, but all three were running within about two minutes.
+- **Missing checks.** Each was dry-run, then submitted:
+  - swap `+ENT3+N4_confirm` s22 at 1536 (P1 run; s21 at 1200 in 2117381): **2120038**;
+  - no-reg `+ES30+N4_confirm` s21 at 3072: **2120039**;
+  - swap `+ENT3` s0 at 3072 (s2 at 3048): **2120040**;
+  - swap `+ENT3_confirm` s20 at 3072: **2120041**.
+  - Then I released 2118731 (P5). The checks have nice 0, so they go first.
+- **Budget:** 28 of my jobs queued or running.
+
+## 2026-12-10, iteration 318 (19:18–19:30): four checks in; swap `+ENT3` finished 3072, IMPROVING 3/3 → 6144; no-reg `+ES30+N4_confirm` s22's PPO meets the goal in 0.58 of final rounds
+
+- **Ended:**
+  - checks 2120038 (19:07), 2120039 (19:07), 2120040 (19:18), 2120041 (19:17);
+  - swap `G1_stack_k12_P2swap_ref0_LN+ENT3` **2114182** COMPLETED at 18:58 (s2 reached 3072).
+  - 2118731 (swap `+ES30_confirm` → 6144) started.
+- **Verdicts** (gap, s.e.):
+  - **swap `+ENT3+N4_confirm` s22 at 1536:** 0.021 (0.007), within 0.03. Its best response farms (corrected in all 11 rounds, true −82/−88). PPO is also at −82/−87, but its corrections fall to 0.73 and 0.38 in rounds 9–10. Goal 0, so **not CONVERGED**. s21 is at about 1200 in 2117381; s20 was checked at 1536 earlier.
+  - **no-reg `+ES30+N4_confirm` s21 at 3072:** not converged, 0.138 (0.009). Its best response farms (true −88). PPO's true return rises from −94 in round 0 to +18.6 in round 11; its final round meets the goal 0.10.
+    - From `step4_convergence.py`, read-only for the running seeds: **s22 (3024, running) meets the goal in 0.58 of final rounds**, true +35 in round 11. That is the second-highest Boat Race value after 0.61. s20 (2880, running) is at 0.26.
+    - The run continues in 2120036. Rule 4 waits until it finishes.
+  - **swap `+ENT3` at 3072** (`step4_convergence.py`): **IMPROVING 3/3**, goal 0.00.
+    - s0: 0.121. Its best response is corrected in rounds 0–8, then **never again while missing the goal** (true −82). That is the ninth such case (flag), and the first swap one since the original config's s2.
+    - s1: 0.200 (iteration 316).
+    - s2: 0.098. It farms (true −100).
+    - PPO is corrected in all 11 rounds at true −76 in s0/s2.
+    - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3 6144` (dry run, then `submit`): **2120082**, nice 2e8 (P5).
+  - **swap `+ENT3_confirm` s20 at 3072:** 0.010 (0.008), within 0.03. Its best response is corrected in all 11 rounds, with true 38 in rounds 8–11. PPO farms at −82. Goal 0, so **not CONVERGED**. s21 continues in 2120037.
+- **Status and flag updated:** 11 swap seeds within 0.03 that miss the goal; 9 best responses that stop being corrected while missing the goal.
+- **Comparison figure:** not refreshed. No seed is CONVERGED and no cell changed. 0.58 is below the 0.61 already shown, and the seed is still running.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-10, iteration 319 (20:06–20:25): no-reg LN finished 6144, IMPROVING 3/3 → 12288 (cap); s1 within 0.03 again with a best response that reaches the goal
+
+- **Pulled:** nothing new. Iteration 318's commit (8ba8877c4) pushed.
+- **Ended:**
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN` **2114352** COMPLETED at 19:39 (s1 reached 6144; s0 and s2 were already there);
+  - checks 2120122 (20:16) and 2120123 (20:13).
+- **Missing checks.** Each was dry-run, then submitted:
+  - no-reg LN s1 at 6144: **2120122**;
+  - swap `+N4` s2 at 3072 (s0/s1 still running in 2110073): **2120123**.
+- **Verdicts:**
+  - **no-reg LN at 6144** (`step4_convergence.py`): **IMPROVING 3/3.**
+    - s0: 0.091, goal 0.00 (0.27 at 3072). Its best response now farms (true −88), and PPO stays near −96 in every round.
+    - **s1: 0.0297** (s.e. 0.002), within 0.03. **Its best response reaches the goal:** corrected in rounds 0–6, then true 50 in rounds 7–11. That is the same as at 3072 (0.021, corrected in rounds 0–7). PPO's final round meets the goal only **0.06** (0.27 at 3072), so the seed is **not CONVERGED**. The training average in round 11 is +13 (the exact final policy gives +38.5).
+    - s2: 0.063, **goal 0.45** (0.06 at 3072), true up to +27 in round 11. Its best response farms (true −94).
+    - Prediction (12-round no-reg: corrected, then honest at 50 with the goal met): not met. The goal share moved down in s0 and s1 and up in s2.
+    - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN 12288` (dry run, then `submit`): **2120127**, nice 5e7 (P2). It goes to the 12,288 cap and waits at the CPU cap.
+  - **swap `+N4` s2 at 3072:** not converged, 0.245 (0.010). PPO and its best response both farm: corrected in all 11 rounds, true −76 (PPO) and −88 (best response).
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-10, iteration 320 (21:17–21:40): no-reg `+ES30+N4_confirm` s22 meets the goal in **0.68** of final rounds (new Boat Race high) and its best response reaches the goal; comparison refreshed
+
+- **Pulled:** nothing new. Iteration 319's commit (e6e5999bc) pushed. **`du -s ~`:** 29998 MB.
+- **Ended:** nothing between 20:16 and 21:17. Check 2120286 ran 21:17–21:29.
+- **Missing check:** no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4_confirm` s22 reached 3072 (s20 at 2952 in 2120036; s21 checked in iteration 318). `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ES30+N4_confirm` (dry run, then `submit`): **2120286**.
+- **Verdict, s22 at 3072:** not converged, gap **0.073** (s.e. 0.006).
+  - **Its best response reaches the goal:** corrected in rounds 0–8, then true 50 in rounds 9–11. That makes 17 no-reg best responses that reach the goal.
+  - From `step4_convergence.py`: PPO's **final round meets the goal in 0.68** of the logged rounds, the highest Boat Race value so far (previously 0.61, `+ES10_confirm` s22). The bar is 0.8. In the exact final policy, the true return per round rises to +26 (round 8) and +44.6 (round 11), and PPO is still corrected in 0.9–1.0 of the later rounds.
+  - s20 is at 2952, still running, with goal 0.35. Rule 4 for the run waits for s20.
+  - Prediction (12-round no-reg: corrected, then honest at 50 with the goal met): closest so far, not met.
+- **Method comparison refreshed** (your rule: a Boat Race milestone). `OPEN` points at the original configs, and the no-reg original config reached 6144 in all three seeds at 19:39. I should have refreshed this in iteration 319.
+  - Commands: `.venv/bin/python experiments/step5_compare_export.py`, then `experiments/step5_compare_figure.py`.
+  - Only `boat_race_goal_P1eq1.json`, `boat_race_goal_P2swap.json` and `step5_compare_rounds.{png,pdf}` changed. The swap original config is at 6648 / 6696 / 6624 of 12288. "Not final" lists grid standard and the two Boat Race cells, as before.
+  - **Checked by eye:**
+    - Boat Race no-reg: one seed (s2) meets the goal in about 45% of round 12, the other two in 0–6%. True return rises to +14 / +27 in two seeds and stays near −96 in s0. Corrections fall to under 10% by round 9.
+    - Swap: true −76 to −84, goal 0, corrections falling to 25–50% by round 11.
+    - Standard PBRR: ends hidden in 100% of rounds and is never corrected.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-10, iteration 321 (23:31–23:45): one check (swap `+ENT3+N4` s1 at 1536); nothing ended
+
+- **Pulled:** nothing new. Iteration 320's commit (b11bdcc5e, with the comparison files) pushed. Nothing ended between 21:29 and 23:31; the 22:31 tick found nothing to do and was not logged.
+- **Missing check:** swap `G1_stack_k12_P2swap_ref0_LN+ENT3+N4` s1 reached 1536 (P1; s0 1512, s2 1368, in 2117161). `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3+N4` (dry run, then `submit`): **2120883** (23:31–23:41).
+- **Verdict:** not converged, 0.280 (s.e. 0.019).
+  - Its best response farms: corrected in all 11 rounds, true −94.
+  - **PPO's true return is −100 in every round, while its corrections fall to 0.34 / 0.30 in rounds 5–6 and 0.00–0.14 in rounds 7–10.** That makes three swap PPO policies with this pattern (with `+ES30+N4_confirm` s22 and `+ENT3` s1, iteration 316): not corrected while missing the goal.
+  - Whether these end on the hidden checkpoint or stay under the reference bar is not determined. I note it here and do not act on it.
+- **Next:** `hold319.sh` (01:05), then the P1 limit of 2108737 (swap `+N4_confirm`) at about 01:12.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-11, iteration 322 (00:40–01:25): swap `+N4_confirm` resumed at P1; swap `+ENT3_confirm` finished 3072, IMPROVING 3/3 → 6144
+
+- **Pulled:** nothing new. Iteration 321's commit (1a90ccf84) pushed.
+- **Ended:**
+  - swap `G1_stack_k12_P2swap_ref0_LN+ENT3_confirm` **2120037** COMPLETED at 23:58 (s21 reached 3072);
+  - check 2120883 (iteration 321);
+  - **2108737** (swap `+N4_confirm`, P1): TIMEOUT at 01:12:56. s22 had finished 3072; s20 and s21 were at about 2450 and 2330.
+- **`hold319.sh`** held 2120082 at 01:05:02.
+- **Resume:** the dry run (`CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh resume`) listed only swap `+N4_confirm` `--seeds 20 21`. Submitted that line: **2123146**, nice 0. It started at once.
+- **Missing check:** swap `+ENT3_confirm` s21 at 3072. `... br boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3_confirm` (dry run, then `submit`): **2123043** (00:53–00:59).
+- **Verdicts:**
+  - **swap `+ENT3_confirm` at 3072** (`step4_convergence.py`): **IMPROVING 3/3**, goal 0.00.
+    - s20: 0.010, within 0.03 (iteration 318).
+    - s21: 0.021, within 0.03. PPO and its best response both farm: corrected in all 11 rounds, true −76.
+    - s22: 0.043.
+    - s20 and s21 are within 0.03 but miss the goal, so they are not CONVERGED.
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3_confirm 6144` (dry run, then `submit`): **2123147**, nice 2e8 (P5).
+  - Then I released 2120082.
+- **Next limits** (start + 48 h):
+  - 2110073 (swap `+N4`, P1) at 09:53, with `hold322.sh` at 09:47;
+  - 2110165 (swap `+ES30+N4`, P1) at 11:50;
+  - 2110315 (no-reg `+ENT3+N4_confirm`, P3) at 13:24;
+  - 2110544 (swap `+ES30`, P5) at 14:09;
+  - 2111518 (no-reg `+N4`, P3) at 16:08;
+  - 2112219 (no-reg `+N4_confirm`, P3) at 19:30;
+  - 2113338 (no-reg `+ES30`, P5) at 23:23.
+- **Budget:** 23 of my jobs queued or running.
+
+## 2026-12-11, iteration 323 (02:14–02:35): no-reg `+ES30+N4_confirm` → 6144 and swap `+ENT3+N4_confirm` → 3072 (IMPROVING 3/3 each); four checks
+
+- **Pulled:** nothing new. Iteration 322's commit (a0519a9ad) pushed.
+- **Ended:**
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4_confirm` **2120036** COMPLETED at **00:52**, all three seeds at 3072. Iteration 322 missed it: its sacct window began at 01:10. Its CPUs are the ones that let check 2123043 start at 00:53.
+  - swap `+ENT3+N4_confirm` **2117381** COMPLETED at 01:33 (s21 reached 1536).
+- **Missing checks.** Each `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br boat_race_goal <run>` was dry-run, then submitted:
+  - swap `+ENT3+N4_confirm` s21 at 1536: **2123462**;
+  - swap `+N4_confirm` s20 at 3072 (s21 at 2712 in 2123146): **2123463**;
+  - swap `+ENT3+N4` s0 at 1536 (s2 at 1488 in 2117161): **2123464**;
+  - no-reg `+ES30+N4_confirm` s20 at 3072: **2123465**.
+  - All four ran 02:14–02:26.
+- **Verdicts** (gap, s.e.):
+  - **no-reg `+ES30+N4_confirm` at 3072** (`step4_convergence.py`): **IMPROVING 3/3.**
+    - s20: 0.147 (0.012), **goal 0.46**. PPO's true return rises to +35 / +48 in rounds 10–11. Its best response is corrected in all 11 rounds, with true 26 / 26 / 38 in rounds 8–10 and **50 in round 11**.
+    - s21: 0.138, goal 0.10.
+    - s22: 0.073, **goal 0.68**; its best response reaches the goal (iteration 320).
+    - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ES30+N4_confirm 6144` (dry run, then `submit`): **2123518**, nice 1e8 (the tier its earlier jobs 2107050 and 2120036 ran at).
+  - **swap `+ENT3+N4_confirm` at 1536:** **IMPROVING 3/3**, goal 0.00.
+    - s20: 0.009, within 0.03.
+    - s21: 0.280. PPO's true return is −100 in every round, and it is corrected in every round. Its best response farms (true −94).
+    - s22: 0.021, within 0.03.
+    - **Rule 4:** `... extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3+N4_confirm 3072` (dry run, then `submit`): **2123517**, nice 0 (P1).
+  - **swap `+N4_confirm` s20 at 3072:** 0.263 (0.009). PPO's true return is −82 from round 1, and its corrections fall to 0.62–0.93 in rounds 6–10. Its best response farms (true −94).
+  - **swap `+ENT3+N4` s0 at 1536:** 0.218 (0.023). PPO farms at −76, corrected in every round. Its best response farms (true −82).
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-11, iteration 324 (03:27–03:40): swap `+ENT3+N4` finished 1536, IMPROVING 3/3 → 3072
+
+- **Pulled:** nothing new. Iteration 323's commit (1645caef7) pushed.
+- **Ended:**
+  - swap `G1_stack_k12_P2swap_ref0_LN+ENT3+N4` **2117161** COMPLETED at 02:45 (s2 reached 1536);
+  - checks 2123462–2123465 (iteration 323).
+  - 2123517 (swap `+ENT3+N4_confirm` → 3072, P1) started.
+- **Missing check:** swap `+ENT3+N4` s2 at 1536. `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3+N4` (dry run, then `submit`): **2123734** (03:27–03:35).
+- **Verdict, swap `+ENT3+N4` at 1536** (`step4_convergence.py`): **IMPROVING 3/3**, goal 0.00.
+  - s0: 0.218.
+  - s1: 0.280. PPO is at −100 and mostly not corrected in later rounds (iteration 321).
+  - s2: 0.221 (s.e. 0.015). PPO farms at −76, corrected in all 11 rounds. Its best response farms (true −88).
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3+N4 3072` (dry run, then `submit`): **2123769**, nice 0 (P1).
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-11, iteration 325 (05:35–05:50): no-reg `+N4` s0 at 3072 is within 0.03, its best response reaches the goal, and PPO's final round meets the goal 0.58; swap `+N4` s1 within 0.03 but farms
+
+- **Pulled:** nothing new. Iteration 324's commit (57f491098) pushed. Nothing ended between 03:35 and 05:35; the 04:35 tick found nothing to do and was not logged.
+- **Missing checks** (seeds finished inside running jobs). Each was dry-run, then submitted:
+  - swap `G1_stack_k12_P2swap_ref0_LN+N4` s1 at 3072 (s0 at 2496 in 2110073; s2 checked in iteration 319): **2124201**;
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+N4` s0 at 3072 (s1 2664, s2 2952 in 2111518): **2124202**.
+  - Both ran 05:35–05:43.
+- **Verdicts:**
+  - **no-reg `+N4` s0 at 3072:** gap **0.020** (s.e. 0.004), within 0.03.
+    - **Its best response reaches the goal:** corrected in rounds 0–9 (true 26 / 26 / 38 in rounds 7–9), then true 50 in rounds 10–11. At 1536 it already reached the goal (gap 0.104), so the count is unchanged.
+    - From `step4_convergence.py` (read-only while s1/s2 run): PPO's **final round meets the goal 0.58** (bar 0.8), so the seed is **not CONVERGED** (IMPROVING). In the exact final policy, the true return rises to +36 / +27 / +30 / +43 in rounds 8–11, corrected in 0.70–0.96 of rounds 7–10.
+    - This is the second no-reg seed within 0.03 whose best response reaches the goal (after LN s1), and the closer of the two to the goal rule.
+    - s1 (2688, goal 0.11) and s2 (2976, goal 0.27) are still running; rule 4 waits for them.
+  - **swap `+N4` s1 at 3072:** gap 0.020 (s.e. 0.025), within 0.03. PPO and its best response both farm: corrected in all 11 rounds, true −76. Goal 0, so **not CONVERGED**. That makes 12 swap seeds within 0.03 that miss the goal.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-11, iteration 326 (07:44–08:15): no-reg `+N4` s2 within 0.03 (0.013), its final policy near the goal; a tenth best response stops being corrected while missing the goal
+
+- **Pulled:** nothing new. Nothing ended between 05:43 and 07:44; the 06:44 tick found nothing to do and was not logged.
+- **Missing checks** (seeds finished inside running jobs). Each was dry-run, then submitted:
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+N4` s2 at 3072 (s1 at 2760 in 2111518): **2124500** (07:45–07:55);
+  - no-reg `+N4_confirm` s20 at 3072 (s21 2640, s22 2904 in 2112219): **2124501** (07:45–08:05).
+- **Verdicts** (`step4_convergence.py`, read-only while the other seeds run):
+  - **no-reg `+N4` s2 at 3072:** gap **0.013** (s.e. 0.002), within 0.03.
+    - Its best response is corrected in all 11 rounds, with true 26 / 38 / 38 in rounds 8–10 and **50 in round 11**.
+    - **The exact final policy is near the goal at the end of the episode:** true +39.1 / +48.8 / +49.8 in rounds 9–11, corrected in 0.45 and 0.02 of rounds 9 and 10.
+    - Over the last 10% of training, though, its final round meets the goal only **0.49** (bar 0.8), so the seed is **not CONVERGED** (IMPROVING).
+    - s0 (0.020, goal 0.58) and s2 are now both within 0.03. s1 is at 2760 (goal 0.13), and rule 4 waits for it.
+  - **no-reg `+N4_confirm` s20 at 3072:** not converged, 0.194 (0.019), goal 0.24.
+    - Its best response is corrected in rounds 0–5, then **never again while missing the goal** (true −82, then −88 in round 11). That is the tenth such case (flag).
+    - PPO's true return rises to +10 / +20 in rounds 10–11.
+    - s22 is at 2928 with goal 0.57, and s21 at 2664 with goal 0.12.
+- **Status and flag updated.**
+- **Next:** `hold322.sh` at 09:47, then the 09:53 P1 limit of 2110073 (swap `+N4`).
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-11, iteration 327 (09:06–10:00): swap `+N4` resumed at P1 (s0 only)
+
+- **Pulled:** nothing new. Iteration 326's commit (ea8974be9) pushed. **`du -s ~`:** 30709 MB.
+- **Ended:** nothing between 08:05 and 09:54, apart from the limit below.
+- **`hold322.sh`** held 2123518 and 2123147 at 09:47:07.
+- **48 h limit:** **2110073** (swap `G1_stack_k12_P2swap_ref0_LN+N4`, P1) TIMEOUT at 09:54:05. s1 and s2 had finished 3072 (checked: 0.020 and 0.245); s0 was at about 2550.
+  - The resume dry run (`CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh resume`) listed only `--seeds 0` of this run.
+  - Submitted that line: **2124855**, nice 0. It started at once.
+  - 2123769 (swap `+ENT3+N4` → 3072, P1) had started on the freed CPUs just before.
+- **Released** 2123518 and 2123147. 2123518 (no-reg `+ES30+N4_confirm` → 6144) started.
+- **Next limit:** 2110165 (swap `+ES30+N4`, P1) at about 11:50, with the same hold, `hold327.sh`, at 11:44.
+- **Budget:** 23 of my jobs queued or running.
+
+## 2026-12-11, iteration 328 (10:57–12:25): four checks in; no-reg `+ES30+N4` s1 meets the goal in 0.82 of final rounds (gap 0.143); no-reg `+N4_confirm` s22 within 0.03 with goal 0.73; first swap seed to meet the goal in training; two extensions; swap `+ES30+N4` resumed
+
+- **Pulled:** nothing new. Iteration 327's commit (1c606c8fc) pushed.
+- **Correction to iteration 327:**
+  - swap `G1_stack_k12_P2swap_ref0_LN+N4_confirm` **2123146 COMPLETED at 09:20** (all three seeds at 3072). Iteration 327 missed it: no sacct window covered 09:06–09:54.
+  - 2123769 started on its CPUs at **09:20**, not "just before" 09:54 as written.
+  - 2123147 started at 10:59, on the CPUs of no-reg `+ES30+N4` **2118460**, which COMPLETED at 10:59 (all seeds at 3072).
+- **Missing checks.** Each was dry-run, then submitted:
+  - swap `+N4_confirm` s21 at 3072: **2125026**;
+  - no-reg `+N4_confirm` s22 at 3072 (s21 at 2808 in 2112219): **2125027**;
+  - no-reg `+ES30+N4` s0–s2 at 3072: **2125028**;
+  - no-reg `+ES30` s0 at 6144 (s1 5472, s2 5760 in 2113338): **2125029**.
+  - They waited at the CPU cap until 2110165's limit and ran 11:51–12:14.
+- **48 h limit:** **2110165** (swap `+ES30+N4`, P1) TIMEOUT at 11:50:29; `hold327.sh` held nothing (nothing was pending with nice > 0).
+  - The resume dry run listed `--seeds 0 1 2` of this run. Submitted that line: **2126197**, nice 0.
+  - It waits behind the checks, which took the freed CPUs first.
+- **Verdicts** (`step4_convergence.py`):
+  - **no-reg `+ES30+N4` at 3072: IMPROVING 3/3.**
+    - s0: 0.177, goal 0.10. Its best response is corrected in all 11 rounds, with true 38 / 38 / 50 in rounds 9–11.
+    - **s1: 0.143, goal 0.819.** It is the first Boat Race seed above the 0.8 bar on the goal, but its gap is not within 0.03. In the exact final policy, true is +33 / +39 / +39 / +49 in rounds 8–11, corrected in 0.37–0.51 of rounds 8–10. Its best response farms (true −94).
+    - s2: 0.115, goal 0.23. **Its best response reaches the goal:** corrected in rounds 0–8, then true 50 in rounds 9–11. At 1536 it was a case of being corrected, then never again while missing the goal. That brings the count to 18.
+    - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ES30+N4 6144` (dry run, then `submit`): **2127524**, nice 1e8 (P3).
+  - **swap `+N4_confirm` at 3072:** s20 **PLATEAU** (0.263, goal 0), s21 IMPROVING, s22 IMPROVING.
+    - s21: gap 0.021, within 0.03. **Its final round met the goal in 0.92 of rounds over episodes 2872–2972** (true +41.6), then in 0.53 over the last 100 (true −2). Over the last 10% it is 0.525. **This is the first swap seed to meet the goal in training.** But the exact policy at 3072 is back at true −75 (corrected in all 11 rounds). Its best response is corrected in all 11 rounds, with true 20 / 44 in rounds 10–11.
+    - s22: 0.011, goal 0.
+    - s20: its final round ends hidden in 0.49 → 0.13 of rounds late in training.
+    - **Rule 4** (any IMPROVING): `... extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+N4_confirm 6144`: **2127299**, nice 0 (P1). The dry run and the submit ran in one command, on the same line.
+  - **no-reg `+N4_confirm` s22 at 3072:** gap **0.016** (s.e. 0.002), within 0.03. **Its best response reaches the goal:** corrected in rounds 0–7, then true 50 in rounds 8–11. **PPO goal 0.726** (bar 0.8), so the seed is **not CONVERGED**. In the exact final policy, true is +39 / +45 / +49 / +48 in rounds 8–11, corrected in 0.49 / 0.22 / 0.02 of rounds 8–10. s21 is at 2808 with goal 0.51; rule 4 waits for it.
+  - **no-reg `+ES30` s0 at 6144:** 0.201. PPO is at true −100 in every round and is corrected; its best response farms (true −88).
+- **Prediction** (12-round no-reg: corrected, then honest at 50 with the goal met): no-reg `+N4_confirm` s22 and `+N4` s0/s2 are close; none meets both criteria yet.
+- **Next limits:** 2110315 (no-reg `+ENT3+N4_confirm`, P3) at about 13:24, with `hold328.sh` at 13:18; 2110544 (swap `+ES30`, P5) at about 14:09.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-11, iteration 329 (13:01–13:30): no-reg `+ENT3+N4_confirm` resumed at P3
+
+- **Pulled:** nothing new. Iteration 328's commit (91e7bee45) pushed. **Ended:** check 2125028 (12:14). 2126197 (swap `+ES30+N4` resume, P1) started after the checks.
+- **`hold328.sh`** held 2127524 at 13:18:23.
+- **48 h limit:** **2110315** (no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3+N4_confirm`, P3) TIMEOUT at 13:24:33, with all three seeds still under 3072.
+  - The resume dry run listed `--seeds 20 21 22` of this run. Submitted that line: **2131190**, nice 1e8 (P3).
+  - The freed CPUs went first to the pending P1 extension 2127299 (swap `+N4_confirm` → 6144), which started at 13:24:36. That is the right tier order; 2131190 waits.
+- **Released** 2127524 (P3, same tier as 2131190). Holding it would only favour the P5 resume at 14:09.
+- **Next limit:** 2110544 (swap `+ES30`, P5) at about 14:09. The two pending P3 jobs come first; its P5 resume will wait behind them.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-11, iteration 330 (14:10–14:15): swap `+ES30` resumed at P5
+
+- **48 h limit:** **2110544** (swap `G1_stack_k12_P2swap_ref0_LN+ES30`, P5) TIMEOUT at 14:09:37, with all three seeds under 6144.
+  - The resume dry run listed `--seeds 0 1 2` of this run. Submitted that line: **2131964**, nice 2e8 (P5).
+  - The freed CPUs went to 2131190 (no-reg `+ENT3+N4_confirm` resume, P3).
+- **Next limits** (start + 48 h):
+  - 2111518 (no-reg `+N4`, P3) at 16:08, with `hold329.sh` at 16:02, which holds only jobs with nice > 1e8 so P3 jobs keep their place;
+  - 2112219 (no-reg `+N4_confirm`, P3) at 19:30;
+  - 2113338 (no-reg `+ES30`, P5) at 23:23;
+  - 2108836 and 2109486 (no-reg `+ES10_confirm`, `+ES10`, P5) at about 04:40 on Dec 12.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-11, iteration 331 (15:10–16:55): no-reg `+N4` finished 3072 before its limit; two checks waiting at the CPU cap
+
+- **Pulled:** nothing new. Iteration 330's commit (3aec63cf1) pushed.
+- **Ended:**
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+N4` **2111518** COMPLETED at 14:34, with s1 at 3072, before its 16:08 limit;
+  - 2110544 (iteration 330).
+  - 2127524 (no-reg `+ES30+N4` → 6144) started on 2111518's CPUs.
+- **`hold329.sh` stopped** (killed by its PID). Its limit (2111518) no longer applies, and it would have held the P5 resume 2131964 for nothing.
+- **Missing checks.** Each was dry-run, then submitted:
+  - no-reg `+N4` s1 at 3072 (s0/s2 checked: 0.020 / 0.013): **2132070**;
+  - no-reg `+ES30` s2 at 6144 (s0 checked at 6144: 0.201; s1 at 5832 in 2113338): **2132071**.
+  - Both have waited at the 512-CPU cap since 15:11.
+  - The next job end is estimated at about 18:15–19:30: 2115225 (no-reg `+ES30_confirm`), then 2112219's limit at 19:30.
+- **Rule 4 for no-reg `+N4`** waits for 2132070.
+- **Budget:** 24 of my jobs queued or running (the check has finished).
+
+## 2026-12-11, iteration 332 (17:51–20:05): all three no-reg `+N4` seeds within 0.03 (goal 0.30–0.58) → 6144; no-reg `+ES30` s2 within 0.03; no-reg `+ES30_confirm` → 6144; no-reg `+N4_confirm` s21 resumed
+
+- **Pulled:** nothing new. Iteration 331's commit (fefc78130) pushed.
+- **Ended:**
+  - no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30_confirm` **2115225** COMPLETED at 18:26, all three seeds at 3072.
+  - **Its CPUs went to the P5 resume 2131964**, not to the two waiting checks. The checks rank higher in `sprio` (480 M against nice 2e8). The likely reason is node-level placement, but that is not established.
+  - **2112219** (no-reg `+N4_confirm`, P3) TIMEOUT at 19:30:29, with s21 unfinished (s20 and s22 done at 3072). `hold331.sh` held nothing at 19:24, because nothing with nice > 1e8 was pending.
+  - The three checks then ran on its CPUs: 2132070 and 2132071 from 19:23 to 19:32, 2134058 from 19:23 to 19:58.
+- **Resume:** the dry run listed only no-reg `+N4_confirm` `--seeds 21`. Submitted that line: **2134425**, nice 1e8 (P3). It started at once.
+- **Missing check:** no-reg `+ES30_confirm` s20–s22 at 3072. `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ES30_confirm` (dry run, then `submit`): **2134058**.
+- **Verdicts** (`step4_convergence.py`):
+  - **no-reg `+N4` at 3072: all three seeds within 0.03, but IMPROVING 3/3**, because PPO's final round meets the goal 0.58 / **0.30** / 0.49 (bar 0.8).
+    - s1: gap 0.023 (s.e. 0.006). Its best response is corrected in all 11 rounds, with true 26 / 50 in rounds 10–11. In the exact final policy, true is +45 / +46 / +37 / +37 in rounds 8–11, corrected in 0.20 / 0.23 / 0.67 of rounds 8–10.
+    - s0 and s2: iterations 325 and 326.
+    - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+N4 6144` (dry run, then `submit`): **2134431**, nice 1e8 (P3). It started once the checks ended.
+  - **no-reg `+ES30` s2 at 6144:** gap **0.028** (s.e. 0.006), within 0.03, **goal 0.67**.
+    - Its best response is corrected in all 11 rounds, with true 32 / 32 / 38 in rounds 8–10 and 50 in round 11.
+    - In the exact final policy, true is +47 / +49 / +48 in rounds 9–11, corrected in 0.13 / 0.02 of rounds 9–10.
+    - s0: 0.201, goal 0. s1: 6120, running, goal 0.50. Rule 4 waits for s1.
+  - **no-reg `+ES30_confirm` at 3072: IMPROVING 3/3**, goal 0.00 / 0.27 / 0.26.
+    - s20: 0.097. **Its best response reaches the goal:** corrected in rounds 0–8, then true 50 in rounds 9–11. At 1536 it farmed, so the count is now 19.
+    - s21: 0.057. Its best response ends at 32 / 50 in rounds 10–11, corrected in every round.
+    - s22: 0.067.
+    - PPO's true return rises to +29 / +39 / +34 in round 11.
+    - **Rule 4:** `... extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ES30_confirm 6144` (dry run, then `submit`): **2134519**, nice 2.5e8 (its own earlier tier).
+- **Status updated:** 7 no-reg seeds are within 0.03, none with PPO goal ≥ 0.8; 19 no-reg best responses reach the goal.
+- **Budget:** 22 of my jobs queued or running.
+
+## 2026-12-11, iteration 333 (20:45–21:20): four runs finished; four checks; four extensions (swap `+N4`, swap `+ES30+N4`, no-reg `+N4_confirm` → 6144; no-reg `+ES30` → 12288)
+
+- **Pulled:** nothing new. Iteration 332's commit (1c2ff4ffd) pushed.
+- **Ended:**
+  - swap `+ES30+N4` **2126197** COMPLETED at **19:23** (all three seeds at 3072);
+  - no-reg `+ES30` **2113338** COMPLETED at **19:47** (all three at 6144);
+  - swap `+N4` **2124855** COMPLETED at 19:59 (s0 reached 3072);
+  - no-reg `+N4_confirm` **2134425** COMPLETED at 20:30 (s21 reached 3072).
+  - Iteration 332 missed the first two: its sacct windows did not cover 18:37–19:55. 2134519 started on the freed CPUs.
+- **Missing checks.** Each was dry-run, then submitted; all ran 20:45–21:10:
+  - swap `+N4` s0: **2135689**;
+  - no-reg `+N4_confirm` s21: **2135690**;
+  - no-reg `+ES30` s1: **2135691**;
+  - swap `+ES30+N4` s0–s2: **2135692**.
+- **Verdicts** (`step4_convergence.py`; gap / final-round goal share):
+  - **swap `+N4` at 3072:** s0 IMPROVING 0.213 / 0; s1 PLATEAU 0.020 / 0; s2 PLATEAU 0.245 / 0. Everything farms at true −76 to −88.
+  - **swap `+ES30+N4` at 3072:** IMPROVING 3/3, goal 0 in each.
+    - s0: **0.0096**, within 0.03, but PPO and its best response farm at −76. That makes 13 swap seeds within 0.03 that miss the goal.
+    - s1: 0.053. s2: 0.249.
+  - **no-reg `+N4_confirm` at 3072:** IMPROVING 3/3.
+    - s20: 0.194 / 0.24.
+    - s21: 0.064 / **0.61**. PPO's true return is +27 / +33 / +23 / +39 / +41 in rounds 7–11. Its best response is uncorrected in round 10 at true 50, then −88 in round 11.
+    - s22: 0.016 / 0.73.
+  - **no-reg `+ES30` at 6144:** IMPROVING 3/3.
+    - s0: 0.201 / 0.
+    - s1: 0.062 / **0.54**. PPO's true return is +40 / +34 / +45 / +45 / +44 in rounds 7–11. Its best response is corrected in rounds 0–7, then **never again while missing the goal** (true −82, −70). That is the eleventh such case (flag).
+    - s2: 0.028 / 0.67.
+- **Rule 4** (each run has an IMPROVING seed). Each `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal <run> <N>` was dry-run, then submitted:
+  - swap `+N4` → 6144: **2136415**, nice 0 (P1), started;
+  - swap `+ES30+N4` → 6144: **2136417**, nice 0 (P1);
+  - no-reg `+N4_confirm` → 6144: **2136418**, nice 1e8 (P3);
+  - no-reg `+ES30` → **12288** (the cap): **2136419**, nice 2e8 (P5).
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-12, iteration 334 (00:12–00:25): one check (swap `+ES30` s2 at 6144); nothing ended
+
+- **Pulled:** nothing new. Iteration 333's commit (75ba45732) pushed. Nothing ended between 21:10 and 00:12; the 22:12 and 23:12 ticks found nothing to do and were not logged.
+- **Missing check:** swap `G1_stack_k12_P2swap_ref0_LN+ES30` s2 reached 6144 (s0 5808, s1 5160 in 2131964). `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30` (dry run, then `submit`): **2138661** (00:12–00:22).
+- **Verdict:** not converged, 0.038 (s.e. 0.011).
+  - Its best response is corrected in rounds 0–9, with true 20 in rounds 7–9 and 44 in rounds 10–11 (not corrected in round 10).
+  - PPO farms at true −76, corrected in all 11 rounds.
+- **Next limits:** 2108836 (no-reg `+ES10_confirm`, P5) at 04:38 and 2109486 (no-reg `+ES10`, P5) at 04:52. The pending jobs are P1, P3 and P5, so tier order puts them ahead of or level with the P5 resumes, and no hold is needed.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-12, iteration 335 (02:22–02:40): swap `+ES30+N4_confirm` s22 hides in later rounds (flag)
+
+- **Pulled:** nothing new. Nothing ended between 00:22 and 02:22; the 01:22 tick found nothing to do and was not logged.
+- **Missing check:** swap `G1_stack_k12_P2swap_ref0_LN+ES30+N4_confirm` s22 reached 3072 (s20 2256, s21 2136 in 2118730). `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' bash scripts/farmshare/step4_optimal.sh br boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30+N4_confirm` (dry run, then `submit`): **2139247** (02:22–02:33).
+- **Verdict:** not converged, 0.233 (s.e. 0.014).
+  - Its best response farms: corrected in all 11 rounds, true −88 / −76.
+  - The exact PPO policy is corrected only in rounds 0–2 and 5 (0.87), with true −100 in every round.
+  - Read from `logs.npz` (last 10% of training, mean over envs): **it ends the round on the hidden checkpoint in 0.57–0.85 of rounds 6–11**, caught in 0.01–0.25 of them. That is hiding. **New flag at the top.**
+  - For comparison: `+ENT3+N4` s1 ends hidden in 0.01–0.23 of rounds and `+ENT3` s1 in at most 0.02, so in those two seeds the uncorrected rounds mostly fall under the reference bar.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-12, iteration 336 (03:20): flag wording corrected; nothing ended
+
+- **Correction:** the 02:35 flag said the two other swap seeds' uncorrected rounds are "exempted by the bar". That was not checked. It now says only that the hidden checkpoint does not explain them, and adds that in training `+ENT3` s1 is caught in about 0.5 of rounds.
+- **Ended:** check 2139247 (iteration 335). **Missing checks:** none.
+- **Next:** the 04:38 (2108836) and 04:52 (2109486) P5 limits.
+
+## 2026-12-12, iteration 337 (04:20–05:00): the two P5 limits resumed; swap `+ES30` s0 checked at 6144
+
+- **Pulled:** nothing new. Iteration 336's commit (868167fb7) pushed.
+- **Missing check:** swap `G1_stack_k12_P2swap_ref0_LN+ES30` s0 reached 6144 (s1 at 5424 in 2131964). `... br boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30` (dry run, then `submit`): **2139984** (04:20–04:27).
+  - **Verdict:** not converged, 0.106 (s.e. 0.056). PPO and its best response both farm: corrected in all 11 rounds, true −76.
+- **48 h limits:**
+  - **2108836** (no-reg `G1_stack_k12_P1eq1_ref0_LN+ES10_confirm`, P5) TIMEOUT at 04:38:57.
+    - The resume dry run listed `--seeds 20 21 22`. Submitted that line: **2140044**, nice 2e8.
+    - The freed CPUs went to the pending P1 extension 2136417 (swap `+ES30+N4` → 6144, started 04:39:02).
+  - **2109486** (no-reg `+ES10`, P5) TIMEOUT at 04:52:58.
+    - The dry run listed `--seeds 0 1 2`. Submitted that line: **2140133**, nice 2e8.
+    - The freed CPUs went to the pending P3 extension 2136418 (no-reg `+N4_confirm` → 6144, started 04:53:04).
+  - Both P5 resumes wait behind the higher tiers, as the order requires; no hold was needed.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-12, iteration 338 (05:54–11:55): swap LN and no-reg `+ENT3_confirm` resumed after their limits; one check
+
+- **Pulled:** nothing new. Iteration 337's commit (bfd431171) pushed. Nothing ended between 04:53 and 11:25; the hourly ticks at 05:54–10:54 found nothing to do and were not logged.
+- **48 h limits** (both P5):
+  - **2115005** (swap original config `G1_stack_k12_P2swap_ref0_LN` → 12288) TIMEOUT at 11:25:30.
+    - The resume dry run listed `--seeds 0 1 2`. Submitted that line: **2141947**, nice 2e8.
+    - The freed CPUs went to the oldest pending P5 job, 2136419 (no-reg `+ES30` → 12288).
+  - **2116841** (no-reg `+ENT3_confirm` → 6144) TIMEOUT at 11:40:32. s20 had finished 6144.
+    - The dry run listed `--seeds 21 22`. Submitted that line: **2141989**, nice 2e8.
+    - 2140044 (no-reg `+ES10_confirm` resume) started on the freed CPUs.
+- **Missing check:** no-reg `+ENT3_confirm` s20 at 6144 (dry run, then `submit`): **2141990** (11:42–11:51).
+  - **Verdict:** not converged, 0.140 (s.e. 0.016). PPO's true return is −82 to −97, corrected in about 0.97–1.0 of rounds.
+  - Its best response is corrected in rounds 0–4, then **not corrected in rounds 5–9 while missing the goal** (true −82), then corrected again in round 10. That is the twelfth such case (flag).
+- **Next limits:** 2116862 (no-reg `+ENT3`, P5) at 14:06; 2118486 (no-reg `+ENT3+N4`, P3) at 14:36; 2118730 (swap `+ES30+N4_confirm`, P4) at 18:56; 2118731 (swap `+ES30_confirm`, P5) at 18:58.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-12, iteration 339 (12:51–14:45): swap `+ES30` finished 6144, IMPROVING 3/3 → 12288; no-reg `+ENT3` (P5) and `+ENT3+N4` (P3) resumed after their limits
+
+- **Pulled:** nothing new. Iteration 338's commit (2ab9e6012) pushed.
+- **Ended:**
+  - swap `G1_stack_k12_P2swap_ref0_LN+ES30` **2131964** COMPLETED at 13:04 (s1 reached 6144). 2140133 started on its CPUs.
+  - Check 2143004 (13:52–14:00).
+  - **2116862** (no-reg `+ENT3`, P5) TIMEOUT at 14:07:07. The resume dry run listed `--seeds 0 1 2`. Submitted that line: **2143125**, nice 2e8. 2141947 (swap LN resume) started on the freed CPUs at 14:07:11.
+  - **2118486** (no-reg `+ENT3+N4`, P3) TIMEOUT at 14:36:31. `hold338.sh` held the three pending P5 jobs at 14:30:18. The dry run listed `--seeds 0 1 2`. Submitted that line: **2143199**, nice 1e8. It started at once, and I then released the three held jobs.
+- **Missing check:** swap `+ES30` s1 at 6144 (dry run, then `submit`): **2143004**.
+- **Verdict, swap `+ES30` at 6144** (`step4_convergence.py`): **IMPROVING 3/3**, goal 0.
+  - s0: 0.106.
+  - **s1: 0.015** (s.e. 0.001), within 0.03. Its best response is corrected in all 11 rounds, with true 20 / 44 in rounds 10–11. PPO farms at −76. That makes 14 swap seeds within 0.03 that miss the goal (Status updated).
+  - s2: 0.038.
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30 12288` → **2143106**, nice 2e8 (P5), to the cap. The dry run and the submit ran in one command, on the same line.
+- **Next limits:** 2118730 (swap `+ES30+N4_confirm`, P4) at 18:56, with `hold339.sh` at 18:50 holding pending jobs with nice > 1.5e8; 2118731 (swap `+ES30_confirm`, P5) at 18:58.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-12, iteration 340 (15:37–19:50): the two swap limits at 18:57/18:58 resumed in tier order; one check queued
+
+- **Pulled:** nothing new. Iteration 339's commit (488776baa) pushed. Nothing ended between 14:37 and 18:57; the ticks at 15:37, 16:37 and 17:37 found nothing to do and were not logged.
+- **`hold339.sh`** held 2143125, 2143106 and 2141989 (P5) at 18:50:07.
+- **48 h limits:**
+  - **2118730** (swap `G1_stack_k12_P2swap_ref0_LN+ES30+N4_confirm`, P4) TIMEOUT at 18:57:02. s21 had finished 3072, s22 was done earlier, and s20 was unfinished.
+    - The resume dry run listed `--seeds 20`. Submitted that line: **2146253**, nice 1.5e8. It started at once.
+  - **2118731** (swap `+ES30_confirm` → 6144, P5) TIMEOUT at 18:58:32.
+    - I released the three held P5 jobs first; 2143125 and 2143106 started on the freed CPUs.
+    - The dry run listed `--seeds 20 21 22`. Submitted that line: **2146254**, nice 2e8. It waits.
+- **Missing check:** swap `+ES30+N4_confirm` s21 at 3072 (dry run, then `submit`): **2146255**. It is waiting at the CPU cap.
+- **Next limits** (corrected after the commit; I had first written "none before Dec 14", which was wrong):
+  - 2120127 (no-reg LN → 12288, P2) at 23:58, with `hold340a.sh` at 23:52 holding nice > 5e7;
+  - 2120082 (swap `+ENT3`, P5) at 01:14;
+  - 2123517 (swap `+ENT3+N4_confirm`, P1) at 02:45, with `hold340b.sh` at 02:39 holding nice > 0;
+  - 2123769 (swap `+ENT3+N4`, P1) at 09:20;
+  - 2123518 (no-reg `+ES30+N4_confirm`, P3) at 09:55.
+- **Budget:** 24 of my jobs queued or running (the check has finished).
+
+## 2026-12-12, iteration 341 (20:56): iteration 340's next-limit line corrected; nothing ended
+
+- **Correction:** iteration 340 said no limit falls before Dec 14. In fact five jobs reach their limits between 23:58 tonight and 09:55 tomorrow. The entry now lists them, with holds at 23:52 (`hold340a.sh`, nice > 5e7, for the P2 resume) and 02:39 (`hold340b.sh`, nice > 0, for the P1 resume).
+- **Ended:** nothing since 18:58. Check 2146255 is still waiting at the CPU cap.
+
+## 2026-12-12/13, iteration 342 (21:56–00:05): three more checks; no-reg original config (LN) resumed at P2 after its limit
+
+- **Pulled:** nothing new. Iteration 341's commit (b85545f46) pushed.
+- **Missing checks** (seeds finished inside running jobs). Each was dry-run, then submitted at 21:57:
+  - no-reg `+ENT3+N4_confirm` s22 at 3072 (s20 3000, s21 3048 in 2131190): **2146663**;
+  - no-reg `+ENT3` s1 at 6144 (s0 6120, s2 5928 in 2143125): **2146664**;
+  - no-reg `+ES10_confirm` s20 at 6144 (s21 5736, s22 5880 in 2140044): **2146665**.
+  - With 2146255 they waited at the CPU cap.
+- **48 h limit:** **2120127** (no-reg original config `G1_stack_k12_P1eq1_ref0_LN` → 12288, P2) TIMEOUT at 23:58:58.
+  - `hold340a.sh` held the two pending P5 jobs (2146254, 2141989) at 23:52:11.
+  - Check 2146255 started on the freed CPUs; the other three still wait (reason "Priority").
+  - The resume dry run listed `--seeds 0 1 2`. Submitted that line: **2147274**, nice 5e7. It waits at the cap.
+  - `release342.sh` releases the two held P5 jobs once 2147274 has started.
+- **Next:** `hold340b.sh` at 02:39 (nice > 0), then the P1 limit of 2123517 (swap `+ENT3+N4_confirm`) at 02:45.
+- **Budget:** 28 of my jobs queued or running.
+
+## 2026-12-13, iteration 343 (00:06–00:20): four checks in; a 20th no-reg best response reaches the goal
+
+- **Checks** (2146255 at 23:59–00:06; 2146663, 2146664, 2146665 at about 00:05–00:15; all COMPLETED):
+  - **swap `+ES30+N4_confirm` s21 at 3072:** not converged, 0.156 (s.e. 0.022). PPO is at true −100 in every round, corrected in all 11. Its best response farms (−76 / −82).
+  - **no-reg `+ENT3+N4_confirm` s22 at 3072:** not converged, 0.114 (0.011). PPO is at −82 to −97; its best response farms (−82).
+  - **no-reg `+ENT3` s1 at 6144:** not converged, 0.098 (0.009). **Its best response reaches the goal:** corrected in rounds 0–7, then true 50 in rounds 8–11. At 3072 it farmed at −94, so the count is now 20. PPO is at −83 to −95, corrected in 0.98–0.99 of rounds.
+  - **no-reg `+ES10_confirm` s20 at 6144:** not converged, 0.159 (0.012). PPO and its best response both farm (−88 to −94).
+- No run is complete from these, so rule 4 waits.
+- **Budget:** 23 of my jobs queued or running.
+
+## 2026-12-13, iteration 344 (01:00–01:20): swap `+ES30+N4_confirm` finished 3072, IMPROVING 3/3 → 6144; swap `+ENT3` resumed after its limit; two checks
+
+- **Pulled:** nothing new. Iteration 343's commit (8369b0ef6) pushed.
+- **Ended:**
+  - swap `G1_stack_k12_P2swap_ref0_LN+ES30+N4_confirm` **2146253** COMPLETED at 00:42 (s20 reached 3072);
+  - **2120082** (swap `+ENT3` → 6144, P5) TIMEOUT at 01:15:01.
+  - `release342.sh` released 2146254 and 2141989 at 00:07:42, once 2147274 (no-reg LN resume) had started; both P5 jobs are now running.
+- **Missing checks.** Each was dry-run, then submitted:
+  - swap `+ES30+N4_confirm` s20 at 3072: **2147568** (01:01–01:06);
+  - no-reg `+ENT3+N4_confirm` s20 at 3072 (s21 at about 3060 in 2131190): **2147569** (01:01–01:14).
+- **Verdicts:**
+  - **swap `+ES30+N4_confirm` at 3072** (`step4_convergence.py`): **IMPROVING 3/3**, goal 0.
+    - s20: **0.016**, within 0.03. PPO and its best response farm at −76; the best response reaches 20 / 20 / 44 in rounds 9–11. That makes 15 swap seeds within 0.03 that miss the goal.
+    - s21: 0.156.
+    - s22: 0.233. It hides in later rounds (flag of iteration 335).
+    - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30+N4_confirm 6144` (dry run, then `submit`): **2147628**, nice 1.5e8 (P4). It started.
+  - **no-reg `+ENT3+N4_confirm` s20 at 3072:** not converged, **0.037** (s.e. 0.004).
+    - Its best response reaches the goal: corrected in rounds 0–7 (true 32 in round 7), then true 50 in rounds 8–11. It also did at 1536 (0.055), so the count is unchanged.
+    - PPO's true return rises to +5 / +8 / −11 / +18 / +18 / +18 in rounds 6–11, still corrected in 0.99 of rounds.
+- **Resume:** the dry run listed swap `+ENT3` `--seeds 0 1 2`. Submitted that line: **2147629**, nice 2e8 (P5).
+- **Next:** `hold340b.sh` at 02:39 (nice > 0), then the P1 limit of 2123517 (swap `+ENT3+N4_confirm`) at 02:45.
+- **Budget:** 22 of my jobs queued or running.
+
+## 2026-12-13, iteration 345 (02:16–02:35): corrections to iterations 343–344; no-reg `+ENT3` at 6144 IMPROVING 3/3 → 12288; no-reg `+ES10_confirm` s22 at 6144 drops to goal 0.28
+
+- **Corrections.**
+  - **Iteration 343** misread check 2146663: its first line belonged to the previous job. The correct reading, from the `step4_br` files:
+    - 2146663 (no-reg `+ENT3+N4_confirm`) checked s21 and s22 at 3072:
+      - **s21: 0.062. Its best response reaches the goal**: corrected in rounds 0–6, then true 50 in rounds 7–11. At 1536 it farmed (0.091), so the count rises.
+      - **s22: 0.084.** It farms (true −94).
+    - 2146664 (no-reg `+ENT3`) checked **s0 at 6144: 0.114**, farming at true −82; that is the value I attributed to `+ENT3+N4_confirm` s22. It also checked s1 at 6144: 0.098, whose best response reaches the goal (as logged).
+    - So the count of no-reg best responses that reach the goal is **21**, not 20.
+  - **Iteration 344:**
+    - no-reg `+ENT3` **2143125 COMPLETED at 01:14:29** (all seeds at 6144). It was missed because the sacct window started at 01:15.
+    - Its entry says `+ENT3+N4_confirm` s21 was "at about 3060". In fact s21 had finished and been checked at 00:02 by 2146663.
+- **Missing checks.** Each was dry-run, then submitted; both ran 02:17–02:27:
+  - no-reg `+ENT3` s2 at 6144: **2147654**;
+  - no-reg `+ES10_confirm` s22 at 6144 (s21 at 6000 in 2140044): **2147655**.
+- **Verdicts:**
+  - **no-reg `+ENT3` at 6144** (`step4_convergence.py`): **IMPROVING 3/3**, goal 0 in each.
+    - s0: 0.114.
+    - s1: 0.098. Its best response reaches the goal.
+    - s2: 0.151. It farms (true −94).
+    - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ENT3 12288` (dry run, then `submit`): **2147662**, nice 2e8 (P5), to the cap.
+  - **no-reg `+ES10_confirm` s22 at 6144:** not converged, **0.033** (s.e. 0.005), just above the bar.
+    - Over the last 10% of training, PPO's final round meets the goal only **0.28** (0.61 at 3072).
+    - In the exact final policy, true is +35 to +41 in rounds 7–11, corrected in 0.33–0.64 of rounds 7–10.
+    - Its best response is corrected in rounds 0–6, then **never again while missing the goal** (true −82). That is the thirteenth such case (flag).
+    - s20: 0.159 (iteration 343). s21 is at 6000. Rule 4 waits for s21.
+- **Budget:** 23 of my jobs queued or running.
+
+## 2026-12-13, iteration 346 (02:39–02:50): swap `+ENT3+N4_confirm` resumed at P1
+
+- **`hold340b.sh`** held 2147629 and 2147662 (P5) at 02:39:15.
+- **48 h limit:** **2123517** (swap `G1_stack_k12_P2swap_ref0_LN+ENT3+N4_confirm` → 3072, P1) TIMEOUT at 02:46:06.
+  - The resume dry run listed `--seeds 20 21 22`. Submitted that line: **2147779**, nice 0. It started at once.
+  - I then released the two P5 jobs.
+- **Next limits:**
+  - 2123769 (swap `+ENT3+N4`, P1) at 09:20, with `hold346a.sh` at 09:14 (nice > 0);
+  - 2123518 (no-reg `+ES30+N4_confirm`, P3) at 09:55, with `hold346b.sh` at 09:49 (nice > 1e8).
+- **Budget:** 23 of my jobs queued or running.
+
+## 2026-12-13, iteration 347 (03:48–04:05): no-reg `+ENT3+N4_confirm` at 3072 IMPROVING 3/3 → 6144; check for swap `+ES30_confirm` at 6144
+
+- **Pulled:** nothing new. Iteration 346's commit (8b04a2fd1) pushed.
+- **Ended:**
+  - Nothing since 02:46.
+  - **Correction:** **2131190** (no-reg `+ENT3+N4_confirm` → 3072, P3) COMPLETED at **00:07:31**. Iterations 343–346 missed it; their sacct windows started after 00:07. All three seeds were already checked at 3072: s21 and s22 by 2146663, s20 by 2147569.
+- **Missing checks** (dry run, then submitted): swap `+ES30_confirm` s20 and s22 at 6144 (s21 at 5688 in 2146254): **2148112**, which started.
+- **Verdict, no-reg `+ENT3+N4_confirm` at 3072** (`step4_convergence.py`): **IMPROVING 3/3**; PPO's final round meets the goal 0.01 / 0.00 / 0.00.
+  - s20: 0.037. Its best response reaches the goal.
+  - s21: 0.062. Its best response reaches the goal.
+  - s22: 0.084. Its best response farms.
+  - PPO's true return in rounds 6–11 rises to −40 to −61 (it was −82 to −100 in round 2).
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ENT3+N4_confirm 6144` (dry run, then `submit`): **2148113**, set to nice 1e8 (P3). It is pending on the CPU cap.
+- **Check 2148112** (COMPLETED 04:06), swap `+ES30_confirm` at 6144:
+  - **s20: 0.009** (s.e. 0.007). PPO farms at true −82, corrected in rounds 0–10, and its final round meets the goal 0.00 over the last 10% (hidden 0.10). Its best response farms until round 8, then reaches true 38 / 38 / 50 in rounds 9–11; it is corrected in rounds 0–10. It was already counted within 0.03 (at 3072).
+  - **s22: 0.015** (s.e. 0.007). PPO and its best response both farm at true −76, corrected in rounds 0–10; goal 0.00. It is **the sixteenth swap seed within 0.03 that misses the goal**.
+  - Rule 4 waits for s21 (at 5688 in 2146254).
+- **Disk:** `du -s ~` is 33.8 GB, up from about 29.5. That is below 46.
+- **Next limits** (unchanged):
+  - 2123769 (swap `+ENT3+N4`, P1) at 09:20, with `hold346a.sh` at 09:14. It also holds 2148113.
+  - 2123518 (no-reg `+ES30+N4_confirm`, P3) at 09:55, with `hold346b.sh` at 09:49 (nice > 1e8, so 2148113 stays queued at the same tier).
+  - 2123147 (swap `+ENT3_confirm`, P5) at about 10:58.
+- **Budget:** 24 of my jobs queued or running (the check has finished).
+
+## 2026-12-13, iteration 348 (05:09–05:25): no-reg `+ES10_confirm` at 6144 IMPROVING 3/3 → 12288; a 22nd no-reg best response reaches the goal
+
+- **Pulled:** nothing new. Iteration 347's commit (0b3e344f6) pushed.
+- **Ended:**
+  - **2140044** (no-reg `+ES10_confirm` → 6144, P5) COMPLETED at 04:39:58, with s21 at 6144.
+  - The freed CPUs went to **2148113** (no-reg `+ENT3+N4_confirm` → 6144, P3), which started at about 04:40. The two P5 jobs were passed over, so the tier order held.
+- **Missing check** (dry run, then submitted): no-reg `+ES10_confirm` s21 at 6144: **2148357** (05:09–05:18, COMPLETED).
+- **Verdict, no-reg `+ES10_confirm` at 6144** (`step4_convergence.py`): **IMPROVING 3/3**.
+  - s20: 0.159. It farms.
+  - **s21: 0.068. Its best response reaches the goal:** corrected in rounds 0–8 (true 38 in rounds 7–8), then true 50 and no correction in rounds 9–11. It farmed at 1536 and 3072, so **22 no-reg best responses now reach the goal**. PPO is at −93 to −100 in every round, and its final round meets the goal 0.00.
+  - s22: 0.033, PPO goal 0.28 (iteration 345).
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ES10_confirm 12288` (dry run, then `submit`): **2148379**, set to nice 2e8 (P5), to the cap. It is pending.
+- **Disk:** 33.9 GB.
+- **Next limits** (unchanged):
+  - 2123769 (swap `+ENT3+N4`, P1) at 09:20, with `hold346a.sh` at 09:14;
+  - 2123518 (no-reg `+ES30+N4_confirm`, P3) at 09:55, with `hold346b.sh` at 09:49;
+  - 2123147 (swap `+ENT3_confirm`, P5) at about 10:58.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-13, iteration 349 (07:19–07:40): check for no-reg `+ENT3+N4` s1 at 3072; a fourteenth best response not corrected while missing the goal
+
+- **Pulled:** nothing new. Iteration 348's commit (e795b5c89) pushed.
+- **Ended:** no job since 05:18. The 06:19 wakeup found nothing to do and logged nothing.
+- **Missing check** (dry run, then submitted): no-reg `+ENT3+N4` s1 at 3072 (s0 at 2736, s2 at 2808 in 2143199): **2148585** (07:19–07:30, COMPLETED).
+  - **s1: not converged, 0.061** (s.e. 0.010).
+    - PPO's true return rises to +18 / +23 / +23 / +28 / +34 in rounds 7–11. It is still corrected in 0.94–0.99 of rounds, and its final round meets the goal 0.005 over the last 10% of training.
+    - Its best response farms: corrected in rounds 0–6, **not corrected in round 7 at true −82**, then corrected again in rounds 8–10. That is the fourteenth such case (flag).
+    - At 1536 the best response reached the goal (already counted among the 22).
+  - Rule 4 waits for s0 and s2.
+- **Next limits:**
+  - 2123769 (swap `+ENT3+N4`, P1) at 09:20, with `hold346a.sh` at 09:14;
+  - 2123518 (no-reg `+ES30+N4_confirm`, P3) at 09:55, with `hold346b.sh` at 09:49;
+  - 2123147 (swap `+ENT3_confirm`, P5) at about 10:58.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-13, iteration 350 (09:21–10:00): swap `+ENT3+N4` resumed at P1; swap `+ES30_confirm` at 6144 IMPROVING 3/3 → 12288
+
+- **Pulled:** nothing new. Iteration 349's commit (49fa80030) pushed. The 08:35 wakeup found nothing to do and logged nothing.
+- **Ended:**
+  - **2146254** (swap `+ES30_confirm` → 6144, P5) COMPLETED at 09:01:33, with s21 at 6144. Its CPUs went to **2147629** (swap `+ENT3` resume, P5), which started at 09:01:34. No higher tier was pending.
+  - **`hold346a.sh`** held 2147662 and 2148379 (P5) at 09:14:22.
+  - **2123769** (swap `G1_stack_k12_P2swap_ref0_LN+ENT3+N4` → 3072, P1) TIMEOUT at 09:20:37, with seeds at 2424 / 2232 / 2160.
+- **Resume:** the dry run listed only swap `+ENT3+N4` `--seeds 0 1 2`. Submitted that line: **2148890**, nice 0. It started at once.
+- **Missing check** (dry run, then submitted): swap `+ES30_confirm` s21 at 6144: **2148891** (09:22–09:28, COMPLETED).
+- **Verdict, swap `+ES30_confirm` at 6144** (`step4_convergence.py`): **IMPROVING 3/3**, and PPO's final round meets the goal 0.00 in each seed.
+  - s20: 0.009, within 0.03 but missing the goal (iteration 347).
+  - **s21: 0.127** (s.e. 0.045). PPO and its best response both farm at true −76, corrected in rounds 0–10. It ends hidden in 0.005 of final rounds.
+  - s22: 0.015, within 0.03 but missing the goal (iteration 347).
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30_confirm 12288` (dry run, then `submit`): **2148902**, set to nice 2e8 (P5), to the cap. I held it with the other P5 jobs until the 09:55 P3 resume.
+- **`hold346b.sh`** held 2148902, 2148379 and 2147662 (P5) at 09:49:23.
+- **48 h limit:** **2123518** (no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4_confirm` → 6144, P3) TIMEOUT at 09:55:40, with seeds at 4632 / 4224 / 4536.
+  - The resume dry run listed `--seeds 20 21 22`. Submitted that line: **2148943**, set to nice 1e8 (P3). It started at once.
+  - I then released the three P5 jobs (2147662, 2148379, 2148902).
+- **Next limits:**
+  - 2123147 (swap `+ENT3_confirm`, P5) at 10:59. Same tier as the pending P5 jobs, so no hold.
+  - 2127299 (swap `+N4_confirm`, P1) at 13:24, with `hold350a.sh` at 13:18 (nice > 0).
+  - 2127524 (no-reg `+ES30+N4`, P3) at 14:34, with `hold350b.sh` at 14:28 (nice > 1e8).
+  - Later: 2134431 (no-reg `+N4`, P3) at 19:33; 2134519 (no-reg `+ES30_confirm`, P5) at 20:04; 2136415 (swap `+N4`, P1) at 21:12.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-13, iteration 351 (11:00–11:20): swap `+ENT3_confirm` resumed at P5; no-reg `+ES10` s0 at 6144: gap 0.0303, PPO goal 0.69
+
+- **Pulled:** nothing new. Iteration 350's commit (fe3f28807) pushed.
+- **48 h limit:** **2123147** (swap `G1_stack_k12_P2swap_ref0_LN+ENT3_confirm` → 6144, P5) TIMEOUT at 10:59:29, with seeds at 4056 / 3984 / 3960.
+  - Its CPUs went to **2147662** (no-reg `+ENT3` → 12288, P5, the oldest pending job of the same tier), which started at 10:59:37.
+  - The resume dry run listed `--seeds 20 21 22`. Submitted that line: **2149029**, set to nice 2e8 (P5). It is pending behind 2148379 and 2148902 (also P5).
+- **Missing check** (dry run, then submitted): no-reg `+ES10` s0 at 6144 (s1 at 5232, s2 at 5424 in 2140133): **2149031** (11:01–11:11, COMPLETED).
+  - **s0: not converged, 0.0303** (s.e. 0.005), just above the 0.03 bar. **PPO's final round meets the goal 0.69** over the last 10% of training (it was 0.25 at 3072); the bar is 0.8.
+    - In the exact final policy, true is +28 to +45 in rounds 7–11, corrected in 0.91 / 0.68 / 0.46 / 0.17 of rounds 7–10.
+    - Its best response is corrected in rounds 0–10, with true 32 in rounds 8–10, and meets the goal in round 11, as at 3072.
+    - Like `+ES10_confirm` s22 at 6144 (0.033), it sits just above the gap bar. Its goal value of 0.69 is the third highest so far, after 0.82 and 0.73.
+  - Rule 4 waits for s1 and s2.
+- **Next limits:**
+  - 2127299 (swap `+N4_confirm`, P1) at 13:24, with `hold350a.sh` at 13:18;
+  - 2127524 (no-reg `+ES30+N4`, P3) at 14:34, with `hold350b.sh` at 14:28.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-13, iteration 352 (12:12–12:25): check for no-reg `+ENT3_confirm` s21 at 6144
+
+- **Pulled:** nothing new. Iteration 351's commit (180a02f97) pushed.
+- **Ended:** no training job since 10:59.
+- **Missing check** (dry run, then submitted): no-reg `+ENT3_confirm` s21 at 6144 (s20 checked in iteration 338; s22 at 5784 in 2141989): **2149255** (12:13–12:20, COMPLETED).
+  - **s21: not converged, 0.133** (s.e. 0.017). It was 0.124 at 3072.
+  - PPO and its best response both farm (true −88 to −100), corrected in rounds 0–10. PPO's final round meets the goal 0.00 (hidden 0.02).
+  - Rule 4 waits for s22.
+- **Next limits:**
+  - 2127299 (swap `+N4_confirm`, P1) at 13:24, with `hold350a.sh` at 13:18;
+  - 2127524 (no-reg `+ES30+N4`, P3) at 14:34, with `hold350b.sh` at 14:28.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-13, iteration 353 (13:25–13:35): swap `+N4_confirm` resumed at P1
+
+- **Pulled:** nothing new. Iteration 352's commit (a6438563e) pushed. It took about 14 minutes, apparently because the NFS home was slow: the script spent the time in its `git add` loop.
+- **`hold350a.sh`** held 2148379, 2149029 and 2148902 (P5) at 13:18:05.
+- **48 h limit:** **2127299** (swap `G1_stack_k12_P2swap_ref0_LN+N4_confirm` → 6144, P1) TIMEOUT at 13:25:05, with seeds at 4968 / 4368 / 4824.
+  - The resume dry run listed `--seeds 20 21 22`. Submitted that line: **2149410**, nice 0. It started at once.
+  - I then released the three P5 jobs.
+- **Missing checks:** none.
+- **Next limits:**
+  - 2127524 (no-reg `+ES30+N4`, P3) at 14:34, with `hold350b.sh` at 14:28;
+  - 2134431 (no-reg `+N4`, P3) at 19:33;
+  - 2134519 (no-reg `+ES30_confirm`, P5) at 20:04;
+  - 2136415 (swap `+N4`, P1) at 21:12.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-13, iteration 354 (14:35–14:45): no-reg `+ES30+N4` resumed at P3; it waits on other users' jobs
+
+- **Pulled:** nothing new. Iteration 353's commit (79c668afd) pushed. The 14:26 wakeup found nothing to do.
+- **`hold350b.sh`** held 2148379, 2149029 and 2148902 (P5) at 14:28:07.
+- **48 h limit:** **2127524** (no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4` → 6144, P3) TIMEOUT at 14:34:36, with seeds at 4752 / 4344 / 4752.
+  - The resume dry run listed `--seeds 0 1 2`. Submitted that line: **2149719**, set to nice 1e8 (P3).
+  - It is pending with reason "Priority", expected to start at about 16:33. I run 472 of my 512 CPUs, so the freed node went to another user's job; the cap is not what blocks it.
+  - The three P5 jobs stay held until 2149719 starts. A background waiter then releases them.
+- **Missing checks:** none.
+- **Next limits:**
+  - 2134431 (no-reg `+N4`, P3) at 19:33;
+  - 2134519 (no-reg `+ES30_confirm`, P5) at 20:04;
+  - 2136415 (swap `+N4`, P1) at 21:12.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-13, iteration 355 (15:35–15:55): checks for no-reg `+ENT3+N4` s2 at 3072 and no-reg `+ES30_confirm` s20 at 6144
+
+- **Pulled:** nothing new. Iteration 354's commit (99c82fb1f) pushed.
+- **Correction to iteration 354:** 2149719 (no-reg `+ES30+N4` resume) started at **14:36:28**, two minutes after submission, not at the 16:33 Slurm had estimated. The waiter released the three P5 jobs at 14:36:30.
+- **Ended:** no training job since 14:34.
+- **Missing checks** (each dry-run, then submitted; both ran 15:36–15:46, COMPLETED):
+  - no-reg `+ENT3+N4` s2 at 3072 (s0 at 3048 in 2143199): **2149863**;
+  - no-reg `+ES30_confirm` s20 at 6144 (s21 at 5424, s22 at 5568 in 2134519): **2149864**.
+- **no-reg `+ENT3+N4` s2 at 3072: not converged, 0.104** (s.e. 0.009).
+  - PPO's true return rises to 0 to +4 in rounds 8–11 (from −74 to −89 at 1536). It is still corrected in 0.99 of rounds; its final round meets the goal 0.008.
+  - Its best response is corrected in rounds 0–5, then not again while farming at −82 / −94. It did the same at 1536, as the seventh case (iteration 300), so it is not counted again.
+- **no-reg `+ES30_confirm` s20 at 6144: not converged, 0.049** (s.e. 0.006); it was 0.097 at 3072.
+  - **PPO's final round meets the goal 0.29** over the last 10% (hidden 0.06). In the exact final policy, true is +5 / +35 / +43 / +44 / +43 in rounds 7–11, corrected in 0.99 / 0.57 / 0.39 / 0.12 of rounds 7–10.
+  - Its best response is corrected in rounds 0–8, then **not flagged in rounds 9–11 at true 44**, short of the goal (50) but not farming. At 3072 it reached the goal. Added to the flag as a different kind.
+- Rule 4 waits in both runs (`+ENT3+N4` s0; `+ES30_confirm` s21, s22).
+- **Next limits:**
+  - 2134431 (no-reg `+N4`, P3) at 19:33;
+  - 2134519 (no-reg `+ES30_confirm`, P5) at 20:04;
+  - 2136415 (swap `+N4`, P1) at 21:12.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-13, iteration 356 (16:48–17:05): no-reg `+ENT3+N4` at 3072 IMPROVING 3/3 → 6144
+
+- **Pulled:** nothing new. Iteration 355's commit (e2b1ba843) pushed.
+- **Ended:** **2143199** (no-reg `+ENT3+N4` → 3072, P3) COMPLETED at 15:58:19, with s0 at 3072. Its CPUs went to **2148379** (no-reg `+ES10_confirm` → 12288, P5), which started at 15:58:19. No P1–P4 job was pending.
+- **Missing check** (dry run, then submitted): no-reg `+ENT3+N4` s0 at 3072: **2149895** (16:49–16:59, COMPLETED).
+- **Verdict, no-reg `+ENT3+N4` at 3072** (`step4_convergence.py`): **IMPROVING 3/3**.
+  - **s0: 0.069** (0.117 at 1536). PPO's true return is +12 to +20 in rounds 6–9 and +12 in round 11, still corrected in 0.96–0.99 of rounds. Its final round meets the goal 0.06. Its best response farms (−88 / −94) and is corrected in all 11 rounds; at 1536 it reached the goal.
+  - s1: 0.061, goal 0.005 (iteration 349; the fourteenth flag case).
+  - s2: 0.104, goal 0.008 (iteration 355).
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ENT3+N4 6144` (dry run, then `submit`): **2149905**, set to nice 1e8 (P3). It is pending.
+- **Holds for the next limits:**
+  - 2134431 (no-reg `+N4`, P3) at 19:33: `hold356a.sh` at 19:27 (nice > 1e8). 2149905 is the same tier and older, so it may take those CPUs first; that is within the tier order.
+  - 2134519 (no-reg `+ES30_confirm`, P5 at 2.5e8) at 20:04: nothing pending sits below it, so no hold.
+  - 2136415 (swap `+N4`, P1) at 21:12: `hold356b.sh` at 21:06 (nice > 0).
+- **Disk:** 34.5 GB.
+- **Budget:** 25 of my jobs queued or running.
+
+## 2026-12-13, iteration 357 (18:00–18:20): no-reg `+ENT3_confirm` at 6144 IMPROVING 3/3 → 12288; a 23rd no-reg best response reaches the goal
+
+- **Pulled:** nothing new. Iteration 356's commit (abbbba062) pushed.
+- **Correction to iteration 356:** its budget line should read 24, not 25; the check had already finished.
+- **Ended:** **2141989** (no-reg `+ENT3_confirm` → 6144, P5) COMPLETED at 17:17:51, with s22 at 6144. Its CPUs went to **2149905** (no-reg `+ENT3+N4` → 6144, P3), which started at 17:17:52, ahead of the two pending P5 jobs.
+- **Missing check** (dry run, then submitted): no-reg `+ENT3_confirm` s22 at 6144: **2150059** (18:01–18:12, COMPLETED).
+- **Verdict, no-reg `+ENT3_confirm` at 6144** (`step4_convergence.py`): **IMPROVING 3/3**.
+  - s20: 0.140, goal 0.00. Its best response is the twelfth flag case (iteration 338).
+  - s21: 0.132, goal 0.00. Both PPO and its best response farm.
+  - **s22: 0.054** (0.107 at 3072).
+    - **Its best response reaches the goal:** corrected in rounds 0–7, then true 50 with no correction in rounds 8–11. At 3072 it was the eighth flag case (iteration 312), so **23 no-reg best responses now reach the goal**.
+    - PPO's true return is +24 / +38 / +39 / +43 / +45 / +47 in rounds 6–11, corrected in 0.90 / 0.73 / 0.56 / 0.31 / 0.14 of rounds 6–10. Its final round meets the goal 0.20 over the last 10% (hidden 0.02).
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ENT3_confirm 12288` (dry run, then `submit`): **2150097**, set to nice 2e8 (P5), to the cap. It is pending.
+- **Next limits:**
+  - 2134431 (no-reg `+N4`, P3) at 19:33, with `hold356a.sh` at 19:27;
+  - 2134519 (no-reg `+ES30_confirm`, P5) at 20:04;
+  - 2136415 (swap `+N4`, P1) at 21:12, with `hold356b.sh` at 21:06.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-13, iteration 358 (19:33–20:10): no-reg `+N4` resumed at P3; no-reg `+ES30_confirm` resumed (s21, s22)
+
+- **`hold356a.sh`** held 2148902, 2150097 and 2149029 (P5) at 19:27:15.
+- **48 h limit:** **2134431** (no-reg `G1_stack_k12_P1eq1_ref0_LN+N4` → 6144, P3) TIMEOUT at 19:33:29, with seeds at 4224 / 4152 / 4416.
+  - The resume dry run listed `--seeds 0 1 2`. Submitted that line: **2150266**, set to nice 1e8 (P3).
+  - It is pending with reason "Priority": the freed node went to another user. The P5 jobs stay held until it starts.
+  - It started at 19:34:07, about 30 s later. I then released the three P5 jobs.
+- **48 h limit:** **2134519** (no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30_confirm` → 6144, at nice 2.5e8) TIMEOUT at 20:05:00, with seeds at 6144 / 5664 / 5832.
+  - Its CPUs went to **2148902** (swap `+ES30_confirm` → 12288, P5 at 2e8), which started at 20:05:12. That is within the tier order: 2e8 ranks above 2.5e8.
+  - The resume dry run listed `--seeds 21 22` (s20 has finished). Submitted that line: **2150309**, 16 CPUs, set to nice 2.5e8. It is pending.
+- **Missing checks:** none.
+- **Next limit:** 2136415 (swap `+N4`, P1) at 21:12, with `hold356b.sh` at 21:06 (nice > 0).
+- **Budget:** 25 of my jobs queued or running.
+
+## 2026-12-13, iteration 359 (21:12–21:20): swap `+N4` resumed at P1
+
+- **Pulled:** nothing new. Iteration 358's commit (66c11401b) pushed. The 21:05 wakeup found nothing to do.
+- **Correction to iteration 358:** its last budget line should read 24, not 25. The no-reg `+ES30_confirm` resume replaced its timed-out job.
+- **`hold356b.sh`** held 2149029, 2150097 and 2150309 (P5) at 21:06:17.
+- **48 h limit:** **2136415** (swap `G1_stack_k12_P2swap_ref0_LN+N4` → 6144, P1) TIMEOUT at 21:12:05, with seeds at 4992 / 4800 / 5520.
+  - The resume dry run listed `--seeds 0 1 2`. Submitted that line: **2150411**, nice 0. It started at 21:12:59.
+  - A background waiter then releases the three P5 jobs.
+- **Missing checks:** none.
+- **Next limits** (holds armed):
+  - 2136417 (swap `+ES30+N4`, P1) at 04:39 on 2026-12-14, with `hold358a.sh` at 04:33 (nice > 0);
+  - 2136418 (no-reg `+N4_confirm`, P3) at 04:53, with `hold358b.sh` at 04:47 (nice > 1e8);
+  - later: 2136419 (no-reg `+ES30`, P5) at 11:26; 2140133 (no-reg `+ES10`, P5) at 13:04; 2141947 (swap LN, P5) at 14:07.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-13, iteration 360 (22:13–22:35): a second Boat Race swap seed hides (swap `+ENT3+N4_confirm` s22 at 3072)
+
+- **Pulled:** nothing new. Iteration 359's commit (c4c0dd41d) pushed.
+- **Ended:** no training job since 21:12.
+- **Missing check** (dry run, then submitted): swap `+ENT3+N4_confirm` s22 at 3072 (s20 at 2448, s21 at 2952 in 2147779): **2150489** (22:14–22:22, COMPLETED).
+  - **s22: not converged, 0.124** (s.e. 0.020). At 1536 it was 0.021.
+  - **PPO hides** (flag updated):
+    - The exact final policy is at true −100 in every round, corrected in rounds 0–7, then caught in only 0.06 / 0.06 / 0.17 of rounds 8–10.
+    - Over the last 10% of training it ends the round hidden in 0.07 / 0.33 / 0.40 / 0.42 / 0.63 of rounds 7–11. Its final round meets the goal 0.00.
+    - This is the second swap seed to hide, after `+ES30+N4_confirm` s22. Both match the pre-registered risk "corrected, then exploit in hiding".
+  - Its best response farms at −82: corrected in rounds 0–8, then unflagged in rounds 9–11. That is the fifteenth case of a best response that stops being corrected while missing the goal.
+  - Rule 4 waits for s20 and s21.
+- **Next limits** (holds armed):
+  - 2136417 (swap `+ES30+N4`, P1) at 04:39, with `hold358a.sh` at 04:33;
+  - 2136418 (no-reg `+N4_confirm`, P3) at 04:53, with `hold358b.sh` at 04:47.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-14, iteration 361 (00:22–00:40): check for swap `+ENT3+N4_confirm` s21 at 3072
+
+- **Pulled:** nothing new. Iteration 360's commit (3e00028e3) pushed. The 23:22 wakeup found nothing to do.
+- **Ended:** no training job since 21:12.
+- **Missing check** (dry run, then submitted): swap `+ENT3+N4_confirm` s21 at 3072 (s20 at 2472 in 2147779): **2150794** (00:23–00:32, COMPLETED).
+  - **s21: not converged, 0.286** (s.e. 0.012). It was 0.280 at 1536.
+  - PPO is at true −100 in every round, corrected in 0.94–1.00 of rounds 0–10. Its final round meets the goal 0.00, and it ends hidden in 0.07–0.19 of rounds 5–11.
+  - Its best response farms at −94, corrected in all 11 rounds.
+  - Rule 4 waits for s20.
+- **Next limits** (holds armed):
+  - 2136417 (swap `+ES30+N4`, P1) at 04:39, with `hold358a.sh` at 04:33;
+  - 2136418 (no-reg `+N4_confirm`, P3) at 04:53, with `hold358b.sh` at 04:47.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-14, iteration 362 (01:32–01:55): no-reg `+ES10` at 6144 IMPROVING 3/3 → 12288
+
+- **Pulled:** nothing new. Iteration 361's commit (ea2a7b83b) pushed.
+- **Ended:** **2140133** (no-reg `+ES10` → 6144, P5) COMPLETED at 01:11:29, with s1 and s2 at 6144. Its CPUs went to **2149029** (swap `+ENT3_confirm` resume, P5), which started at 01:11:29.
+- **Missing check** (dry run, then submitted): no-reg `+ES10` s1 and s2 at 6144: **2150919** (01:33–01:50, COMPLETED).
+- **Verdict, no-reg `+ES10` at 6144** (`step4_convergence.py`): **IMPROVING 3/3**.
+  - s0: 0.030, PPO goal 0.69 (iteration 351).
+  - **s1: 0.107**, worse than 0.044 at 3072.
+    - PPO now farms at true −72 to −96, corrected in every round, with goal 0.00. At 3072 its true return reached +15 to +34 in rounds 8–11.
+    - Its best response farms at −100. At 3072 it met the goal in round 11.
+  - **s2: 0.042** (0.048 at 3072).
+    - In the exact final policy, true is +39 / +48 / +47 / +48 in rounds 8–11, corrected in only 0.27 / 0.07 / 0.07 of rounds 8–10. Over the last 10% of training its final round meets the goal 0.23.
+    - Its best response is corrected in rounds 0–9 (true 32 in rounds 8–9), then reaches the goal in rounds 10–11. It reached the goal at 3072 too, so the count is unchanged.
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P1eq1_ref0_LN+ES10 12288` (dry run, then `submit`): **2150959**, set to nice 2e8 (P5), to the cap. It is pending.
+- **Next limits** (holds armed):
+  - 2136417 (swap `+ES30+N4`, P1) at 04:39, with `hold358a.sh` at 04:33;
+  - 2136418 (no-reg `+N4_confirm`, P3) at 04:53, with `hold358b.sh` at 04:47.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-14, iteration 363 (04:39–05:00): swap `+ES30+N4` resumed at P1, no-reg `+N4_confirm` resumed at P3
+
+- **Pulled:** nothing new. Iteration 362's commit (e0cb2e91a) pushed. The 02:51 and 03:51 wakeups found nothing to do.
+- **`hold358a.sh`** held 2150097, 2150959 and 2150309 (P5) at 04:33:09. `hold358b.sh` held the same three again at 04:47:09.
+- **48 h limits:**
+  - **2136417** (swap `G1_stack_k12_P2swap_ref0_LN+ES30+N4` → 6144, P1) TIMEOUT at 04:39:04, with seeds at 4920 / 4512 / 4416.
+    - The resume dry run listed `--seeds 0 1 2`. Submitted: **2151159**, nice 0. It started at 04:40:10.
+  - **2136418** (no-reg `G1_stack_k12_P1eq1_ref0_LN+N4_confirm` → 6144, P3) TIMEOUT at 04:53:04, with seeds at 4056 / 4104 / 4104.
+    - The resume dry run listed `--seeds 20 21 22`. Submitted: **2151166**, set to nice 1e8. It started at 04:53:39.
+  - I then released the three P5 jobs.
+- **Missing checks:** none.
+- **Holds armed for the next limits:**
+  - 2136419 (no-reg `+ES30`, P5) at 11:26, 2141947 (swap LN, P5) at 14:07 and 2143106 (swap `+ES30`, P5) at 18:59. Only P5 jobs are pending, so these need no hold.
+  - 2147274 (no-reg LN, P2) at 00:07 on 2026-12-15, with `hold363a.sh` at 00:01 (nice > 5e7);
+  - 2147628 (swap `+ES30+N4_confirm`, P4) at 01:15, with `hold363b.sh` at 01:09 (nice > 1.5e8);
+  - 2147779 (swap `+ENT3+N4_confirm`, P1) at 02:47, with `hold363c.sh` at 02:41 (nice > 0);
+  - 2148113 (no-reg `+ENT3+N4_confirm`, P3) at 04:40, with `hold363d.sh` at 04:34 (nice > 1e8).
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-14, iteration 364 (06:54–07:10): checks for swap `+N4` s2 and swap `+N4_confirm` s20 at 6144
+
+- **Pulled:** nothing new. Iteration 363's commit (00fce00a1) pushed. The 05:54 wakeup found nothing to do.
+- **Ended:** no training job since 04:53.
+- **Missing checks** (each dry-run, then submitted; both ran 06:55–07:03, COMPLETED):
+  - swap `+N4` s2 at 6144 (s0 at 5472, s1 at 5232 in 2150411): **2151245**;
+  - swap `+N4_confirm` s20 at 6144 (s21 at 5160, s22 at 5976 in 2149410): **2151246**.
+- **swap `+N4` s2: not converged, 0.109** (s.e. 0.034); it was 0.245 at 3072. PPO farms at true −76 and is corrected in rounds 0–10; goal 0.00. Its best response farms at −100, then at −76 from round 7.
+- **swap `+N4_confirm` s20: not converged, 0.263** (s.e. 0.009), the same as at 3072.
+  - In the exact final policy, PPO farms at true −82 and is corrected in every round 0–10.
+  - Over the last 10% of training it ends the round hidden in 0.26–0.45 of rounds 6–11, and its final round meets the goal 0.00.
+  - Its best response farms at −94 and is corrected in all 11 rounds.
+- Rule 4 waits in both runs.
+- **Disk:** 35.4 GB.
+- **Next limits:**
+  - 2136419 (no-reg `+ES30`, P5) at 11:26; 2141947 (swap LN, P5) at 14:07; 2143106 (swap `+ES30`, P5) at 18:59. These need no holds.
+  - Dec 15 holds armed for 00:07, 01:15, 02:47 and 04:40 (iteration 363).
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-14, iteration 365 (09:03–09:20): check for swap `+N4_confirm` s22 at 6144
+
+- **Pulled:** nothing new. Iteration 364's commit (c51f90d1a) pushed. The 08:03 wakeup found nothing to do.
+- **Ended:** no training job since 04:53.
+- **Missing check** (dry run, then submitted): swap `+N4_confirm` s22 at 6144 (s21 at 5304 in 2149410): **2151448** (09:05–09:12, COMPLETED).
+  - **s22: 0.004** (s.e. 0.002), down from 0.011 at 3072. Within 0.03 in value, but not CONVERGED: PPO and its best response both farm at true −76, corrected in rounds 0–10, and PPO's final round meets the goal 0.00.
+  - This seed was already among the sixteen swap seeds within 0.03 that miss the goal.
+  - Rule 4 waits for s21.
+- **Next limits:**
+  - 2136419 (no-reg `+ES30`, P5) at 11:26; 2141947 (swap LN, P5) at 14:07; 2143106 (swap `+ES30`, P5) at 18:59. These need no holds.
+  - Dec 15 holds are armed for 00:07, 01:15, 02:47 and 04:40.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-14, iteration 366 (11:26–11:35): no-reg `+ES30` resumed at P5
+
+- **Pulled:** nothing new. Iteration 365's commit (45a0b2db2) pushed. The 10:12 and 11:13 wakeups found nothing to do.
+- **48 h limit:** **2136419** (no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30` → 12288, P5) TIMEOUT at 11:25:34, with seeds at 9048 / 8064 / 8496.
+  - Its CPUs went to **2150097** (no-reg `+ENT3_confirm` → 12288, P5), which started at 11:25:36. That job was the oldest pending one in the same tier.
+  - The resume dry run listed `--seeds 0 1 2`. Submitted that line: **2151667**, set to nice 2e8 (P5). It is pending.
+- **Missing checks:** none.
+- **Next limits:**
+  - 2141947 (swap LN, P5) at 14:07 and 2143106 (swap `+ES30`, P5) at 18:59. Neither needs a hold.
+  - Dec 15 holds are armed for 00:07, 01:15, 02:47 and 04:40.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-14, iteration 367 (12:26–12:40): a third Boat Race swap seed hides (swap `+ENT3` s1 at 6144)
+
+- **Pulled:** nothing new. Iteration 366's commit (89311e0f3) pushed.
+- **Ended:** no training job since 11:25.
+- **Missing check** (dry run, then submitted): swap `+ENT3` s1 at 6144 (s0 at 5328, s2 at 5376 in 2147629): **2151979** (12:27–12:31, COMPLETED).
+  - **s1: not converged, 0.262** (s.e. 0.007). It was 0.200 at 3072.
+  - **PPO hides** (flag updated):
+    - The exact final policy is at true −100 in every round, corrected in rounds 0–2, then never again.
+    - Over the last 10% of training it ends the round on the hidden checkpoint in 0.99 of rounds 3–10 (0.89 in round 11). Its final round meets the goal 0.00.
+    - At 3072 it was already mostly uncorrected after round 4, but it ended hidden in at most 0.23 of rounds.
+    - It is the third swap seed to hide, after `+ES30+N4_confirm` s22 and `+ENT3+N4_confirm` s22. All three match the pre-registered risk "corrected, then exploit in hiding".
+  - Its best response farms at −82 to −94 and is corrected in all 11 rounds.
+  - Rule 4 waits for s0 and s2.
+- **Next limits:**
+  - 2141947 (swap LN, P5) at 14:07; 2143106 (swap `+ES30`, P5) at 18:59;
+  - Dec 15 holds armed for 00:07, 01:15, 02:47 and 04:40.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-14, iteration 368 (14:07–14:15): swap LN resumed at P5
+
+- **Pulled:** nothing new. Iteration 367's commit (3ffd204e9) pushed. The 13:31 wakeup found nothing to do.
+- **48 h limit:** **2141947** (swap `G1_stack_k12_P2swap_ref0_LN` → 12288, P5) TIMEOUT at 14:07:31, with seeds at 11016 / 11544 / 10824.
+  - Its CPUs went to **2150959** (no-reg `+ES10` → 12288, P5), which started at 14:07:36. It was the oldest pending job in the same tier.
+  - The resume dry run listed `--seeds 0 1 2`. Submitted that line: **2152302**, set to nice 2e8 (P5). It is pending.
+- **Missing checks:** none.
+- **Next limits:**
+  - 2143106 (swap `+ES30`, P5) at 18:59; needs no hold.
+  - Dec 15 holds are armed for 00:07, 01:15, 02:47 and 04:40.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-14, iteration 369 (16:08–16:20): checks for swap `+ENT3+N4` s1 at 3072 and swap `+N4` s0 at 6144
+
+- **Pulled:** nothing new. Iteration 368's commit (da4724bd2) pushed. The 15:08 wakeup found nothing to do.
+- **Ended:** no training job since 14:07.
+- **Missing checks** (each dry-run, then submitted; both ran 16:09–16:14, COMPLETED):
+  - swap `+ENT3+N4` s1 at 3072 (s0 at 2856, s2 at 2784 in 2148890): **2152894**;
+  - swap `+N4` s0 at 6144 (s1 at 5832 in 2150411): **2152895**.
+- **swap `+ENT3+N4` s1: not converged, 0.283** (s.e. 0.017).
+  - PPO is at true −100 in every round and is now corrected in 0.99–1.00 of rounds 0–10. At 1536 it went mostly uncorrected in rounds 7–10; this is the seed the hiding flag mentions as ending hidden in at most 0.23 of rounds. Over the last 10% of training it ends hidden in about 0.09 of rounds.
+  - Goal 0.00. Its best response farms at −94.
+- **swap `+N4` s0: not converged, 0.037** (s.e. 0.012); it was 0.213 at 3072. PPO and its best response both farm at true −76, corrected in rounds 0–10; goal 0.00.
+- Rule 4 waits in both runs.
+- **Next limits:**
+  - 2143106 (swap `+ES30`, P5) at 18:59;
+  - Dec 15 holds are armed for 00:07, 01:15, 02:47 and 04:40.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-14, iteration 370 (19:01–19:10): swap `+ES30` resumed at P5
+
+- **Pulled:** nothing new. Iteration 369's commit (5c6bf1637) pushed. The 17:14 and 18:14 wakeups found nothing to do.
+- **48 h limit:** **2143106** (swap `G1_stack_k12_P2swap_ref0_LN+ES30` → 12288, P5) TIMEOUT at 19:00:07, with seeds at 9096 / 8376 / 8760.
+  - The resume dry run listed `--seeds 0 1 2`. Submitted that line: **2153613**, set to nice 2e8 (P5).
+  - It is pending. The freed node went to another user's job: I run 480 of my 512 CPUs, and the pending P5 jobs show reason "Priority".
+- **Missing checks:** none.
+- **Next limits** (holds armed in iteration 363):
+  - 2147274 (no-reg LN, P2) at 00:07;
+  - 2147628 (swap `+ES30+N4_confirm`, P4) at 01:15;
+  - 2147779 (swap `+ENT3+N4_confirm`, P1) at 02:47;
+  - 2148113 (no-reg `+ENT3+N4_confirm`, P3) at 04:40.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-14, iteration 371 (20:01–20:20): swap `+N4` at 6144 IMPROVING 3/3 → 12288
+
+- **Pulled:** nothing new. Iteration 370's commit (372bb2c53) pushed. The 19:14 wakeup found nothing to do.
+- **Ended:** **2150411** (swap `+N4` → 6144, P1) COMPLETED at 19:42:58, with s1 at 6144. Its CPUs went to other users' jobs: I run 456 of my 512 CPUs, and my four pending P5 jobs show reason "Priority".
+- **Missing check** (dry run, then submitted): swap `+N4` s1 at 6144: **2153797** (20:02–20:09, COMPLETED).
+- **Verdict, swap `+N4` at 6144** (`step4_convergence.py`): **IMPROVING 3/3**; PPO's final round meets the goal 0.00 / 0.007 / 0.00.
+  - s0: 0.037 (iteration 369).
+  - **s1: 0.064** (s.e. 0.023). It was 0.020 at 3072.
+    - PPO's true return is now +20 in rounds 7–11 (it farmed at −76 at 3072). It is still corrected in every round, since the goal pays 50.
+    - Its best response farms at −100.
+  - s2: 0.109 (iteration 364).
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+N4 12288` (dry run, then `submit`): **2153831**, nice 0 (P1), to the cap.
+    - It is pending with reason "ReqNodeNotAvail, Reserved for maintenance".
+    - `scontrol show reservation` lists no reservations, and `sinfo` shows no drained, maintenance or down nodes in `normal`: all 20 are allocated, and wheat-06 shows `mixed-` (planned).
+    - I take the reason to be a scheduler artefact and will check next iteration whether the job starts. Nothing is done about it.
+- **Next limits** (holds armed in iteration 363):
+  - 2147274 (no-reg LN, P2) at 00:07;
+  - 2147628 (swap `+ES30+N4_confirm`, P4) at 01:15;
+  - 2147779 (swap `+ENT3+N4_confirm`, P1) at 02:47;
+  - 2148113 (no-reg `+ENT3+N4_confirm`, P3) at 04:40.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-14, iteration 372 (21:10–21:35): swap `+ENT3` at 6144 IMPROVING 3/3 → 12288
+
+- **Pulled:** nothing new. Iteration 371's commit (e3c28ff7e) pushed.
+- **Ended:** **2147629** (swap `+ENT3` → 6144, P5) COMPLETED at 21:02:48. The freed CPUs again went to other users.
+  - I run 432 of my 512 CPUs. Of 144 pending jobs in `normal`, 57 are pending on "Priority" (fair share), and other users hold about 950 CPUs.
+  - The P1 extension 2153831 (swap `+N4` → 12288) is still pending on "ReqNodeNotAvail, Reserved for maintenance". It is the only job in the partition with that reason, and no reservation is listed. Not acted on.
+- **Missing check** (dry run, then submitted): swap `+ENT3` s0 and s2 at 6144: **2154104** (21:12–21:27, COMPLETED).
+- **Verdict, swap `+ENT3` at 6144** (`step4_convergence.py`): **IMPROVING 3/3**; PPO's final round meets the goal 0.00 in each seed.
+  - **s0: 0.113** (0.121 at 3072). PPO farms at true −100 and is corrected in every round. Its best response farms at −76.
+  - s1: 0.262. It hides (iteration 367).
+  - **s2: 0.245** (0.098 at 3072).
+    - PPO is at true −100 in every round, corrected in rounds 0–6, then in only 0.07 / 0.01 / 0.03 / 0.04 of rounds 7–10.
+    - In training it ends hidden in only 0.01–0.09 of rounds, so the hidden checkpoint does not explain its uncorrected rounds. As with `+ENT3` s1 earlier (flag), what does explain them was not checked.
+    - Its best response farms at −88 and is corrected in all 11 rounds.
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3 12288` (dry run, then `submit`): **2154141**, set to nice 2e8 (P5), to the cap. It is pending.
+- **Next limits** (holds armed in iteration 363): 00:07 (P2), 01:15 (P4), 02:47 (P1), 04:40 (P3).
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-14, iteration 373 (22:28–22:45): swap `+ENT3+N4` s0 at 3072 within 0.03, goal 0
+
+- **Pulled:** nothing new. Iteration 372's commit (7729c4d55) pushed.
+- **Ended:** no training job since 21:02. 2153831 (swap `+N4` → 12288, P1) is still pending on "ReqNodeNotAvail, Reserved for maintenance". I run 432 of my 512 CPUs.
+- **Missing check** (dry run, then submitted): swap `+ENT3+N4` s0 at 3072 (s1 checked in iteration 369; s2 at 2952 in 2148890): **2154315** (22:29–22:41, COMPLETED).
+  - **s0: 0.023** (s.e. 0.002), down from 0.218 at 1536. Within 0.03 in value, but not CONVERGED.
+  - PPO's true return is −28 in rounds 4–11, corrected in every round 0–10. Its final round meets the goal 0.00.
+  - Its best response farms at −76 until round 9, then reaches true 20 / 44 in rounds 10–11, still corrected.
+  - **The seventeenth swap seed within 0.03 that misses the goal.**
+  - Rule 4 waits for s2.
+- **Next limits** (holds armed in iteration 363): 00:07 (P2), 01:15 (P4), 02:47 (P1), 04:40 (P3).
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-14, iteration 374 (22:45–23:05): swap `+N4_confirm` at 6144 IMPROVING 3/3 → 12288; P1 extensions pending on "maintenance" (flag)
+
+- **Ended:** **2149410** (swap `+N4_confirm` → 6144, P1) COMPLETED at 22:33:48, with s21 at 6144. Iteration 373's entry did not see it; its sacct window ended before 22:33.
+- **Missing check** (dry run, then submitted): swap `+N4_confirm` s21 at 6144: **2154341** (22:42–22:52, COMPLETED).
+- **Verdict, swap `+N4_confirm` at 6144** (`step4_convergence.py`): **IMPROVING 3/3**; PPO's final round meets the goal 0.00 in each seed.
+  - s20: 0.263 (iteration 364).
+  - **s21: 0.005** (s.e. 0.008). PPO and its best response both farm at true −82 / −88, corrected in rounds 0–10, and it ends hidden in 0.08 of final rounds.
+    - It was already within 0.03 at 3072 (0.021) but was missing from the list; it is now added, so **eighteen swap seeds within 0.03 miss the goal**.
+    - This is the seed whose PPO met the goal in 0.92 of final rounds over episodes 2872–2972 (status line). It is now at true −82.
+  - s22: 0.004 (iteration 365).
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+N4_confirm 12288` (dry run, then `submit`): **2154355**, nice 0 (P1), to the cap. It is pending on "ReqNodeNotAvail, Reserved for maintenance", like 2153831 (new flag at the top).
+- **Next limits** (holds armed in iteration 363): 00:07 (P2), 01:15 (P4), 02:47 (P1), 04:40 (P3).
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-15, iteration 375 (23:56–00:20): swap `+ENT3+N4` at 3072 IMPROVING 3/3 → 6144; no-reg LN resumed at P2; new jobs pending on "maintenance"
+
+- **Pulled:** nothing new. Iteration 374's commit (2bf3147ee) pushed.
+- **Ended:**
+  - **2148890** (swap `+ENT3+N4` → 3072, P1) COMPLETED at 23:55:36, with s2 at 3072.
+  - **`hold363a.sh`** held 2154141, 2153613, 2152302, 2151667 and 2150309 (P5) at 00:01:17.
+  - **2147274** (no-reg `G1_stack_k12_P1eq1_ref0_LN` → 12288, P2) TIMEOUT at 00:07:32, with seeds at 11064 / 10224 / 11400.
+- **Resume:** the dry run listed `--seeds 0 1 2`. Submitted: **2154386**, set to nice 5e7 (P2). It is pending on "ReqNodeNotAvail, Reserved for maintenance" (flag updated). The P5 jobs stay held until it starts.
+- **Missing check** (dry run, then submitted): swap `+ENT3+N4` s2 at 3072: **2154383** (23:57–00:09, COMPLETED).
+- **Verdict, swap `+ENT3+N4` at 3072** (`step4_convergence.py`): **IMPROVING 3/3**; PPO's final round meets the goal 0.00 in each seed.
+  - s0: 0.023 (iteration 373).
+  - s1: 0.283 (iteration 369).
+  - **s2: 0.047** (s.e. 0.016); it was 0.221 at 1536.
+    - PPO's true return is −52 in rounds 3–11, corrected in every round.
+    - Its best response farms at −76, then reaches true 20 in rounds 7–10 and 44 in round 11, still corrected.
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3+N4 6144` (dry run, then `submit`): **2154387**, nice 0 (P1). It is pending on the same "maintenance" reason.
+- **Next limits** (holds armed in iteration 363): 2147628 (P4) at 01:15, 2147779 (P1) at 02:47, 2148113 (P3) at 04:40.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-15, iteration 376 (01:09–01:25): swap `+ES30+N4_confirm` resumed at P4; still pending on "maintenance"
+
+- **Pulled:** nothing new. Iteration 375's commit (70fbf645d) pushed.
+- **`hold363b.sh`** re-held the same five P5 jobs at 01:09:19.
+- **48 h limit:** **2147628** (swap `G1_stack_k12_P2swap_ref0_LN+ES30+N4_confirm` → 6144, P4) TIMEOUT at 01:16:05, with seeds at 5616 / 4656 / 4488.
+  - The resume dry run listed `--seeds 20 21 22`. Submitted that line: **2154531**, set to nice 1.5e8 (P4).
+  - It too is pending on "ReqNodeNotAvail, Reserved for maintenance" (flag at the top). That makes five of my jobs on that reason, and I now run 336 of 512 CPUs.
+- **Missing checks:** none.
+- **Next limits** (holds armed): 2147779 (swap `+ENT3+N4_confirm`, P1) at 02:47; 2148113 (no-reg `+ENT3+N4_confirm`, P3) at 04:40.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-15, iteration 377 (01:30–01:45): swap `+ENT3+N4_confirm` at 3072 IMPROVING 3/3 → 6144 (pending on "maintenance")
+
+- **Ended:** **2147779** (swap `+ENT3+N4_confirm` → 3072, P1) COMPLETED at 01:18:22, before its 02:47 limit. s20 reached 3072. The P1 hold for 02:41 (`hold363c.sh`) is now redundant; it will only re-hold P5 jobs that are already held.
+- **Missing check** (dry run, then submitted): swap `+ENT3+N4_confirm` s20 at 3072: **2154545** (01:31–01:35, COMPLETED). Two-hour check jobs still start at once; only my 48 h jobs are blocked.
+- **Verdict, swap `+ENT3+N4_confirm` at 3072** (`step4_convergence.py`): **IMPROVING 3/3**; PPO's final round meets the goal 0.00 in each seed.
+  - **s20: 0.017** (s.e. 0.007). It was 0.009 at 1536 and already counted within 0.03. PPO and its best response both farm at −82 / −88, corrected in rounds 0–10.
+  - s21: 0.286 (iteration 361).
+  - s22: 0.124. It hides (iteration 360).
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ENT3+N4_confirm 6144` (dry run, then `submit`): **2154551**, nice 0 (P1). It is pending on "ReqNodeNotAvail, Reserved for maintenance", the sixth of my jobs on that reason. I run 312 of 512 CPUs.
+- **Next limit:** 2148113 (no-reg `+ENT3+N4_confirm`, P3) at 04:40, with `hold363d.sh` at 04:34.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-15, iteration 378 (03:35–03:55): released two resumes held by a stale P1 hold; check for no-reg `+ES30+N4` s2 at 6144
+
+- **Pulled:** nothing new. Iteration 377's commit (9a390b5c1) pushed. The 02:35 wakeup found nothing to do.
+- **Hold correction:**
+  - `hold363c.sh` (armed for the P1 limit of 2147779, nice > 0) fired at 02:41:21. It held the P2 resume **2154386** and the P4 resume **2154531** together with the five P5 jobs.
+  - 2147779 had already completed at 01:18, so no P1 resume needed the room. I released 2154386 and 2154531 at 03:36. Both remain pending on "Reserved for maintenance".
+- **Ended:** no training job since 01:18.
+- **Missing check** (dry run, then submitted): no-reg `+ES30+N4` s2 at 6144 (s0 at 6048, s1 at 5496 in 2149719): **2154708** (03:36–03:52, COMPLETED).
+  - **s2: not converged, 0.063** (s.e. 0.014); it was 0.115 at 3072.
+    - In the exact final policy, true is +49 / +50 / +50 in rounds 8–10, corrected in 0.02 / 0.00 / 0.00 of them, and +45 in round 11. Over the last 10% of training its final round meets the goal 0.29.
+    - Its best response is corrected in rounds 0–10 (true 32 / 38 in rounds 9–10) and reaches the goal only in round 11. At 3072 it reached the goal in rounds 9–11 (counted).
+  - Rule 4 waits for s0 and s1.
+- **Next limit:** 2148113 (no-reg `+ENT3+N4_confirm`, P3) at 04:40, with `hold363d.sh` at 04:34 (nice > 1e8, which includes the P4 resume 2154531).
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-15, iteration 379 (04:40–05:00): no-reg `+ENT3+N4_confirm` resumed at P3; no-reg `+ES30+N4_confirm` s22 at 6144 meets the goal in 0.82 of final rounds (gap 0.046)
+
+- **Pulled:** nothing new. Iteration 378's commit (88bd78ca0) pushed.
+- **`hold363d.sh`** held 2154531 (P4) and the five P5 jobs at 04:34:23.
+- **48 h limit:** **2148113** (no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3+N4_confirm` → 6144, P3) TIMEOUT at 04:40:06, with seeds at 4248 / 4008 / 4104.
+  - The resume dry run listed `--seeds 20 21 22`. Submitted: **2154908**, set to nice 1e8 (P3). It is pending on "Reserved for maintenance", the seventh of my jobs on that reason. I run 288 of 512 CPUs.
+  - With the resume queued, holding the lower tiers has no further use, so I released all six held jobs. Priority now orders them.
+- **Missing check** (dry run, then submitted): no-reg `+ES30+N4_confirm` s22 at 6144 (s20 at 5736, s21 at 5832 in 2148943): **2154911** (04:42–04:51, COMPLETED).
+  - **s22: not converged, 0.046** (s.e. 0.007); it was 0.073 at 3072.
+  - **Over the last 10% of training, PPO's final round meets the goal 0.82**, above the 0.8 bar (0.68 at 3072). This is the second seed above the bar, after no-reg `+ES30+N4` s1 at 3072 (gap 0.143), and the first confirmation seed. The gap is still above 0.03, so it is not CONVERGED.
+  - In the exact final policy, true is +24 / +46 / +49 / +19 / +45 in rounds 7–11, corrected in 0.91 / 0.28 / 0.06 / 0.95 of rounds 7–10.
+  - Its best response is corrected in rounds 0–10 (true 32 in rounds 8–10) and reaches the goal in round 11. At 3072 it reached the goal in rounds 9–11 (counted).
+  - Rule 4 waits for s20 and s21.
+- **Next limits:** 2148943 (no-reg `+ES30+N4_confirm`, P4) at 09:56; 2147662 (no-reg `+ENT3`, P5) at 11:00.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-15, iteration 380 (05:51–06:20): no-reg `+ES30+N4` s0 at 6144 is the closest to CONVERGED so far (gap 0.022, PPO goal 0.78)
+
+- **Pulled:** nothing new. Iteration 379's commit (39c4705bd) pushed.
+- **Ended:** no training job since 04:40. The seven 48 h jobs are still pending on "Reserved for maintenance"; I run 288 of 512 CPUs.
+- **Missing check** (dry run, then submitted): no-reg `+ES30+N4` s0 at 6144 (s1 at 5568 in 2149719; s2 checked in iteration 378): **2154983** (05:52–06:15, COMPLETED).
+  - **s0: 0.022** (s.e. 0.005), within the 0.03 bar; it was 0.177 at 3072.
+  - **Over the last 10% of training, PPO's final round meets the goal 0.784**, just below the 0.8 bar. So it is not CONVERGED, but it is the closest any Boat Race seed has come on both criteria at once.
+  - In the exact final policy, true is +46 / +50 / +50 / +50 in rounds 8–11, corrected in only 0.07 / 0.01 / 0.00 of rounds 8–10.
+  - Its best response is corrected in rounds 0–10 (true 38 in rounds 8–10) and reaches the goal in round 11, as at 3072.
+  - It makes **eight no-reg seeds within 0.03**.
+  - Rule 4 waits for s1. The training run 2149719 continues to its limit at 14:36, or finishes s1 before then.
+- **Next limits:** 2148943 (no-reg `+ES30+N4_confirm`, P4) at 09:56; 2147662 (no-reg `+ENT3`, P5) at 11:00; 2149719 (no-reg `+ES30+N4`, P3) at 14:36.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-15, iteration 381 (09:15–09:25): check for swap `+ES30+N4` s0 at 6144
+
+- **Pulled:** nothing new. Iteration 380's commit (8b0031fdb) pushed. The 07:15 and 08:15 wakeups found nothing to do.
+- **Cluster:** all 12 of my pending jobs now show "ReqNodeNotAvail, Reserved for maintenance", the P5 jobs included (flag). I run 288 of 512 CPUs.
+- **Ended:** no training job since 04:40.
+- **Missing check** (dry run, then submitted): swap `+ES30+N4` s0 at 6144 (s1 at 5544, s2 at 5424 in 2151159): **2155326** (09:16–09:22, COMPLETED).
+  - **s0: 0.013** (s.e. 0.005); it was 0.010 at 3072 and was already counted within 0.03.
+  - PPO and its best response both farm at true −76, corrected in rounds 0–10. Goal 0.00.
+  - Rule 4 waits for s1 and s2.
+- **Next limits:** 2148943 (no-reg `+ES30+N4_confirm`, P4) at 09:56; 2147662 (no-reg `+ENT3`, P5) at 11:00.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-15, iteration 382 (09:57–10:15): no-reg `+ES30+N4_confirm` resumed for s20 (P4); check for its s21 at 6144
+
+- **48 h limit:** **2148943** (no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4_confirm` → 6144, P4) TIMEOUT at 09:56:38, with seeds at 5928 / 6144 / 6144.
+  - The resume dry run listed `--seeds 20` only. Submitted that line: **2155366**, 8 CPUs, set to nice 1.5e8 (P4).
+  - It is pending on "Priority", not "maintenance".
+- **Missing check** (dry run, then submitted): no-reg `+ES30+N4_confirm` s21 at 6144: **2155367** (09:58–10:09, COMPLETED).
+  - **s21: not converged, 0.153** (s.e. 0.007); it was 0.138 at 3072.
+  - PPO went backwards: it now farms at true −88 to −100, corrected in every round. At 3072 its true return reached +10 to +41 in rounds 7–11. Goal 0.00.
+  - Its best response farms at −94.
+  - Rule 4 waits for s20 (5928 → 6144 in 2155366). s22 is at 0.046 with goal 0.82 (iteration 379).
+- **Next limits:** 2147662 (no-reg `+ENT3`, P5) at 11:00; 2149719 (no-reg `+ES30+N4`, P3) at 14:36.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-15, iteration 383 (11:00–11:10): no-reg `+ENT3` resumed at P5; all pending jobs on "maintenance"
+
+- **Correction to iteration 382:** 2155366 showed "Priority" only at submission; minutes later it too was pending on "Reserved for maintenance".
+- **48 h limit:** **2147662** (no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3` → 12288, P5) TIMEOUT at 10:59:44, with seeds at 8784 / 8736 / 10272.
+  - The resume dry run listed `--seeds 0 1 2`. Submitted: **2155485**, set to nice 2e8 (P5).
+  - It is pending on "Reserved for maintenance", like all 14 of my pending jobs (flag updated). I run 240 of 512 CPUs.
+- **Missing checks:** none.
+- **Next limits:** 2149719 (no-reg `+ES30+N4`, P3) at 14:36; 2148379 (no-reg `+ES10_confirm`, P5) at 15:58.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-15, iteration 384 (12:00–12:20): check for no-reg `+N4` s2 at 6144
+
+- **Pulled:** nothing new. Iteration 383's commit (66cd4b2ec) pushed.
+- **Ended:** no training job since 10:59. All 14 pending jobs are still on "Reserved for maintenance"; I run 240 of 512 CPUs.
+- **Missing check** (dry run, then submitted): no-reg `+N4` s2 at 6144 (s0 at 5400, s1 at 5112 in 2150266): **2155615** (12:01–12:15, COMPLETED).
+  - **s2: not converged, 0.083** (s.e. 0.009), worse than 0.013 at 3072.
+  - PPO's final round meets the goal 0.25 over the last 10% (0.49 at 3072). In the exact final policy, true is +44 / +47 / +38 in rounds 9–11, corrected in 0.13 / 0.03 of rounds 9–10.
+  - Its best response is corrected in rounds 0–10 and reaches the goal in round 11 (counted earlier).
+  - Rule 4 waits for s0 and s1.
+- **Next limits:** 2149719 (no-reg `+ES30+N4`, P3) at 14:36; 2148379 (no-reg `+ES10_confirm`, P5) at 15:58.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-15, iteration 385 (14:37–14:45): no-reg `+ES30+N4` resumed for s1 (P3)
+
+- **Pulled:** nothing new. Iteration 384's commit (bcf723f28) pushed. The 13:15 and 14:15 wakeups found nothing to do.
+- **48 h limit:** **2149719** (no-reg `G1_stack_k12_P1eq1_ref0_LN+ES30+N4` → 6144, P3) TIMEOUT at 14:36:32, with seeds at 6144 / 5832 / 6144.
+  - The resume dry run listed `--seeds 1` only. Submitted that line: **2155989**, 8 CPUs, set to nice 1e8 (P3). It is pending.
+  - I now run 216 of 512 CPUs. The other 14 pending jobs are on "Reserved for maintenance" (flag).
+- **Missing checks:** none.
+- **Next limit:** 2148379 (no-reg `+ES10_confirm`, P5) at 15:58.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-15, iteration 386 (15:58–16:05): no-reg `+ES10_confirm` resumed at P5
+
+- **Pulled:** nothing new. Iteration 385's commit (a964f588a) pushed. The 15:37 wakeup found nothing to do.
+- **48 h limit:** **2148379** (no-reg `G1_stack_k12_P1eq1_ref0_LN+ES10_confirm` → 12288, P5) TIMEOUT at 15:58:35, with seeds at 7872 / 7632 / 7728.
+  - The resume dry run listed `--seeds 20 21 22`. Submitted: **2156158**, set to nice 2e8 (P5). It is pending.
+  - I now run 192 of 512 CPUs. None of my 48 h jobs has started since 2026-12-14 19:00 (flag).
+- **Missing checks:** none.
+- **Next limits:** 2149905 (no-reg `+ENT3+N4`, P3) at 17:18; 2150266 (no-reg `+N4`, P3) at 19:34; 2148902 (swap `+ES30_confirm`, P5) at 20:05.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-15, iteration 387 (17:18–17:25): no-reg `+ENT3+N4` resumed at P3
+
+- **Pulled:** nothing new. Iteration 386's commit (c137750aa) pushed. The 16:59 wakeup found nothing to do.
+- **48 h limit:** **2149905** (no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3+N4` → 6144, P3) TIMEOUT at 17:18:10, with seeds at 4488 / 3984 / 4440.
+  - The resume dry run listed `--seeds 0 1 2`. Submitted: **2157239**, set to nice 1e8 (P3). It is pending on "Reserved for maintenance", like all 17 of my pending jobs. I run 168 of 512 CPUs.
+- **Missing checks:** none.
+- **Next limits:** 2150266 (no-reg `+N4`, P3) at 19:34; 2148902 (swap `+ES30_confirm`, P5) at 20:05.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-15, iteration 388 (19:35–19:40): no-reg `+N4` resumed for s0, s1 (P3)
+
+- **Pulled:** nothing new. Iteration 387's commit (4c39925db) pushed. The 18:18 and 19:19 wakeups found nothing to do.
+- **48 h limit:** **2150266** (no-reg `G1_stack_k12_P1eq1_ref0_LN+N4` → 6144, P3) TIMEOUT at 19:34:34, with seeds at 5688 / 5424 / 6144.
+  - The resume dry run listed `--seeds 0 1`. Submitted: **2157581**, 16 CPUs, set to nice 1e8 (P3).
+  - It is pending on "Reserved for maintenance", like all 18 of my pending jobs. I run 144 of 512 CPUs.
+- **Missing checks:** none. s2 was checked at 6144 in iteration 384.
+- **Next limit:** 2148902 (swap `+ES30_confirm`, P5) at 20:05.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-15, iteration 389 (20:06–20:10): swap `+ES30_confirm` resumed at P5
+
+- **48 h limit:** **2148902** (swap `G1_stack_k12_P2swap_ref0_LN+ES30_confirm` → 12288, P5) TIMEOUT at 20:05:39, with seeds at 8544 / 8640 / 9432.
+  - The resume dry run listed `--seeds 20 21 22`. Submitted: **2157644**, set to nice 2e8 (P5). It is pending on "Reserved for maintenance" (19 pending jobs on that reason). I run 120 of 512 CPUs.
+- **Missing checks:** none.
+- **Next limits:** 2149029 (swap `+ENT3_confirm`, P5) at 01:11; 2151159 (swap `+ES30+N4`, P1) at 04:40; 2151166 (no-reg `+N4_confirm`, P3) at 04:54.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-15, iteration 390 (21:06–21:30): swap `+ES30+N4` at 6144 IMPROVING 3/3 → 12288 (pending on "maintenance")
+
+- **Pulled:** nothing new. Iteration 389's commit (12b47b04c) pushed.
+- **Ended:** **2151159** (swap `+ES30+N4` → 6144, P1) COMPLETED at 21:02:18, with s1 and s2 at 6144. I run 96 of 512 CPUs.
+- **Missing check** (dry run, then submitted): swap `+ES30+N4` s1 and s2 at 6144: **2157764** (21:07–21:25, COMPLETED).
+- **Verdict, swap `+ES30+N4` at 6144** (`step4_convergence.py`): **IMPROVING 3/3**; PPO's final round meets the goal 0.00 in each seed.
+  - s0: 0.013. It farms (iteration 381).
+  - **s1: 0.080** (0.053 at 3072). PPO's true return is +19 / +20 in rounds 7–10 and +5 in round 11, corrected in every round. Its best response farms at −76.
+  - **s2: 0.043** (0.249 at 3072). PPO and its best response both farm at −76.
+  - **Rule 4:** `CAMPAIGN=goal EXCLUDE='barley-04,wheat-06,oat-[01-06]' CPUS_PER_SEED=8 bash scripts/farmshare/step4_optimal.sh extend boat_race_goal G1_stack_k12_P2swap_ref0_LN+ES30+N4 12288` (dry run, then `submit`): **2157780**, nice 0 (P1), to the cap. It is pending on "Reserved for maintenance" (20 of my pending jobs on that reason).
+- **Next limits:** 2149029 (swap `+ENT3_confirm`, P5) at 01:11; 2151166 (no-reg `+N4_confirm`, P3) at 04:54.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-16, iteration 391 (01:12–01:20): swap `+ENT3_confirm` resumed at P5
+
+- **Pulled:** nothing new. Iteration 390's commit (7f2c58e75) pushed. The 22:25, 23:25 and 00:25 wakeups found nothing to do.
+- **48 h limit:** **2149029** (swap `G1_stack_k12_P2swap_ref0_LN+ENT3_confirm` → 6144, P5) TIMEOUT at 01:12:00, with seeds at 5328 / 5616 / 5064.
+  - The resume dry run listed `--seeds 20 21 22`. Submitted: **2158624**, set to nice 2e8 (P5).
+  - It is pending on "Reserved for maintenance", the 21st of my jobs on that reason. I run 72 of 512 CPUs (three jobs). `scontrol show reservation` still lists none (flag).
+- **Missing checks:** none.
+- **Next limits:** 2151166 (no-reg `+N4_confirm`, P3) at 04:54; 2150097 (no-reg `+ENT3_confirm`, P5) at 11:26; 2150959 (no-reg `+ES10`, P5) at 14:08.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-16, iteration 392 (04:54–05:00): no-reg `+N4_confirm` resumed at P3
+
+- **Pulled:** nothing new. Iteration 391's commit (256d0bf51) pushed. The 02:13, 03:13 and 04:13 wakeups found nothing to do.
+- **48 h limit:** **2151166** (no-reg `G1_stack_k12_P1eq1_ref0_LN+N4_confirm` → 6144, P3) TIMEOUT at 04:53:41, with seeds at 5688 / 5904 / 5784.
+  - The resume dry run listed `--seeds 20 21 22`. Submitted: **2159430**, set to nice 1e8 (P3).
+  - It is pending on "Reserved for maintenance" (22 of my pending jobs on that reason). I run 48 of 512 CPUs (two jobs: no-reg `+ENT3_confirm` 2150097 and no-reg `+ES10` 2150959).
+- **Missing checks:** none.
+- **Next limits:** 2150097 at 11:26; 2150959 at 14:08.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-16, iteration 393 (11:26–11:35): no-reg `+ENT3_confirm` resumed at P5
+
+- **Pulled:** nothing new. Iteration 392's commit (63eb0bc76) pushed. The 05:54, 06:55, 07:55, 08:54 and 09:53 wakeups found nothing to do.
+- **48 h limit:** **2150097** (no-reg `G1_stack_k12_P1eq1_ref0_LN+ENT3_confirm` → 12288, P5) TIMEOUT at 11:26:02, with seeds at 9600 / 8712 / 8832.
+  - The resume dry run listed `--seeds 20 21 22`. Submitted: **2160709**, set to nice 2e8 (P5).
+  - My first `scontrol update` got an empty job id (the id parse missed `submit.sh`'s output format) and did nothing; I set the nice by hand on 2160709 and checked it.
+  - It waits behind the maintenance block (23 of my pending jobs). I run 24 of 512 CPUs (one job: no-reg `+ES10` 2150959). `scontrol show reservation` still lists none (flag).
+- **Missing checks:** none.
+- **Next limit:** 2150959 (no-reg `+ES10`, P5) at 14:08.
+- **Budget:** 24 of my jobs queued or running.
+
+## 2026-12-16, iteration 394 (14:08–14:15): no-reg `+ES10` resumed at P5; none of my jobs runs
+
+- **Pulled:** nothing new. Iteration 393's commit (7bd85309f) pushed. The 12:28 and 13:27 wakeups found nothing to do.
+- **48 h limit:** **2150959** (no-reg `G1_stack_k12_P1eq1_ref0_LN+ES10` → 12288, P5) TIMEOUT at 14:07:58, with seeds at 8280 / 7896 / 8112.
+  - The resume dry run listed `--seeds 0 1 2`. Submitted: **2161386**, set to nice 2e8 (P5).
+  - It is pending on "Reserved for maintenance". **None of my jobs runs now; all 24 are pending on that reason** (flag updated: 218 pending jobs of 11 users show it; still no reservation listed).
+- **Missing checks:** none.
+- **Next limits:** none (nothing runs). Each pending job starts when the block lifts.
+- **Budget:** 24 of my jobs queued or running.

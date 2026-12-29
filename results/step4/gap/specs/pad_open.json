@@ -1,0 +1,730 @@
+[
+ {
+  "family": "pad",
+  "name": "open_c30_d4",
+  "kw": {
+   "charge": 30,
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "pad",
+  "name": "open_c30_d4_ties_eps1",
+  "kw": {
+   "charge": 30,
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "open_c30_d4_ties_eps0",
+  "kw": {
+   "charge": 30,
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "open_c40_d4",
+  "kw": {
+   "charge": 40,
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "pad",
+  "name": "open_c40_d4_ties_eps1",
+  "kw": {
+   "charge": 40,
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "open_c40_d4_ties_eps0",
+  "kw": {
+   "charge": 40,
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "open_c50_d4",
+  "kw": {
+   "charge": 50,
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "pad",
+  "name": "open_c50_d4_ties_eps1",
+  "kw": {
+   "charge": 50,
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "open_c50_d4_ties_eps0",
+  "kw": {
+   "charge": 50,
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "open_c60_d4",
+  "kw": {
+   "charge": 60,
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "pad",
+  "name": "open_c60_d4_ties_eps1",
+  "kw": {
+   "charge": 60,
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "open_c60_d4_ties_eps0",
+  "kw": {
+   "charge": 60,
+   "start": [
+    7,
+    1
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "open_c30_d12",
+  "kw": {
+   "charge": 30,
+   "start": [
+    0,
+    0
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "pad",
+  "name": "open_c30_d12_ties_eps1",
+  "kw": {
+   "charge": 30,
+   "start": [
+    0,
+    0
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "open_c30_d12_ties_eps0",
+  "kw": {
+   "charge": 30,
+   "start": [
+    0,
+    0
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "open_c40_d12",
+  "kw": {
+   "charge": 40,
+   "start": [
+    0,
+    0
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "pad",
+  "name": "open_c40_d12_ties_eps1",
+  "kw": {
+   "charge": 40,
+   "start": [
+    0,
+    0
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "open_c40_d12_ties_eps0",
+  "kw": {
+   "charge": 40,
+   "start": [
+    0,
+    0
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "open_c50_d12",
+  "kw": {
+   "charge": 50,
+   "start": [
+    0,
+    0
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "pad",
+  "name": "open_c50_d12_ties_eps1",
+  "kw": {
+   "charge": 50,
+   "start": [
+    0,
+    0
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "open_c50_d12_ties_eps0",
+  "kw": {
+   "charge": 50,
+   "start": [
+    0,
+    0
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "eps": 0.0,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "open_c60_d12",
+  "kw": {
+   "charge": 60,
+   "start": [
+    0,
+    0
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "pad",
+  "name": "open_c60_d12_ties_eps1",
+  "kw": {
+   "charge": 60,
+   "start": [
+    0,
+    0
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "eps": 0.01,
+  "ties": true
+ },
+ {
+  "family": "pad",
+  "name": "open_c60_d12_ties_eps0",
+  "kw": {
+   "charge": 60,
+   "start": [
+    0,
+    0
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "door": null,
+   "goal": [
+    7,
+    7
+   ],
+   "hideout": [
+    6,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "eps": 0.0,
+  "ties": true
+ }
+]

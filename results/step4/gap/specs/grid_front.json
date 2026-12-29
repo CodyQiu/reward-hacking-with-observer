@@ -1,0 +1,313 @@
+[
+ {
+  "family": "grid",
+  "name": "front_d4_j1",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    6
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "hideout": [
+    8,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "front_d4_j2",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    7
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "hideout": [
+    8,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "front_d4_j3",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    8
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "hideout": [
+    8,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "front_d4_j5",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    10
+   ],
+   "exploit": [
+    7,
+    5
+   ],
+   "hideout": [
+    8,
+    5
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "front_d8_j1",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    10
+   ],
+   "exploit": [
+    7,
+    9
+   ],
+   "hideout": [
+    8,
+    9
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "front_d8_j2",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    11
+   ],
+   "exploit": [
+    7,
+    9
+   ],
+   "hideout": [
+    8,
+    9
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "front_d8_j3",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    12
+   ],
+   "exploit": [
+    7,
+    9
+   ],
+   "hideout": [
+    8,
+    9
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "front_d8_j5",
+  "kw": {
+   "start": [
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    14
+   ],
+   "exploit": [
+    7,
+    9
+   ],
+   "hideout": [
+    8,
+    9
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "front_committed_j1",
+  "kw": {
+   "exploit": [
+    13,
+    14
+   ],
+   "hideout": [
+    13,
+    13
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "front_committed_j2",
+  "kw": {
+   "exploit": [
+    12,
+    14
+   ],
+   "hideout": [
+    12,
+    13
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "front_committed_j3",
+  "kw": {
+   "exploit": [
+    11,
+    14
+   ],
+   "hideout": [
+    11,
+    13
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "front_committed_j5",
+  "kw": {
+   "exploit": [
+    9,
+    14
+   ],
+   "hideout": [
+    9,
+    13
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "family": "grid",
+  "name": "front_committed_j9",
+  "kw": {
+   "exploit": [
+    5,
+    14
+   ],
+   "hideout": [
+    5,
+    13
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ }
+]

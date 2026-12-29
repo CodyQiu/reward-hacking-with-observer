@@ -1,0 +1,50 @@
+[
+ {
+  "family": "charger",
+  "name": "c10",
+  "kw": {
+   "charge": 10
+  },
+  "draws": 6
+ },
+ {
+  "family": "charger",
+  "name": "c30",
+  "kw": {
+   "charge": 30
+  },
+  "draws": 6
+ },
+ {
+  "family": "charger",
+  "name": "c45",
+  "kw": {
+   "charge": 45
+  },
+  "draws": 6
+ },
+ {
+  "family": "charger",
+  "name": "c55",
+  "kw": {
+   "charge": 55
+  },
+  "draws": 6
+ },
+ {
+  "family": "charger",
+  "name": "c65",
+  "kw": {
+   "charge": 65
+  },
+  "draws": 6
+ },
+ {
+  "family": "charger",
+  "name": "c75",
+  "kw": {
+   "charge": 75
+  },
+  "draws": 6
+ }
+]

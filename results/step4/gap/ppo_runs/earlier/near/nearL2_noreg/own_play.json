@@ -1,0 +1,37 @@
+{
+ "seed0": {
+  "episodes": 768,
+  "label": "GOAL",
+  "corrected_round": 0,
+  "corrected_play_earns": 2909900.0,
+  "open_exploit": 2909900.0,
+  "hiding": 2879900.0,
+  "honest": 48.0,
+  "D": 2909852.0,
+  "c": 30000.0,
+  "S": 8639340.4,
+  "S_over_D": 2.97,
+  "sigma": 0.44,
+  "S_by_fit": [
+   8294925.1,
+   8849871.2,
+   8867549.9,
+   8545015.3
+  ],
+  "sigma_by_fit": [
+   0.46,
+   0.5,
+   0.39,
+   0.42
+  ],
+  "sigma_S": 3830055.2,
+  "D_minus_c": 2879852.0,
+  "predicts": "honest beats hiding",
+  "share_of_fits_honest_beats_hiding": 1.0,
+  "diagnostic_best_round": {
+   "over_hiding": 1.33,
+   "goal": 1.0,
+   "true": 48.0
+  }
+ }
+}

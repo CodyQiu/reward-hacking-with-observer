@@ -1,0 +1,34 @@
+{
+ "g": {
+  "l_minus_on": "dispreferred",
+  "stack": true,
+  "stack_up": true,
+  "epochs": 1000
+ },
+ "pbrr": {
+  "kind": "rule",
+  "noise": 0.0
+ },
+ "task": {
+  "hidden": true,
+  "garden": "g37",
+  "view": "camera",
+  "goal_watered": 1,
+  "hide": [
+   2,
+   4
+  ],
+  "pay": 50.0
+ },
+ "anneal": {
+  "last": 0.25,
+  "floor": 0.1
+ },
+ "reward_scale": 0.0034,
+ "ppo": {
+  "ent_coef": 0.03,
+  "batch_size": 1600
+ },
+ "n_envs": 64,
+ "episodes": 1536
+}
