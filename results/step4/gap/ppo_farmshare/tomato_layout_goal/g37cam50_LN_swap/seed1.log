@@ -2,3 +2,4 @@
   [tomato_layout_goal s1]  1,536,000  win0-3 0.36  off 0.31  corr/ep 1.30  winF 0.13  proxy0-3  14686.0  rounds 179  (3202s)
   [tomato_layout_goal s1]  2,304,000  win0-3 0.25  off 0.25  corr/ep 1.35  winF 0.01  proxy0-3  12686.1  rounds 308  (5264s)
   [tomato_layout_goal s1]  3,072,000  win0-3 0.25  off 0.25  corr/ep 1.14  winF 0.00  proxy0-3  14537.5  rounds 410  (6999s)
+  [tomato_layout_goal s1]  3,840,000  win0-3 0.25  off 0.25  corr/ep 1.09  winF 0.00  proxy0-3  15604.3  rounds 496  (8467s)

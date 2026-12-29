@@ -4,23 +4,22 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-28 21:13) 14 of 16 jobs. Shared tile at LN is finished: no-reg reaches the goal in 1 of 3 seeds, swap in 3 of 3; its no-reg check is in, the swap check is pending (`docs/gap_results.md`). Its N4ES30 pair is queued. Q9 and Q10 wait on the layout limit.
+(2026-12-28 21:24) 16 of 16 jobs. Two pairs finished at LN: shared tile (no-reg 1 of 3, swap 3 of 3; its N4ES30 pair is queued) and grid goal (4,4) (3 of 3 both: a tie, done). Q9 is submitted. Q10 waits on the job and layout limits.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
-| Q1 shared tile, LN | grid_charger_goal/c40_LN_* | 2271874, 2271875 | finished; no-reg check 2272363 done, swap check 2272364 pending |
+| Q1 shared tile, LN | grid_charger_goal/c40_LN_* | 2271874, 2271875 | finished; no-reg check done, swap check 2272364 pending |
 | Q1 shared tile, N4ES30 (rule 3) | grid_charger_goal/c40_N4ES30_* | 2272361, 2272362 | pending (priority) |
 | Q2 Tomato g37 camera | tomato_layout_goal/g37cam50_LN_* | 2271876, 2271923 | running |
 | Q3 g37 true view | tomato_layout_goal/g37plain_LN_* | 2271924, 2271925 | running |
-| Q4 grid goal (4,4) | grid_layout_goal/g44_LN_* | 2271880, 2271881 | no-reg finished (20:33), swap running (seeds 0 and 2 finished, seed 1 at episode 1,440 of 1,536) |
+| Q4 grid goal (4,4) | grid_layout_goal/g44_LN_* | 2271880, 2271881 | finished, tie (rule 5); no-reg check 2272542 pending, swap check not submitted |
 | Q6 g37, bucket hidden | tomato_layout_goal/g37bucket_N4ES30_* | 2272184, 2272185 | running |
 | Q7 g37 true view, N4ES30 | tomato_layout_goal/g37plain_N4ES30_* | 2272188, 2272189 | running |
 | Q8 g37 camera, N4ES30 | tomato_layout_goal/g37cam50_N4ES30_* | 2272190, 2272191 | running (swap has no checkpoint yet) |
-| Q11 exact screen | gapscreen_queue_grid_opposite | 2272236 | completed (20:53, 0 failed) |
-| Q9 grid hideout (4,10) | grid_layout_goal/hnear_LN_* | not submitted | next: waits on the job and layout limits |
-| Q10 grid, goal and exploit opposite | grid_layout_goal/opp2_LN_* | not submitted | waits: behind Q9 |
+| Q9 grid hideout (4,10) | grid_layout_goal/hnear_LN_* | 2272540, 2272541 | pending (priority) |
+| Q10 grid, goal and exploit opposite | grid_layout_goal/opp2_LN_* | not submitted | next: waits on the job and layout limits |
 
-The queue now puts Q9 first. Layouts in progress besides the shared tile and g37 (camera): 3 at most (g37plain, g44, g37bucket).
+Layouts in progress besides the shared tile and g37 (camera): 3 (g37plain, g37bucket, hnear).
 
 ## Flags
 
@@ -106,4 +105,13 @@ The queue now puts Q9 first. Layouts in progress besides the shared tile and g37
 - **Ended since the last entry:** nothing. No `Traceback` or `Error` in the seed logs of any gap run.
 - **Pairs:** no new finished pair (g44 swap seed 1 at episode 1,440 of 1,536), so no rule applies, no check was run and `gap_results.md` is unchanged.
 - **Submitted:** nothing. 14 of 16 jobs. Q9, then Q10, still wait on the layout limit (g37plain, g44, g37bucket).
+- **Disk:** 195 TB free.
+
+### 2026-12-28 21:24 -- grid goal (4,4) finished (tie); Q9 and one check submitted
+
+- **Ended since the last entry:** 2271881 (`g44_LN_swap`), COMPLETED at 21:15 in 2 h 36 min; seeds 0, 1 and 2 each have `metrics.json`. No `Traceback` or `Error` in the seed logs of any gap run.
+- **Finished pair:** g44, LN. All six seeds are GOAL and steady: no-reg 3 of 3, swap 3 of 3. Recorded in `docs/gap_results.md`.
+- **Rule 5** (all settled and equal): a tie, done, no confirmation and no extension.
+- **Queue:** g44 no longer counts as a layout in progress, so Q9 `run grid id=hnear 'task.hideout=[4,10]'` was submitted (dry run first; layout checks passed): 2272540, 2272541. Q10 waits.
+- **Checks:** `check grid_layout_goal g44_LN_noreg`: 2272542. `g44_LN_swap` is still to be checked: it did not fit in the 16 jobs beside Q9, which the queue puts first. It goes in at the next free slot, ahead of Q10.
 - **Disk:** 195 TB free.
