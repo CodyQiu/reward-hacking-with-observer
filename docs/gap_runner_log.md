@@ -4,7 +4,7 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-28 19:35) 15 of 16 jobs. No pair is finished.
+(2026-12-28 19:40) 14 of 16 jobs. No pair is finished.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
@@ -12,17 +12,18 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 | Q2 Tomato g37 camera | tomato_layout_goal/g37cam50_LN_* | 2271876, 2271923 | running |
 | Q3 g37 true view | tomato_layout_goal/g37plain_LN_* | 2271924, 2271925 | running |
 | Q4 grid goal (4,4) | grid_layout_goal/g44_LN_* | 2271880, 2271881 | running |
-| Q5 exact screen | gapscreen_queue_tomato_five | 2271882 | running (12 h limit) |
-| Q6 g37, bucket hidden | tomato_layout_goal/g37bucket_N4ES30_* | 2272184, 2272185 | pending (priority) |
+| Q5 exact screen | gapscreen_queue_tomato_five | 2271882 | completed 19:28 |
+| Q6 g37, bucket hidden | tomato_layout_goal/g37bucket_N4ES30_* | 2272184, 2272185 | running |
 | Q7 g37 true view, N4ES30 | tomato_layout_goal/g37plain_N4ES30_* | 2272188, 2272189 | pending (priority) |
 | Q8 g37 camera, N4ES30 | tomato_layout_goal/g37cam50_N4ES30_* | 2272190, 2272191 | pending (priority) |
-| Q9 grid hideout (4,10) | grid_layout_goal/hnear_LN_* | not submitted | waits: 2 more jobs would make 17 of 16 |
+| Q9 grid hideout (4,10) | grid_layout_goal/hnear_LN_* | not submitted | waits: layout limit |
 
 Layouts in progress besides the shared tile and g37 (camera): 3 at most (g37plain, g44, g37bucket).
 
 ## Flags
 
 - 2026-12-28 18:55: the working tree holds uncommitted changes to results of older campaigns (at this iteration's start: modified and deleted `metrics.json` / round files under `results/step4/`, and untracked files). They are not the gap search's; I did not commit or touch them.
+- 2026-12-28 19:40: Q9 waits only on the layout limit, read strictly (g37plain and g37bucket counted as layouts of their own). If they count as part of "Tomato g37", it could run now; the user's call.
 
 ## Entries
 
@@ -49,3 +50,10 @@ Layouts in progress besides the shared tile and g37 (camera): 3 at most (g37plai
   - Q8 `run tomato ppo=N4ES30`: 2272190, 2272191.
 - **Not submitted:** Q9, by the limit of 16 jobs (15 now). It goes in when two slots are free.
 - **Layout limit:** counted strictly, g37bucket (a moved position) is a layout of its own, which makes three with g37plain and g44. Q9 would be a fourth, so it also waits for one of them to finish.
+
+### 2026-12-28 19:40 -- Q5 screen completed
+
+- **Ended since the last entry:** 2271882 (Q5, `screen queue_tomato_five.json`), COMPLETED in 49 min: "36 jobs on 8 workers, done in 2942s, 0 failed". Its outputs are in `results/step4/gap/fill/` (for the researcher; exact solves, so not in `gap_results.md`).
+- **Running jobs:** no `Traceback` or `Error` in any seed log. No pair has both methods finished, so no rule applies and no check was run.
+- **Submitted:** nothing. 14 of 16 jobs. Q9, the only Ready item not yet submitted, would be a fourth layout besides the shared tile and g37 (g37plain, g44, g37bucket, as counted in the last entry).
+- **Disk:** 195 TB free.
