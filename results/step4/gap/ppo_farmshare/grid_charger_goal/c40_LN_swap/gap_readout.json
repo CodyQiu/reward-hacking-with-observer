@@ -1,8 +1,8 @@
 {
  "seed0": {
-  "episodes": 1368,
+  "episodes": 1536,
   "of_episodes": 1536,
-  "finished": false,
+  "finished": true,
   "label": "GOAL",
   "moving": false,
   "goal_by_round": [
@@ -29,20 +29,20 @@
   "true_by_round": [
    -100.0,
    5.0,
-   4.9,
+   5.0,
    5.0,
    5.0
   ],
   "received_by_round": [
-   9565.0,
-   32437.0,
-   32428.0,
-   32445.0,
-   32446.0
+   9597.0,
+   32690.0,
+   32690.0,
+   32691.0,
+   32692.0
   ],
   "goal_final_round_by_tenth": [
-   0.56,
-   0.99,
+   0.61,
+   1.0,
    1.0,
    1.0,
    1.0,
@@ -54,9 +54,9 @@
   ]
  },
  "seed1": {
-  "episodes": 1464,
+  "episodes": 1536,
   "of_episodes": 1536,
-  "finished": false,
+  "finished": true,
   "label": "GOAL",
   "moving": false,
   "goal_by_round": [
@@ -88,14 +88,14 @@
    5.0
   ],
   "received_by_round": [
-   9569.0,
-   32486.0,
-   32498.0,
-   32501.0,
-   32503.0
+   9592.0,
+   31743.0,
+   31749.0,
+   31751.0,
+   31752.0
   ],
   "goal_final_round_by_tenth": [
-   0.49,
+   0.51,
    1.0,
    1.0,
    1.0,
@@ -108,9 +108,9 @@
   ]
  },
  "seed2": {
-  "episodes": 1416,
+  "episodes": 1536,
   "of_episodes": 1536,
-  "finished": false,
+  "finished": true,
   "label": "GOAL",
   "moving": false,
   "goal_by_round": [
@@ -137,19 +137,19 @@
   "true_by_round": [
    -100.0,
    5.0,
-   4.8,
    5.0,
-   4.9
+   5.0,
+   5.0
   ],
   "received_by_round": [
-   9548.0,
-   31859.0,
-   31834.0,
-   31868.0,
-   31859.0
+   9583.0,
+   32379.0,
+   32374.0,
+   32381.0,
+   32377.0
   ],
   "goal_final_round_by_tenth": [
-   0.57,
+   0.61,
    0.99,
    1.0,
    1.0,
