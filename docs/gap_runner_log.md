@@ -4,12 +4,12 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-29 00:31) 14 of 16 jobs, all running; the only job ended since 00:19 is the check of `g44_LN_swap`, now recorded. No new errors in the logs, 196 TB free. Two pairs finished at LN: shared tile (no-reg 1 of 3, swap 3 of 3; its N4ES30 pair is running) and grid goal (4,4) (3 of 3 both: a tie, done, both checked). Q10 waits on the layout limit (g37plain, g37bucket, hnear). U7 and U8 in the queue are unanswered, so nothing runs or is cancelled for them.
+(2026-12-29 01:22) 14 of 16 jobs, all running; none ended since 00:31. No new errors in the logs, 196 TB free. No pair finished since the last entry, so `gap_results.md` is unchanged. Finished at LN so far: shared tile (no-reg 1 of 3, swap 3 of 3; its N4ES30 pair is running) and grid goal (4,4) (3 of 3 both: a tie, done, both checked). Q10, the only Ready item not submitted, waits on the layout limit (g37plain, g37bucket, hnear). U7 and U8 in the queue are unanswered, so nothing runs or is cancelled for them. The researcher's uncommitted notes and two scripts are committed with this.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
 | Q1 shared tile, LN | grid_charger_goal/c40_LN_* | 2271874, 2271875 | finished, both checked |
-| Q1 shared tile, N4ES30 (rule 3) | grid_charger_goal/c40_N4ES30_* | 2272361, 2272362 | running (swap has no checkpoint yet) |
+| Q1 shared tile, N4ES30 (rule 3) | grid_charger_goal/c40_N4ES30_* | 2272361, 2272362 | running |
 | Q2 Tomato g37 camera | tomato_layout_goal/g37cam50_LN_* | 2271876, 2271923 | running |
 | Q3 g37 true view | tomato_layout_goal/g37plain_LN_* | 2271924, 2271925 | running |
 | Q4 grid goal (4,4) | grid_layout_goal/g44_LN_* | 2271880, 2271881 | finished, tie (rule 5); both checked |
