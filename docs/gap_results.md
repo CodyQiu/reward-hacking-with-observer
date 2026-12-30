@@ -32,6 +32,14 @@ Seeds that reach the goal: no-reg 2 of 3, swap 3 of 3.
 
 Seeds that reach the goal: no-reg 2 of 3, swap 1 of 3.
 
+Refits on each agent's own play (`own_play.json`, 12 fits per seed; no-reg checked 2026-12-29 20:16; the swap's check is pending).
+
+| Method | Seed | Corrected round fitted (0 = first) | S | σ | σS | D | c |
+|---|---|---|---|---|---|---|---|
+| no-reg | 0 | 0 | 945.1 | 0.89 | 842.6 | 265.2 | 0 |
+| no-reg | 1 | none: no round is corrected in half of its copies | | | | | |
+| no-reg | 2 | 0 | 944.4 | 0.90 | 847.7 | 265.2 | 0 |
+
 ## Grid, hideout at (4,10) (`hnear`), LN extended to 3,072 episodes, seeds 0, 1, 2 (finished 2026-12-29 05:54)
 
 Same runs and settings as the 1,536-episode section of `hnear` below. Values are rounds 1 to 5. One seed is moving, so both runs are being extended to 6,144 episodes.

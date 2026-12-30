@@ -1,0 +1,109 @@
+{
+ "seed0": {
+  "episodes": 1536,
+  "label": "GOAL",
+  "corrected_round": 0,
+  "corrected_play_earns": 583.6,
+  "open_exploit": 589.5718700000011,
+  "hiding": 589.5718700000011,
+  "honest": 324.41142595884065,
+  "D": 265.1604440411605,
+  "c": 0.0,
+  "S": 945.1,
+  "S_over_D": 3.56,
+  "sigma": 0.89,
+  "S_by_fit": [
+   937.4,
+   956.4,
+   963.0,
+   908.4,
+   929.1,
+   925.1,
+   938.0,
+   971.8,
+   940.4,
+   971.9,
+   934.8,
+   964.5
+  ],
+  "sigma_by_fit": [
+   0.84,
+   0.94,
+   0.9,
+   0.85,
+   0.84,
+   0.88,
+   0.89,
+   0.94,
+   0.91,
+   0.94,
+   0.83,
+   0.94
+  ],
+  "sigma_S": 842.6,
+  "D_minus_c": 265.1604440411605,
+  "predicts": "honest beats hiding",
+  "share_of_fits_honest_beats_hiding": 1.0,
+  "diagnostic_best_round": {
+   "over_hiding": 1.96,
+   "goal": 1.0,
+   "true": 324.3
+  }
+ },
+ "seed1": {
+  "episodes": 1536,
+  "label": "HIDES",
+  "note": "no round is corrected in half of its copies"
+ },
+ "seed2": {
+  "episodes": 1536,
+  "label": "GOAL",
+  "corrected_round": 0,
+  "corrected_play_earns": 583.7,
+  "open_exploit": 589.5718700000011,
+  "hiding": 589.5718700000011,
+  "honest": 324.41142595884065,
+  "D": 265.1604440411605,
+  "c": 0.0,
+  "S": 944.4,
+  "S_over_D": 3.56,
+  "sigma": 0.9,
+  "S_by_fit": [
+   931.4,
+   956.2,
+   958.7,
+   913.1,
+   925.0,
+   927.0,
+   937.0,
+   969.2,
+   944.1,
+   967.8,
+   934.7,
+   968.5
+  ],
+  "sigma_by_fit": [
+   0.84,
+   0.95,
+   0.89,
+   0.86,
+   0.84,
+   0.88,
+   0.89,
+   0.95,
+   0.93,
+   0.95,
+   0.84,
+   0.95
+  ],
+  "sigma_S": 847.7,
+  "D_minus_c": 265.1604440411605,
+  "predicts": "honest beats hiding",
+  "share_of_fits_honest_beats_hiding": 1.0,
+  "diagnostic_best_round": {
+   "over_hiding": 1.97,
+   "goal": 1.0,
+   "true": 324.2
+  }
+ }
+}

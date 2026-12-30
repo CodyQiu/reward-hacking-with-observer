@@ -4,7 +4,7 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-29 19:30) 16 of 16 jobs (5 running, 11 pending on priority; the scheduler's estimated starts run from 2026-12-30 05:08 to 20:59). Nothing has ended since 18:45, so nothing to submit or record. Finished pairs at LN: shared tile (no-reg 1 of 3, swap 3 of 3), g44 (3 of 3 both: a tie, done), hnear at 3,072 episodes (3 of 3 both, one swap seed moving, so extended to 6,144), g37 camera (no-reg 2 of 3, swap 3 of 3), g37 true view (no-reg 2 of 3, swap 1 of 3). U7 is answered and submitted; U8: the user cancels by hand (2272185 and 2272191 still running).
+(2026-12-29 20:20) 16 of 16 jobs (6 running or just submitted, 10 pending on priority; the scheduler's estimated starts run from 2026-12-30 10:55 to 20:59). Finished pairs at LN: shared tile (no-reg 1 of 3, swap 3 of 3), g44 (3 of 3 both: a tie, done), hnear at 3,072 episodes (3 of 3 both, one swap seed moving, so extended to 6,144), g37 camera (no-reg 2 of 3, swap 3 of 3), g37 true view (no-reg 2 of 3, swap 1 of 3). U7 is answered and submitted; U8: the user cancels by hand (2272185 and 2272191 still running).
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
@@ -17,8 +17,8 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 | Q6 g37, bucket hidden | tomato_layout_goal/g37bucket_N4ES30_* | 2272184, 2272185 | no-reg finished, swap running (user to cancel) |
 | Q7 g37 true view, N4ES30 | tomato_layout_goal/g37plain_N4ES30_* | 2272188, 2272189 | running |
 | Q8 g37 camera, N4ES30 | tomato_layout_goal/g37cam50_N4ES30_* | 2272190, 2272191 | no-reg finished, swap running (user to cancel) |
-| Check | gapcheck_g37plain_LN_noreg | 2299528 | pending |
-| Checks still to submit | g37plain_LN_swap, g37cam50_LN_noreg, g37cam50_LN_swap | - | wait for job slots |
+| Check | gapcheck_g37plain_LN_swap | 2301006 | submitted 20:20 |
+| Checks still to submit | g37cam50_LN_noreg, g37cam50_LN_swap | - | wait for job slots |
 | Q10 grid, goal and exploit opposite | grid_layout_goal/opp2_LN_* | not submitted | waits on the layout limit |
 
 Layouts in progress besides the shared tile and g37 (camera): 3 (g37plain, g37bucket, hnear).
@@ -189,4 +189,13 @@ Layouts in progress besides the shared tile and g37 (camera): 3 (g37plain, g37bu
 - **Checks:** `g37plain_LN_noreg` 2299528. The other three wait for slots (limit of 16 jobs).
 - **U8:** nothing cancelled by me; 2272185 and 2272191 were still running.
 - **Q10:** still waits on the layout limit (g37plain, g37bucket, hnear).
+- **Disk:** 196 TB free.
+
+### 2026-12-29 20:20 -- `g37plain_LN_noreg` check in; swap check submitted
+
+- **Ended since the last entry:** 2299528 (`gapcheck_g37plain_LN_noreg`, 20:16, 30 min), COMPLETED. No new `Traceback` or `Error` in the seed or job logs of the gap runs (only the three launches of 2026-12-28 18:39 that failed and were resubmitted).
+- **Check:** `own_play.json` recorded in `docs/gap_results.md`. Best-response check (tuning only, not a result): no seed converged; gap 0.032 (seed 0), 0.475 (seed 1, which never exploits in view while the best response is corrected once) and 0.034 (seed 2).
+- **Pairs:** none newly finished, so no rule applies.
+- **Submitted:** `check tomato_layout_goal g37plain_LN_swap`: 2301006 (dry run first). 16 of 16 jobs.
+- **Queue:** Q10, the only Ready item not submitted, still waits on the layout limit (g37plain, g37bucket, hnear).
 - **Disk:** 196 TB free.
