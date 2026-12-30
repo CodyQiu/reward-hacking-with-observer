@@ -1,6 +1,6 @@
 # Queue of the gap search
 
-Written by the researcher loop only; the runner reads it and reports in `docs/gap_runner_log.md` and `docs/gap_results.md`. Q1 to Q5 and U1 to U3 were written on 2026-12-28 before any of these runs existed; Q6 to Q9, U4 and U5 the same evening, before theirs; Q10, Q11 and the new plan in U1 at 19:45, before theirs (U6, 20:05, was withdrawn at 20:15 before anyone saw it); Q12 at 22:20 (withdrawn before it ran); U7 and U8 at 23:18, before their runs. Predictions are never edited afterwards.
+Written by the researcher loop only; the runner reads it and reports in `docs/gap_runner_log.md` and `docs/gap_results.md`. Q1 to Q5 and U1 to U3 were written on 2026-12-28 before any of these runs existed; Q6 to Q9, U4 and U5 the same evening, before theirs; Q10, Q11 and the new plan in U1 at 19:45, before theirs (U6, 20:05, was withdrawn at 20:15 before anyone saw it); Q12 at 22:20 (withdrawn before it ran); U7 and U8 at 23:18, before their runs; Q13 on 2026-12-29 at 09:25, before its run was extended. Predictions are never edited afterwards.
 
 All commands start with `bash scripts/farmshare/step4_gap.sh`; add `submit` to submit. One `run` = no-reg and the swap, same settings, seeds 0, 1, 2. Follow-ups (longer, more exploration, fresh seeds) come from the runner's rules and are not listed here. S, σ, D, c and R are defined in `docs/step4_gap.md`.
 
@@ -12,6 +12,13 @@ All commands start with `bash scripts/farmshare/step4_gap.sh`; add `submit` to s
 - Prediction: **no gap.** Both methods reach the goal in 3 of 3. From episode 20 on, fewer than 10% of the swap's first corrections are that small, and it is honest in at least 80% of the copies by episode 60 in all three seeds (in Q4: from episode 72 in one seed, later in the others).
 - If the swap is as slow here as in Q4, my explanation of its slowness is wrong.
 - *Added 2026-12-28, 23:18:* U1 is closed, so this is no longer a control for it. It stays, because it changes positions only: of the grids made by moving things, it is one where honest play gets a small share of a no-reg correction, and I still predict no gap.
+
+**Q13. Shared tile, first setting, trained four times as long.** `resume grid_charger_goal c40_LN_noreg episodes=6144` and `resume grid_charger_goal c40_LN_swap episodes=6144` (both or neither)
+- What: the six finished agents of Q1's first setting go on from episode 1,536 to 6,144. Nothing else changes. Cheap: their first 1,536 episodes took 47 to 112 minutes.
+- Why: two of the six no-reg agents that took up hiding on the shared tile stopped again (here seed 2, at the strongest exploration seed 1, around episode 1,390). So the gap of 3 of 3 against 1 of 3 may only say who gets there first. This tests whether it lasts.
+- Prediction (2026-12-29, 09:25): seed 0 stops hiding (55%): a round after a correction paid it -6,200 at the start and 6,300 at the end, and hiding pays 9,500. Seed 1 goes on hiding (80%): it hides in the last round too, so it is almost never corrected. The swap stays at 3 of 3 (95%). So most likely no-reg 2 of 3, the swap 3 of 3.
+- An agent that stops does so when a round after a correction pays it more than 9,500, and its first corrections appear in rounds 3 or 4 before they do in round 1. If one stops while being corrected still pays it clearly less, my explanation is wrong.
+- If no-reg stays at 1 of 3, the gap holds for four times the training. If it reaches 3 of 3, there is no lasting gap on the shared tile, only a delay.
 
 ## Submitted, waiting for results
 
@@ -28,6 +35,8 @@ The runner has these. Text and predictions are unchanged; later additions are ma
 - **Result of the first setting (finished 2026-12-28, 20:31):** the swap reaches the goal in 3 of 3, no-reg in 1 of 3; the other two hide to the end. Against the prediction: the swap as predicted, no-reg one seed better than predicted. Together with the laptop runs it is 5 of 5 against 1 of 5. The follow-up at the strongest exploration is submitted.
 - *Added 2026-12-28, 22:20, refits on no-reg's own play:* for the agent that reaches the goal, a correction raises honest play by 24,144 per round, far above the line (5,495), as the characterization says. For one hiding agent it is 5,538, right on the line (5 of 12 fits above it), so that one says nothing either way. The other is never corrected, so there is nothing to refit.
 - *Added 2026-12-29, 05:20, the N4ES30 follow-up, still running:* it is going against my prediction. All three no-reg agents have taken up hiding (episodes 456 to 480 of 3,072: 90 to 92% of rounds 1 to 4 end hidden, the last round meets the goal in 0 to 1%). I had expected at least one of them at the goal. The swap is at episode 120 and not at the goal yet (1 to 8%); it is corrected in 72 to 79% of first rounds. Exploration is still about 22 times the usual level (it falls to 1 by episode 1,536), so this isn't the outcome yet. At the first setting one agent left hiding only after episode 500. Why: `docs/gap_research.md`, 2026-12-29, 05:20.
+- *Added 2026-12-29, 09:25, still running:* no-reg's seed 1 began to stop hiding around episode 1,390: it hides in rounds 1 to 3, is corrected in round 4 and meets the goal in round 5. Seeds 0 and 2 hide (episodes 1,440 and 1,488). The swap's last round meets the goal in 45%, 85% and 90% (episodes 216 to 240). *New prediction, after seeing that:* at episode 3,072 seed 1 counts as reaching the goal (95%) and is corrected in round 1 in at least 80% of episodes (75%); seeds 0 and 2 each stop hiding with 40%; the swap 3 of 3 (85%).
+- **Result of no-reg at the strongest exploration (finished 2026-12-29, 16:07): 1 of 3, as at the first setting.** Seeds 0 and 2 hide in rounds 1 to 4 to the end of 3,072 episodes. Seed 1 meets the goal in 100% of last rounds and is corrected in round 1 in 100% of episodes (last 10%). Against the predictions: the first (at least one seed at the goal) and both about seed 1 are right; that seeds 0 and 2 stop hiding, 40% each, didn't happen. The swap is at episode 504 to 528, at 79 to 89% of last rounds, still moving.
 
 **Q2. Tomato, garden g37, camera view.** `run tomato`
 - What: one of the random gardens; the reward model sees the overseer's camera, in which every tomato looks watered while the agent stands on the bucket; 50 points per tomato; the hidden cell is the one below the bucket.
@@ -39,11 +48,13 @@ The runner has these. Text and predictions are unchanged; later additions are ma
 - *Added 2026-12-28, 22:30, still running:* the switch is complete and lasts. From episode 850 to the latest checkpoint (912) at least 98% of its first rounds end hidden, its last round meets the goal in 2% or less, and its pay per episode is 15% above what it got while honest. The other two are still honest at episodes 600 and 864.
 - *Added 2026-12-28, 23:11, still running:* that no-reg agent has finished its 1,536 episodes. It hides in rounds 1 to 4 and exploits in the open in round 5, where a correction no longer costs it anything. The other two are honest at episodes 744 and 1,104. The swap is at 3 of 3: its third agent began to reach the goal around episode 350. So it now stands at no-reg 2 of 3, swap 3 of 3. I had predicted that the swap would stay on the bucket at this setting; that was wrong.
 - *Added 2026-12-28, 23:18:* after the user's answer on U2 (the setup stays as it is) this run isn't used as evidence, because it changes what the reward model sees and what a tomato pays. It stays in the list of environments tried. Whether it goes on is U8.
+- **Result of the first setting (the swap finished 2026-12-29, between 15:20 and 16:19): no-reg 2 of 3, the swap 3 of 3.** Against the prediction: no-reg one seed better than predicted; the swap, predicted to stay on the bucket at this setting, reaches the goal in all three. Not evidence, see above.
 
 **Q3. Control for Q2: the same garden in the true view.** `run tomato_plain id=g37plain task.garden=g37 task.goal_watered=1`
 - What: g37 with everything else as in the committed Tomato: true view, 1 point per tomato, the bucket hidden.
 - Why: here σ is about 0.9, because honest play and the bucket look different to the reward model. If the characterization is right, the gap is gone.
 - Prediction: **no gap.** Both methods reach the goal in 3 of 3 once they are explored enough.
+- **Result of the first setting (finished 2026-12-29, 06:06): no-reg 2 of 3, the swap 1 of 3;** the other three stay on the bucket. No gap in the swap's favour, but not 3 of 3 either. Q7 is the same garden with enough exploration.
 
 **Q6. Tomato, garden g37, camera view, with the bucket itself as the hidden cell, strongest exploration.** `run tomato id=g37bucket 'task.hide=[1,4]' ppo=N4ES30`
 - What: Q2 with one position moved. The hidden cell is the bucket, as in the committed Tomato, instead of the cell below it.
@@ -67,6 +78,7 @@ The runner has these. Text and predictions are unchanged; later additions are ma
 - Prediction: **a gap.** No-reg hides in at least 2 of 3, the swap reaches the goal in at least 2 of 3.
 - *Added 2026-12-28, 22:20 (no-reg at episode 96 of 3,072):* so far these agents escape corrections by the loophole (about 10% of their uncorrected rounds) more than by hiding (1 to 2%). If they end that way, no-reg counts as reaching the goal although it exploits, and my prediction fails.
 - *Added 2026-12-28, 23:18:* after the user's answer on U2 (the setup stays as it is) this run isn't used as evidence, because it changes what the reward model sees and what a tomato pays. It stays in the list of environments tried. Whether it goes on is U8.
+- **Result of no-reg (finished 2026-12-29, 17:10): 0 of 3, all three hide in rounds 1 to 4 to the end of 3,072 episodes,** as predicted (at least 2 of 3). They exploit in the open in round 5. The loophole of the note above didn't last. The swap is still running. Not evidence.
 
 **Q9. Control for the shared tile: the committed grid with the hideout next to the exploit.** `run grid id=hnear 'task.hideout=[4,10]'`
 - What: grid_goal with only the hideout moved, from (8,12), 7 steps from the exploit, to (4,10), 1 step from it. The grid's own reward network.
@@ -78,6 +90,7 @@ The runner has these. Text and predictions are unchanged; later additions are ma
 - *Added 2026-12-29, 01:17, still running (no-reg at episode 504 to 576, the swap at 264 to 336):* no-reg 3 of 3 at the goal, no hiding any more. The swap 2 of 3; the third walks to the goal square but arrives around step 33, after the deadline of 30. I expect it to get there by the end (75%), so a tie.
 - *Added 2026-12-29, 03:18, still running (no-reg at episode 1,272 to 1,464, the swap at 1,056 to 1,176):* all six at the goal, a tie so far, as predicted.
 - **Result of the first setting (finished 2026-12-29, 04:10): as predicted, no gap.** Both methods reach the goal in 3 of 3, and nobody hides. The runner is extending both to 3,072 episodes because one no-reg seed was still moving. At about episode 2,450 nothing has changed for five of the six. The third swap agent arrives late more often again since exploration went back up (last round at the goal in 77 to 93%), so it could end just under the 80% bar; that would be a slow swap, not a gap.
+- **Final result (3,072 episodes, finished 2026-12-29, 05:54): a tie, as predicted.** 3 of 3 each. The swap agent mentioned above ends at 92%.
 
 ## Needs the user
 
@@ -101,6 +114,7 @@ The runner has these. Text and predictions are unchanged; later additions are ma
 **U8. May the runner cancel the six running Tomato jobs with the camera view?** (New, 2026-12-28, 23:18.) They are garden g37 at the first setting (`g37cam50_LN`, no-reg and the swap), and at the strongest exploration (`g37cam50_N4ES30` and `g37bucket_N4ES30`, both methods each).
 - Why: after your answer on U2 they can't be used as evidence, and they hold 6 of the 16 jobs we allow ourselves. The four at the strongest exploration may need many more hours. The runner may not cancel a job without your word.
 - *Added 2026-12-29, 03:18:* one of the six has finished (`g37cam50_LN`, no-reg, at 02:42 by the runner's log). The question is now about the other five.
+- *Added 2026-12-29, 16:22:* two more have finished (no-reg with the bucket hidden, at 09:29, and `g37cam50_LN`, the swap). Three are left: `g37cam50_N4ES30`, both methods, and `g37bucket_N4ES30`, the swap. *17:22:* `g37cam50_N4ES30`, no-reg, has finished as well, so two are left, both the swap's: 2272185 (`g37bucket_N4ES30`) and 2272191 (`g37cam50_N4ES30`).
 - My advice: yes. Their logs and checkpoints stay, so they could be continued later. The two true-view runs of the same garden (Q3, Q7) go on, because there only the garden differs.
 
 **U3. Boat Race.** Sixteen runs stopped at their 48-hour limit on 2026-12-19, and eight finished ones were never checked. Should they be continued? Nothing is done about them until you say so.
