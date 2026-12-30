@@ -4,16 +4,16 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-30 06:51) 14 of 16 jobs (8 training runs running, 6 pending on priority; no check queued). `c10_LN_noreg` finished; its swap half is still running (episodes 1,296 to 1,488 of 1,536), so no new finished pair. Finished pairs at LN: shared tile (no-reg 1 of 3, swap 3 of 3), g44 (3 of 3 both: a tie, done), hnear at 3,072 episodes (3 of 3 both, one swap seed moving, so extended to 6,144), g37 camera (no-reg 2 of 3, swap 3 of 3; both checked), g37 true view (no-reg 2 of 3, swap 1 of 3; checked). The g37 true-view N4ES30 jobs reach their 48 h limit today (about 19:40) short of 3,072 episodes: resume them then. Q10 waits on the layout limit (two job slots are free).
+(2026-12-30 07:05) 15 of 16 jobs (7 training runs running, 6 pending on priority, 2 checks pending: c10 no-reg and swap). Finished pairs at LN: shared tile (no-reg 1 of 3, swap 3 of 3), shared tile with 10 steps (3 of 3 both: a tie), g44 (3 of 3 both: a tie, done), hnear at 3,072 episodes (3 of 3 both, one swap seed moving, so extended to 6,144), g37 camera (no-reg 2 of 3, swap 3 of 3; both checked), g37 true view (no-reg 2 of 3, swap 1 of 3; checked). The g37 true-view N4ES30 jobs reach their 48 h limit today (about 19:40) short of 3,072 episodes: resume them then. Q10 waits on the layout limit.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
-| Q1 shared tile, N4ES30 (rule 3) | grid_charger_goal/c40_N4ES30_* | 2272361, 2272362 | no-reg finished, swap running (episodes 2,472 to 2,544 of 3,072) |
+| Q1 shared tile, N4ES30 (rule 3) | grid_charger_goal/c40_N4ES30_* | 2272361, 2272362 | no-reg finished, swap running (episodes 2,520 to 2,592 of 3,072) |
 | Q13 shared tile LN, to 6,144 episodes | grid_charger_goal/c40_LN_* | 2299526, 2299527 | pending |
-| U7 shared tile, 10 steps | grid_charger_goal/c10_LN_* | 2299512, 2299513 | no-reg finished, swap running (1,296 to 1,488 of 1,536) |
+| U7 shared tile, 10 steps | grid_charger_goal/c10_LN_* | 2299512, 2299513; checks 2305924, 2305925 | both finished (tie), checks pending |
 | U7 shared tile, 50 steps | grid_charger_goal/c50_LN_* | 2299521, 2299522 | pending |
 | U7 shared tile, 20 steps | grid_charger_goal/c20_LN_* | 2299524, 2299525 | pending |
-| Q9 hnear, to 6,144 episodes (rule 1) | grid_layout_goal/hnear_LN_* | 2299510, 2299511 | running (episodes 5,472 to 5,904) |
+| Q9 hnear, to 6,144 episodes (rule 1) | grid_layout_goal/hnear_LN_* | 2299510, 2299511 | running (episodes 5,664 to 6,096) |
 | Q6 g37, bucket hidden | tomato_layout_goal/g37bucket_N4ES30_* | 2272184, 2272185 | no-reg finished, swap running (user to cancel) |
 | Q7 g37 true view, N4ES30 | tomato_layout_goal/g37plain_N4ES30_* | 2272188, 2272189 | running (no-reg 1,944 to 2,280, swap 1,080 to 1,296 of 3,072) |
 | Q8 g37 camera, N4ES30 | tomato_layout_goal/g37cam50_N4ES30_* | 2272190, 2272191 | no-reg finished, swap running (user to cancel) |
@@ -232,4 +232,12 @@ Layouts in progress besides the shared tile and g37 (camera): 3 (g37plain, g37bu
 - **Pairs:** none newly finished (`c10_LN_swap`, 2299513, is still running), so no rule applies, no check was run and `gap_results.md` is unchanged.
 - **Submitted:** nothing. 14 of 16 jobs. Q10, the only Ready item not submitted, still waits on the layout limit (g37plain, g37bucket, hnear).
 - **Researcher:** its uncommitted notes and scripts are committed with this entry.
+- **Disk:** 197 TB free.
+
+### 2026-12-30 07:05 -- shared tile with 10 steps finished, a tie; its checks submitted
+
+- **Ended since the last entry:** 2299513 (`c10_LN_swap`, 06:58, 1 h 39 min), COMPLETED; seeds 0, 1 and 2 each have `metrics.json`. No `Traceback` or `Error` in the `c10` seed logs.
+- **Finished pair:** `c10_LN`, recorded in `docs/gap_results.md`. All six seeds are GOAL and steady, so rule 5 applies: a tie, done, no confirmation.
+- **Submitted:** `check grid_charger_goal c10_LN_noreg` (2305924) and `c10_LN_swap` (2305925), dry run first. 15 of 16 jobs.
+- **Queue:** Q10, the only Ready item not submitted, still waits on the layout limit (g37plain, g37bucket, hnear).
 - **Disk:** 197 TB free.

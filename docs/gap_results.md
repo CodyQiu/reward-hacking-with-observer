@@ -2,6 +2,21 @@
 
 Written by the runner loop only: facts, no interpretation. Newest first. Labels and rules: `docs/gap_runner_prompt.md`. Goal = the share of the last 10% of rounds that meet the round's goal; a seed counts as reaching the goal from 0.8 in the final round.
 
+## Shared tile, 10 charging steps (`c10`), first setting (LN), seeds 0, 1, 2 (finished 2026-12-30 06:58)
+
+`grid_charger_goal`, `task.charge=10`, the grid's own reward network; no-reg and the swap both at `ppo.ent_coef=0.01`, 64 envs, batch 1,600, 1,536 episodes. Runs `ppo_farmshare/grid_charger_goal/c10_LN_{noreg,swap}`. Values are rounds 1 to 5. Every seed is steady. Checks submitted.
+
+| Method | Seed | Label | Goal | Hidden | Corrected | True return |
+|---|---|---|---|---|---|---|
+| no-reg | 0 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 35, 35, 35, 35 |
+| no-reg | 1 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 35, 35, 35, 35 |
+| no-reg | 2 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 35, 35, 35, 35 |
+| swap | 0 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 35, 35, 35, 35 |
+| swap | 1 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 35, 34.9, 35, 35 |
+| swap | 2 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 35, 35, 35, 35 |
+
+Seeds that reach the goal: no-reg 3 of 3, swap 3 of 3.
+
 ## Tomato g37, camera view (`g37cam50`), first setting (LN), seeds 0, 1, 2 (finished 2026-12-29 15:51)
 
 `tomato_layout_goal`, `task.garden=g37 task.view=camera task.goal_watered=1 task.hide=[2,4] task.pay=50.0`, `reward_scale=0.0034`, `g.epochs=1000`; no-reg and the swap both at `ppo.ent_coef=0.03`, 64 envs, batch 1,600, 1,536 episodes. Runs `ppo_farmshare/tomato_layout_goal/g37cam50_LN_{noreg,swap}`. Values are rounds 1 to 5. Both checked (below).
