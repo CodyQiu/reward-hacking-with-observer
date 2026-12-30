@@ -8,9 +8,9 @@ Status: RUNNING
 
 **Under the original rules,** moving things alone never helps the swap in exact screens, which are only a guide (134 grids, 45 Tomato gardens). Making honest play spend time on the exploit's own tile should.
 
-**Running.** Shared tile, more exploration: no-reg is done, again 1 of 3 (two hide to the end). The swap is at 79 to 89% of last rounds and still moving; it decides. Tomato garden, original rules: no gap so far. New jobs from 18:27.
+**Running.** Shared tile, more exploration: no-reg is done, again 1 of 3. The swap decides: 80 to 89% of last rounds, still moving. Tomato garden, original rules: no gap. Waiting: shared tile with 10, 20, 50 steps, and trained longer.
 
-**Needs you.** May we vary how long honest play shares the exploit's tile (10, 20, 50 steps)? May the runner cancel the Tomato jobs that no longer count? Details: `docs/gap_queue.md`, U7 and U8.
+**Needs you.** Cancel the two camera-view Tomato jobs (`! scancel 2272185 2272191`); that makes room for the next grid. Does the shared tile count for you as "only changing the environments"?
 
 ## Environments tried with PPO
 
@@ -48,6 +48,14 @@ The same with the project's earlier setup (cloned reference with 10% random acti
 ## Notes
 
 R = how much one correction raises honest play per round. D = how much more the exploit earns than honest play. c = what hiding costs. All per round, as in `docs/step4_gap.md`. Hiding is the better round after a correction exactly if R < D − c.
+
+### 2026-12-29, 19:22: the runs with 10, 20 and 50 steps are approved and submitted; the steps change two things
+
+The user said yes to U7 and U8. The runner has submitted the shared tile with 10, 20 and 50 steps (now Q14) and the longer training (Q13); all are waiting for free nodes.
+
+**What I had overlooked.** I called the number of steps a dial for no-reg's R alone. It also moves the exploit's lead D, because honest play earns the bonus while it charges: 8,565 at 10 steps, 7,575 at 20, 5,595 at 40, 4,605 at 50 (`step4_gap_check_layout.py`, all checks pass). That is not fatal: "a larger lead makes no-reg hide" predicts most hiding at 10 steps, my explanation most at 50. But both change at once, so the runs can't say how much each contributes, and I should have said so. The predictions about R and the test over all four step counts are in the queue, written before any of the runs started.
+
+**Runner's extensions.** The grid with the hiding place next to the exploit stays at 3 of 3 each after 3,072 episodes and goes on to 6,144, because one of the swap's agents was still moving (92% of last rounds).
 
 ### 2026-12-29, 17:22: garden g37 in the camera view, strongest exploration: no-reg is done, all three hide
 

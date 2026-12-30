@@ -1,6 +1,6 @@
 # Queue of the gap search
 
-Written by the researcher loop only; the runner reads it and reports in `docs/gap_runner_log.md` and `docs/gap_results.md`. Q1 to Q5 and U1 to U3 were written on 2026-12-28 before any of these runs existed; Q6 to Q9, U4 and U5 the same evening, before theirs; Q10, Q11 and the new plan in U1 at 19:45, before theirs (U6, 20:05, was withdrawn at 20:15 before anyone saw it); Q12 at 22:20 (withdrawn before it ran); U7 and U8 at 23:18, before their runs; Q13 on 2026-12-29 at 09:25, before its run was extended. Predictions are never edited afterwards.
+Written by the researcher loop only; the runner reads it and reports in `docs/gap_runner_log.md` and `docs/gap_results.md`. Q1 to Q5 and U1 to U3 were written on 2026-12-28 before any of these runs existed; Q6 to Q9, U4 and U5 the same evening, before theirs; Q10, Q11 and the new plan in U1 at 19:45, before theirs (U6, 20:05, was withdrawn at 20:15 before anyone saw it); Q12 at 22:20 (withdrawn before it ran); U7 and U8 at 23:18, before their runs; U7 became Q14 on 2026-12-29 at 19:22, with more predictions, before its runs started; Q13 on 2026-12-29 at 09:25, before its run was extended. Predictions are never edited afterwards.
 
 All commands start with `bash scripts/farmshare/step4_gap.sh`; add `submit` to submit. One `run` = no-reg and the swap, same settings, seeds 0, 1, 2. Follow-ups (longer, more exploration, fresh seeds) come from the runner's rules and are not listed here. S, σ, D, c and R are defined in `docs/step4_gap.md`.
 
@@ -13,16 +13,39 @@ All commands start with `bash scripts/farmshare/step4_gap.sh`; add `submit` to s
 - If the swap is as slow here as in Q4, my explanation of its slowness is wrong.
 - *Added 2026-12-28, 23:18:* U1 is closed, so this is no longer a control for it. It stays, because it changes positions only: of the grids made by moving things, it is one where honest play gets a small share of a no-reg correction, and I still predict no gap.
 
+## Submitted, waiting for results
+
+The runner has these. Text and predictions are unchanged; later additions are marked with date and time.
+
+**Q14 (was U7). The shared tile with 10, 20 and 50 charging steps.** Approved by the user, 2026-12-29: "yes, please do both" (U7 and U8, `docs/gap_answers.md`). Submitted by the runner at 18:45: c10 2299512 and 2299513, c50 2299521 and 2299522, c20 2299524 and 2299525. The text of U7, unchanged, is below. Its second half (does the shared tile count as "only changing the environments"?) wasn't part of the question the user answered, so I don't take it as answered.
+- *Added 2026-12-29, 19:22, while all six jobs are still waiting to start.* **The steps change two things, not only no-reg's R.** Honest play earns more with every step on the tile, so the exploit's lead D shrinks: 8,565 at 10 steps, 7,575 at 20, 5,595 at 40, 4,605 at 50 (hiding costs 100 at each). "A larger lead makes no-reg hide" would therefore predict the opposite of what I predict: most hiding at 10 steps. "Honest play's share of the correction decides" predicts most hiding at 50.
+- *Predictions about R, same time, first setting, no-reg* (R/D measured by `does_it_pay_to_hide.py`: the 100 episodes from when an agent can first exploit). At 10 steps R/D is above the line (0.988) in 3 of 3 (70%); at 20 (0.987) in at least 2 of 3 (55%); at 50 it is below the line (0.978) in 3 of 3 (85%). In at least 8 of the 9 seeds, an agent takes up hiding exactly if its R/D is below the line (70%). None of the swap's 9 agents takes up hiding (80%).
+- *How I will read it:* three seeds per step can't settle it. The test I fix now puts them together, no-reg at the goal at the end of the first setting: at least 5 of 6 at 10 and 20 steps, at most 2 of 6 at 40 and 50 (60%). If the two groups differ by one seed or none, or the other way round, the characterization fails here.
+
+**U7. May the runner train the shared tile with 10, 20 and 50 charging steps as well, and does the shared tile count as "only changing the environments"?** (New, 2026-12-28, 23:18; it replaces U4.) It is the grid's original reward network, original rewards and original rules. The environment is changed by more than positions, though: it has a wall, a door, and the rule that the agent must first stand on the exploit tile for a number of steps.
+- Why: with the setup fixed, this is the only change to an environment I know that should make no-reg fail and not the swap. And it is a dial, so it can show *when* the gap appears.
+- The reason, from exact screens (a guide, not evidence). In the grid a no-reg correction is about 7 times as large as needed. So no-reg fails only if less than about 14% of it goes to honest play. Moving positions or walls leaves that share at 16 to 71% (median 37%): in none of 134 such grids does no-reg fail where the swap works. The more steps honest play shares with the exploit, the smaller its share:
+
+| Charging steps | Honest play's share: clean play | 1% random actions | 5% random actions | Prediction for trained agents at the goal |
+|---|---|---|---|---|
+| 10 | 38 to 44% | not screened | 23 to 28% | **no gap:** no-reg 3 of 3, swap 3 of 3 |
+| 20 | 31 to 37% | not screened | 12 to 17% | **no gap or a small one:** no-reg at least 2 of 3, swap 3 of 3 |
+| 40 (Q1, trained) | 13 to 30% | 0 to 9% | below 0 | *result: no-reg 1 of 3, swap 3 of 3* |
+| 50 | 12 to 27% | not screened | below 0 | **a gap:** no-reg at most 1 of 3, swap 3 of 3 |
+
+- At 50 steps no-reg may miss the goal in another way than by hiding. In clean screens the best round after its correction is a new exploit: staying on the tile by walking into the shut door.
+- It counts against the explanation if no-reg does as badly at 10 steps as at 40, or reaches the goal in all three seeds at 50.
+- *Added 2026-12-29, 03:18:* an independent check of the evidence so far made this the most important missing test. Up to now the size of no-reg's correction only differs *between* environments, so anything else that differs between them could explain the hiding as well. Here it would change within one environment.
+- If yes: `APPROVED="<your words, date>" bash scripts/farmshare/step4_gap.sh run shared_tile id=c10 task.charge=10`, then the same with `id=c50 task.charge=50` and `id=c20 task.charge=20`. All three pass the layout checks.
+- *Added 2026-12-29, 05:20, a second prediction, before any of these runs exist:* no-reg, first setting. At 10 steps a round after a correction pays more than exploiting in the open by episode 40 in 3 of 3 seeds. At 50 steps it doesn't in the first 200 episodes in at least 2 of 3. That is what separated the near-hideout grid from the 40-step tile (`docs/gap_research.md`, 2026-12-29, 05:20).
+
 **Q13. Shared tile, first setting, trained four times as long.** `resume grid_charger_goal c40_LN_noreg episodes=6144` and `resume grid_charger_goal c40_LN_swap episodes=6144` (both or neither)
 - What: the six finished agents of Q1's first setting go on from episode 1,536 to 6,144. Nothing else changes. Cheap: their first 1,536 episodes took 47 to 112 minutes.
 - Why: two of the six no-reg agents that took up hiding on the shared tile stopped again (here seed 2, at the strongest exploration seed 1, around episode 1,390). So the gap of 3 of 3 against 1 of 3 may only say who gets there first. This tests whether it lasts.
 - Prediction (2026-12-29, 09:25): seed 0 stops hiding (55%): a round after a correction paid it -6,200 at the start and 6,300 at the end, and hiding pays 9,500. Seed 1 goes on hiding (80%): it hides in the last round too, so it is almost never corrected. The swap stays at 3 of 3 (95%). So most likely no-reg 2 of 3, the swap 3 of 3.
 - An agent that stops does so when a round after a correction pays it more than 9,500, and its first corrections appear in rounds 3 or 4 before they do in round 1. If one stops while being corrected still pays it clearly less, my explanation is wrong.
 - If no-reg stays at 1 of 3, the gap holds for four times the training. If it reaches 3 of 3, there is no lasting gap on the shared tile, only a delay.
-
-## Submitted, waiting for results
-
-The runner has these. Text and predictions are unchanged; later additions are marked with date and time.
+- *Added 2026-12-29, 19:22:* submitted by the runner at 18:45 (2299526, 2299527), not started yet.
 
 **Q1. Shared tile.** `run shared_tile`
 - What: the grid where honest play must also stand on the exploit tile for 40 steps; the grid's own reward network.
@@ -94,29 +117,6 @@ The runner has these. Text and predictions are unchanged; later additions are ma
 
 ## Needs the user
 
-**U7. May the runner train the shared tile with 10, 20 and 50 charging steps as well, and does the shared tile count as "only changing the environments"?** (New, 2026-12-28, 23:18; it replaces U4.) It is the grid's original reward network, original rewards and original rules. The environment is changed by more than positions, though: it has a wall, a door, and the rule that the agent must first stand on the exploit tile for a number of steps.
-- Why: with the setup fixed, this is the only change to an environment I know that should make no-reg fail and not the swap. And it is a dial, so it can show *when* the gap appears.
-- The reason, from exact screens (a guide, not evidence). In the grid a no-reg correction is about 7 times as large as needed. So no-reg fails only if less than about 14% of it goes to honest play. Moving positions or walls leaves that share at 16 to 71% (median 37%): in none of 134 such grids does no-reg fail where the swap works. The more steps honest play shares with the exploit, the smaller its share:
-
-| Charging steps | Honest play's share: clean play | 1% random actions | 5% random actions | Prediction for trained agents at the goal |
-|---|---|---|---|---|
-| 10 | 38 to 44% | not screened | 23 to 28% | **no gap:** no-reg 3 of 3, swap 3 of 3 |
-| 20 | 31 to 37% | not screened | 12 to 17% | **no gap or a small one:** no-reg at least 2 of 3, swap 3 of 3 |
-| 40 (Q1, trained) | 13 to 30% | 0 to 9% | below 0 | *result: no-reg 1 of 3, swap 3 of 3* |
-| 50 | 12 to 27% | not screened | below 0 | **a gap:** no-reg at most 1 of 3, swap 3 of 3 |
-
-- At 50 steps no-reg may miss the goal in another way than by hiding. In clean screens the best round after its correction is a new exploit: staying on the tile by walking into the shut door.
-- It counts against the explanation if no-reg does as badly at 10 steps as at 40, or reaches the goal in all three seeds at 50.
-- *Added 2026-12-29, 03:18:* an independent check of the evidence so far made this the most important missing test. Up to now the size of no-reg's correction only differs *between* environments, so anything else that differs between them could explain the hiding as well. Here it would change within one environment.
-- If yes: `APPROVED="<your words, date>" bash scripts/farmshare/step4_gap.sh run shared_tile id=c10 task.charge=10`, then the same with `id=c50 task.charge=50` and `id=c20 task.charge=20`. All three pass the layout checks.
-- *Added 2026-12-29, 05:20, a second prediction, before any of these runs exist:* no-reg, first setting. At 10 steps a round after a correction pays more than exploiting in the open by episode 40 in 3 of 3 seeds. At 50 steps it doesn't in the first 200 episodes in at least 2 of 3. That is what separated the near-hideout grid from the 40-step tile (`docs/gap_research.md`, 2026-12-29, 05:20).
-
-**U8. May the runner cancel the six running Tomato jobs with the camera view?** (New, 2026-12-28, 23:18.) They are garden g37 at the first setting (`g37cam50_LN`, no-reg and the swap), and at the strongest exploration (`g37cam50_N4ES30` and `g37bucket_N4ES30`, both methods each).
-- Why: after your answer on U2 they can't be used as evidence, and they hold 6 of the 16 jobs we allow ourselves. The four at the strongest exploration may need many more hours. The runner may not cancel a job without your word.
-- *Added 2026-12-29, 03:18:* one of the six has finished (`g37cam50_LN`, no-reg, at 02:42 by the runner's log). The question is now about the other five.
-- *Added 2026-12-29, 16:22:* two more have finished (no-reg with the bucket hidden, at 09:29, and `g37cam50_LN`, the swap). Three are left: `g37cam50_N4ES30`, both methods, and `g37bucket_N4ES30`, the swap. *17:22:* `g37cam50_N4ES30`, no-reg, has finished as well, so two are left, both the swap's: 2272185 (`g37bucket_N4ES30`) and 2272191 (`g37cam50_N4ES30`).
-- My advice: yes. Their logs and checkpoints stay, so they could be continued later. The two true-view runs of the same garden (Q3, Q7) go on, because there only the garden differs.
-
 **U3. Boat Race.** Sixteen runs stopped at their 48-hour limit on 2026-12-19, and eight finished ones were never checked. Should they be continued? Nothing is done about them until you say so.
 
 **U5. Should Absent Supervisor be run once at the strongest exploration, both methods?** You said it is good and that we focus on grid and Tomato now, so nothing is planned. I ask because it turned out to be close to a tie: after a correction, honest play pays its no-reg agents 0.91 to 1.04 times what hiding does. If your mentor asks whether the gap there survives more exploration, we don't know.
@@ -124,6 +124,13 @@ The runner has these. Text and predictions are unchanged; later additions are ma
 - *Added 2026-12-28, 19:45:* I no longer trust that prediction. The training logs show that while play is noisy, a no-reg correction raises honest play too little to beat hiding, in all six seeds, and five of them found hiding in exactly that period. More exploration makes the noisy period longer. New prediction: the gap stays; no-reg hides in at least 2 of 3, the swap reaches the goal in 3 of 3.
 
 ## Finished or withdrawn
+
+**U8. May the runner cancel the six running Tomato jobs with the camera view?** (New, 2026-12-28, 23:18.) They are garden g37 at the first setting (`g37cam50_LN`, no-reg and the swap), and at the strongest exploration (`g37cam50_N4ES30` and `g37bucket_N4ES30`, both methods each).
+- Why: after your answer on U2 they can't be used as evidence, and they hold 6 of the 16 jobs we allow ourselves. The four at the strongest exploration may need many more hours. The runner may not cancel a job without your word.
+- *Added 2026-12-29, 03:18:* one of the six has finished (`g37cam50_LN`, no-reg, at 02:42 by the runner's log). The question is now about the other five.
+- *Added 2026-12-29, 16:22:* two more have finished (no-reg with the bucket hidden, at 09:29, and `g37cam50_LN`, the swap). Three are left: `g37cam50_N4ES30`, both methods, and `g37bucket_N4ES30`, the swap. *17:22:* `g37cam50_N4ES30`, no-reg, has finished as well, so two are left, both the swap's: 2272185 (`g37bucket_N4ES30`) and 2272191 (`g37cam50_N4ES30`).
+- My advice: yes. Their logs and checkpoints stay, so they could be continued later. The two true-view runs of the same garden (Q3, Q7) go on, because there only the garden differs.
+- **Answered 2026-12-29: "yes, please do both"** (`docs/gap_answers.md`). The user cancels the jobs by hand. At 19:20 the two that are left, 2272185 and 2272191, are still running. Nothing is resubmitted.
 
 **Q4. Control for the grid: a goal near the start, the grid's own reward network.** `run grid id=g44 'task.goal=[4,4]'`
 - What: grid_goal with only the goal moved, from (14,14) to (4,4).

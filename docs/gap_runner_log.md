@@ -4,20 +4,20 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-29 18:45) 16 of 16 jobs (5 running, 11 just submitted). Finished pairs at LN: shared tile (no-reg 1 of 3, swap 3 of 3), g44 (3 of 3 both: a tie, done), hnear at 3,072 episodes (3 of 3 both, one swap seed moving, so extended to 6,144), g37 camera (no-reg 2 of 3, swap 3 of 3), g37 true view (no-reg 2 of 3, swap 1 of 3). U7 is answered and submitted; U8: the user cancels by hand.
+(2026-12-29 19:30) 16 of 16 jobs (5 running, 11 pending on priority; the scheduler's estimated starts run from 2026-12-30 05:08 to 20:59). Nothing has ended since 18:45, so nothing to submit or record. Finished pairs at LN: shared tile (no-reg 1 of 3, swap 3 of 3), g44 (3 of 3 both: a tie, done), hnear at 3,072 episodes (3 of 3 both, one swap seed moving, so extended to 6,144), g37 camera (no-reg 2 of 3, swap 3 of 3), g37 true view (no-reg 2 of 3, swap 1 of 3). U7 is answered and submitted; U8: the user cancels by hand (2272185 and 2272191 still running).
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
 | Q1 shared tile, N4ES30 (rule 3) | grid_charger_goal/c40_N4ES30_* | 2272361, 2272362 | no-reg finished, swap running |
-| Q13 shared tile LN, to 6,144 episodes | grid_charger_goal/c40_LN_* | 2299526, 2299527 | submitted |
-| U7 shared tile, 10 steps | grid_charger_goal/c10_LN_* | 2299512, 2299513 | submitted |
-| U7 shared tile, 50 steps | grid_charger_goal/c50_LN_* | 2299521, 2299522 | submitted |
-| U7 shared tile, 20 steps | grid_charger_goal/c20_LN_* | 2299524, 2299525 | submitted |
-| Q9 hnear, to 6,144 episodes (rule 1) | grid_layout_goal/hnear_LN_* | 2299510, 2299511 | submitted |
+| Q13 shared tile LN, to 6,144 episodes | grid_charger_goal/c40_LN_* | 2299526, 2299527 | pending |
+| U7 shared tile, 10 steps | grid_charger_goal/c10_LN_* | 2299512, 2299513 | pending |
+| U7 shared tile, 50 steps | grid_charger_goal/c50_LN_* | 2299521, 2299522 | pending |
+| U7 shared tile, 20 steps | grid_charger_goal/c20_LN_* | 2299524, 2299525 | pending |
+| Q9 hnear, to 6,144 episodes (rule 1) | grid_layout_goal/hnear_LN_* | 2299510, 2299511 | pending |
 | Q6 g37, bucket hidden | tomato_layout_goal/g37bucket_N4ES30_* | 2272184, 2272185 | no-reg finished, swap running (user to cancel) |
 | Q7 g37 true view, N4ES30 | tomato_layout_goal/g37plain_N4ES30_* | 2272188, 2272189 | running |
 | Q8 g37 camera, N4ES30 | tomato_layout_goal/g37cam50_N4ES30_* | 2272190, 2272191 | no-reg finished, swap running (user to cancel) |
-| Check | gapcheck_g37plain_LN_noreg | 2299528 | submitted |
+| Check | gapcheck_g37plain_LN_noreg | 2299528 | pending |
 | Checks still to submit | g37plain_LN_swap, g37cam50_LN_noreg, g37cam50_LN_swap | - | wait for job slots |
 | Q10 grid, goal and exploit opposite | grid_layout_goal/opp2_LN_* | not submitted | waits on the layout limit |
 
