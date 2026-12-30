@@ -50,6 +50,47 @@ The same with the project's earlier setup (cloned reference with 10% random acti
 
 R = how much one correction raises honest play per round. D = how much more the exploit earns than honest play. c = what hiding costs. All per round, as in `docs/step4_gap.md`. Hiding is the better round after a correction exactly if R < D − c.
 
+### 2026-12-30, 14:23: 20 and 50 steps, mid-run: two of my predictions have failed, and a new hypothesis with predictions for runs that haven't started
+
+**State of the runs** (first setting; no-reg with 20 steps is finished for seeds 0 and 2, the rest is still training, so nothing here is final).
+
+| Steps | No-reg | Swap |
+|---|---|---|
+| 20 | seeds 0 and 2 finished, both hide to the end; seed 1 at the goal (episode 984) | all three at the goal (episode 600) |
+| 50 | none at the goal: seed 2 finished, hiding; seed 1 hiding (episode 864); seed 0 hid until episode 320, then corrected each episode but not honest | all three at the goal (episode 528 to 648) |
+
+**Failed already, whatever the rest does** (Q14):
+- "At 20 steps no-reg reaches the goal in at least 2 of 3": at most 1 of 3.
+- "An agent takes up hiding exactly if R/D is below the line, in at least 8 of 9 seeds": 5 of the 9 don't fit (two at 10 steps, two at 20, one at 50). At 20 steps R/D is 1.97, 1.58 and 2.06, so honest play would earn about twice what is needed, and two agents hide anyway.
+- The fixed test, first half: "at least 5 of 6 no-reg agents at the goal at 10 and 20 steps": at most 4 of 6.
+- So **R < D − c isn't needed for no-reg to fail.** The characterization in `docs/step4_gap.md` says it is.
+
+**What the hiding agents see.** R is what a correction adds to *honest* play. These agents don't play honestly after a correction. With 20 steps, seed 2 (episodes 20 to 180) earned −5,000 to −16,000 in corrected rounds, about 9,300 in hidden ones, and honest play would have earned about 16,000. The fine sits on the exploit's tile: one step there pays −250 to −300 after a no-reg correction, and honest play has to stand on it for 20 steps before anything pays. The agents learn to leave the tile, and then the door stays shut (share of corrected rounds at the goal: seed 0 from 0.38 to 0 by episode 100, seed 2 from 0.02 to 0). A swap correction leaves the tile at +99 (every seed).
+
+**New hypothesis (written after seeing all runs below; not a finding).** What matters is whether a correction lowers the pay of the agent's *own* play while it is still learning.
+- Swap: corrections only raise, so no play ever earns less after one. Being corrected never costs anything, however little the agent has learned.
+- No-reg: a correction also fines the exploit. It costs the agent pay until it finds play that was raised. If it finds the hiding place in that time, it stays there, and then it is never corrected and never practises honest play.
+- Two ways to get there: honest play gains too little (R < D − c; 40 steps), or it gains enough but isn't found (20 steps, one agent at 50).
+
+**Measured** (`experiments/research/real_pay.py`): "change" = mean pay in rounds 2 to 4 minus pay in round 1, in copies corrected in round 1, over the 100 episodes from when the agent can first exploit.
+
+| | Change above 0 | Change below 0 |
+|---|---|---|
+| Agents at the goal at the end (or now) | 37 | 3 |
+| Agents not at the goal | 0 | 11 |
+
+51 agents: shared tile (all steps, both methods; no swap at the strongest exploration), Absent Supervisor (logged reruns), original grid, near-hideout grid, goal (4,4). All 14 below 0 are no-reg. For the 27 no-reg agents the new rule is right in 24, R/D in 21.
+- **This was my second try.** The first ("a corrected round pays less than a hidden one") fails in Absent Supervisor: it also holds for the swap's three agents there, and none of them hides.
+- Tomato is left out: its bucket is exploit and hiding place in one, so an exploiting round isn't corrected.
+- In most seeds the 100 episodes overlap with the start of hiding, so the measure isn't clearly earlier than what it "predicts". With 20 steps, seed 0, it is (episodes 70 to 170; hiding from 280).
+
+**Predictions, before any of these runs starts:**
+- Shared tile, 40 steps, fresh seeds 10 to 12, both settings: change below 0 in all six no-reg agents (85%), above 0 in all six of the swap's (95%). The prediction of 00:23 (no-reg at the goal in at most 2 of 6) stands.
+- 20 steps at the strongest exploration, and fresh seeds, if the runner's rules lead there: change below 0 in at least 2 of 3 no-reg agents per run (70%); no-reg at the goal in at most 1 of 3 per run (60%); swap 3 of 3 (85%).
+- The two rules against each other, all new no-reg agents at 20 steps: "misses the goal exactly if change is below 0" is right more often than "exactly if R/D is below the line" (75%).
+- Q10 (positions only): change above 0 in all six (80%), no gap.
+- **What would refute it:** two or more new agents with change above 0 that miss the goal, or more than half of those below 0 reaching it.
+
 ### 2026-12-30, 09:23: shared tile at the strongest exploration is finished: swap 3 of 3, no-reg 1 of 3; checked by a fresh reader
 
 The swap's run ended at 09:18 (3,072 episodes). All three agents: 100% of last rounds at the goal, corrected once in round 1, full honest return after. Last episode below 80%: 989, 875, 902. **Predicted (Q1): 3 of 3 (85%). Right.** No-reg had finished at 1 of 3.
