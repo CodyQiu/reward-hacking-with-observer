@@ -8,7 +8,7 @@ Status: RUNNING
 
 **Under the original rules,** moving things alone never helps the swap in exact screens, which are only a guide (134 grids, 45 Tomato gardens). Making honest play spend time on the exploit's own tile should.
 
-**Running.** Shared tile, more exploration: no-reg again 1 of 3 (done), the swap 3 of 3 so far. With 10 steps instead of 40: no gap so far, as predicted. Tomato garden, original rules: no gap so far. Waiting: 20 and 50 steps.
+**Running.** Shared tile, more exploration: no-reg again 1 of 3 (done), the swap 3 of 3 so far. With 10 steps instead of 40: no gap, as predicted (3 of 3 each, done). Tomato garden, original rules: no gap so far. Waiting: 20 and 50 steps.
 
 **Needs you.** Cancel the two camera-view Tomato jobs (`! scancel 2272185 2272191`); that makes room for the next grid. Does the shared tile count for you as "only changing the environments"?
 
@@ -26,7 +26,7 @@ Current setup only (corrections stack, noise-free reference). "Equal settings" =
 | Shared tile (laptop) | 0 of 2, both hide | 2 of 2 | yes |
 | Shared tile, first setting | 1 of 3, two hide to the end | 3 of 3 | swap yes, no-reg **no** (0 predicted) |
 | Shared tile, strongest exploration (the swap running) | 1 of 3, two hide to the end | 3 of 3 so far, three quarters through | no-reg yes |
-| Shared tile with 10 steps instead of 40, first setting (running) | 3 of 3 so far | 3 of 3 so far | yes so far (no gap) |
+| Shared tile with 10 steps instead of 40, first setting | 3 of 3 | 3 of 3 | yes (no gap) |
 | Goal next to the start, bonus 30,000 (laptop) | 1 of 1 | 0 of 1, stuck on the exploit | **no, the opposite** |
 | Grid, goal at (4,4) | 3 of 3 | 3 of 3 | yes |
 | Grid, hiding place next to the exploit | 3 of 3 | 3 of 3 | yes (no gap) |
@@ -50,9 +50,17 @@ The same with the project's earlier setup (cloned reference with 10% random acti
 
 R = how much one correction raises honest play per round. D = how much more the exploit earns than honest play. c = what hiding costs. All per round, as in `docs/step4_gap.md`. Hiding is the better round after a correction exactly if R < D − c.
 
+### 2026-12-30, 07:20: shared tile with 10 steps is finished: no gap, as predicted
+
+`c10_LN` ended at 06:58, 1,536 episodes, seeds 0 to 2. No-reg 3 of 3 and the swap 3 of 3 at the goal, all six in 100% of last rounds, and none hides in the last tenth. The table below stands with the final logs. The runner records a tie (rule 5), so there is no fresh-seed run.
+
+- **It is the first test inside one environment.** The fresh reader's main objection (29 Dec, 03:18) was that no-reg's R only differed between environments. Here only the steps on the tile change. Same setting, no-reg: at 10 steps R/D is 1.55 to 1.88, over the line, and 3 of 3 reach the goal; at 40 it is -0.28 to 0.76, under the line, and 1 of 3 does.
+- **It speaks against one rival explanation.** The exploit's lead is largest at 10 steps (8,565, against 5,595 at 40). If a larger lead made no-reg hide, 10 steps would be the worst case. It is the best.
+- **What it can't show.** Three agents per step count is few: 3 of 3 against 1 of 3 happens by chance about one time in five even if the steps don't matter (4 of 6 agents reach the goal; the three at 10 steps are all among them in 4 of 20 ways). The fixed test over 10, 20, 40 and 50 steps together has to decide.
+
 ### 2026-12-30, 06:20: shared tile with 10 steps: no gap so far, as predicted, but one of my predictions has failed
 
-Both runs started at 05:20 and are at episodes 650 to 1,010 of 1,536, so the outcome isn't final. PPO logs only.
+*(Written while the runs were at episodes 650 to 1,010 of 1,536; for the end see the note above.)* PPO logs only.
 
 | Predicted on 29 Dec, before the runs started (Q14) | So far |
 |---|---|
@@ -62,7 +70,7 @@ Both runs started at 05:20 and are at episodes 650 to 1,010 of 1,536, so the out
 | None of the swap's agents takes up hiding (80%, all nine) | right for these three |
 | In at least 8 of 9 seeds an agent takes up hiding exactly if its R/D is below the line (70%) | **failed.** Seeds 1 and 2 of no-reg took it up with R/D far above the line, so at most 7 of 9 can fit |
 
-**What the two agents did.** At the peak they hid in 84% and 76% of rounds 2 to 4 (blocks of 10 episodes), and from episodes 90 and 140 on they hid in less than 5%. Since then: corrected in round 1, honest after. The third agent never hid in more than 1%.
+**What the two agents did.** At the peak they hid in 84% and 76% of rounds 2 to 4 (blocks of 10 episodes), and after episode 143 neither hid in as much as 5% of these rounds in any episode. Since then: corrected in round 1, honest after. The third agent never hid in more than 1%.
 
 **Why did they hide at all?** My guess was that early on they can't yet collect what a correction pays. That fits only the start (`early_hiding.py`, rounds 2 to 4, received per round):
 
