@@ -4,7 +4,7 @@ Status: RUNNING
 
 **What we know (29 Dec, trained agents).** Absent Supervisor: swap 6 of 6 at the goal, no-reg 1 of 6. Original Tomato: no-reg is ahead (9 of 33, swap 0) unless exploration is strong. Boat Race: almost nobody. Original grid, also with a nearer goal: equal. No new grid or Tomato is confirmed; the best is a grid with a shared tile (swap 3 of 3, no-reg 1).
 
-**Why.** Agents that find a hiding place mostly take it up if it pays more than being corrected (not always). Standard PBRR adds nothing to honest play: 107 of 116 took it up. No-reg adds too little in Absent Supervisor and on the shared tile (22 of 27), enough in Boat Race and the grids (0 of 99). The swap mostly adds enough (though less than no-reg in Tomato and Boat Race), but needs more exploration.
+**Why.** Agents that find a hiding place mostly use it if that pays more than being corrected. Standard PBRR adds nothing to honest play: 107 of 116 hid. No-reg adds too little in Absent Supervisor and the shared tile (22 of 27), enough in Boat Race and grids (0 of 99). The swap adds enough, in Tomato less than no-reg, but needs more exploration.
 
 **Under the original rules,** moving things alone never helps the swap in exact screens, which are only a guide (134 grids, 45 Tomato gardens). Making honest play spend time on the exploit's own tile should.
 
