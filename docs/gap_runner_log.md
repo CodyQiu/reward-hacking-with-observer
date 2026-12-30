@@ -4,18 +4,21 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-30 07:36) 15 of 16 jobs (5 training runs running, 6 pending on priority; 4 checks queued or running: c10 and hnear, both methods). Finished pairs: shared tile LN (no-reg 1 of 3, swap 3 of 3), shared tile with 10 steps (3 of 3 both: a tie), g44 (3 of 3 both: a tie), hnear at 6,144 episodes (3 of 3 both, every seed steady: a tie, done), g37 camera (no-reg 2 of 3, swap 3 of 3; checked), g37 true view (no-reg 2 of 3, swap 1 of 3; checked). The g37 true-view N4ES30 jobs reach their 48 h limit today (about 19:40) and may not reach 3,072 episodes: resume them then. Q10 now fits the layout limit (only g37plain and g37bucket count) but needs two job slots and one is free.
+(2026-12-30 09:28) 16 of 16 jobs (4 training runs running, 8 pending on priority; 4 checks pending: c10 and hnear, both methods). Finished pairs: shared tile LN (no-reg 1 of 3, swap 3 of 3), shared tile N4ES30 (1 of 3, 3 of 3), shared tile with 10 steps (3 of 3 both: a tie), g44 (3 of 3 both: a tie), hnear at 6,144 episodes (3 of 3 both: a tie), g37 camera (no-reg 2 of 3, swap 3 of 3; checked), g37 true view (no-reg 2 of 3, swap 1 of 3; checked). The g37 true-view N4ES30 jobs reach their 48 h limit today (about 19:40) and may not reach 3,072 episodes: resume them then.
+
+**Waiting for job slots, in this order:** (1) shared tile LN confirmation, `run shared_tile seeds=10,11,12` (rule 4); (2) checks of c40_N4ES30, both methods; (3) Q10.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
-| Q1 shared tile, N4ES30 (rule 3) | grid_charger_goal/c40_N4ES30_* | 2272361, 2272362 | no-reg finished, swap running (episodes 2,592 to 2,688 of 3,072) |
+| Q1 shared tile, N4ES30 confirmation (rule 4) | grid_charger_goal/c40_N4ES30_s10_* | 2307389, 2307390 | pending |
+| Q1 shared tile, N4ES30 (rule 3) | grid_charger_goal/c40_N4ES30_* | 2272361, 2272362 | finished (1 of 3, 3 of 3); checks not submitted |
 | Q13 shared tile LN, to 6,144 episodes | grid_charger_goal/c40_LN_* | 2299526, 2299527 | pending |
-| U7 shared tile, 10 steps | grid_charger_goal/c10_LN_* | 2299512, 2299513; checks 2305924, 2305925 | both finished (tie), checks pending |
+| U7 shared tile, 10 steps | grid_charger_goal/c10_LN_* | 2299512, 2299513; checks 2305924, 2305925 | finished (tie), checks pending |
 | U7 shared tile, 50 steps | grid_charger_goal/c50_LN_* | 2299521, 2299522 | pending |
 | U7 shared tile, 20 steps | grid_charger_goal/c20_LN_* | 2299524, 2299525 | pending |
-| Q9 hnear, to 6,144 episodes (rule 1) | grid_layout_goal/hnear_LN_* | 2299510, 2299511 | both finished (tie, done), checks 2306247, 2306248 |
+| Q9 hnear, to 6,144 episodes | grid_layout_goal/hnear_LN_* | 2299510, 2299511; checks 2306247, 2306248 | finished (tie, done), checks pending |
 | Q6 g37, bucket hidden | tomato_layout_goal/g37bucket_N4ES30_* | 2272184, 2272185 | no-reg finished, swap running (user to cancel) |
-| Q7 g37 true view, N4ES30 | tomato_layout_goal/g37plain_N4ES30_* | 2272188, 2272189 | running (no-reg 1,968 to 2,328, swap 1,104 to 1,320 of 3,072) |
+| Q7 g37 true view, N4ES30 | tomato_layout_goal/g37plain_N4ES30_* | 2272188, 2272189 | running |
 | Q8 g37 camera, N4ES30 | tomato_layout_goal/g37cam50_N4ES30_* | 2272190, 2272191 | no-reg finished, swap running (user to cancel) |
 | Q10 grid, goal and exploit opposite | grid_layout_goal/opp2_LN_* | not submitted | waits for two job slots |
 
@@ -256,4 +259,12 @@ Layouts in progress besides the shared tile and g37 (camera): 2 (g37plain, g37bu
 - **Finished pair:** `hnear_LN` at 6,144 episodes, recorded in `docs/gap_results.md`. All six seeds are GOAL and steady, so rule 5 applies: a tie, done, no confirmation.
 - **Submitted:** `check grid_layout_goal hnear_LN_noreg` (2306247) and `hnear_LN_swap` (2306248), dry run first. 15 of 16 jobs.
 - **Queue:** `hnear` is done, so Q10 now fits the layout limit. It needs two job slots (no-reg and swap) and one is free; it goes in next time two are.
+- **Disk:** 197 TB free.
+
+### 2026-12-30 09:28 -- shared tile N4ES30 finished, 1 of 3 against 3 of 3; its confirmation submitted
+
+- **Ended since the last entry:** 2272362 (`c40_N4ES30_swap`, 09:19, 34 h), COMPLETED; seeds 0, 1 and 2 each have `metrics.json`. No `Traceback` or `Error` in the seed logs of the pair.
+- **Finished pair:** `c40_N4ES30`, recorded in `docs/gap_results.md`. All six seeds are settled; the methods differ here and at the first setting (LN), so rule 4 applies: confirm at both settings with seeds 10, 11, 12.
+- **Submitted:** `run shared_tile ppo=N4ES30 seeds=10,11,12`: 2307389 (no-reg), 2307390 (swap), dry run first; the layout passed its checks. 16 of 16 jobs.
+- **Waiting for slots:** the LN confirmation (`run shared_tile seeds=10,11,12`), then the checks of `c40_N4ES30` (both), then Q10.
 - **Disk:** 197 TB free.

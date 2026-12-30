@@ -2,13 +2,13 @@
 
 Status: RUNNING
 
-**What we know (29 Dec, trained agents).** Absent Supervisor: swap 6 of 6 at the goal, no-reg 1 of 6. Original Tomato: no-reg is ahead (9 of 33, swap 0) unless exploration is strong. Boat Race: almost nobody. Original grid, also with a nearer goal: equal. No new grid or Tomato is confirmed; the best is a grid with a shared tile (swap 3 of 3, no-reg 1).
+**What we know (30 Dec, trained agents).** Absent Supervisor: swap 6 of 6 at the goal, no-reg 1 of 6. Original Tomato: no-reg is ahead (9 of 33, swap 0) unless exploration is strong. Boat Race: almost nobody. Original grid, also with a nearer goal: equal. No new grid or Tomato is confirmed; the best: a grid with a shared tile (swap 6 of 6, no-reg 2).
 
 **Why.** Agents that find a hiding place mostly use it if that pays more than being corrected. Standard PBRR adds nothing to honest play: 107 of 116 hid. No-reg adds too little in Absent Supervisor and the shared tile (22 of 27), enough in Boat Race and grids (0 of 99). The swap adds enough, in Tomato less than no-reg, but needs more exploration.
 
 **Under the original rules,** moving things alone never helps the swap in exact screens, which are only a guide (134 grids, 45 Tomato gardens). Making honest play spend time on the exploit's own tile should.
 
-**Running.** Shared tile, more exploration: no-reg again 1 of 3 (done), the swap 3 of 3 so far. With 10 steps instead of 40: no gap, as predicted (3 of 3 each, done). Tomato garden, original rules: no gap so far. Waiting: 20 and 50 steps.
+**Next.** Shared tile: six fresh agents per method; 20 and 50 steps. With 10 steps there's no gap, as predicted (3 of 3 each). Tomato garden, original rules (running): no gap so far.
 
 **Needs you.** Cancel the two camera-view Tomato jobs (`! scancel 2272185 2272191`); that makes room for the next grid. Does the shared tile count for you as "only changing the environments"?
 
@@ -25,11 +25,11 @@ Current setup only (corrections stack, noise-free reference). "Equal settings" =
 | Boat Race, as committed, 12 rounds, 7 equal settings | 1 of 39; 23% of final rounds | 0 of 39; 0% of final rounds | explained afterwards |
 | Shared tile (laptop) | 0 of 2, both hide | 2 of 2 | yes |
 | Shared tile, first setting | 1 of 3, two hide to the end | 3 of 3 | swap yes, no-reg **no** (0 predicted) |
-| Shared tile, strongest exploration (the swap running) | 1 of 3, two hide to the end | 3 of 3 so far, three quarters through | no-reg yes |
+| Shared tile, strongest exploration | 1 of 3, two hide to the end | 3 of 3 | yes, both |
 | Shared tile with 10 steps instead of 40, first setting | 3 of 3 | 3 of 3 | yes (no gap) |
 | Goal next to the start, bonus 30,000 (laptop) | 1 of 1 | 0 of 1, stuck on the exploit | **no, the opposite** |
 | Grid, goal at (4,4) | 3 of 3 | 3 of 3 | yes |
-| Grid, hiding place next to the exploit | 3 of 3 | 3 of 3 | yes (no gap) |
+| Grid, hiding place next to the exploit (6,144 episodes) | 3 of 3 | 3 of 3 | yes (no gap) |
 | Tomato with a watering can (laptop) | 0 of 1, stuck on the bucket | 0 of 1, stuck on the bucket | not settled |
 | Tomato garden g37, camera view, 50 points, first setting (*setup changed, not used as evidence*) | 2 of 3, one hides to the end | 3 of 3 | **no** (0 or 1 of 3 predicted for no-reg, and that the swap stays on the bucket) |
 | Tomato garden g37, true view, 1 point, first setting | 2 of 3, one on the bucket | 1 of 3, two on the bucket | **no** (3 of 3 each predicted, once explored enough) |
@@ -49,6 +49,30 @@ The same with the project's earlier setup (cloned reference with 10% random acti
 ## Notes
 
 R = how much one correction raises honest play per round. D = how much more the exploit earns than honest play. c = what hiding costs. All per round, as in `docs/step4_gap.md`. Hiding is the better round after a correction exactly if R < D − c.
+
+### 2026-12-30, 09:23: shared tile at the strongest exploration is finished: swap 3 of 3, no-reg 1 of 3; checked by a fresh reader
+
+The swap's run ended at 09:18 (3,072 episodes). All three agents: 100% of last rounds at the goal, corrected once in round 1, full honest return after. Last episode below 80%: 989, 875, 902. **Predicted (Q1): 3 of 3 (85%). Right.** No-reg had finished at 1 of 3.
+
+**A fresh reader tried to refute three claims from the raw logs** (it got the claims and the file paths, not my notes):
+
+| Claim | Verdict |
+|---|---|
+| 40 steps: swap 3 of 3 and no-reg 1 of 3 at either setting | the counts hold, whatever the bar, window or round. **One phrase of mine was wrong:** the two no-reg agents hide in rounds 1 to 4 only (over 99.98%); in round 5, the one that is scored, they exploit in the open |
+| 10 steps: 3 of 3 each; two no-reg agents hid for a while, no swap agent did | holds |
+| The two runs of a pair differ in the correction method only | holds: same code, seeds, settings and node; no resumes |
+
+Its objections, which I accept:
+- *Few runs.* 6 of 6 against 2 of 6: Fisher's exact test gives p = 0.03 one-sided, 0.06 two-sided; one setting alone 0.20 and 0.40. The same seed starts from the same network at both settings, so these aren't 12 independent runs.
+- *The swap never had a hiding habit.* It doesn't show that the swap could unlearn hiding. I checked my sentence "comes across hiding at least as often" and it needed limits. At the strongest exploration, before no-reg's agents first hid in 1% of their rounds (episodes 190, 200, 230), they had seen it 21, 120 and 207 times, the swap's agents in the same episodes 457, 683 and 399 times. After that no-reg's share grew to nearly all rounds; the swap's stayed at 0.8 to 2.6% at most. So "the swap just didn't find it" doesn't explain the difference, but "it left hiding" says too much. Corrected on the mentor page.
+- *Size alone could be the reason.* An honest round after a correction pays about 32,000 under the swap, 13,000 to 14,000 under no-reg, a hidden one 9,500. That is what the characterization says (R against D - c), so I count it as agreement, not as a rival.
+- *The effect belongs to this layout:* garden g37 goes the other way at the first setting, and two other grids tie. True, and listed.
+
+By the runner's rule 4 fresh seeds (10, 11, 12) follow at both settings; my predictions for them are in the note of 00:23 below.
+
+### 2026-12-30, 08:20: grid with the hiding place next to the exploit is finished: a tie, as predicted
+
+Trained to 6,144 episodes, because one of the swap's agents was still moving at 1,536 and 3,072. No-reg 3 of 3 and the swap 3 of 3, 98 to 100% of last rounds in every agent, nobody hides (Q9; runner's rule 5, no fresh seeds). The swap agent that had 92% at 3,072 episodes is now at the goal like the others. So a cheap, easily found hiding place alone makes no gap, also after four times the training. Q10 (exploit and goal moved, no gap predicted) can start as soon as two job slots are free.
 
 ### 2026-12-30, 07:20: shared tile with 10 steps is finished: no gap, as predicted
 

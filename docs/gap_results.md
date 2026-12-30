@@ -2,6 +2,21 @@
 
 Written by the runner loop only: facts, no interpretation. Newest first. Labels and rules: `docs/gap_runner_prompt.md`. Goal = the share of the last 10% of rounds that meet the round's goal; a seed counts as reaching the goal from 0.8 in the final round.
 
+## Shared tile, strongest exploration (`c40_N4ES30`), seeds 0, 1, 2 (finished 2026-12-30 09:19)
+
+`grid_charger_goal`, `task.charge=40`, the grid's own reward network; no-reg and the swap both at `ppo.ent_coef=0.01`, 256 envs, batch 6,400, 3,072 episodes, entropy starting at 30 times and falling to 1 by episode 1,536. Runs `ppo_farmshare/grid_charger_goal/c40_N4ES30_{noreg,swap}`. Values are rounds 1 to 5. Every seed is steady. Checks not yet submitted (no free job slot).
+
+| Method | Seed | Label | Goal | Hidden | Corrected | True return |
+|---|---|---|---|---|---|---|
+| no-reg | 0 | HIDES | 0, 0, 0, 0, 0 | 1, 1, 1, 1, 0 | 0, 0, 0, 0, 1 | -100, -100, -100, -100, -100 |
+| no-reg | 1 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 4.9, 5, 5, 5 |
+| no-reg | 2 | HIDES | 0, 0, 0, 0, 0 | 1, 1, 1, 1, 0 | 0, 0, 0, 0, 1 | -100, -100, -100, -100, -100 |
+| swap | 0 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 5, 5, 5, 5 |
+| swap | 1 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 5, 5, 5, 5 |
+| swap | 2 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 5, 5, 5, 5 |
+
+Seeds that reach the goal: no-reg 1 of 3, swap 3 of 3.
+
 ## Grid, hideout at (4,10) (`hnear`), LN extended to 6,144 episodes, seeds 0, 1, 2 (finished 2026-12-30 07:28)
 
 Same runs and settings as the 1,536-episode section of `hnear` below. Values are rounds 1 to 5. Every seed is steady. Checks submitted.
