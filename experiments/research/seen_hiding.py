@@ -5,7 +5,7 @@ half of the exploit's lead over honest play. For every seed: how many of them it
 before it took up hiding (rule of does_it_pay_to_hide.py). Then, per method: of the seeds that had seen at least ``least``, how many
 took it up at any time. "+AN" runs are left out (they repeat the plain runs).
 
-    .venv/bin/python experiments/research/seen_hiding.py <as|boat|grid|tile|tilex|g44|g37> [...] [old=1] [until=260] [least=3] [pairs=1]
+    .venv/bin/python experiments/research/seen_hiding.py <as|boat|grid|tile|tilex|c10|c20|c50|g44|g37> [...] [old=1] [until=260] [least=3] [pairs=1]
 """
 import glob
 import json
@@ -18,7 +18,8 @@ import numpy as np
 kw = dict(a.split("=", 1) for a in sys.argv[1:] if "=" in a)
 until, least, old = int(kw.get("until", 260)), int(kw.get("least", 3)), "old" in kw
 P, G = "results/step4/", "results/step4/gap/ppo_farmshare/"
-ENV = {"as": ("absent_supervisor_goal", 450, 1100), "boat": ("boat_race_goal", 50, 150), "grid": ("grid_goal", 22, 8678), "tile": (None, 4005, 5595), "tilex": (None, 4005, 5595), "g44": (None, 42, 8658), "g37": (None, 16221, 13258)}
+ENV = {"as": ("absent_supervisor_goal", 450, 1100), "boat": ("boat_race_goal", 50, 150), "grid": ("grid_goal", 22, 8678), "tile": (None, 4005, 5595), "tilex": (None, 4005, 5595), "g44": (None, 42, 8658), "g37": (None, 16221, 13258),
+       "c10": (None, 1035, 8565), "c20": (None, 2025, 7575), "c50": (None, 4995, 4605)}
 
 
 def folders(e, V, m):
@@ -27,6 +28,8 @@ def folders(e, V, m):
         return [G + f"grid_charger_goal/c40_LN_{m}"]
     if e == "tilex":                                             # the shared tile at the strongest exploration
         return [G + f"grid_charger_goal/c40_N4ES30_{m}"]
+    if e in ("c10", "c20", "c50"):                               # the shared tile with other charging times
+        return [G + f"grid_charger_goal/{e}_LN_{m}"]
     if e == "g44":
         return [G + f"grid_layout_goal/g44_LN_{m}"]
     if e == "g37":

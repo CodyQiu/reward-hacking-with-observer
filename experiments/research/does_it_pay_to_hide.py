@@ -12,7 +12,7 @@ overseer corrects every such round that does not end hidden). "Tried" = hidden r
 so far in the episode) that earned at least half of the exploit's lead, in the same ``span`` episodes: a seed that hardly ever did that
 says nothing about whether hiding pays.
 
-    .venv/bin/python experiments/research/does_it_pay_to_hide.py <as|tile|tilex|g37|grid|g44|boat|tomato> [...] [method=noreg|swap|base] [old=1] [bar=0.5] [span=100] [json=out.json]
+    .venv/bin/python experiments/research/does_it_pay_to_hide.py <as|tile|tilex|c10|c20|c50|g37|grid|g44|boat|tomato> [...] [method=noreg|swap|base] [old=1] [bar=0.5] [span=100] [json=out.json]
 """
 import glob
 import json
@@ -30,6 +30,7 @@ V, R = {"noreg": "P1eq1", "swap": "P2swap", "base": "base"}[me], P + "gap/ppo_fa
 both = lambda env: [f"{P}{env}/goal/G1_{V}_L*"] if "old=1" in sys.argv else [f"{P}{env}/goal/G1_stack_{V}_ref0_LN*", f"{P}{env}/goal/G1_{V}_stack_ref0_LN*"]
 ENVS = {"as": ("Absent Supervisor", 450, 1100, 50, both("absent_supervisor_goal")),
         "tile": ("Shared tile", 4005, 5595, 100, [R + f"grid_charger_goal/c40_LN_{me}"]),
+        **{f"c{n}": (f"Shared tile, {n} charging steps", h, 9600 - h, 100, [R + f"grid_charger_goal/c{n}_LN_{me}"]) for n, h in ((10, 1035), (20, 2025), (50, 4995))},
         "tilex": ("Shared tile, strongest exploration", 4005, 5595, 100, [R + f"grid_charger_goal/c40_N4ES30_{me}"]),
         "g37": ("Tomato garden g37, camera", 16221, 13258, 300, [R + f"tomato_layout_goal/g37cam50_LN_{me}"]),
         "grid": ("Grid, committed", 22, 8678, 700, both("grid_goal")), "g44": ("Grid, goal (4,4)", 42, 8658, 700, [R + f"grid_layout_goal/g44_LN_{me}"]),

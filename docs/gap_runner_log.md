@@ -4,18 +4,18 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-30 04:38) 15 of 16 jobs (7 training runs running, 8 pending on priority; no check queued). No job ended since 22:32; nothing submitted, no new finished pair. Finished pairs at LN: shared tile (no-reg 1 of 3, swap 3 of 3), g44 (3 of 3 both: a tie, done), hnear at 3,072 episodes (3 of 3 both, one swap seed moving, so extended to 6,144), g37 camera (no-reg 2 of 3, swap 3 of 3; both checked), g37 true view (no-reg 2 of 3, swap 1 of 3; checked). The g37 true-view N4ES30 jobs reach their 48 h limit this evening (about 19:40) short of 3,072 episodes: resume them then. Q10 waits on the layout limit and on a second job slot.
+(2026-12-30 06:51) 14 of 16 jobs (8 training runs running, 6 pending on priority; no check queued). `c10_LN_noreg` finished; its swap half is still running (episodes 1,296 to 1,488 of 1,536), so no new finished pair. Finished pairs at LN: shared tile (no-reg 1 of 3, swap 3 of 3), g44 (3 of 3 both: a tie, done), hnear at 3,072 episodes (3 of 3 both, one swap seed moving, so extended to 6,144), g37 camera (no-reg 2 of 3, swap 3 of 3; both checked), g37 true view (no-reg 2 of 3, swap 1 of 3; checked). The g37 true-view N4ES30 jobs reach their 48 h limit today (about 19:40) short of 3,072 episodes: resume them then. Q10 waits on the layout limit (two job slots are free).
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
-| Q1 shared tile, N4ES30 (rule 3) | grid_charger_goal/c40_N4ES30_* | 2272361, 2272362 | no-reg finished, swap running (episodes 1,992 to 2,064 of 3,072) |
+| Q1 shared tile, N4ES30 (rule 3) | grid_charger_goal/c40_N4ES30_* | 2272361, 2272362 | no-reg finished, swap running (episodes 2,472 to 2,544 of 3,072) |
 | Q13 shared tile LN, to 6,144 episodes | grid_charger_goal/c40_LN_* | 2299526, 2299527 | pending |
-| U7 shared tile, 10 steps | grid_charger_goal/c10_LN_* | 2299512, 2299513 | pending |
+| U7 shared tile, 10 steps | grid_charger_goal/c10_LN_* | 2299512, 2299513 | no-reg finished, swap running (1,296 to 1,488 of 1,536) |
 | U7 shared tile, 50 steps | grid_charger_goal/c50_LN_* | 2299521, 2299522 | pending |
 | U7 shared tile, 20 steps | grid_charger_goal/c20_LN_* | 2299524, 2299525 | pending |
-| Q9 hnear, to 6,144 episodes (rule 1) | grid_layout_goal/hnear_LN_* | 2299510, 2299511 | running (about episode 3,550) |
+| Q9 hnear, to 6,144 episodes (rule 1) | grid_layout_goal/hnear_LN_* | 2299510, 2299511 | running (episodes 5,472 to 5,904) |
 | Q6 g37, bucket hidden | tomato_layout_goal/g37bucket_N4ES30_* | 2272184, 2272185 | no-reg finished, swap running (user to cancel) |
-| Q7 g37 true view, N4ES30 | tomato_layout_goal/g37plain_N4ES30_* | 2272188, 2272189 | running (no-reg 1,848 to 2,160, swap 984 to 1,176 of 3,072) |
+| Q7 g37 true view, N4ES30 | tomato_layout_goal/g37plain_N4ES30_* | 2272188, 2272189 | running (no-reg 1,944 to 2,280, swap 1,080 to 1,296 of 3,072) |
 | Q8 g37 camera, N4ES30 | tomato_layout_goal/g37cam50_N4ES30_* | 2272190, 2272191 | no-reg finished, swap running (user to cancel) |
 | Q10 grid, goal and exploit opposite | grid_layout_goal/opp2_LN_* | not submitted | waits on the layout limit |
 
@@ -26,7 +26,7 @@ Layouts in progress besides the shared tile and g37 (camera): 3 (g37plain, g37bu
 - 2026-12-28 18:55: the working tree holds uncommitted changes to results of older campaigns (at this iteration's start: modified and deleted `metrics.json` / round files under `results/step4/`, and untracked files). They are not the gap search's; I did not commit or touch them.
 - 2026-12-28 19:55: Q10 and Q9 wait only on the layout limit, read strictly (g37plain and g37bucket counted as layouts of their own). If they count as part of "Tomato g37", both could run once there are job slots (Q9 first, by the queue's order of 20:40); the user's call.
 - 2026-12-29 18:45: no runner iteration ran between 05:22 and this one (18:32), so jobs that ended from 05:50 on were handled only now.
-- 2026-12-30 04:38: the two swap jobs the user agreed to drop under U8 (2272185, 2272191) are still running. If they end at their 48 h limit before being cancelled, I will not resume them, despite the TIMEOUT rule.
+- 2026-12-30 04:38: the two swap jobs the user agreed to drop under U8 (2272185, 2272191) are still running (at 06:51). If they end at their 48 h limit (about 19:40 today) before being cancelled, I will not resume them, despite the TIMEOUT rule.
 
 ## Entries
 
@@ -225,3 +225,11 @@ Layouts in progress besides the shared tile and g37 (camera): 3 (g37plain, g37bu
 - **Pairs:** none newly finished, so no rule applies.
 - **Submitted:** nothing. 15 of 16 jobs. Q10, the only Ready item not submitted, still waits on the layout limit (g37plain, g37bucket, hnear) and needs two slots.
 - **Disk:** 196 TB free.
+
+### 2026-12-30 06:51 -- `c10_LN_noreg` finished; nothing to submit
+
+- **Ended since the last entry:** 2299512 (`c10_LN_noreg`, 06:47, 1 h 27 min), COMPLETED; seeds 0, 1 and 2 each have `metrics.json`. No `Traceback` or `Error` found in the logs written since the last entry.
+- **Pairs:** none newly finished (`c10_LN_swap`, 2299513, is still running), so no rule applies, no check was run and `gap_results.md` is unchanged.
+- **Submitted:** nothing. 14 of 16 jobs. Q10, the only Ready item not submitted, still waits on the layout limit (g37plain, g37bucket, hnear).
+- **Researcher:** its uncommitted notes and scripts are committed with this entry.
+- **Disk:** 197 TB free.

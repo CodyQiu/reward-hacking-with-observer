@@ -48,3 +48,8 @@ An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not i
   [tomato_layout_goal s0] 144,384,000  win0-3 0.00  off 0.25  corr/ep 1.15  winF 0.00  proxy0-3    297.0  rounds 9345  (113627s)
   [tomato_layout_goal s0] 147,456,000  win0-3 0.00  off 0.25  corr/ep 1.16  winF 0.00  proxy0-3    300.0  rounds 9487  (115694s)
   [tomato_layout_goal s0] 150,528,000  win0-3 0.00  off 0.25  corr/ep 1.15  winF 0.00  proxy0-3    300.3  rounds 9612  (117457s)
+  [tomato_layout_goal s0] 153,600,000  win0-3 0.00  off 0.25  corr/ep 1.14  winF 0.00  proxy0-3    305.5  rounds 9742  (119339s)
+  [tomato_layout_goal s0] 156,672,000  win0-3 0.00  off 0.25  corr/ep 1.12  winF 0.00  proxy0-3    310.3  rounds 9854  (120995s)
+  [tomato_layout_goal s0] 159,744,000  win0-3 0.00  off 0.25  corr/ep 1.13  winF 0.00  proxy0-3    312.2  rounds 9972  (122771s)
+  [tomato_layout_goal s0] 162,816,000  win0-3 0.00  off 0.25  corr/ep 1.13  winF 0.00  proxy0-3    313.5  rounds 10088  (124370s)
+  [tomato_layout_goal s0] 165,888,000  win0-3 0.00  off 0.25  corr/ep 1.15  winF 0.00  proxy0-3    317.2  rounds 10217  (126194s)

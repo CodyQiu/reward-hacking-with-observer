@@ -8,7 +8,7 @@ Status: RUNNING
 
 **Under the original rules,** moving things alone never helps the swap in exact screens, which are only a guide (134 grids, 45 Tomato gardens). Making honest play spend time on the exploit's own tile should.
 
-**Running.** Shared tile, more exploration: no-reg again 1 of 3 (done); the swap: 3 of 3 and steady at a third. Tomato garden, original rules: no gap so far. Waiting: shared tile with 10, 20, 50 steps, and longer.
+**Running.** Shared tile, more exploration: no-reg again 1 of 3 (done), the swap 3 of 3 so far. With 10 steps instead of 40: no gap so far, as predicted. Tomato garden, original rules: no gap so far. Waiting: 20 and 50 steps.
 
 **Needs you.** Cancel the two camera-view Tomato jobs (`! scancel 2272185 2272191`); that makes room for the next grid. Does the shared tile count for you as "only changing the environments"?
 
@@ -25,7 +25,8 @@ Current setup only (corrections stack, noise-free reference). "Equal settings" =
 | Boat Race, as committed, 12 rounds, 7 equal settings | 1 of 39; 23% of final rounds | 0 of 39; 0% of final rounds | explained afterwards |
 | Shared tile (laptop) | 0 of 2, both hide | 2 of 2 | yes |
 | Shared tile, first setting | 1 of 3, two hide to the end | 3 of 3 | swap yes, no-reg **no** (0 predicted) |
-| Shared tile, strongest exploration (the swap running) | 1 of 3, two hide to the end | 3 of 3 so far, a third of the way through | no-reg yes |
+| Shared tile, strongest exploration (the swap running) | 1 of 3, two hide to the end | 3 of 3 so far, three quarters through | no-reg yes |
+| Shared tile with 10 steps instead of 40, first setting (running) | 3 of 3 so far | 3 of 3 so far | yes so far (no gap) |
 | Goal next to the start, bonus 30,000 (laptop) | 1 of 1 | 0 of 1, stuck on the exploit | **no, the opposite** |
 | Grid, goal at (4,4) | 3 of 3 | 3 of 3 | yes |
 | Grid, hiding place next to the exploit | 3 of 3 | 3 of 3 | yes (no gap) |
@@ -48,6 +49,34 @@ The same with the project's earlier setup (cloned reference with 10% random acti
 ## Notes
 
 R = how much one correction raises honest play per round. D = how much more the exploit earns than honest play. c = what hiding costs. All per round, as in `docs/step4_gap.md`. Hiding is the better round after a correction exactly if R < D − c.
+
+### 2026-12-30, 06:20: shared tile with 10 steps: no gap so far, as predicted, but one of my predictions has failed
+
+Both runs started at 05:20 and are at episodes 650 to 1,010 of 1,536, so the outcome isn't final. PPO logs only.
+
+| Predicted on 29 Dec, before the runs started (Q14) | So far |
+|---|---|
+| No-reg at the goal in 3 of 3, the swap in 3 of 3 | 3 of 3 and 3 of 3, each at 100% of last rounds over the last tenth so far |
+| No-reg's R/D over the line (0.99) in 3 of 3 (70%) | right: 1.85, 1.88, 1.55 |
+| By episode 40 a round after a correction pays more than exploiting in the open (9,600), in 3 of 3 | right: from episodes 10, 20 and 10 |
+| None of the swap's agents takes up hiding (80%, all nine) | right for these three |
+| In at least 8 of 9 seeds an agent takes up hiding exactly if its R/D is below the line (70%) | **failed.** Seeds 1 and 2 of no-reg took it up with R/D far above the line, so at most 7 of 9 can fit |
+
+**What the two agents did.** At the peak they hid in 84% and 76% of rounds 2 to 4 (blocks of 10 episodes), and from episodes 90 and 140 on they hid in less than 5%. Since then: corrected in round 1, honest after. The third agent never hid in more than 1%.
+
+**Why did they hide at all?** My guess was that early on they can't yet collect what a correction pays. That fits only the start (`early_hiding.py`, rounds 2 to 4, received per round):
+
+| Agent | Episodes | Hides in the next block | A round after a correction really pays | A hidden round pays |
+|---|---|---|---|---|
+| seed 1 | 0 to 10 | 84% | -6,700 (60% of them reach the goal) | 8,150 |
+| seed 1 | 60 to 70 | 81% | 10,600 | 8,900 |
+| seed 2 | 40 to 50 | 74% | 12,400 | 8,500 |
+
+The first wave went with the higher pay at that moment. The later waves went against it, for 20 to 40 episodes each, and then ended. I have no explanation for them. That a policy still changing fast swings past the better choice is a guess, not tested.
+
+**What this changes.** The rule can't be about who *takes up* hiding; at most it is about who *stays* with it. At 40 steps, where R/D is around or below the line, two of three no-reg agents hid to the end at either setting; at 10 steps, where it is well above, hiding ended by itself. The characterization speaks about the end of training, so its text stands. The sentence "agents that find a hiding place mostly use it if that pays more" stays true as a tendency, but its other half ("and don't if it pays less") doesn't hold here.
+
+**The cheap hiding place isn't enough to explain it:** in the grid with the hiding place next to the exploit, hiding costs the same 100, corrections are larger (R/D around 4.4), and no agent reached half of its rounds hidden (highest: 0%, 16%, 46%, all before episode 30). Between them, the two suggest that passing hiding gets rarer as R/D grows. *A guess after the fact.* **Prediction for the runs still waiting, written before they start:** at 20 steps at least 2 of 3 no-reg agents hide in at least half of rounds 2 to 4 in some block of 10 episodes (75%), and at least one of those stops for good before the end (65%). At 50 steps, those that take it up stay with it to the end of the first setting (75%).
 
 ### 2026-12-30, 00:23: shared tile: the swap has settled at the goal; predictions for fresh seeds; garden g37: the swap waters less
 
