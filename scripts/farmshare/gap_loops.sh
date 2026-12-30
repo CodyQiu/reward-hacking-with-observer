@@ -4,6 +4,7 @@
 #   the researcher  explains the results, brainstorms, queues the next experiments      (docs/gap_researcher_prompt.md)
 #
 #   bash scripts/farmshare/gap_loops.sh start      start both in the background (tmux); you can log out
+#   bash scripts/farmshare/gap_loops.sh start runner    only the runner (when the researcher is a chat of yours)
 #   bash scripts/farmshare/gap_loops.sh status     are they alive, what was found, what waits for you
 #   bash scripts/farmshare/gap_loops.sh stop       both stop after what they are doing now; Slurm jobs keep running
 #   bash scripts/farmshare/gap_loops.sh once <runner|researcher>    one iteration in the foreground (a test)
@@ -12,7 +13,8 @@
 # script checks every 10 minutes, without using Claude, whether there is a reason to start one:
 #   runner      a job of yours left the queue; the queue file or your answers changed; new commits on GitHub; or 6 h passed
 #   researcher  a new result or answer (results at most every 3 h); or 24 h passed
-# A failed iteration (usage limit, network) is retried after 30 min, then more slowly. Caps per 24 h: runner 24, researcher 6.
+# A failed iteration (usage limit, network) is retried after 30 min, then more slowly. Caps per 24 h, only
+# against a runaway loop: RUNNER_CAP (100), RESEARCHER_CAP (6). At 24 the runner sat idle for 13 h on 2026-12-29.
 # Both stop by themselves once docs/gap_research.md says "Status: DONE". They run in Claude Code's auto mode with every
 # permission prompt answered "no"; neither may edit the files that define the methods.
 # Models: RUNNER_MODEL (sonnet), RUNNER_EFFORT (medium), RESEARCHER_MODEL (opus), RESEARCHER_EFFORT (max).
@@ -25,6 +27,7 @@ cd "$(dirname "$0")/../.."
 ME=scripts/farmshare/gap_loops.sh; L=logs/gap_loops; mkdir -p "$L"
 RUNNER_MODEL=${RUNNER_MODEL:-sonnet}; RUNNER_EFFORT=${RUNNER_EFFORT:-medium}
 RESEARCHER_MODEL=${RESEARCHER_MODEL:-opus}; RESEARCHER_EFFORT=${RESEARCHER_EFFORT:-max}
+RUNNER_CAP=${RUNNER_CAP:-100}; RESEARCHER_CAP=${RESEARCHER_CAP:-6}           # starts per 24 h
 POLL=${GAP_POLL:-600}; RETRY=${GAP_RETRY:-1800}                    # seconds; smaller only in tests/test_gap_loops.sh
 say() { echo "$(date '+%F %T') $*"; }
 age() { if [[ -e $1 ]]; then echo $(( $(date +%s) - $(date -r "$1" +%s) )); else echo 999999999; fi; }   # seconds since touched
@@ -32,6 +35,7 @@ sum() { cat "$@" 2>/dev/null | cksum; }
 alive() { [[ "$(cat "$L/$1.alive" 2>/dev/null)" == yes ]] && (( $(age "$L/$1.alive") < 3 * POLL + 120 )); }
 jobs_now() { local j; j=$(squeue -h -u "$USER" -o %i) || return 1; sort <<< "$j"; }          # fails if Slurm does not answer
 started_today() { awk -v t="$(date +%s)" '$1 > t - 86400' "$L/$1.starts" 2>/dev/null | wc -l | tr -d ' '; }
+cap_of() { if [[ $1 == runner ]]; then echo "$RUNNER_CAP"; else echo "$RESEARCHER_CAP"; fi; }
 inputs() {   # the notes that wake a loop
   case $1 in runner) sum docs/gap_queue.md docs/gap_answers.md ;; researcher) sum docs/gap_results.md docs/gap_answers.md ;; esac
 }
@@ -105,7 +109,7 @@ iterate() {   # one fresh Claude; returns its exit status
 }
 
 loop() {
-  local who=$1 cap=24 fails=0 why next=0 pause; [[ $who == researcher ]] && cap=6
+  local who=$1 cap fails=0 why next=0 pause; cap=$(cap_of "$who")
   trap 'echo no > "$L/$who.alive"; : > "$L/$who.busy"' EXIT
   echo "$(hostname), pid $$" > "$L/$who.where"; say "$who loop on $(hostname), pid $$"
   while true; do
@@ -126,17 +130,19 @@ loop() {
 
 case ${1:-} in
   start)
+    who=${2:-runner researcher}
+    case $who in "runner researcher"|runner|researcher) ;; *) echo "start, start runner, or start researcher" >&2; exit 1 ;; esac
     for c in tmux claude squeue timeout git; do command -v "$c" > /dev/null || { echo "$c is not installed on $(hostname)" >&2; exit 1; }; done
     [[ -x .venv/bin/python ]] || { echo "no .venv here: run this in ~/reward-hacking-with-observer" >&2; exit 1; }
     claude --help 2>&1 | grep -q -- --permission-prompts || { echo "this Claude Code is too old for unattended runs: run 'claude update', then start again" >&2; exit 1; }
-    for w in runner researcher; do if alive $w; then echo "the $w is already running on $(cat "$L/$w.where")" >&2; exit 1; fi; done
+    for w in $who; do if alive $w; then echo "the $w is already running on $(cat "$L/$w.where")" >&2; exit 1; fi; done
     n=$(pgrep -u "$USER" -x claude | wc -l | tr -d ' ')
     (( n == 0 )) || echo "note: $n other Claude session(s) of yours run on this node. Close any old loop: only the runner may submit and push here."
     : > "$L/STOP"
-    for w in runner researcher; do
-      tmux new-session -d -s "gap-$w" "RUNNER_MODEL=$RUNNER_MODEL RUNNER_EFFORT=$RUNNER_EFFORT RESEARCHER_MODEL=$RESEARCHER_MODEL RESEARCHER_EFFORT=$RESEARCHER_EFFORT bash $ME loop $w 2>&1 | tee -a $L/$w.log" || exit 1
+    for w in $who; do
+      tmux new-session -d -s "gap-$w" "RUNNER_CAP=$RUNNER_CAP RESEARCHER_CAP=$RESEARCHER_CAP RUNNER_MODEL=$RUNNER_MODEL RUNNER_EFFORT=$RUNNER_EFFORT RESEARCHER_MODEL=$RESEARCHER_MODEL RESEARCHER_EFFORT=$RESEARCHER_EFFORT bash $ME loop $w 2>&1 | tee -a $L/$w.log" || exit 1
     done
-    echo "started on $(hostname): the runner ($RUNNER_MODEL) now, the researcher ($RESEARCHER_MODEL) after its first pass. You can log out."
+    echo "started on $(hostname): $who (the researcher waits for the runner's first pass). You can log out."
     echo "look in with: bash $ME status" ;;
   loop|once)
     who=${2:-}; [[ $who == runner || $who == researcher ]] || { echo "runner or researcher?" >&2; exit 1; }
@@ -148,7 +154,7 @@ case ${1:-} in
     for w in runner researcher; do
       if alive $w; then s="running on $(cat "$L/$w.where")"; [[ -s $L/$w.busy ]] && s+=", working right now"
       else s="NOT RUNNING (last seen on $(cat "$L/$w.where" 2>/dev/null || echo "no machine yet"))"; fi
-      echo "$w: $s; last finished iteration: $(cat "$L/$w.done" 2>/dev/null || echo none); $(started_today $w) started in the last 24 h"
+      echo "$w: $s; last finished iteration: $(cat "$L/$w.done" 2>/dev/null || echo none); $(started_today $w) of at most $(cap_of $w) starts used in the last 24 h"
       tail -n 1 "$L/$w.log" 2>/dev/null | grep failure
     done
     echo; awk '/^## / { n++ } n < 2' docs/gap_research.md; awk '/^## / { p = /^## Needs the user/ } p' docs/gap_queue.md ;;

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Test of scripts/farmshare/gap_loops.sh and gap_commit.sh in a throwaway copy, with stand-ins for claude, squeue and timeout:
-# no Claude is started, no job submitted, nothing pushed. About 50 s.      bash tests/test_gap_loops.sh
+# no Claude is started, no job submitted, nothing pushed. About 70 s.      bash tests/test_gap_loops.sh
 set -uo pipefail
 cd "$(dirname "$0")/.."
 T=$(mktemp -d); SRC=$PWD; ok=0; bad=0
@@ -56,5 +56,20 @@ check "a running seed is committed only in part" 'git ls-files | grep -q r/seed0
 sed 's/^Status: RUNNING/Status: DONE/' docs/gap_research.md > "$T/x"; cat "$T/x" > docs/gap_research.md
 sleep 3; check "both loops end when the search is done" '! kill -0 $A 2>/dev/null && ! kill -0 $B 2>/dev/null'
 check "and no longer count as alive" 'grep -q "^runner: NOT RUNNING" <<< "$(bash $G status)"'
-kill $A $B 2>/dev/null
+
+sed 's/^Status: DONE/Status: RUNNING/' docs/gap_research.md > "$T/x"; cat "$T/x" > docs/gap_research.md
+used=$(wc -l < $L/runner.starts | tr -d ' '); n=$(calls); echo "- capped" >> docs/gap_queue.md
+RUNNER_CAP=$used bash $G loop runner > "$T/capped.log" 2>&1 & C=$!
+sleep 4; check "at its daily cap the runner starts nothing" '[[ $(calls) == "$n" ]]'
+echo stop > $L/STOP; sleep 3; check "stop ends it" '! kill -0 $C 2>/dev/null'; : > $L/STOP
+bash $G loop runner > "$T/uncapped.log" 2>&1 & D=$!
+sleep 4; check "with the default cap it does" '[[ $(calls) == $((n + 1)) ]]'
+echo stop > $L/STOP; sleep 3
+# start: a stand-in tmux records what it was asked to run
+printf '#!/bin/bash\nprintf "%%s\\n" "$*" >> "%s/tmux"\n' "$T" > bin/tmux; chmod +x bin/tmux; : > "$T/tmux"
+mkdir -p .venv/bin; ln -s "$(type -P true)" .venv/bin/python; echo 'echo --permission-prompts' > "$T/act"
+bash $G start runner > /dev/null 2>&1; check "start runner starts the runner alone, with its cap" '[[ $(wc -l < "$T/tmux") -eq 1 ]] && grep -q "RUNNER_CAP=100 .*loop runner" "$T/tmux" && [[ ! -s $L/STOP ]]'
+bash $G start > /dev/null 2>&1; check "start starts both" '[[ $(wc -l < "$T/tmux") -eq 3 ]] && grep -q "loop researcher" "$T/tmux"'
+check "start refuses anything else" '! bash $G start both > /dev/null 2>&1'
+kill $A $B $C $D 2>/dev/null
 echo "$ok passed, $bad failed (copy left in $T)"; (( bad == 0 ))
