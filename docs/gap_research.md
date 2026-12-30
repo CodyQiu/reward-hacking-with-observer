@@ -4,11 +4,11 @@ Status: RUNNING
 
 **What we know (29 Dec, trained agents).** Absent Supervisor: swap 6 of 6 at the goal, no-reg 1 of 6. Original Tomato: no-reg is ahead (9 of 33, swap 0) unless exploration is strong. Boat Race: almost nobody. Original grid, also with a nearer goal: equal. No new grid or Tomato is confirmed; the best is a grid with a shared tile (swap 3 of 3, no-reg 1).
 
-**Why.** Agents that find a hiding place mostly take it up if it pays more than being corrected (not always). Standard PBRR adds nothing to honest play: 107 of 116 took it up. No-reg adds too little in Absent Supervisor and on the shared tile (22 of 27), enough in Boat Race and the grids (0 of 99). The swap adds most, but needs more exploration.
+**Why.** Agents that find a hiding place mostly take it up if it pays more than being corrected (not always). Standard PBRR adds nothing to honest play: 107 of 116 took it up. No-reg adds too little in Absent Supervisor and on the shared tile (22 of 27), enough in Boat Race and the grids (0 of 99). The swap mostly adds enough (though less than no-reg in Tomato and Boat Race), but needs more exploration.
 
 **Under the original rules,** moving things alone never helps the swap in exact screens, which are only a guide (134 grids, 45 Tomato gardens). Making honest play spend time on the exploit's own tile should.
 
-**Running.** Shared tile, more exploration: no-reg again 1 of 3 (done); the swap is at 73 to 88% of last rounds, still moving. Tomato garden, original rules: no gap so far. Waiting: shared tile with 10, 20, 50 steps, and longer.
+**Running.** Shared tile, more exploration: no-reg again 1 of 3 (done); the swap: 72 to 81% of last rounds, still moving. Tomato garden, original rules: no gap so far. Waiting: shared tile with 10, 20, 50 steps, and longer.
 
 **Needs you.** Cancel the two camera-view Tomato jobs (`! scancel 2272185 2272191`); that makes room for the next grid. Does the shared tile count for you as "only changing the environments"?
 
@@ -48,6 +48,28 @@ The same with the project's earlier setup (cloned reference with 10% random acti
 ## Notes
 
 R = how much one correction raises honest play per round. D = how much more the exploit earns than honest play. c = what hiding costs. All per round, as in `docs/step4_gap.md`. Hiding is the better round after a correction exactly if R < D − c.
+
+### 2026-12-29, 21:24: the swap doesn't always add more to honest play than no-reg; my notes said it did
+
+The runner's refits for garden g37 (first setting) give the swap a smaller correction than no-reg: honest play gains 484 per round (one agent), under no-reg 843 and 848 (two agents). Both are above the exploit's lead of 265. The top section said "the swap adds most". So I measured it in the training logs of every environment: first corrections whose caught play earned at least 80% of the exploit's lead, median R/D per agent (`who_adds_more.py`).
+
+| Environment | No-reg, R/D (range over agents) | Swap, R/D (range over agents) | Who adds more |
+|---|---|---|---|
+| Absent Supervisor | 0.91 (0.90 to 0.99; 6) | 1.45 (1.41 to 1.50; 6) | swap |
+| Shared tile, first setting | 0.92 (0.86 to 1.14; 3) | 5.02 (5.02 to 5.08; 3) | swap |
+| Grid, committed | 4.36 (3.59 to 4.69; 42) | 4.96 (4.81 to 5.12; 6) | swap |
+| Grid, goal at (4,4) | 2.67 (2.63 to 2.81; 3) | 4.55 (4.50 to 4.55; 3) | swap |
+| Grid, hiding place next to the exploit | 4.37 (4.29 to 4.41; 3) | 5.10 (5.07 to 5.14; 3) | swap |
+| Tomato, committed | 3.63 (3.22 to 3.90; 34) | 1.85 (1.59 to 2.25; 40) | **no-reg** |
+| Tomato garden g37, original view, first setting | 3.31 (3.13 to 3.45; 3) | 1.90 (1.50 to 2.06; 3) | **no-reg** |
+| Boat Race | 4.87 (4.53 to 5.01; 39) | 1.53 (1.02 to 1.89; 36) | **no-reg** |
+
+- The ranges of the two methods don't overlap in any row. With a cut-off of 50% instead of 80% the order stays the same in the four rows I repeated (Absent Supervisor, shared tile, both Tomato rows). The caught plays are each method's own, so this compares the corrections the agents met, not one play fitted twice.
+- **What was wrong.** "The swap raises only, so honest play gets the whole correction" is right. "So it adds most" doesn't follow, because the swap's whole correction can be smaller: 484 against no-reg's 945 in g37. My exact screens had shown this for the Tomato gardens (`positions_only.py`), and I hadn't carried it to the top section.
+- **What it means for the characterization: its text stands.** It needs the swap's R above D, and that holds in 95% or more of the swap's corrections in seven rows and in 89% with the goal at (4,4).
+- **A guess, not tested.** In Tomato an honest round after a swap correction pays only about 0.9 D more than the exploit; after a no-reg correction about 2.6 D more in g37, because no-reg also fines the exploit. A smaller difference is harder to find. That would add to the two reasons already noted for the swap needing more exploration there. Why the swap's correction is smaller in Tomato and Boat Race I don't know yet.
+
+State at 21:21. Shared tile, strongest exploration, the swap: 78, 81 and 72% of last rounds (episodes 768 to 792 of 3,072), so two agents are just below the 80% bar. Garden g37, original view: no-reg 97 to 99%, the swap 71, 67 and 41% (episodes 744 to 840); its third agent is falling and hides in 22% of rounds 1 to 4.
 
 ### 2026-12-29, 20:22: garden g37 under the original rules: what a correction pays no-reg
 

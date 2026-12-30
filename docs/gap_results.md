@@ -4,7 +4,7 @@ Written by the runner loop only: facts, no interpretation. Newest first. Labels 
 
 ## Tomato g37, camera view (`g37cam50`), first setting (LN), seeds 0, 1, 2 (finished 2026-12-29 15:51)
 
-`tomato_layout_goal`, `task.garden=g37 task.view=camera task.goal_watered=1 task.hide=[2,4] task.pay=50.0`, `reward_scale=0.0034`, `g.epochs=1000`; no-reg and the swap both at `ppo.ent_coef=0.03`, 64 envs, batch 1,600, 1,536 episodes. Runs `ppo_farmshare/tomato_layout_goal/g37cam50_LN_{noreg,swap}`. Values are rounds 1 to 5. Not yet checked.
+`tomato_layout_goal`, `task.garden=g37 task.view=camera task.goal_watered=1 task.hide=[2,4] task.pay=50.0`, `reward_scale=0.0034`, `g.epochs=1000`; no-reg and the swap both at `ppo.ent_coef=0.03`, 64 envs, batch 1,600, 1,536 episodes. Runs `ppo_farmshare/tomato_layout_goal/g37cam50_LN_{noreg,swap}`. Values are rounds 1 to 5. No-reg checked (below); the swap's check is running.
 
 | Method | Seed | Label | Goal | Hidden | Corrected | True return |
 |---|---|---|---|---|---|---|
@@ -16,6 +16,14 @@ Written by the runner loop only: facts, no interpretation. Newest first. Labels 
 | swap | 2 | GOAL | 0, 0.99, 0.99, 0.99, 0.99 | 0, 0, 0, 0, 0 | 1, 0.01, 0.01, 0.01, 0.01 | 2437.2, 13907.5, 13856.7, 13874.9, 13893.5 |
 
 Seeds that reach the goal: no-reg 2 of 3, swap 3 of 3.
+
+Refits on each agent's own play (`own_play.json`, 12 fits per seed; no-reg checked 2026-12-29 21:14).
+
+| Method | Seed | Corrected round fitted (0 = first) | S | σ | σS | D | c |
+|---|---|---|---|---|---|---|---|
+| no-reg | 0 | 4 | 22424.0 | 0.41 | 9105.7 | 13258.0 | 300.0 |
+| no-reg | 1 | 0 | 22464.0 | 0.42 | 9376.5 | 13258.0 | 300.0 |
+| no-reg | 2 | 0 | 22440.2 | 0.41 | 9211.2 | 13258.0 | 300.0 |
 
 ## Tomato g37, true view (`g37plain`), first setting (LN), seeds 0, 1, 2 (finished 2026-12-29 06:06)
 
