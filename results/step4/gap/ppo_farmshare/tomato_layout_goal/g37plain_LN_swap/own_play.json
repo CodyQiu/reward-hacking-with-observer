@@ -1,0 +1,63 @@
+{
+ "seed0": {
+  "episodes": 1536,
+  "label": "HIDES",
+  "note": "no round is corrected in half of its copies"
+ },
+ "seed1": {
+  "episodes": 1536,
+  "label": "HIDES",
+  "note": "no round is corrected in half of its copies"
+ },
+ "seed2": {
+  "episodes": 1536,
+  "label": "GOAL",
+  "corrected_round": 0,
+  "corrected_play_earns": 583.6,
+  "open_exploit": 589.5718700000011,
+  "hiding": 589.5718700000011,
+  "honest": 324.41142595884065,
+  "D": 265.1604440411605,
+  "c": 0.0,
+  "S": 484.4,
+  "S_over_D": 1.83,
+  "sigma": 1.0,
+  "S_by_fit": [
+   447.0,
+   521.3,
+   475.8,
+   509.1,
+   484.8,
+   484.6,
+   479.9,
+   484.1,
+   457.0,
+   456.6,
+   513.4,
+   498.7
+  ],
+  "sigma_by_fit": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "sigma_S": 484.4,
+  "D_minus_c": 265.1604440411605,
+  "predicts": "honest beats hiding",
+  "share_of_fits_honest_beats_hiding": 1.0,
+  "diagnostic_best_round": {
+   "over_hiding": 1.62,
+   "goal": 1.0,
+   "true": 285.5
+  }
+ }
+}

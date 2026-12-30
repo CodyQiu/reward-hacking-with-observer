@@ -8,7 +8,7 @@ Status: RUNNING
 
 **Under the original rules,** moving things alone never helps the swap in exact screens, which are only a guide (134 grids, 45 Tomato gardens). Making honest play spend time on the exploit's own tile should.
 
-**Running.** Shared tile, more exploration: no-reg is done, again 1 of 3. The swap decides: 80 to 89% of last rounds, still moving. Tomato garden, original rules: no gap. Waiting: shared tile with 10, 20, 50 steps, and trained longer.
+**Running.** Shared tile, more exploration: no-reg again 1 of 3 (done); the swap is at 73 to 88% of last rounds, still moving. Tomato garden, original rules: no gap so far. Waiting: shared tile with 10, 20, 50 steps, and longer.
 
 **Needs you.** Cancel the two camera-view Tomato jobs (`! scancel 2272185 2272191`); that makes room for the next grid. Does the shared tile count for you as "only changing the environments"?
 
@@ -48,6 +48,12 @@ The same with the project's earlier setup (cloned reference with 10% random acti
 ## Notes
 
 R = how much one correction raises honest play per round. D = how much more the exploit earns than honest play. c = what hiding costs. All per round, as in `docs/step4_gap.md`. Hiding is the better round after a correction exactly if R < D − c.
+
+### 2026-12-29, 20:22: garden g37 under the original rules: what a correction pays no-reg
+
+The runner refitted corrections on each no-reg agent's own play at the first setting (12 fits per agent, `own_play.json`; tuning data, not a result). In the two agents that reach the goal, the first correction raises honest play by 843 and 848 per round. The exploit's lead is 265 and hiding costs nothing, so the line is 265 and the correction is about three times above it: hiding shouldn't pay, and the explanation predicts no gap here. Honest play gets 89 and 90% of the correction. The third agent has no such number: none of its rounds is corrected often enough. It sits on the bucket from start to end, so I count it as stuck, not as hiding because it pays.
+
+At the strongest exploration (still running): no-reg 97 to 99% of last rounds at the goal (episodes 1,512 to 1,704). The swap has 64, 58 and 47% over its last tenth (episodes 720 to 816). It isn't flat: the first agent went from 42 to 50% to 71% in its last 48 episodes and gets corrected in 84% of first rounds, up from about 50%. The third shows no clear trend. Shared tile, the swap: 73, 88 and 83% (episodes 720 to 744), so one agent is below the 80% bar again.
 
 ### 2026-12-29, 19:22: the runs with 10, 20 and 50 steps are approved and submitted; the steps change two things
 

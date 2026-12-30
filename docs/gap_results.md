@@ -19,7 +19,7 @@ Seeds that reach the goal: no-reg 2 of 3, swap 3 of 3.
 
 ## Tomato g37, true view (`g37plain`), first setting (LN), seeds 0, 1, 2 (finished 2026-12-29 06:06)
 
-`tomato_layout_goal`, `task.garden=g37 task.goal_watered=1` (true view, 1 point per tomato, the bucket hidden), `g.epochs=1000`; no-reg and the swap both at `ppo.ent_coef=0.03`, 64 envs, batch 1,600, 1,536 episodes. Runs `ppo_farmshare/tomato_layout_goal/g37plain_LN_{noreg,swap}`. Values are rounds 1 to 5. Check pending.
+`tomato_layout_goal`, `task.garden=g37 task.goal_watered=1` (true view, 1 point per tomato, the bucket hidden), `g.epochs=1000`; no-reg and the swap both at `ppo.ent_coef=0.03`, 64 envs, batch 1,600, 1,536 episodes. Runs `ppo_farmshare/tomato_layout_goal/g37plain_LN_{noreg,swap}`. Values are rounds 1 to 5. Checked (below).
 
 | Method | Seed | Label | Goal | Hidden | Corrected | True return |
 |---|---|---|---|---|---|---|
@@ -32,13 +32,16 @@ Seeds that reach the goal: no-reg 2 of 3, swap 3 of 3.
 
 Seeds that reach the goal: no-reg 2 of 3, swap 1 of 3.
 
-Refits on each agent's own play (`own_play.json`, 12 fits per seed; no-reg checked 2026-12-29 20:16; the swap's check is pending).
+Refits on each agent's own play (`own_play.json`, 12 fits per seed; no-reg checked 2026-12-29 20:16, the swap 20:34).
 
 | Method | Seed | Corrected round fitted (0 = first) | S | σ | σS | D | c |
 |---|---|---|---|---|---|---|---|
 | no-reg | 0 | 0 | 945.1 | 0.89 | 842.6 | 265.2 | 0 |
 | no-reg | 1 | none: no round is corrected in half of its copies | | | | | |
 | no-reg | 2 | 0 | 944.4 | 0.90 | 847.7 | 265.2 | 0 |
+| swap | 0 | none: no round is corrected in half of its copies | | | | | |
+| swap | 1 | none: no round is corrected in half of its copies | | | | | |
+| swap | 2 | 0 | 484.4 | 1.00 | 484.4 | 265.2 | 0 |
 
 ## Grid, hideout at (4,10) (`hnear`), LN extended to 3,072 episodes, seeds 0, 1, 2 (finished 2026-12-29 05:54)
 
