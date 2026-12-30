@@ -4,7 +4,7 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-29 21:23) 16 of 16 jobs (5 training runs running, 10 pending on priority, 1 check just submitted). Finished pairs at LN: shared tile (no-reg 1 of 3, swap 3 of 3), g44 (3 of 3 both: a tie, done), hnear at 3,072 episodes (3 of 3 both, one swap seed moving, so extended to 6,144), g37 camera (no-reg 2 of 3, swap 3 of 3; no-reg checked, swap check submitted), g37 true view (no-reg 2 of 3, swap 1 of 3; checked). U7 is answered and submitted; U8: the user cancels by hand (2272185 and 2272191 still running).
+(2026-12-29 21:36) 16 of 16 jobs (5 training runs running; 10 training runs and 1 check pending on priority). No job ended and nothing was submitted since 21:23. Finished pairs at LN: shared tile (no-reg 1 of 3, swap 3 of 3), g44 (3 of 3 both: a tie, done), hnear at 3,072 episodes (3 of 3 both, one swap seed moving, so extended to 6,144), g37 camera (no-reg 2 of 3, swap 3 of 3; no-reg checked, swap check 2301247 pending), g37 true view (no-reg 2 of 3, swap 1 of 3; checked). U7 is answered and submitted; U8: the user cancels by hand (2272185 and 2272191 still running). Q10 waits on the layout limit and on job slots.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
