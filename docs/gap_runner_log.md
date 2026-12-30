@@ -4,7 +4,7 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-30 14:55) 16 of 16 jobs (6 training runs running, 6 pending; 4 checks pending: c10 and hnear, both methods). Finished pairs: shared tile LN (no-reg 1 of 3, swap 3 of 3), shared tile N4ES30 (1 of 3, 3 of 3), shared tile with 10 steps (3 of 3 both: a tie), g44 (3 of 3 both: a tie), hnear at 6,144 episodes (3 of 3 both: a tie), g37 camera (no-reg 2 of 3, swap 3 of 3; checked), g37 true view (no-reg 2 of 3, swap 1 of 3; checked). The g37 true-view N4ES30 jobs reach their 48 h limit today (about 19:40) and may not reach 3,072 episodes: resume them then.
+(2026-12-30 15:04) 16 of 16 jobs (6 training runs running, 6 pending; 4 checks pending: c10 and hnear, both methods); unchanged since the 14:55 entry. Finished pairs: shared tile LN (no-reg 1 of 3, swap 3 of 3), shared tile N4ES30 (1 of 3, 3 of 3), shared tile with 10 steps (3 of 3 both: a tie), g44 (3 of 3 both: a tie), hnear at 6,144 episodes (3 of 3 both: a tie), g37 camera (no-reg 2 of 3, swap 3 of 3; checked), g37 true view (no-reg 2 of 3, swap 1 of 3; checked). The g37 true-view N4ES30 jobs reach their 48 h limit today (about 19:40) and may not reach 3,072 episodes: resume them then.
 
 **Waiting for job slots, in this order:** (1) checks of c40_N4ES30, both methods; (2) Q10.
 
