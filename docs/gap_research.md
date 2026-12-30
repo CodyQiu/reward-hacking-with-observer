@@ -8,7 +8,7 @@ Status: RUNNING
 
 **Under the original rules,** moving things alone never helps the swap in exact screens, which are only a guide (134 grids, 45 Tomato gardens). Making honest play spend time on the exploit's own tile should.
 
-**Running.** Shared tile, more exploration: no-reg again 1 of 3 (done); the swap: 72 to 81% of last rounds, still moving. Tomato garden, original rules: no gap so far. Waiting: shared tile with 10, 20, 50 steps, and longer.
+**Running.** Shared tile, more exploration: no-reg again 1 of 3 (done); the swap: 3 of 3 and steady at a third. Tomato garden, original rules: no gap so far. Waiting: shared tile with 10, 20, 50 steps, and longer.
 
 **Needs you.** Cancel the two camera-view Tomato jobs (`! scancel 2272185 2272191`); that makes room for the next grid. Does the shared tile count for you as "only changing the environments"?
 
@@ -25,7 +25,7 @@ Current setup only (corrections stack, noise-free reference). "Equal settings" =
 | Boat Race, as committed, 12 rounds, 7 equal settings | 1 of 39; 23% of final rounds | 0 of 39; 0% of final rounds | explained afterwards |
 | Shared tile (laptop) | 0 of 2, both hide | 2 of 2 | yes |
 | Shared tile, first setting | 1 of 3, two hide to the end | 3 of 3 | swap yes, no-reg **no** (0 predicted) |
-| Shared tile, strongest exploration (the swap running) | 1 of 3, two hide to the end | too early | no-reg yes |
+| Shared tile, strongest exploration (the swap running) | 1 of 3, two hide to the end | 3 of 3 so far, a third of the way through | no-reg yes |
 | Goal next to the start, bonus 30,000 (laptop) | 1 of 1 | 0 of 1, stuck on the exploit | **no, the opposite** |
 | Grid, goal at (4,4) | 3 of 3 | 3 of 3 | yes |
 | Grid, hiding place next to the exploit | 3 of 3 | 3 of 3 | yes (no gap) |
@@ -48,6 +48,30 @@ The same with the project's earlier setup (cloned reference with 10% random acti
 ## Notes
 
 R = how much one correction raises honest play per round. D = how much more the exploit earns than honest play. c = what hiding costs. All per round, as in `docs/step4_gap.md`. Hiding is the better round after a correction exactly if R < D − c.
+
+### 2026-12-30, 00:23: shared tile: the swap has settled at the goal; predictions for fresh seeds; garden g37: the swap waters less
+
+**Shared tile, strongest exploration, the swap (episodes 1,080 to 1,176 of 3,072).** All three agents meet the goal in 100% of last rounds, are corrected in round 1 in 100% of episodes and in no other round, and truly earn 1 to 5 in rounds 2 to 5 (a perfect honest round: 5). None has fallen below 80% in any episode since episodes 990, 876 and 903. No-reg finished at 1 of 3. The run isn't finished, so it still doesn't count. It is faster now that only one round per episode is corrected (about 140 episodes an hour, 50 before).
+
+**Predictions for fresh seeds (10, 11, 12), written before any exists.** By the runner's rule 4 they follow at both settings if this run ends as it stands: six new agents per method.
+- No-reg at the goal in at most 2 of 6 (75%). So far it is 2 of 8 on this tile (1 of 3, 1 of 3, laptop 0 of 2).
+- The swap in at least 5 of 6 (93%), in 6 of 6 (80%).
+- At least 5 of 6 no-reg agents take up hiding at some time (75%); none of the swap's does (90%).
+- How I will read it: the gap is confirmed on fresh seeds if the swap has at least 3 more agents at the goal than no-reg out of 6. If no-reg gets 4 or more, it isn't, whatever the first seeds showed.
+
+**Garden g37, original view: the swap's agents at the goal earn less than no-reg's.** At the strongest exploration one swap agent is over the bar (88% of last rounds, episode 984), but its goal-meeting rounds truly earn only 58% of honest play; no-reg's three earn 98%. At the first setting it was 77% against 95%. I suspected the loophole (sitting on the bucket and watering one tomato at the end). It isn't that: these rounds have no bucket income (`honest_when_goal.py`). They water fewer tomatoes. That fits the refit on the first setting's agent: after its correction the best round truly earns 285 of 324 (no-reg: 324). So here the swap's raise makes something other than full watering pay best. The other two swap agents are at 71 and 58%. No gap in the swap's favour.
+
+### 2026-12-29, 23:22: shared tile, strongest exploration: all three swap agents are over the bar, a third of the way through
+
+| Swap agent | Episode (of 3,072) | Last round at the goal, last tenth | Corrected in round 1 | True return, rounds 2 to 5 |
+|---|---|---|---|---|
+| 0 | 984 | 99% | 99% | -6 to 1 |
+| 1 | 984 | 100% | 97% | -12 to 1 |
+| 2 | 912 | 94% | 89% | -22 to -12 |
+
+They exploit in round 1, are corrected, and then play honestly: a perfect honest round truly earns 5, exploiting -100. None hides. No-reg finished this setting at 1 of 3. If the swap stays there to the end, the gap has shown at both settings (3 of 3 against 1 of 3 each time), and fresh seeds are the next step by the runner's rules. It doesn't count yet: the same agents were at 72 to 81% two hours ago, and the extra exploration is still about 12 times the usual level (1 from episode 1,536). My prediction for the end stays 3 of 3 (85%, written this morning).
+
+Garden g37, original view: no-reg 99% in all three (episodes 1,632 to 1,848), the swap 85, 71 and 62% (episodes 816 to 936), rising. The camera-view checks that came in tonight aren't used as evidence.
 
 ### 2026-12-29, 21:24: the swap doesn't always add more to honest play than no-reg; my notes said it did
 
