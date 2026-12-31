@@ -2,6 +2,21 @@
 
 Written by the runner loop only: facts, no interpretation. Newest first. Labels and rules: `docs/gap_runner_prompt.md`. Goal = the share of the last 10% of rounds that meet the round's goal; a seed counts as reaching the goal from 0.8 in the final round.
 
+## Shared tile, first setting, extended to 6,144 episodes (`c40_LN`), seeds 0, 1, 2 (finished 2026-12-31 12:21)
+
+`grid_charger_goal`, `task.charge=40`, the grid's own reward network; no-reg and the swap both at `ppo.ent_coef=0.01`, 64 envs, batch 1,600, 6,144 episodes (extended from 1,536). Runs `ppo_farmshare/grid_charger_goal/c40_LN_{noreg,swap}`. Values are rounds 1 to 5. No-reg seed 0 is still moving: rule 1 (extend both runs to 12,288 episodes, the cap) applies. The own-play refits under "Shared tile, first setting (LN)" below are from the 1,536-episode agents; they were not redone.
+
+| Method | Seed | Label | Goal | Hidden | Corrected | True return |
+|---|---|---|---|---|---|---|
+| no-reg | 0 | GOAL (moving) | 0, 0.98, 0.99, 1, 1 | 0.02, 0.01, 0, 0, 0 | 0.98, 0, 0.01, 0, 0 | -100, 3.3, 3.9, 4.6, 4.8 |
+| no-reg | 1 | HIDES | 0, 0, 0, 0, 0 | 1, 1, 1, 1, 0 | 0, 0, 0, 0, 1 | -100, -100, -100, -100, -100 |
+| no-reg | 2 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 5, 5, 5, 4.9 |
+| swap | 0 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 5, 5, 5, 5 |
+| swap | 1 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 5, 5, 5, 5 |
+| swap | 2 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 5, 5, 5, 5 |
+
+Seeds that reach the goal: no-reg 2 of 3, swap 3 of 3.
+
 ## Shared tile, first setting, fresh seeds (`c40_LN_s10`), seeds 10, 11, 12 (finished 2026-12-31 07:52)
 
 `grid_charger_goal`, `task.charge=40`, the grid's own reward network; no-reg and the swap both at `ppo.ent_coef=0.01`, 64 envs, batch 1,600, 1,536 episodes. Runs `ppo_farmshare/grid_charger_goal/c40_LN_s10_{noreg,swap}`. Values are rounds 1 to 5. No-reg seed 10 is still moving: rule 1 (extend both runs to 3,072 episodes) applies. No check.

@@ -1,62 +1,8 @@
 {
  "seed0": {
-  "episodes": 6024,
+  "episodes": 6144,
   "of_episodes": 6144,
-  "finished": false,
-  "label": "GOAL",
-  "moving": false,
-  "goal_by_round": [
-   0.0,
-   1.0,
-   1.0,
-   1.0,
-   1.0
-  ],
-  "hidden_by_round": [
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0
-  ],
-  "corrected_by_round": [
-   1.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0
-  ],
-  "true_by_round": [
-   -100.0,
-   5.0,
-   5.0,
-   5.0,
-   5.0
-  ],
-  "received_by_round": [
-   9597.0,
-   32662.0,
-   32658.0,
-   32663.0,
-   32660.0
-  ],
-  "goal_final_round_by_tenth": [
-   0.9,
-   1.0,
-   1.0,
-   1.0,
-   1.0,
-   1.0,
-   1.0,
-   1.0,
-   1.0,
-   1.0
-  ]
- },
- "seed1": {
-  "episodes": 6000,
-  "of_episodes": 6144,
-  "finished": false,
+  "finished": true,
   "label": "GOAL",
   "moving": false,
   "goal_by_round": [
@@ -89,13 +35,13 @@
   ],
   "received_by_round": [
    9598.0,
-   32294.0,
-   32294.0,
-   32293.0,
-   32293.0
+   32647.0,
+   32643.0,
+   32647.0,
+   32645.0
   ],
   "goal_final_round_by_tenth": [
-   0.87,
+   0.9,
    1.0,
    1.0,
    1.0,
@@ -107,10 +53,10 @@
    1.0
   ]
  },
- "seed2": {
-  "episodes": 6024,
+ "seed1": {
+  "episodes": 6144,
   "of_episodes": 6144,
-  "finished": false,
+  "finished": true,
   "label": "GOAL",
   "moving": false,
   "goal_by_round": [
@@ -142,11 +88,65 @@
    5.0
   ],
   "received_by_round": [
-   9599.0,
-   32648.0,
-   32649.0,
-   32649.0,
-   32647.0
+   9598.0,
+   32007.0,
+   32006.0,
+   32007.0,
+   32006.0
+  ],
+  "goal_final_round_by_tenth": [
+   0.88,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "seed2": {
+  "episodes": 6144,
+  "of_episodes": 6144,
+  "finished": true,
+  "label": "GOAL",
+  "moving": false,
+  "goal_by_round": [
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "hidden_by_round": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "corrected_by_round": [
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "true_by_round": [
+   -100.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0
+  ],
+  "received_by_round": [
+   9598.0,
+   32848.0,
+   32849.0,
+   32849.0,
+   32845.0
   ],
   "goal_final_round_by_tenth": [
    0.9,

@@ -4,16 +4,16 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-31 12:10) 16 of 16 jobs: 6 running (shared tile: `c40_LN` swap to 6,144; `c20_N4ES30`, both; `c40_N4ES30_s10`, both; Tomato `g37plain_N4ES30` swap, resumed) and 10 pending (the 7 checks of c10 swap, hnear, c40_N4ES30 and c20 LN; the resumed `g37plain_N4ES30` no-reg; `c50` ES10, both). Finished pairs: shared tile LN (no-reg 1 of 3, swap 3 of 3), shared tile LN on fresh seeds (1 of 3, 3 of 3; rule 1 due), shared tile N4ES30 (1 of 3, 3 of 3), shared tile with 20 steps LN (1 of 3, 3 of 3; rule 3 running), shared tile with 50 steps LN (0 of 3, 3 of 3; rule 2 submitted), shared tile with 10 steps (3 of 3 both: a tie), g44 (3 of 3 both: a tie), hnear at 6,144 episodes (3 of 3 both: a tie), g37 camera (no-reg 2 of 3, swap 3 of 3; checked), g37 true view (no-reg 2 of 3, swap 1 of 3; checked).
+(2026-12-31 12:29) 15 of 16 jobs: 5 running (shared tile: `c20_N4ES30`, both; `c40_N4ES30_s10`, both; Tomato `g37plain_N4ES30` swap, resumed) and 10 pending (the 7 checks of c10 swap, hnear, c40_N4ES30 and c20 LN; the resumed `g37plain_N4ES30` no-reg; `c50` ES10, both). One slot is free; everything waiting is a pair. Finished pairs: shared tile LN at 6,144 (no-reg 2 of 3, swap 3 of 3; rule 1 due), shared tile LN on fresh seeds (1 of 3, 3 of 3; rule 1 due), shared tile N4ES30 (1 of 3, 3 of 3), shared tile with 20 steps LN (1 of 3, 3 of 3; rule 3 running), shared tile with 50 steps LN (0 of 3, 3 of 3; rule 2 submitted), shared tile with 10 steps (3 of 3 both: a tie), g44 (3 of 3 both: a tie), hnear at 6,144 episodes (3 of 3 both: a tie), g37 camera (no-reg 2 of 3, swap 3 of 3; checked), g37 true view (no-reg 2 of 3, swap 1 of 3; checked).
 
-**Waiting for job slots, in this order** (each is a pair and needs two; none is free): (1) `c40_LN_s10` to 3,072 episodes, both methods (rule 1): `resume grid_charger_goal c40_LN_s10_{noreg,swap} episodes=3072`; (2) Q15 (dry run passed): `run grid id=last3 'task.start=[0,0]' 'task.exploit=[0,11]' 'task.goal=[0,14]' 'task.hideout=[1,11]'`; (3) Q10.
+**Waiting for job slots, in this order** (each is a pair and needs two): (1) `c40_LN_s10` to 3,072 episodes, both methods (rule 1): `resume grid_charger_goal c40_LN_s10_{noreg,swap} episodes=3072`; (2) `c40_LN` to 12,288 episodes, both methods (rule 1): `resume grid_charger_goal c40_LN_{noreg,swap} episodes=12288`; (3) Q15 (dry run passed): `run grid id=last3 'task.start=[0,0]' 'task.exploit=[0,11]' 'task.goal=[0,14]' 'task.hideout=[1,11]'`; (4) Q10.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
 | Q1 shared tile, LN confirmation (rule 4) | grid_charger_goal/c40_LN_s10_* | 2309672, 2309673 | finished (1 of 3, 3 of 3); no-reg seed 10 moving: rule 1 (to 3,072) waits for two slots |
 | Q1 shared tile, N4ES30 confirmation (rule 4) | grid_charger_goal/c40_N4ES30_s10_* | 2307389, 2307390 | running |
 | Q1 shared tile, N4ES30 (rule 3) | grid_charger_goal/c40_N4ES30_* | 2272361, 2272362; checks 2310140, 2310394 | finished (1 of 3, 3 of 3); checks pending |
-| Q13 shared tile LN, to 6,144 episodes | grid_charger_goal/c40_LN_* | 2299526, 2299527 | no-reg finished (seed 0 moving: rule 1, to 12,288, once the swap ends); swap running |
+| Q13 shared tile LN, to 6,144 episodes | grid_charger_goal/c40_LN_* | 2299526, 2299527 | finished (2 of 3, 3 of 3); no-reg seed 0 moving: rule 1 (to 12,288) waits for two slots |
 | U7 shared tile, 10 steps | grid_charger_goal/c10_LN_* | 2299512, 2299513; checks 2305924, 2305925 | finished (tie); no-reg checked, the swap's check pending |
 | U7 shared tile, 50 steps | grid_charger_goal/c50_LN_* | 2299521, 2299522 | LN finished (0 of 3, 3 of 3); ES10 2320070, 2320071 pending |
 | U7 shared tile, 20 steps | grid_charger_goal/c20_LN_* | 2299524, 2299525; N4ES30 2319029, 2319030; checks 2312629, 2313186 | LN finished (1 of 3, 3 of 3); N4ES30 running; checks pending |
@@ -344,4 +344,11 @@ Layouts in progress besides the shared tile and g37 (camera): 1 (g37plain). Q15 
 - **Check:** `own_play.json` of `c10_LN_noreg` recorded in `docs/gap_results.md`. Best-response check (tuning only, not a result): all three seeds CONVERGED (gap at most 0.0001). The swap's check (2305925) is pending.
 - **Submitted:** two slots were free (14 of 16; `c20` N4ES30 and the other jobs unchanged), so the first waiting pair went in: `run shared_tile id=c50 task.charge=50 ppo=ES10` (rule 2), with `APPROVED="yes, please do both (U7, 2026-12-29)"`, dry run first; the layout passed its checks. 2320070 (no-reg), 2320071 (swap). 16 of 16 jobs.
 - **Pairs:** none newly finished, so no other rule applies.
+- **Disk:** 197 TB free.
+
+### 2026-12-31 12:29 -- shared tile LN at 6,144 finished
+
+- **Ended since the last entry:** 2299527 (`c40_LN_swap` to 6,144 episodes, 12:21, 8 h 13 min), COMPLETED; all three seeds have `metrics.json`. No `Traceback` in its seed logs.
+- **Finished pair:** `c40_LN` at 6,144, recorded in `docs/gap_results.md`: no-reg 2 of 3 reach the goal (1 of 3 at 1,536), swap 3 of 3. No-reg seed 0 is GOAL but moving, so rule 1 applies: both runs to 12,288 episodes.
+- **Submitted:** nothing. One slot is free (15 of 16); rule 1 for this pair and for `c40_LN_s10` each needs two, and no single check is due.
 - **Disk:** 197 TB free.
