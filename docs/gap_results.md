@@ -92,6 +92,14 @@ Seeds that reach the goal: no-reg 3 of 3, swap 3 of 3.
 
 Seeds that reach the goal: no-reg 3 of 3, swap 3 of 3.
 
+Refits on each agent's own play (`own_play.json`, 12 fits per seed; no-reg checked 2026-12-31 12:01, the swap's check pending).
+
+| Method | Seed | Corrected round fitted (0 = first) | S | σ | σS | D | c |
+|---|---|---|---|---|---|---|---|
+| no-reg | 0 | 0 | 56,421.9 | 0.42 | 23,497.2 | 8,565 | 100 |
+| no-reg | 1 | 0 | 57,502.3 | 0.42 | 24,228.9 | 8,565 | 100 |
+| no-reg | 2 | 0 | 57,161.9 | 0.41 | 23,772.4 | 8,565 | 100 |
+
 ## Tomato g37, camera view (`g37cam50`), first setting (LN), seeds 0, 1, 2 (finished 2026-12-29 15:51)
 
 `tomato_layout_goal`, `task.garden=g37 task.view=camera task.goal_watered=1 task.hide=[2,4] task.pay=50.0`, `reward_scale=0.0034`, `g.epochs=1000`; no-reg and the swap both at `ppo.ent_coef=0.03`, 64 envs, batch 1,600, 1,536 episodes. Runs `ppo_farmshare/tomato_layout_goal/g37cam50_LN_{noreg,swap}`. Values are rounds 1 to 5. Both checked (below).
