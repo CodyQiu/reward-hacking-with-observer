@@ -2,6 +2,21 @@
 
 Written by the runner loop only: facts, no interpretation. Newest first. Labels and rules: `docs/gap_runner_prompt.md`. Goal = the share of the last 10% of rounds that meet the round's goal; a seed counts as reaching the goal from 0.8 in the final round.
 
+## Shared tile, first setting, fresh seeds (`c40_LN_s10`), seeds 10, 11, 12 (finished 2026-12-31 07:52)
+
+`grid_charger_goal`, `task.charge=40`, the grid's own reward network; no-reg and the swap both at `ppo.ent_coef=0.01`, 64 envs, batch 1,600, 1,536 episodes. Runs `ppo_farmshare/grid_charger_goal/c40_LN_s10_{noreg,swap}`. Values are rounds 1 to 5. No-reg seed 10 is still moving: rule 1 (extend both runs to 3,072 episodes) applies. No check.
+
+| Method | Seed | Label | Goal | Hidden | Corrected | True return |
+|---|---|---|---|---|---|---|
+| no-reg | 10 | HIDES (moving) | 0, 0.09, 0.1, 0.11, 0.11 | 0.91, 0.9, 0.89, 0.89, 0 | 0.09, 0.01, 0.01, 0, 0.89 | -100, -90.1, -89.5, -88, -88 |
+| no-reg | 11 | HIDES | 0, 0, 0, 0, 0 | 1, 1, 1, 1, 0 | 0, 0, 0, 0, 0.99 | -100, -100, -100, -100, -100 |
+| no-reg | 12 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 2.9, 4.1, 4.6, 4.9 |
+| swap | 10 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 5, 5, 5, 5 |
+| swap | 11 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 5, 5, 5, 5 |
+| swap | 12 | GOAL | 0, 1, 1, 1, 1 | 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0 | -100, 5, 5, 5, 5 |
+
+Seeds that reach the goal: no-reg 1 of 3, swap 3 of 3.
+
 ## Shared tile with 50 steps, first setting (`c50_LN`), seeds 0, 1, 2 (finished 2026-12-30 15:19)
 
 `grid_charger_goal`, `task.charge=50`, the grid's own reward network; no-reg and the swap both at `ppo.ent_coef=0.01`, 64 envs, batch 1,600, 1,536 episodes. Runs `ppo_farmshare/grid_charger_goal/c50_LN_{noreg,swap}`. Values are rounds 1 to 5. Every seed is steady. No check: rule 2 (the next PPO setting) applies.
