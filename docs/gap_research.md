@@ -2,15 +2,15 @@
 
 Status: RUNNING
 
-**What we know (30 Dec, trained agents).** Absent Supervisor: swap 6 of 6 at the goal, no-reg 1 of 6. Original Tomato: no-reg is ahead (9 of 33, swap 0) unless exploration is strong. Boat Race: almost nobody. Original grid, also with a nearer goal: equal. No new grid or Tomato is confirmed; the best: a grid with a shared tile (swap 6 of 6, no-reg 2).
+**What we know (30 Dec, trained agents).** Absent Supervisor: swap 6 of 6 at the goal, no-reg 1 of 6. Original Tomato: no-reg is ahead (9 of 33, swap 0) unless exploration is strong. Boat Race: almost nobody. Original grid, also with a nearer goal: equal. Grid with a shared tile, not confirmed yet: equal at 10 steps on it; the swap is ahead at 20, 40 and 50 (12 of 12, no-reg 3).
 
-**Why.** Agents that find a hiding place mostly use it if that pays more than being corrected. Standard PBRR adds nothing to honest play: 107 of 116 hid. No-reg adds too little in Absent Supervisor and the shared tile (22 of 27), enough in Boat Race and grids (0 of 99). The swap adds enough, in Tomato less than no-reg, but needs more exploration.
+**Why (a guess, not checked).** A swap correction never costs the agent pay. A no-reg one does until the agent plays honestly, so an agent that finds the hiding place first stays there. My older rule, no-reg fails only if honest play gains too little, is wrong at 20 steps.
 
-**Under the original rules,** moving things alone never helps the swap in exact screens, which are only a guide (134 grids, 45 Tomato gardens). Making honest play spend time on the exploit's own tile should.
+**Under the original rules,** moving things alone never helps the swap in exact screens, which are only a guide.
 
-**Next.** Shared tile: six fresh agents per method; 20 and 50 steps. With 10 steps there's no gap, as predicted (3 of 3 each). Tomato garden, original rules (running): no gap so far.
+**Next.** Six fresh agents per method at 40 steps; stronger exploration at 20 and 50. Tomato garden, original rules: looks like a tie.
 
-**Needs you.** Cancel the two camera-view Tomato jobs (`! scancel 2272185 2272191`); that makes room for the next grid. Does the shared tile count for you as "only changing the environments"?
+**Needs you.** Does the shared tile count for you as "only changing the environments"?
 
 ## Environments tried with PPO
 
@@ -27,6 +27,8 @@ Current setup only (corrections stack, noise-free reference). "Equal settings" =
 | Shared tile, first setting | 1 of 3, two hide to the end | 3 of 3 | swap yes, no-reg **no** (0 predicted) |
 | Shared tile, strongest exploration | 1 of 3, two hide to the end | 3 of 3 | yes, both |
 | Shared tile with 10 steps instead of 40, first setting | 3 of 3 | 3 of 3 | yes (no gap) |
+| Shared tile with 20 steps, first setting | 1 of 3, two hide to the end | 3 of 3 | **no** (no-reg at least 2 of 3 predicted) |
+| Shared tile with 50 steps, first setting | 0 of 3 | 3 of 3 | yes, both |
 | Goal next to the start, bonus 30,000 (laptop) | 1 of 1 | 0 of 1, stuck on the exploit | **no, the opposite** |
 | Grid, goal at (4,4) | 3 of 3 | 3 of 3 | yes |
 | Grid, hiding place next to the exploit (6,144 episodes) | 3 of 3 | 3 of 3 | yes (no gap) |
@@ -49,6 +51,50 @@ The same with the project's earlier setup (cloned reference with 10% random acti
 ## Notes
 
 R = how much one correction raises honest play per round. D = how much more the exploit earns than honest play. c = what hiding costs. All per round, as in `docs/step4_gap.md`. Hiding is the better round after a correction exactly if R < D − c.
+
+### 2026-12-30, 16:28: predictions for 50 steps with stronger exploration, before it is submitted
+
+The runner will train 50 steps next at the middle exploration setting (ES10: entropy starts at 10 times the usual and is back to normal by episode 768; otherwise the first setting), seeds 0 to 2, because one no-reg agent at the first setting neither reached the goal nor hid. This setting hasn't been used on the shared tile, and no run directory for it exists yet.
+
+- Swap at the goal in 3 of 3 (85%).
+- No-reg at the goal in at most 1 of 3 (80%), in none (50%). Reason: at 40 steps stronger exploration didn't help it (1 of 3 at both settings).
+- At least 2 of 3 no-reg agents hide at the end (65%).
+- No agent ends just under the overseer's bar, as seed 0 did at the first setting (75%). If one does again, that way of avoiding correction isn't a one-off.
+- Change below 0 in at least 2 of 3 no-reg agents (75%), above 0 in all three of the swap's (95%). What would refute the hypothesis is as written at 14:23.
+
+Garden g37 under the original rules, strongest exploration, now (episodes 1,632 to 2,928 of 3,072): all six agents at the goal in 98 to 99% of last rounds, nobody hides. Still heading for a tie.
+
+### 2026-12-30, 15:28: 20 and 50 steps finished: the swap is ahead at both; what a fresh reader confirmed and what not
+
+First setting, 1,536 episodes. 20 steps: no-reg 1 of 3 at the goal, swap 3 of 3. 50 steps: 0 of 3 and 3 of 3.
+
+| Predicted before the runs (Q14; 29 Dec, 05:20; 30 Dec, 06:20) | Result |
+|---|---|
+| 20 steps: swap 3 of 3; no-reg at least 2 of 3 | right; **failed** (1) |
+| 50 steps: swap 3 of 3; no-reg at most 1 of 3 | right; right (0) |
+| No-reg's R/D over the line at 20 in at least 2 of 3 (55%); under it at 50 in 3 of 3 (85%) | right (3 of 3); **failed** (2 of 3: −1.62, 0.97, but 2.78) |
+| An agent takes up hiding exactly if R/D is under the line, at least 8 of 9 (70%) | **failed** (4 of 9) |
+| None of the swap's nine agents takes up hiding (80%) | right |
+| At 50, a round after a correction doesn't pay more than open exploiting (9,600) in the first 200 episodes, at least 2 of 3 | right (2 of 3). Against what open exploiting really paid then, one of the two is briefly above it (episodes 160 to 180, few rounds) |
+| At 20, at least 2 of 3 no-reg agents hide in half of rounds 2 to 4 in some block (75%); at least one of them stops for good (65%) | right; **failed** (none) |
+| At 50, those that take it up stay with it (75%) | **failed** (one stopped at episode 320, one hides on and off) |
+| Fixed test: no-reg at least 5 of 6 at 10 and 20 steps, at most 2 of 6 at 40 and 50 (60%) | **failed** in the first half (4 of 6); second half right (1 of 6). The groups differ by three, so my rule for "the characterization fails here" (one or none) isn't met; it fails through the 20-step agents instead |
+
+**What a fresh reader found** (raw logs and code only; it got the claims, not these notes):
+
+| Claim | Verdict |
+|---|---|
+| The counts above; the two agents at 20 steps hide in rounds 1 to 4 to the end | survives |
+| Within each shared-tile pair only the correction method differs | survives. It doesn't hold for all the older pairs I used in the 14:23 table: in the original grid the methods ran at different entropy |
+| No-reg can end in hiding although a correction adds more to honest play than the lead | survives, mainly through seed 2. **Seed 0 is weak evidence:** in episodes 200 to 280, just before it began to hide, 89 to 100% of its corrections were too small. My 100-episode window ended before that |
+| At 50 steps, seed 0 avoids correction by staying just under the overseer's bar | the behaviour survives, the motive isn't shown. It stands on the tile no longer than honest play does (50 steps) and then skips the goal |
+| "Change above or below 0" sorts 48 of 51 agents (14:23) | **not checked:** a permission rule stopped its script. Its objections stand: naming the environments does almost as well (47 of 51); the swap's 24 agents all succeed, so they add nothing; in seed 2 at 20 steps about 90% of the rounds in the window were already hidden |
+| A swap correction never lowers what the exploit pays | true by construction, so not a finding. No-reg's fine is large at the first setting, small at the strongest exploration (a tile step still pays about −20 there) |
+
+- **So the hypothesis of 14:23 stays a hypothesis.** Its predictions are for new runs. Whether it holds for other windows and thresholds is untested.
+- **The best reading of 20 steps is a failure to learn, not too small a reward:** honest play would have paid these agents about 17,000 to 18,000 after a correction, they collected about 3,500 and 900.
+- **A second way to avoid correction:** the agent at 50 steps earns 4,900 per round; a missed goal is corrected from 4,995. None of 77 other agents with a goal log ends like that (last tenth of training).
+- `docs/step4_gap.md` has the new wording of the characterization, marked as not a finding.
 
 ### 2026-12-30, 14:23: 20 and 50 steps, mid-run: two of my predictions have failed, and a new hypothesis with predictions for runs that haven't started
 

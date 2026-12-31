@@ -4,9 +4,9 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-30 15:30) 16 of 16 jobs (4 Tomato runs running; 12 pending: 6 training runs and 6 checks: c10 and hnear (both methods), c40_N4ES30 (both methods)). Finished pairs: shared tile LN (no-reg 1 of 3, swap 3 of 3), shared tile N4ES30 (1 of 3, 3 of 3), shared tile with 20 steps LN (1 of 3, 3 of 3; rule 3 due), shared tile with 50 steps LN (0 of 3, 3 of 3; rule 2 due), shared tile with 10 steps (3 of 3 both: a tie), g44 (3 of 3 both: a tie), hnear at 6,144 episodes (3 of 3 both: a tie), g37 camera (no-reg 2 of 3, swap 3 of 3; checked), g37 true view (no-reg 2 of 3, swap 1 of 3; checked). The g37 true-view N4ES30 jobs reach their 48 h limit today (about 19:40) and will not all reach 3,072 episodes: resume them then.
+(2026-12-30 19:45) 16 of 16 jobs (1 Tomato run running, 2272191; 15 pending: 6 shared tile training runs, the 2 resumed Tomato runs and 7 checks: c10 and hnear (both methods), c40_N4ES30 (both methods), c20 no-reg). Finished pairs: shared tile LN (no-reg 1 of 3, swap 3 of 3), shared tile N4ES30 (1 of 3, 3 of 3), shared tile with 20 steps LN (1 of 3, 3 of 3; rule 3 due), shared tile with 50 steps LN (0 of 3, 3 of 3; rule 2 due), shared tile with 10 steps (3 of 3 both: a tie), g44 (3 of 3 both: a tie), hnear at 6,144 episodes (3 of 3 both: a tie), g37 camera (no-reg 2 of 3, swap 3 of 3; checked), g37 true view (no-reg 2 of 3, swap 1 of 3; checked). The g37 true-view N4ES30 jobs reached their 48 h limit and were resumed.
 
-**Waiting for job slots, in this order:** (1) `c20` N4ES30, both methods (rule 3, two slots): `run shared_tile id=c20 task.charge=20 ppo=N4ES30`, with U7's approval; (2) `c50` ES10, both methods (rule 2, two slots): `run shared_tile id=c50 task.charge=50 ppo=ES10`, with U7's approval; (3) checks of c20_LN, both methods; (4) Q10.
+**Waiting for job slots, in this order:** (1) `c20` N4ES30, both methods (rule 3, two slots): `run shared_tile id=c20 task.charge=20 ppo=N4ES30`, with U7's approval; (2) `c50` ES10, both methods (rule 2, two slots): `run shared_tile id=c50 task.charge=50 ppo=ES10`, with U7's approval; (3) the check of c20_LN swap (no-reg's is submitted); (4) Q10.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
@@ -16,14 +16,14 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 | Q13 shared tile LN, to 6,144 episodes | grid_charger_goal/c40_LN_* | 2299526, 2299527 | pending |
 | U7 shared tile, 10 steps | grid_charger_goal/c10_LN_* | 2299512, 2299513; checks 2305924, 2305925 | finished (tie), checks pending |
 | U7 shared tile, 50 steps | grid_charger_goal/c50_LN_* | 2299521, 2299522 | finished (0 of 3, 3 of 3); ES10 waits for two slots |
-| U7 shared tile, 20 steps | grid_charger_goal/c20_LN_* | 2299524, 2299525 | finished (1 of 3, 3 of 3); N4ES30 and checks waiting for slots |
+| U7 shared tile, 20 steps | grid_charger_goal/c20_LN_* | 2299524, 2299525 | finished (1 of 3, 3 of 3); no-reg check 2312629; N4ES30 and the swap check waiting for slots |
 | Q9 hnear, to 6,144 episodes | grid_layout_goal/hnear_LN_* | 2299510, 2299511; checks 2306247, 2306248 | finished (tie, done), checks pending |
-| Q6 g37, bucket hidden | tomato_layout_goal/g37bucket_N4ES30_* | 2272184, 2272185 | no-reg finished, swap running (user to cancel) |
-| Q7 g37 true view, N4ES30 | tomato_layout_goal/g37plain_N4ES30_* | 2272188, 2272189 | running |
+| Q6 g37, bucket hidden | tomato_layout_goal/g37bucket_N4ES30_* | 2272184, 2272185 | no-reg finished; swap timed out at episode 672 to 720 of 3,072, not resumed (U8) |
+| Q7 g37 true view, N4ES30 | tomato_layout_goal/g37plain_N4ES30_* | 2272188, 2272189; resumed as 2312635, 2312636 | resumed, pending |
 | Q8 g37 camera, N4ES30 | tomato_layout_goal/g37cam50_N4ES30_* | 2272190, 2272191 | no-reg finished, swap running (user to cancel) |
 | Q10 grid, goal and exploit opposite | grid_layout_goal/opp2_LN_* | not submitted | waits for two job slots |
 
-Layouts in progress besides the shared tile and g37 (camera): 2 (g37plain, g37bucket).
+Layouts in progress besides the shared tile and g37 (camera): 1 (g37plain). Q10 now fits the layout limit and needs only job slots.
 
 ## Flags
 
@@ -31,6 +31,7 @@ Layouts in progress besides the shared tile and g37 (camera): 2 (g37plain, g37bu
 - 2026-12-28 19:55: Q10 and Q9 wait only on the layout limit, read strictly (g37plain and g37bucket counted as layouts of their own). If they count as part of "Tomato g37", both could run once there are job slots (Q9 first, by the queue's order of 20:40); the user's call.
 - 2026-12-29 18:45: no runner iteration ran between 05:22 and this one (18:32), so jobs that ended from 05:50 on were handled only now.
 - 2026-12-30 04:38: the two swap jobs the user agreed to drop under U8 (2272185, 2272191) are still running (at 14:52). If they end at their 48 h limit (about 19:40 today) before being cancelled, I will not resume them, despite the TIMEOUT rule.
+- 2026-12-30 19:45: 2272185 (`g37bucket_N4ES30` swap) ended at its 48 h limit at 19:38 before being cancelled; not resumed, by the user's U8 answer. 2272191 (`g37cam50_N4ES30` swap) is still running and reaches its limit around 21:00; it will not be resumed either.
 
 ## Entries
 
@@ -293,4 +294,14 @@ Layouts in progress besides the shared tile and g37 (camera): 2 (g37plain, g37bu
 - **Finished pair:** `c50_LN`, recorded in `docs/gap_results.md`. No-reg: seed 0 EXPLOITS, seeds 1 and 2 HIDES; swap: GOAL 3; all steady. No seed is moving (rule 1) and one is EXPLOITS and steady, so rule 2 applies: `ppo=ES10` for both, seeds 0, 1, 2. No check for this pair.
 - **Submitted:** one slot was free (15 of 16). Both waiting training pairs need two, so it went to the check already waiting: `check grid_charger_goal c40_N4ES30_swap` (2310394), dry run first. 16 of 16 jobs.
 - **Waiting for slots:** as listed under "Now"; `c50` ES10 is placed after `c20` N4ES30, which has waited longer.
+- **Disk:** 197 TB free.
+
+### 2026-12-30 19:45 -- the 48 h limit: both g37 true-view N4ES30 runs resumed, g37bucket swap not
+
+- **Ended since the last entry:** 2272185 (`g37bucket_N4ES30_swap`, 19:38), 2272188 (`g37plain_N4ES30_noreg`, 19:40) and 2272189 (`g37plain_N4ES30_swap`, 19:41), all TIMEOUT. No `Traceback` or `Error` found in their logs.
+- **Resumed** (TIMEOUT rule; dry run first, which refused while the jobs were still queued): `resume tomato_layout_goal g37plain_N4ES30_noreg` (2312635; seeds 1 and 2, from episodes 2,544 and 2,784 of 3,072; seed 0 is finished) and `g37plain_N4ES30_swap` (2312636; seeds 0, 1, 2, from 2,208, 1,920 and 1,872).
+- **Not resumed:** `g37bucket_N4ES30_swap` (the user's U8 answer). Its seeds stopped at episodes 720, 696 and 672 of 3,072, all MIXED and still moving, so that pair never finished.
+- **Submitted:** one slot was free (15 of 16) before the two Tomato jobs ended, so it went to the next waiting check: `check grid_charger_goal c20_LN_noreg` (2312629), dry run first. 16 of 16 jobs with the two resumes.
+- **Pairs:** none newly finished and no check in, so no rule applies and `gap_results.md` is unchanged.
+- **Researcher:** its uncommitted notes are committed with this entry.
 - **Disk:** 197 TB free.
