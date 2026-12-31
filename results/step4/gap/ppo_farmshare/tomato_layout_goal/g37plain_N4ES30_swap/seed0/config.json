@@ -93,5 +93,19 @@
   ]
  },
  "git": "b1ee92f08",
- "started": "2026-12-28 19:41:13"
+ "started": "2026-12-28 19:41:13",
+ "resumes": [
+  {
+   "at_episodes": 2208,
+   "episodes": 3072,
+   "anneal": {
+    "last": 0.25,
+    "floor": 0.1,
+    "ent_start": 30,
+    "ent_episodes": 1536
+   },
+   "git": "89d05a40f",
+   "time": "2026-12-31 06:09:14"
+  }
+ ]
 }
