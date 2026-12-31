@@ -4,13 +4,13 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-31 06:28) 16 of 16 jobs: 7 running (shared tile: `c40_LN` to 6,144, both; `c40_LN_s10`, both; `c40_N4ES30_s10`, both; Tomato `g37plain_N4ES30` swap, resumed) and 9 pending (the 8 checks of c10, hnear, c40_N4ES30 and c20, and the resumed `g37plain_N4ES30` no-reg; Slurm's estimated starts run from 2027-01-01 05:23 to 09:00). No job has ended since the last entry, and no pair is newly finished. Finished pairs: shared tile LN (no-reg 1 of 3, swap 3 of 3), shared tile N4ES30 (1 of 3, 3 of 3), shared tile with 20 steps LN (1 of 3, 3 of 3; rule 3 due), shared tile with 50 steps LN (0 of 3, 3 of 3; rule 2 due), shared tile with 10 steps (3 of 3 both: a tie), g44 (3 of 3 both: a tie), hnear at 6,144 episodes (3 of 3 both: a tie), g37 camera (no-reg 2 of 3, swap 3 of 3; checked), g37 true view (no-reg 2 of 3, swap 1 of 3; checked).
+(2026-12-31 06:40) 15 of 16 jobs: 6 running (shared tile: `c40_LN` to 6,144, both; `c40_LN_s10` swap; `c40_N4ES30_s10`, both; Tomato `g37plain_N4ES30` swap, resumed) and 9 pending (the 8 checks of c10, hnear, c40_N4ES30 and c20, and the resumed `g37plain_N4ES30` no-reg). `c40_LN_s10` no-reg has finished; its swap is still running, so no pair is newly finished. Finished pairs: shared tile LN (no-reg 1 of 3, swap 3 of 3), shared tile N4ES30 (1 of 3, 3 of 3), shared tile with 20 steps LN (1 of 3, 3 of 3; rule 3 due), shared tile with 50 steps LN (0 of 3, 3 of 3; rule 2 due), shared tile with 10 steps (3 of 3 both: a tie), g44 (3 of 3 both: a tie), hnear at 6,144 episodes (3 of 3 both: a tie), g37 camera (no-reg 2 of 3, swap 3 of 3; checked), g37 true view (no-reg 2 of 3, swap 1 of 3; checked).
 
-**Waiting for job slots, in this order:** (1) `c20` N4ES30, both methods (rule 3, two slots): `run shared_tile id=c20 task.charge=20 ppo=N4ES30`, with U7's approval; (2) `c50` ES10, both methods (rule 2, two slots): `run shared_tile id=c50 task.charge=50 ppo=ES10`, with U7's approval; (3) Q15 (two slots; dry run passed): `run grid id=last3 'task.start=[0,0]' 'task.exploit=[0,11]' 'task.goal=[0,14]' 'task.hideout=[1,11]'`; (4) Q10.
+**Waiting for job slots, in this order** (each is a pair and needs two; one is free): (1) `c20` N4ES30, both methods (rule 3): `run shared_tile id=c20 task.charge=20 ppo=N4ES30`, with U7's approval; (2) `c50` ES10, both methods (rule 2): `run shared_tile id=c50 task.charge=50 ppo=ES10`, with U7's approval; (3) Q15 (dry run passed): `run grid id=last3 'task.start=[0,0]' 'task.exploit=[0,11]' 'task.goal=[0,14]' 'task.hideout=[1,11]'`; (4) Q10.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
-| Q1 shared tile, LN confirmation (rule 4) | grid_charger_goal/c40_LN_s10_* | 2309672, 2309673 | running |
+| Q1 shared tile, LN confirmation (rule 4) | grid_charger_goal/c40_LN_s10_* | 2309672, 2309673 | no-reg finished; swap running |
 | Q1 shared tile, N4ES30 confirmation (rule 4) | grid_charger_goal/c40_N4ES30_s10_* | 2307389, 2307390 | running |
 | Q1 shared tile, N4ES30 (rule 3) | grid_charger_goal/c40_N4ES30_* | 2272361, 2272362; checks 2310140, 2310394 | finished (1 of 3, 3 of 3); checks pending |
 | Q13 shared tile LN, to 6,144 episodes | grid_charger_goal/c40_LN_* | 2299526, 2299527 | running |
@@ -321,4 +321,11 @@ Layouts in progress besides the shared tile and g37 (camera): 1 (g37plain). Q15 
 - **Queue:** the researcher added Q15 (`grid id=last3`). Dry run: the layout passed its checks (route 14 of 16 steps; D = 8,764, c = 100). Not submitted: 16 of 16 jobs, and a pair needs two slots. It goes in after the shared tile's follow-ups and before Q10, as the queue says.
 - **Pairs:** none newly finished and no check in, so no rule applies and `gap_results.md` is unchanged.
 - **Researcher:** its uncommitted notes are committed with this entry.
+- **Disk:** 197 TB free.
+
+### 2026-12-31 06:40 -- shared tile LN confirmation, no-reg finished
+
+- **Ended since the last entry:** 2309672 (`c40_LN_s10_noreg`, 06:28, 1 h 17 min), COMPLETED; seeds 10, 11 and 12 each have `metrics.json`. No `Traceback` or `Error` found in its logs.
+- **Pairs:** none newly finished (the swap, 2309673, is still running) and no check in, so no rule applies and `gap_results.md` is unchanged.
+- **Submitted:** nothing. One slot is free (15 of 16); everything waiting is a pair and needs two, and no single check or resume is due.
 - **Disk:** 197 TB free.
