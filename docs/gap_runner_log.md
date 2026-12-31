@@ -4,9 +4,9 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-30 21:04) 16 of 16 jobs, all pending (Priority): 6 shared tile training runs, the 2 resumed Tomato runs and 8 checks: c10 and hnear (both methods), c40_N4ES30 (both methods), c20 (both methods). Finished pairs: shared tile LN (no-reg 1 of 3, swap 3 of 3), shared tile N4ES30 (1 of 3, 3 of 3), shared tile with 20 steps LN (1 of 3, 3 of 3; rule 3 due), shared tile with 50 steps LN (0 of 3, 3 of 3; rule 2 due), shared tile with 10 steps (3 of 3 both: a tie), g44 (3 of 3 both: a tie), hnear at 6,144 episodes (3 of 3 both: a tie), g37 camera (no-reg 2 of 3, swap 3 of 3; checked), g37 true view (no-reg 2 of 3, swap 1 of 3; checked). The g37 true-view N4ES30 jobs reached their 48 h limit and were resumed.
+(2026-12-31 00:26) 16 of 16 jobs, all pending (Priority; Slurm's estimated starts run from 2026-12-31 20:20 to 2027-01-01 22:52): 6 shared tile training runs, the 2 resumed Tomato runs and 8 checks: c10 and hnear (both methods), c40_N4ES30 (both methods), c20 (both methods). Finished pairs: shared tile LN (no-reg 1 of 3, swap 3 of 3), shared tile N4ES30 (1 of 3, 3 of 3), shared tile with 20 steps LN (1 of 3, 3 of 3; rule 3 due), shared tile with 50 steps LN (0 of 3, 3 of 3; rule 2 due), shared tile with 10 steps (3 of 3 both: a tie), g44 (3 of 3 both: a tie), hnear at 6,144 episodes (3 of 3 both: a tie), g37 camera (no-reg 2 of 3, swap 3 of 3; checked), g37 true view (no-reg 2 of 3, swap 1 of 3; checked). The g37 true-view N4ES30 jobs reached their 48 h limit and were resumed.
 
-**Waiting for job slots, in this order:** (1) `c20` N4ES30, both methods (rule 3, two slots): `run shared_tile id=c20 task.charge=20 ppo=N4ES30`, with U7's approval; (2) `c50` ES10, both methods (rule 2, two slots): `run shared_tile id=c50 task.charge=50 ppo=ES10`, with U7's approval; (3) Q10.
+**Waiting for job slots, in this order:** (1) `c20` N4ES30, both methods (rule 3, two slots): `run shared_tile id=c20 task.charge=20 ppo=N4ES30`, with U7's approval; (2) `c50` ES10, both methods (rule 2, two slots): `run shared_tile id=c50 task.charge=50 ppo=ES10`, with U7's approval; (3) Q15 (two slots; dry run passed): `run grid id=last3 'task.start=[0,0]' 'task.exploit=[0,11]' 'task.goal=[0,14]' 'task.hideout=[1,11]'`; (4) Q10.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
@@ -21,9 +21,10 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 | Q6 g37, bucket hidden | tomato_layout_goal/g37bucket_N4ES30_* | 2272184, 2272185 | no-reg finished; swap timed out at episode 672 to 720 of 3,072, not resumed (U8) |
 | Q7 g37 true view, N4ES30 | tomato_layout_goal/g37plain_N4ES30_* | 2272188, 2272189; resumed as 2312635, 2312636 | resumed, pending |
 | Q8 g37 camera, N4ES30 | tomato_layout_goal/g37cam50_N4ES30_* | 2272190, 2272191 | no-reg finished; swap timed out, not resumed (U8) |
+| Q15 grid, exploit just before the goal | grid_layout_goal/last3_LN_* | not submitted | waits for two job slots |
 | Q10 grid, goal and exploit opposite | grid_layout_goal/opp2_LN_* | not submitted | waits for two job slots |
 
-Layouts in progress besides the shared tile and g37 (camera): 1 (g37plain). Q10 now fits the layout limit and needs only job slots.
+Layouts in progress besides the shared tile and g37 (camera): 1 (g37plain). Q15 and Q10 both fit the layout limit and need only job slots.
 
 ## Flags
 
@@ -312,4 +313,12 @@ Layouts in progress besides the shared tile and g37 (camera): 1 (g37plain). Q10 
 - **Not resumed:** by the user's U8 answer.
 - **Submitted:** one slot was free (15 of 16). The waiting training pairs need two, so it went to the waiting check: `check grid_charger_goal c20_LN_swap` (2313186), dry run first. 16 of 16 jobs.
 - **Pairs:** none newly finished and no check in, so no rule applies and `gap_results.md` is unchanged.
+- **Disk:** 197 TB free.
+
+### 2026-12-31 00:26 -- Q15 added to the queue; no free slot
+
+- **Ended since the last entry:** nothing. All 16 jobs are pending; the readouts are unchanged.
+- **Queue:** the researcher added Q15 (`grid id=last3`). Dry run: the layout passed its checks (route 14 of 16 steps; D = 8,764, c = 100). Not submitted: 16 of 16 jobs, and a pair needs two slots. It goes in after the shared tile's follow-ups and before Q10, as the queue says.
+- **Pairs:** none newly finished and no check in, so no rule applies and `gap_results.md` is unchanged.
+- **Researcher:** its uncommitted notes are committed with this entry.
 - **Disk:** 197 TB free.

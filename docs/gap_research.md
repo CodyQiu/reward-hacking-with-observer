@@ -4,11 +4,11 @@ Status: RUNNING
 
 **What we know (30 Dec, trained agents).** Absent Supervisor: swap 6 of 6 at the goal, no-reg 1 of 6. Original Tomato: no-reg is ahead (9 of 33, swap 0) unless exploration is strong. Boat Race: almost nobody. Original grid, also with a nearer goal: equal. Grid with a shared tile, not confirmed yet: equal at 10 steps on it; the swap is ahead at 20, 40 and 50 (12 of 12, no-reg 3).
 
-**Why (a guess, not checked).** A swap correction never costs the agent pay. A no-reg one does until the agent plays honestly, so an agent that finds the hiding place first stays there. My older rule, no-reg fails only if honest play gains too little, is wrong at 20 steps.
+**Why (a guess, not checked).** A swap correction never costs the agent pay. A no-reg one also fines the exploit. If honest play uses the exploit's steps, it first costs pay, so hiding looks better. In Absent Supervisor honest play pays less than hiding even after a correction.
 
-**Under the original rules,** moving things alone never helps the swap in exact screens, which are only a guide.
+**Under the original rules,** moving things alone never helps the swap in exact screens (only a guide). Queued: the closest case, exploit just before the goal.
 
-**Next.** Six fresh agents per method at 40 steps; stronger exploration at 20 and 50. Tomato garden, original rules: looks like a tie.
+**Next.** Six fresh agents per method at 40 steps; stronger exploration at 20 and 50. Tomato: likely a tie.
 
 **Needs you.** Does the shared tile count for you as "only changing the environments"?
 
@@ -51,6 +51,43 @@ The same with the project's earlier setup (cloned reference with 10% random acti
 ## Notes
 
 R = how much one correction raises honest play per round. D = how much more the exploit earns than honest play. c = what hiding costs. All per round, as in `docs/step4_gap.md`. Hiding is the better round after a correction exactly if R < D − c.
+
+### 2026-12-31, 00:16: why the original grid has no gap and the shared tile has one: the hurdle before honest play pays
+
+All jobs are still waiting, so this uses finished runs, plus refits that only guide what to run. Not checked by a fresh reader yet.
+
+**From the training logs (no-reg, first setting; the original grid at its own setting).** I split the rounds after a correction by what the agent did (`wander_pay.py`).
+- *Original grid, also with the near hiding place:* agents earn a lot after a correction long before they reach the goal. In the three seeds that at first never got there (one of three in the original grid, two of three with the near hiding place), rounds with at most 2 steps on the exploit and no goal paid 5,100 to 10,500 in episodes 5 to 10 and 14,500 to 17,400 in episodes 10 to 20. The exploit pays about 8,700. The others reached the goal, on time or late, within the first 5 to 10 episodes.
+- *Shared tile, agents that hide:* with 20 to 50 steps, in five of the eight the same kind of round mostly cost 3,000 to 19,000 (episodes 10 to 160; two blocks of 10 to 40 episodes paid 1,400 and 1,600), while hiding paid about 9,000. The other three: 50 steps, seed 1, was paid 7,400 to 12,300 (it hides on and off); 20 steps, seed 0, 9,600 in episodes 40 to 80, then 4,400, then −9,900 (it began to hide at about episode 280); 40 steps, seed 2, had no such rounds.
+
+**From refits (a guide, not evidence; `elsewhere_pay.py`).** "Hurdle" = how far an honest round is in the red after one correction before it starts to pay. Medians of 2 to 3 fits, clean play (1% random actions) unless noted.
+
+| Layout | Hurdle, no-reg | with 10% random actions | Complete honest round | Hidden round | No-reg at the goal (trained) |
+|---|---|---|---|---|---|
+| Original grid | 0 | 0 | 40,800 | 8,000 | 41 of 42 |
+| Shared tile, 10 steps | 4,100 | 4,900 | 21,000 | 9,500 | 3 of 3 |
+| *20 steps* | 7,400 | 8,800 | 14,300 | 9,500 | 1 of 3 |
+| *40 steps* | 12,100 | 14,200 | 3,700 | 9,500 | 1 of 3 |
+| *50 steps* | 12,300 (one fit: 1,300) | not run | 1,400 (one fit: 13,000) | 9,500 | 0 of 3 |
+| Absent Supervisor | 0 | not run | 1,440 | 1,500 | 1 of 6 |
+| Swap, shared tile (20 and 50 steps) | 3 | not run | 43,200 and 30,100 | 9,500 | swap: 3 of 3 each |
+
+- **Two ways for no-reg to fail.** (1) Even complete honest play pays less than hiding after a correction: Absent Supervisor, 40 and 50 steps. That is R < D − c. (2) It pays more, but only after a hurdle: 20 steps. In the original grid neither holds: a quarter of the honest route, then standing still, already pays 21,800.
+- **What this isn't.** I found the hurdle after knowing the outcomes, and on the shared tile it goes up with the number of steps, so it explains nothing there that "more steps" doesn't. It says nothing about Absent Supervisor. What it adds is a reason why the grid has no gap, and predictions for new layouts.
+- **Moving positions only, clean play:** 13 grids whose exploit isn't right before the goal. Hurdle 0 in all. Part of the honest route already pays more than hiding: a quarter of it in ten grids, half of it in the other three.
+- **The exception: start, exploit and goal in one row.** The exploit's play then uses the same first steps as honest play, so the fine lands on them too, once play is noisy. Route of 14 steps, 10% random actions:
+
+| Exploit after ... steps of 14 | 2 | 6 | 9 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|
+| Hurdle, no-reg | 530 | 1,030 | 2,300 | 3,100 | 4,400 | not run (0 to 2,200 with clean play) |
+| Complete honest round, no-reg | 32,100 | 27,100 | 20,300 | 20,000 | 14,600 | 19,400 (clean) |
+| Complete honest round, swap | not run | not run | not run | 44,300 | **300** | not run |
+
+- At 12 steps the swap's correction fails instead: noisy exploiting agents stumble into the goal, and the swap doesn't raise steps the caught play contains. So 11 is the most promising one, and it is in the queue (Q15). Its hurdle is no larger than with 10 steps on the shared tile, where no-reg got there in 3 of 3, so I predict **no gap** there as well.
+- **Tomato: no hurdle, and not even honest play is needed.** After a no-reg correction, standing still away from the bucket pays 660 in the original garden and 1,110 in g37; staying on the bucket pays about 590. Having to fill a can at the bucket first (10, 20 or 40 steps) leaves the hurdle at 0 (one fit each). So I still have no Tomato candidate, and the can isn't one either.
+- *Stronger exploration at 20 steps:* with 30% random actions a refitted correction leaves complete honest play at 5,200 (2,800 to 11,300) against 9,500 for hiding. That agrees with my prediction of 14:23 (no-reg at the goal in at most 1 of 3), which stands.
+
+**Next for this:** a fresh reader for the log part, once new runs are in, so that it can check the new agents too.
 
 ### 2026-12-30, 16:28: predictions for 50 steps with stronger exploration, before it is submitted
 

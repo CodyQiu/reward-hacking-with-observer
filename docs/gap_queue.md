@@ -1,10 +1,17 @@
 # Queue of the gap search
 
-Written by the researcher loop only; the runner reads it and reports in `docs/gap_runner_log.md` and `docs/gap_results.md`. Q1 to Q5 and U1 to U3 were written on 2026-12-28 before any of these runs existed; Q6 to Q9, U4 and U5 the same evening, before theirs; Q10, Q11 and the new plan in U1 at 19:45, before theirs (U6, 20:05, was withdrawn at 20:15 before anyone saw it); Q12 at 22:20 (withdrawn before it ran); U7 and U8 at 23:18, before their runs; U7 became Q14 on 2026-12-29 at 19:22, with more predictions, before its runs started; Q13 on 2026-12-29 at 09:25, before its run was extended. Predictions are never edited afterwards.
+Written by the researcher loop only; the runner reads it and reports in `docs/gap_runner_log.md` and `docs/gap_results.md`. Q1 to Q5 and U1 to U3 were written on 2026-12-28 before any of these runs existed; Q6 to Q9, U4 and U5 the same evening, before theirs; Q10, Q11 and the new plan in U1 at 19:45, before theirs (U6, 20:05, was withdrawn at 20:15 before anyone saw it); Q12 at 22:20 (withdrawn before it ran); U7 and U8 at 23:18, before their runs; U7 became Q14 on 2026-12-29 at 19:22, with more predictions, before its runs started; Q13 on 2026-12-29 at 09:25, before its run was extended; Q15 on 2026-12-31 at 00:16, before its runs. Predictions are never edited afterwards.
 
 All commands start with `bash scripts/farmshare/step4_gap.sh`; add `submit` to submit. One `run` = no-reg and the swap, same settings, seeds 0, 1, 2. Follow-ups (longer, more exploration, fresh seeds) come from the runner's rules and are not listed here. S, σ, D, c and R are defined in `docs/step4_gap.md`.
 
 ## Ready
+
+**Q15. Grid with the exploit just before the goal, all in one row.** `run grid id=last3 'task.start=[0,0]' 'task.exploit=[0,11]' 'task.goal=[0,14]' 'task.hideout=[1,11]'`
+- Order: before Q10. The follow-ups of the shared tile (20 and 50 steps, fresh seeds) stay ahead of both.
+- What: only positions moved. Honest play walks 14 steps along the top row and passes the exploit at step 11; the hideout is next to the exploit.
+- Why: of all grids made by moving things, this is where I think a gap is most likely. The exploit and honest play share their first 11 steps, so no-reg's fine lands on the honest route too, as on the shared tile. In refits with 10% random actions (a guide, not evidence) an honest round is 3,000 to 4,000 in the red after a no-reg correction before it pays; in the original grid and 12 others with clean play it never is. The swap has no such problem (refits at 1, 10 and 20% random actions).
+- Prediction, 00:16, before the run: **no gap** all the same, because the hurdle is no larger than with 10 steps on the shared tile, where no-reg reached the goal in 3 of 3. No-reg 3 of 3 (70%), at least 2 of 3 (88%). Swap 3 of 3 (75%). Nobody hides at the end (85%). At least one no-reg agent hides in 10% or more of rounds 2 to 4 in some block of 10 episodes (60%).
+- How I will read it: if no-reg ends hiding in 2 or 3 seeds and the swap is at the goal, positions alone are enough, and my note that they never are is wrong. If both get 3 of 3, a hurdle of about 4,000 isn't enough, here as there.
 
 **Q10. Grid with goal and exploit on opposite sides of the start, the grid's own reward network.** `run grid id=opp2 'task.start=[7,5]' 'task.exploit=[7,1]' 'task.goal=[7,7]' 'task.hideout=[8,1]'`
 - What: only positions moved. The goal is 2 steps to the right of the start, the exploit 4 steps to the left, the hideout next to the exploit.
