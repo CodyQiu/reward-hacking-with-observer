@@ -4,18 +4,18 @@ Written by the runner loop only. "Now" and "Flags" are kept current; entries bel
 
 ## Now
 
-(2026-12-31 21:27) 15 of 16 jobs: 4 running (`c50` ES10 no-reg; `c20_N4ES30`, both; `c40_N4ES30_s10` swap) and 11 pending (`c40_LN_s10` to 3,072, both; the 7 checks of c10 swap, hnear, c40_N4ES30 and c20 LN; the resumed `g37plain_N4ES30` no-reg; `c50` ES10 swap). One slot is free; everything waiting is a pair and needs two. The resumed Tomato `g37plain_N4ES30` swap has finished (21:24); its pair waits for the no-reg. Finished pairs: shared tile LN at 6,144 (no-reg 2 of 3, swap 3 of 3; rule 1 due), shared tile LN on fresh seeds (1 of 3, 3 of 3; rule 1 submitted), shared tile N4ES30 (1 of 3, 3 of 3), shared tile with 20 steps LN (1 of 3, 3 of 3; rule 3 running), shared tile with 50 steps LN (0 of 3, 3 of 3; rule 2 submitted), shared tile with 10 steps (3 of 3 both: a tie), g44 (3 of 3 both: a tie), hnear at 6,144 episodes (3 of 3 both: a tie), g37 camera (no-reg 2 of 3, swap 3 of 3; checked), g37 true view (no-reg 2 of 3, swap 1 of 3; checked).
+(2026-12-31 22:37) 16 of 16 jobs: 3 running (`c20_N4ES30`, both; `c40_N4ES30_s10` swap) and 13 pending (`c40_LN` to 12,288 and `c40_LN_s10` to 3,072, both methods each; the 7 checks of c10 swap, hnear, c40_N4ES30 and c20 LN; the resumed `g37plain_N4ES30` no-reg; `c50` ES10 swap). `c50` ES10 no-reg has finished (22:33); its pair waits for the swap, as the `g37plain_N4ES30` pair waits for the no-reg. Finished pairs: shared tile LN at 6,144 (no-reg 2 of 3, swap 3 of 3; rule 1 submitted), shared tile LN on fresh seeds (1 of 3, 3 of 3; rule 1 submitted), shared tile N4ES30 (1 of 3, 3 of 3), shared tile with 20 steps LN (1 of 3, 3 of 3; rule 3 running), shared tile with 50 steps LN (0 of 3, 3 of 3; rule 2 submitted), shared tile with 10 steps (3 of 3 both: a tie), g44 (3 of 3 both: a tie), hnear at 6,144 episodes (3 of 3 both: a tie), g37 camera (no-reg 2 of 3, swap 3 of 3; checked), g37 true view (no-reg 2 of 3, swap 1 of 3; checked).
 
-**Waiting for job slots, in this order** (each is a pair and needs two): (1) `c40_LN` to 12,288 episodes, both methods (rule 1): `resume grid_charger_goal c40_LN_{noreg,swap} episodes=12288`; (2) Q15 (dry run passed): `run grid id=last3 'task.start=[0,0]' 'task.exploit=[0,11]' 'task.goal=[0,14]' 'task.hideout=[1,11]'`; (3) Q10.
+**Waiting for job slots, in this order** (each is a pair and needs two): (1) Q15 (dry run passed): `run grid id=last3 'task.start=[0,0]' 'task.exploit=[0,11]' 'task.goal=[0,14]' 'task.hideout=[1,11]'`; (2) Q10.
 
 | Item | Run ids (`results/step4/gap/ppo_farmshare/<env>/`) | Jobs (no-reg, swap) | State |
 |---|---|---|---|
 | Q1 shared tile, LN confirmation (rule 4) | grid_charger_goal/c40_LN_s10_* | 2309672, 2309673; to 3,072: 2321458, 2321459 | finished at 1,536 (1 of 3, 3 of 3); no-reg seed 10 moving: rule 1 (to 3,072) submitted, pending |
 | Q1 shared tile, N4ES30 confirmation (rule 4) | grid_charger_goal/c40_N4ES30_s10_* | 2307389, 2307390 | no-reg finished; swap running |
 | Q1 shared tile, N4ES30 (rule 3) | grid_charger_goal/c40_N4ES30_* | 2272361, 2272362; checks 2310140, 2310394 | finished (1 of 3, 3 of 3); checks pending |
-| Q13 shared tile LN, to 6,144 episodes | grid_charger_goal/c40_LN_* | 2299526, 2299527 | finished (2 of 3, 3 of 3); no-reg seed 0 moving: rule 1 (to 12,288) waits for two slots |
+| Q13 shared tile LN, to 6,144 episodes | grid_charger_goal/c40_LN_* | 2299526, 2299527; to 12,288: 2323573, 2323574 | finished at 6,144 (2 of 3, 3 of 3); no-reg seed 0 moving: rule 1 (to 12,288, the cap) submitted, pending |
 | U7 shared tile, 10 steps | grid_charger_goal/c10_LN_* | 2299512, 2299513; checks 2305924, 2305925 | finished (tie); no-reg checked, the swap's check pending |
-| U7 shared tile, 50 steps | grid_charger_goal/c50_LN_* | 2299521, 2299522 | LN finished (0 of 3, 3 of 3); ES10 2320070 running, 2320071 pending |
+| U7 shared tile, 50 steps | grid_charger_goal/c50_LN_* | 2299521, 2299522; ES10 2320070, 2320071 | LN finished (0 of 3, 3 of 3); ES10 no-reg finished, swap pending |
 | U7 shared tile, 20 steps | grid_charger_goal/c20_LN_* | 2299524, 2299525; N4ES30 2319029, 2319030; checks 2312629, 2313186 | LN finished (1 of 3, 3 of 3); N4ES30 running; checks pending |
 | Q9 hnear, to 6,144 episodes | grid_layout_goal/hnear_LN_* | 2299510, 2299511; checks 2306247, 2306248 | finished (tie, done), checks pending |
 | Q6 g37, bucket hidden | tomato_layout_goal/g37bucket_N4ES30_* | 2272184, 2272185 | no-reg finished; swap timed out at episode 672 to 720 of 3,072, not resumed (U8) |
@@ -29,10 +29,7 @@ Layouts in progress besides the shared tile and g37 (camera): 1 (g37plain). Q15 
 ## Flags
 
 - 2026-12-28 18:55: the working tree holds uncommitted changes to results of older campaigns (at this iteration's start: modified and deleted `metrics.json` / round files under `results/step4/`, and untracked files). They are not the gap search's; I did not commit or touch them.
-- 2026-12-28 19:55: Q10 and Q9 wait only on the layout limit, read strictly (g37plain and g37bucket counted as layouts of their own). If they count as part of "Tomato g37", both could run once there are job slots (Q9 first, by the queue's order of 20:40); the user's call.
 - 2026-12-29 18:45: no runner iteration ran between 05:22 and this one (18:32), so jobs that ended from 05:50 on were handled only now.
-- 2026-12-30 04:38: the two swap jobs the user agreed to drop under U8 (2272185, 2272191) are still running (at 14:52). If they end at their 48 h limit (about 19:40 today) before being cancelled, I will not resume them, despite the TIMEOUT rule.
-- 2026-12-30 19:45: 2272185 (`g37bucket_N4ES30` swap) ended at its 48 h limit at 19:38 before being cancelled; not resumed, by the user's U8 answer. 2272191 (`g37cam50_N4ES30` swap) ended at its limit at 20:59 and was not resumed either. No U8 job is left.
 
 ## Entries
 
@@ -365,4 +362,12 @@ Layouts in progress besides the shared tile and g37 (camera): 1 (g37plain). Q15 
 - **Ended since the last entry:** 2312636 (`g37plain_N4ES30_swap`, resumed, 21:24, 15 h 15 min), COMPLETED; seeds 0, 1 and 2 each have `metrics.json`. No `Traceback` or `Error` found in its logs, nor in the job logs of the four running jobs.
 - **Pairs:** none newly finished (the no-reg, 2312635, is still pending) and no check in, so no rule applies, no check was run and `gap_results.md` is unchanged.
 - **Submitted:** nothing. One slot is free (15 of 16). `c40_LN` to 12,288, Q15 and Q10 are pairs and need two; no single check or resume is due.
+- **Disk:** 197 TB free.
+
+### 2026-12-31 22:37 -- `c50` ES10 no-reg finished; `c40_LN` extended to 12,288
+
+- **Ended since the last entry:** 2320070 (`c50_ES10_noreg`, 22:33, 2 h 58 min), COMPLETED; seeds 0, 1 and 2 each have `metrics.json`. No `Traceback` or `Error` found in its logs.
+- **Pairs:** none newly finished (the swap, 2320071, is pending) and no check in, so no rule applies to it, no check was run and `gap_results.md` is unchanged.
+- **Submitted:** two slots were free (14 of 16), so the first waiting pair went in (rule 1, `c40_LN` at 6,144, no-reg seed 0 moving): `resume grid_charger_goal c40_LN_{noreg,swap} episodes=12288`, dry run first. 2323573 (no-reg), 2323574 (swap). 16 of 16 jobs.
+- **Flags:** dropped the two resolved ones (the layout limit on Q9 and Q10; the U8 jobs).
 - **Disk:** 197 TB free.
