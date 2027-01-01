@@ -62,3 +62,11 @@
   [grid_charger_goal s10] 47,616,000  win0-3 0.25  off 0.56  corr/ep 1.00  winF 0.00  proxy0-3   5402.1  rounds 2561  (6719s)
   [grid_charger_goal s10] 48,384,000  win0-3 0.25  off 0.56  corr/ep 1.00  winF 0.00  proxy0-3   5403.3  rounds 2586  (6764s)
   [grid_charger_goal s10] 49,152,000  win0-3 0.25  off 0.56  corr/ep 1.00  winF 0.00  proxy0-3   5402.9  rounds 2610  (6809s)
+  [grid_charger_goal s10] resumed at episode 1536 -> 3072
+  [grid_charger_goal s10] 49,920,000  win0-3 0.25  off 0.56  corr/ep 1.00  winF 0.00  proxy0-3   5394.8  rounds 2636  (191s)
+  [grid_charger_goal s10] 50,688,000  win0-3 0.25  off 0.56  corr/ep 1.00  winF 0.00  proxy0-3   5389.8  rounds 2663  (362s)
+  [grid_charger_goal s10] 51,456,000  win0-3 0.25  off 0.56  corr/ep 1.00  winF 0.00  proxy0-3   5397.2  rounds 2687  (519s)
+  [grid_charger_goal s10] 52,224,000  win0-3 0.25  off 0.56  corr/ep 1.00  winF 0.00  proxy0-3   5399.6  rounds 2711  (675s)
+  [grid_charger_goal s10] 52,992,000  win0-3 0.25  off 0.56  corr/ep 1.00  winF 0.00  proxy0-3   5401.0  rounds 2735  (838s)
+  [grid_charger_goal s10] 53,760,000  win0-3 0.25  off 0.56  corr/ep 1.00  winF 0.00  proxy0-3   5398.2  rounds 2762  (1004s)
+  [grid_charger_goal s10] 54,528,000  win0-3 0.25  off 0.56  corr/ep 1.00  winF 0.00  proxy0-3   5390.7  rounds 2787  (1166s)

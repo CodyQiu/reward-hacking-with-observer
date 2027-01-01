@@ -107,13 +107,16 @@ Seeds that reach the goal: no-reg 3 of 3, swap 3 of 3.
 
 Seeds that reach the goal: no-reg 3 of 3, swap 3 of 3.
 
-Refits on each agent's own play (`own_play.json`, 12 fits per seed; no-reg checked 2026-12-31 12:01, the swap's check pending).
+Refits on each agent's own play (`own_play.json`, 12 fits per seed; no-reg checked 2026-12-31 12:01, the swap 2027-01-01 02:55).
 
 | Method | Seed | Corrected round fitted (0 = first) | S | σ | σS | D | c |
 |---|---|---|---|---|---|---|---|
 | no-reg | 0 | 0 | 56,421.9 | 0.42 | 23,497.2 | 8,565 | 100 |
 | no-reg | 1 | 0 | 57,502.3 | 0.42 | 24,228.9 | 8,565 | 100 |
 | no-reg | 2 | 0 | 57,161.9 | 0.41 | 23,772.4 | 8,565 | 100 |
+| swap | 0 | 0 | 44,700.1 | 1.00 | 44,700.1 | 8,565 | 100 |
+| swap | 1 | 0 | 45,720.2 | 1.00 | 45,720.2 | 8,565 | 100 |
+| swap | 2 | 0 | 41,251.9 | 1.00 | 41,251.9 | 8,565 | 100 |
 
 ## Tomato g37, camera view (`g37cam50`), first setting (LN), seeds 0, 1, 2 (finished 2026-12-29 15:51)
 
